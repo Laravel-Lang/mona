@@ -9,7 +9,7 @@ description: "Mona’nın yerel kopyasından çevirilere, PHP paketlerine ve bel
 
 1. Paketin `src/<Package>/source/` dizininde İngilizce ifadeyi bulun. Örneğin Laravel Framework ve Laravel’in resmî paketlerinin kaynakları `src/Lang/source/` altında yer alır. Paketin `laravel_lang.json` dosyası, kaynak paketin her sürümü için kullanılan kaynak dosyalarını listeler.
 2. `src/Library/locales/<locale>/default.json` dosyasını açın. İngilizce ifadeyi JSON anahtarı olarak bulun ve değerini düzenleyin. Kaynak ifade pakette bulunuyor ancak sözlükte bulunmuyorsa bir girdi ekleyin.
-3. Kaynak ifadeyi değiştirmeyin ve `:count`, `:other`, `:attribute` gibi yer tutucuları koruyun. Satır içi doğrulama mesajlarında, alan adını anmayan bir ifadeyle aynı kaynak anahtarı `inline.json` dosyasında kullanın. Diğer yer tutucuları ve çoğul biçimleri koruyun.
+3. Kaynak ifadeyi değiştirmeyin ve `:count`, `:other`, `:attribute` gibi yer tutucuları koruyun. Testler, her yer tutucunun adını ve kaç kez geçtiğini büyük ve küçük harf farkını ve sıralamayı dikkate almadan karşılaştırır. Satır içi doğrulama mesajları için aynı kaynak anahtarı `inline.json` dosyasında kullanın ve çeviride `:attribute` yerine alan adını anmayan bir ifade yazın. Diğer yer tutucuları ve çoğul biçimleri koruyun.
 4. Çeviri özellikle İngilizce ifadeyle aynı bırakılmışsa ifadeyi yerel ayarın `_settings.json` dosyasındaki `excludes` listesine ekleyin. Toolkit çeviri durumunu hesaplamak için bu listeyi kullanır.
 5. Başlığında yerel ayar kodunu içeren bir pull request açın. Örnek başlık `[fr]: Updated validation messages` olabilir.
 

@@ -9,7 +9,7 @@ description: "在本地检出 Mona，为译文、PHP 包和文档作出贡献。
 
 1. 在翻译包的 `src/<Package>/source/` 目录中找到英文短语。例如，Laravel 框架和官方包的源文件位于 `src/Lang/source/`。 翻译包的 `laravel_lang.json` 列出了各上游包版本所用的源文件。
 2. 打开 `src/Library/locales/<locale>/default.json`，找到以该英文短语为键的 JSON 条目并修改其值。如果翻译包中已有源短语，但词典中尚无对应键，请添加条目。
-3. 保持源短语不变，并保留 `:count`、`:other` 和 `:attribute` 等占位符。编写行内验证消息时，在 `inline.json` 中使用相同的源键，并采用无需提及字段名称的措辞。 保留其他占位符和复数形式。
+3. 保持源短语不变，并保留 `:count`、`:other` 和 `:attribute` 等占位符。测试比较每个占位符的名称和出现次数，忽略字母大小写和出现顺序。编写行内验证消息时，在 `inline.json` 中使用相同的源键，并用不提及字段名称的措辞替换译文中的 `:attribute`。保留其他占位符和复数形式。
 4. 如果有意让译文与英文短语一致，请将该短语添加到此语言区域 `_settings.json` 的 `excludes` 列表中。Toolkit 会在生成翻译状态时读取此列表。
 5. 提交拉取请求，在标题中注明语言区域代码，例如 `[fr]: Updated validation messages`。
 

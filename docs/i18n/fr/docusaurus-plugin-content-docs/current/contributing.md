@@ -9,7 +9,7 @@ Créez un fork du [dépôt Mona](https://github.com/Laravel-Lang/mona) et ouvrez
 
 1. Repérez l’expression anglaise dans le répertoire `src/<Package>/source/` du pack. Par exemple, les sources du framework Laravel et des paquets officiels Laravel se trouvent sous `src/Lang/source/`. Le fichier `laravel_lang.json` du pack répertorie les fichiers sources utilisés pour chaque version du paquet amont.
 2. Ouvrez `src/Library/locales/<locale>/default.json`. Modifiez la valeur correspondant à l’expression anglaise ou ajoutez l’entrée si elle manque. Utilisez la valeur source exacte comme clé JSON, y compris pour les expressions tirées d’un fichier PHP.
-3. Conservez les paramètres tels que `:count`, `:other` et `:attribute` dans la traduction. Pour un message de validation en ligne, utilisez la même clé source dans `inline.json` et remplacez `:attribute` par une formulation qui évite de nommer le champ. Conservez les autres paramètres et les formes du pluriel.
+3. Conservez les paramètres tels que `:count`, `:other` et `:attribute` dans la traduction. Les tests comparent le nom et le nombre d’occurrences de chaque paramètre sans tenir compte de la casse ni de l’ordre. Pour un message de validation en ligne, utilisez la même clé source dans `inline.json` et remplacez `:attribute` par une formulation qui évite de nommer le champ. Conservez les autres paramètres et les formes du pluriel.
 4. Si une traduction reprend volontairement l’expression anglaise, ajoutez l’expression sous `excludes` dans le fichier `_settings.json` de la langue. Toolkit utilise cette liste pour produire l’état des traductions.
 5. Ouvrez une pull request dont le titre contient le code de langue, par exemple `[fr]: Updated validation messages`.
 
