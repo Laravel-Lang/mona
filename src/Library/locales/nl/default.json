@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(en :count andere foutmelding)",
-    "(and :count more errors)": "(en :count andere foutmelding)|(en :count andere foutmeldingen)|(en :count andere foutmeldingen)",
+    "(and :count more errors)": "(en :count andere foutmeldingen)",
     "2FA recovery codes": "2FA-herstelcodes",
     "30 Days": "30 dagen",
     "60 Days": "60 dagen",

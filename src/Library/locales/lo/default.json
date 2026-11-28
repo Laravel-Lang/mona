@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«ກ່ອນຫນ້າ",
     "(and :count more error)": "(ແລະ :count ຄວາມ​ຜິດ​ພາດ​ເພີ່ມ​ເຕີມ​)",
-    "(and :count more errors)": "(ແລະ :count ຄວາມ​ຜິດ​ພາດ​ເພີ່ມ​ເຕີມ​)|(ແລະ :count ຂໍ້ຜິດພາດເພີ່ມເຕີມ)|(ແລະ :count ຂໍ້ຜິດພາດເພີ່ມເຕີມ)",
+    "(and :count more errors)": "(ແລະ :count ຂໍ້ຜິດພາດເພີ່ມເຕີມ)",
     "2FA recovery codes": "2FA ລະ​ຫັດ​ການ​ຟື້ນ​ຕົວ​",
     "30 Days": "30 ວັນ",
     "60 Days": "60 ວັນ",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "ວາງໄຟລ໌ ຫຼືຄລິກເພື່ອເລືອກ",
     "Drop files or click to choose": "ວາງໄຟລ໌ ຫຼືຄລິກເພື່ອເລືອກ",
     "Duplicate": "ຊໍ້າກັນ",
-    "Duplicate :name": "ຊໍ້າກັນ: ຊື່",
+    "Duplicate :name": "ສຳເນົາ :name",
     "E-mail": "ອີເມລ",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "ລະຫັດການກູ້ຂໍ້ມູນແຕ່ລະອັນສາມາດໃຊ້ຄັ້ງດຽວເພື່ອເຂົ້າເຖິງບັນຊີຂອງທ່ານ ແລະຈະຖືກລຶບອອກຫຼັງຈາກການນໍາໃຊ້. ຖ້າທ່ານຕ້ອງການເພີ່ມເຕີມ, ໃຫ້ຄລິກໃສ່ສ້າງລະຫັດໃຫມ່ຂ້າງເທິງ.",
     "Ecuador": "ເອກົວດໍ",

@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Taloha",
     "(and :count more error)": "(ary fahadisoana :count hafa)",
-    "(and :count more errors)": "(ary fahadisoana :count hafa)|(ary lesoka :count hafa)|(ary lesoka :count hafa)",
+    "(and :count more errors)": "(ary lesoka :count hafa)",
     "2FA recovery codes": "2FA kaody fanarenana",
     "30 Days": "30 andro",
     "60 Days": "60 andro",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Atsaharo ny rakitra na tsindrio raha hifidy",
     "Drop files or click to choose": "Alefaso ny rakitra na tsindrio raha hifidy",
     "Duplicate": "miverina indroa",
-    "Duplicate :name": "Dika mitovy: anarana",
+    "Duplicate :name": "Manaova dika mitovy amin’ny :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Ny kaody fanarenana tsirairay dia azo ampiasaina indray mandeha hidirana amin'ny kaontinao ary hesorina aorian'ny fampiasana. Raha mila bebe kokoa ianao dia tsindrio ny Regenerate codes etsy ambony.",
     "Ecuador": "EKOATERA",

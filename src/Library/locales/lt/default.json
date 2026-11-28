@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Ankstesnis",
     "(and :count more error)": "(ir dar :count klaidų)",
-    "(and :count more errors)": "(ir dar :count klaidų)|(ir dar :count klaidų)|(ir dar :count klaidų)",
+    "(and :count more errors)": "(kitų klaidų skaičius: :count)",
     "2FA recovery codes": "2FA atkūrimo kodai",
     "30 Days": "30 dienų",
     "60 Days": "60 dienų",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Numeskite failą arba spustelėkite, kad pasirinktumėte",
     "Drop files or click to choose": "Numeskite failus arba spustelėkite, kad pasirinktumėte",
     "Duplicate": "Pasikartoti",
-    "Duplicate :name": "Dublikatas: vardas",
+    "Duplicate :name": "Dubliuoti :name",
     "E-mail": "El. Paštas",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Kiekvieną atkūrimo kodą galima naudoti vieną kartą norint pasiekti paskyrą, o panaudojus jis bus pašalintas. Jei reikia daugiau, aukščiau spustelėkite Atkurti kodus.",
     "Ecuador": "Ekvadoras",

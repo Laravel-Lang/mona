@@ -19,7 +19,7 @@
     "The :attribute field is prohibited when :other is declined.": ":other татгалзсан тохиолдолд энэ талбарыг хориглоно.",
     "The :attribute field is prohibited.": "Энэ талбар нь хориглосон байна.",
     "The :attribute field is required unless :other is in :values.": "Энэ талбар нь бол шаардлагатай :other байна :values.",
-    "The :attribute field is required when :other is :value.": "Энэ талбар нь шаардлагатай үед 305 байна :value.",
+    "The :attribute field is required when :other is :value.": ":other-ийн утга :value бол энэ талбарыг бөглөх шаардлагатай.",
     "The :attribute field is required when :other is accepted.": "Энэ талбарыг :other-г хүлээн зөвшөөрөх шаардлагатай.",
     "The :attribute field is required when :other is declined.": ":other татгалзсан тохиолдолд энэ талбар шаардлагатай.",
     "The :attribute field is required when :values are present.": "Энэ талбар нь :values байгаа үед шаардлагатай.",

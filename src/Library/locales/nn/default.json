@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Forrige",
     "(and :count more error)": "(og :count feil til)",
-    "(and :count more errors)": "(og :count feil til)|(og :count feil til)|(og :count feil til)",
+    "(and :count more errors)": "(og :count feil til)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 dager",
     "60 Days": "60 dager",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Slipp filen eller klikk for å velge",
     "Drop files or click to choose": "Slipp filer eller klikk for å velge",
     "Duplicate": "Duplisere",
-    "Duplicate :name": "Duplikat: navn",
+    "Duplicate :name": "Dupliser :name",
     "E-mail": "E-post",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Ecuador",
