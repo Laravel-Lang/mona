@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Kaniadto",
     "(and :count more error)": "(and :count more error)",
-    "(and :count more errors)": "(and :count more error)|(and :count more errors)|(and :count more errors)",
+    "(and :count more errors)": "(ug :count pa ka sayop)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 Days",
     "60 Days": "60 Days",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Drop file or click to choose",
     "Drop files or click to choose": "Drop files or click to choose",
     "Duplicate": "Duplicate",
-    "Duplicate :name": "Duplicate: ngalan",
+    "Duplicate :name": "Kopyaha ang :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Ang matag recovery code mahimong magamit kausa aron ma-access ang imong account ug tangtangon pagkahuman magamit. Kung kinahanglan nimo ang dugang, i-klik ang Regenerate code sa ibabaw.",
     "Ecuador": "Ecuador",

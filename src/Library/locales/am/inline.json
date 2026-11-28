@@ -16,7 +16,7 @@
     "The :attribute field is prohibited unless :other is in :values.": ":other በ:values ካልሆነ በስተቀር ይህ መስክ የተከለከለ ነው።",
     "The :attribute field is prohibited when :other is :value.": "ይህ መስክ :other :value ሲሆን የተከለከለ ነው።",
     "The :attribute field is prohibited when :other is accepted.": ":other ተቀባይነት ሲያገኝ ይህ መስክ የተከለከለ ነው.",
-    "The :attribute field is prohibited when :other is declined.": "ይህ መስክ ውድቅ ሲሰጥ ይህ መስክ የተከለከለ ነው.",
+    "The :attribute field is prohibited when :other is declined.": ":other ውድቅ ሲደረግ ይህ መስክ መሞላት አይፈቀድም።",
     "The :attribute field is prohibited.": "ይህ መስክ የተከለከለ ነው።",
     "The :attribute field is required unless :other is in :values.": ":other በ:values ካልሆነ በስተቀር ይህ መስክ ያስፈልጋል።",
     "The :attribute field is required when :other is :value.": "ይህ መስክ የሚፈለገው :other :value ሲሆን ነው።",

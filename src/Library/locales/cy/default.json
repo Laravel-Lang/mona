@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Blaenorol",
     "(and :count more error)": "(a :count gwall arall)",
-    "(and :count more errors)": "(a :count gwall arall)|(a :count arall o wallau)|(a :count arall o wallau)",
+    "(and :count more errors)": "(a :count o wallau eraill)",
     "2FA recovery codes": "Codau adfer 2FA",
     "30 Days": "30 Diwrnod",
     "60 Days": "60 Diwrnodau",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Gollwng ffeil neu cliciwch i ddewis",
     "Drop files or click to choose": "Gollwng ffeiliau neu cliciwch i ddewis",
     "Duplicate": "Dyblyg",
-    "Duplicate :name": "Dyblyg: enw",
+    "Duplicate :name": "Dyblygu :name",
     "E-mail": "Ebostia",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Gellir defnyddio pob cod adfer unwaith i gael mynediad i'ch cyfrif a bydd yn cael ei ddileu ar ôl ei ddefnyddio. Os oes angen mwy arnoch, cliciwch ar Adfywio codau uchod.",
     "Ecuador": "Ecuador",

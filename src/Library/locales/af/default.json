@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Vorige",
     "(and :count more error)": "(en nog :count foute)",
-    "(and :count more errors)": "(en nog :count foute)|(en nog :count foute)|(en nog :count foute)",
+    "(and :count more errors)": "(en nog :count foute)",
     "2FA recovery codes": "2FA herstel kodes",
     "30 Days": "30 Dae",
     "60 Days": "60 Dae",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Los lêer of klik om te kies",
     "Drop files or click to choose": "Los lêers of klik om te kies",
     "Duplicate": "Dupliseer",
-    "Duplicate :name": "Duplikaat: naam",
+    "Duplicate :name": "Dupliseer :name",
     "E-mail": "E-pos",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Elke herstelkode kan een keer gebruik word om toegang tot jou rekening te verkry en sal na gebruik verwyder word. As jy meer nodig het, klik Hergenereer kodes hierbo.",
     "Ecuador": "Ecuador",

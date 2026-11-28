@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Папярэдні",
     "(and :count more error)": "(і яшчэ :count памылак)",
-    "(and :count more errors)": "(і яшчэ :count памылак)|(і яшчэ :count памылак)|(і яшчэ :count памылак)",
+    "(and :count more errors)": "(колькасць іншых памылак: :count)",
     "2FA recovery codes": "Коды аднаўлення 2fa",
     "30 Days": "30 дзён",
     "60 Days": "60 дзён",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Перацягніце файл або націсніце, каб выбраць",
     "Drop files or click to choose": "Перацягніце файлы або націсніце, каб выбраць",
     "Duplicate": "Дублікат",
-    "Duplicate :name": "Дублікат: імя",
+    "Duplicate :name": "Дубляваць :name",
     "E-mail": "Па электроннай пошце",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Кожны код аднаўлення можа быць выкарыстаны адзін раз для доступу да вашага ўліковага запісу і будзе выдалены пасля выкарыстання. Калі вам трэба больш, націсніце Regenerate codes вышэй.",
     "Ecuador": "Эквадор",

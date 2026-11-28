@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Anterior",
     "(and :count more error)": "(i :count error més)",
-    "(and :count more errors)": "(i :count error més)|(i :count errors més)|(i :count errors més)",
+    "(and :count more errors)": "(i :count errors més)",
     "2FA recovery codes": "Codis de recuperació 2FA",
     "30 Days": "30 Dies",
     "60 Days": "60 Dies",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Deixeu anar el fitxer o feu clic per triar",
     "Drop files or click to choose": "Deixeu anar fitxers o feu clic per triar",
     "Duplicate": "Duplicat",
-    "Duplicate :name": "Duplicat: nom",
+    "Duplicate :name": "Duplica :name",
     "E-mail": "Correu electrònic",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Cada codi de recuperació es pot utilitzar una vegada per accedir al vostre compte i s'eliminarà després de l'ús. Si en necessiteu més, feu clic a Regenera els codis a dalt.",
     "Ecuador": "Equador",
