@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(I JOŠ :count GREŠAKA)",
-    "(and :count more errors)": "(I JOŠ :count GREŠAKA)|(I JOŠ :count GREŠAKA)|(I JOŠ :count GREŠAKA)",
+    "(and :count more errors)": "(broj dodatnih grešaka: :count)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 DANA",
     "60 Days": "60 DANA",

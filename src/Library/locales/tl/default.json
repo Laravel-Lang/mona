@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Nakaraan",
     "(and :count more error)": "(at :count pang error)",
-    "(and :count more errors)": "(at :count pang error)|(at :count pang error)|(at :count pang error)",
+    "(and :count more errors)": "(at :count pang error)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 mga araw",
     "60 Days": "60 araw",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "I-drop ang file o i-click upang pumili",
     "Drop files or click to choose": "I-drop ang mga file o i-click upang pumili",
     "Duplicate": "Kopyahin",
-    "Duplicate :name": "Duplicate: pangalan",
+    "Duplicate :name": "Gumawa ng kopya ng :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Ekwador",

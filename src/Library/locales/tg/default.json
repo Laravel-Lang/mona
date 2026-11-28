@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Пеш",
     "(and :count more error)": "(ва :count хатои дигар)",
-    "(and :count more errors)": "(ва :count хатои дигар)|(ва :count хатои дигар)|(ва :count хатои дигар)",
+    "(and :count more errors)": "(ва :count хатои дигар)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 рӯз",
     "60 Days": "60 рӯз",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Файлро ба ин ҷо кашед ё барои интихоб пахш кунед",
     "Drop files or click to choose": "Файлҳоро ба ин ҷо кашед ё барои интихоб пахш кунед",
     "Duplicate": "Дубликат",
-    "Duplicate :name": "Дубликат: ном",
+    "Duplicate :name": "Аз :name нусха гиред",
     "E-mail": "Почтаи электронӣ",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Эквадор",

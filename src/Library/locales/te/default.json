@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«మునుపటి",
     "(and :count more error)": "(మరియు మరో :count లోపాలు)",
-    "(and :count more errors)": "(మరియు మరో :count లోపాలు)|(మరియు మరో :count లోపాలు)|(మరియు మరో :count లోపాలు)",
+    "(and :count more errors)": "(మరియు మరో :count లోపాలు)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 రోజులు",
     "60 Days": "60 రోజులు",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "ఫైల్‌ను వదలండి లేదా ఎంచుకోవడానికి క్లిక్ చేయండి",
     "Drop files or click to choose": "ఫైల్‌లను వదలండి లేదా ఎంచుకోవడానికి క్లిక్ చేయండి",
     "Duplicate": "నకిలీ",
-    "Duplicate :name": "నకిలీ: పేరు",
+    "Duplicate :name": ":name ను నకలు చేయండి",
     "E-mail": "ఇ-మెయిల్",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "ఈక్వెడార్",

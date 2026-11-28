@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«முந்தைய",
     "(and :count more error)": "(மேலும் :count பிழைகள்)",
-    "(and :count more errors)": "(மேலும் :count பிழைகள்)|(மேலும் :count பிழைகள்)|(மேலும் :count பிழைகள்)",
+    "(and :count more errors)": "(மேலும் :count பிழைகள்)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 நாட்கள்",
     "60 Days": "60 நாட்கள்",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "கோப்பை கைவிடவும் அல்லது தேர்வு செய்ய கிளிக் செய்யவும்",
     "Drop files or click to choose": "கோப்புகளை கைவிடவும் அல்லது தேர்வு செய்ய கிளிக் செய்யவும்",
     "Duplicate": "நகல்",
-    "Duplicate :name": "நகல்: பெயர்",
+    "Duplicate :name": ":name ஐ நகலெடு",
     "E-mail": "மின்னஞ்சல்",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "ஈக்வடார்",

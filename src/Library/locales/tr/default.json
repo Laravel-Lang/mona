@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Önceki",
     "(and :count more error)": "(ve :count hata daha var)",
-    "(and :count more errors)": "(ve :count hata daha var)|(ve :count hata daha var)|(ve :count hata daha var)",
+    "(and :count more errors)": "(ve :count hata daha var)",
     "2FA recovery codes": "2FA kurtarma kodları",
     "30 Days": "30 gün",
     "60 Days": "60 gün",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Dosyayı bırakın veya seçmek için tıklayın",
     "Drop files or click to choose": "Dosyaları bırakın veya seçmek için tıklayın",
     "Duplicate": "Kopyalamak",
-    "Duplicate :name": "Çoğalt: ad",
+    "Duplicate :name": ":name öğesini çoğalt",
     "E-mail": "E-posta",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Her kurtarma kodu hesabınıza erişmek için bir kez kullanılabilir ve kullanıldıktan sonra silinir. Daha fazlasına ihtiyacınız varsa yukarıdaki Kodları yeniden oluştur düğmesine tıklayın.",
     "Ecuador": "Ekvador",

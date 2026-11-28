@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Opa-saon",
     "(and :count more error)": "(sareng :count deui kasalahan)",
-    "(and :count more errors)": "(sareng :count deui kasalahan)|(sareng :count deui kasalahan)|(sareng :count deui kasalahan)",
+    "(and :count more errors)": "(sareng :count kasalahan deui)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 poé",
     "60 Days": "60 poé",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Leupaskeun file atawa klik pikeun milih",
     "Drop files or click to choose": "Leupaskeun file atawa klik pikeun milih",
     "Duplicate": "Duplikat",
-    "Duplicate :name": "Duplikat: ngaran",
+    "Duplicate :name": "Jieun salinan :name",
     "E-mail": "Surélék",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Ékuador",
