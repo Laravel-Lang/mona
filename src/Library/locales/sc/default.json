@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(e àteros :count faddinas)",
-    "(and :count more errors)": "(e àteras :count faddinas)|(e àteros :count faddinas)|(e àteras :count faddinas)",
+    "(and :count more errors)": "(e àteras :count faddinas)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 dies",
     "60 Days": "60 dies",

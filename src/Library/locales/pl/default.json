@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Poprzedni",
     "(and :count more error)": "(i jeszcze :count błąd)",
-    "(and :count more errors)": "(i jeszcze :count błąd)|(i jeszcze :count błędy)|(i jeszcze :count błędów)",
+    "(and :count more errors)": "(liczba pozostałych błędów: :count)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 dni",
     "60 Days": "60 dni",

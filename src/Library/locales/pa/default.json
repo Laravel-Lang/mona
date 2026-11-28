@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«ਪਿਛਲੇ",
     "(and :count more error)": "(ਅਤੇ :count ਹੋਰ ਗਲਤੀ)",
-    "(and :count more errors)": "(ਅਤੇ :count ਹੋਰ ਗਲਤੀ)|(ਅਤੇ :count ਹੋਰ ਤਰੁੱਟੀਆਂ)|(ਅਤੇ :count ਹੋਰ ਤਰੁੱਟੀਆਂ)",
+    "(and :count more errors)": "(ਅਤੇ :count ਹੋਰ ਗ਼ਲਤੀਆਂ)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 ਦਿਨ",
     "60 Days": "60 ਦਿਨ",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "ਫਾਈਲ ਛੱਡੋ ਜਾਂ ਚੁਣਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
     "Drop files or click to choose": "ਫਾਈਲਾਂ ਛੱਡੋ ਜਾਂ ਚੁਣਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
     "Duplicate": "ਡੁਪਲੀਕੇਟ",
-    "Duplicate :name": "ਡੁਪਲੀਕੇਟ: ਨਾਮ",
+    "Duplicate :name": ":name ਦੀ ਨਕਲ ਬਣਾਓ",
     "E-mail": "ਈ-ਮੇਲ",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "ਇਕਵਾਡੋਰ",

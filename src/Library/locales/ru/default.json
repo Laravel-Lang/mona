@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Назад",
     "(and :count more error)": "(и ещё :count ошибка)",
-    "(and :count more errors)": "(и ещё :count ошибка)|(и ещё :count ошибки)|(и ещё :count ошибок)",
+    "(and :count more errors)": "(остальные ошибки: :count)",
     "2FA recovery codes": "Коды восстановления двухфакторной аутентификации",
     "30 Days": "30 дней",
     "60 Days": "60 дней",

@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(și :count mai multe erori)",
-    "(and :count more errors)": "(și :count mai multe erori)|(și cu :count mai multe erori)|(și cu :count mai multe erori)",
+    "(and :count more errors)": "(și încă :count erori)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 de zile",
     "60 Days": "60 de zile",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Aruncați fișierul sau faceți clic pentru a alege",
     "Drop files or click to choose": "Aruncați fișierele sau faceți clic pentru a alege",
     "Duplicate": "Duplicat",
-    "Duplicate :name": "Duplicat: nume",
+    "Duplicate :name": "Duplică :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Ecuador",

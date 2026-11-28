@@ -98,7 +98,7 @@
     "The :attribute field must contain :size items.": "ଏହି କ୍ଷେତ୍ର ନିଶ୍ଚିତ ଭାବରେ :size ଟି ଆଇଟମ୍ ଧାରଣ କରିବ |",
     "The :attribute field must contain at least one letter.": "ଏହି କ୍ଷେତ୍ର ଅତିକମରେ ଗୋଟିଏ ଅକ୍ଷର ଧାରଣ କରିବା ଜରୁରୀ |",
     "The :attribute field must contain at least one number.": "ଏହି କ୍ଷେତ୍ର ଅତିକମରେ ଗୋଟିଏ ସଂଖ୍ୟା ଧାରଣ କରିବା ଜରୁରୀ |",
-    "The :attribute field must contain at least one of the following keys: :values.": "ଏହି କ୍ଷେତ୍ରଟି ନିମ୍ନଲିଖିତ କିଗୁଡ଼ିକ ମଧ୍ୟରୁ ଅତିକମରେ ଗୋଟିଏ ଧାରଣ କରିବା ଜରୁରୀ |",
+    "The :attribute field must contain at least one of the following keys: :values.": "ଏହି କ୍ଷେତ୍ରଟିରେ ଏହି କିଗୁଡ଼ିକ ମଧ୍ୟରୁ ଅତି କମରେ ଗୋଟିଏ ରହିବା ଆବଶ୍ୟକ: :values।",
     "The :attribute field must contain at least one symbol.": "ଏହି କ୍ଷେତ୍ର ଅତିକମରେ ଗୋଟିଏ ପ୍ରତୀକ ଧାରଣ କରିବା ଜରୁରୀ |",
     "The :attribute field must contain at least one uppercase and one lowercase letter.": "ଏହି କ୍ଷେତ୍ରଟି ଅତିକମରେ ଗୋଟିଏ ବଡ ଅକ୍ଷର ଏବଂ ଗୋଟିଏ ଛୋଟ ଅକ୍ଷର ଧାରଣ କରିବା ଜରୁରୀ |",
     "The :attribute field must contain entries for: :values.": "ଏହି କ୍ଷେତ୍ର ନିଶ୍ଚିତ ଭାବରେ: :values ପାଇଁ ପ୍ରବିଷ୍ଟ ଧାରଣ କରିବ |",
