@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Eelmine",
     "(and :count more error)": "(ja veel :count viga)",
-    "(and :count more errors)": "(ja veel :count viga)|(ja veel :count viga)|(ja veel :count viga)",
+    "(and :count more errors)": "(ja veel :count viga)",
     "2FA recovery codes": "2FA taastekoodid",
     "30 Days": "30 päeva",
     "60 Days": "60 päeva",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Lohistage fail või klõpsake valimiseks",
     "Drop files or click to choose": "Pukseerige failid või klõpsake valimiseks",
     "Duplicate": "Duplikaat",
-    "Duplicate :name": "Duplikaat: nimi",
+    "Duplicate :name": "Dubleeri :name",
     "E-mail": "E-post",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Iga taastekoodi saab kontole juurdepääsuks kasutada üks kord ja see eemaldatakse pärast kasutamist. Kui vajate rohkem, klõpsake ülal nuppu Loo koodid uuesti.",
     "Ecuador": "Ecuador",

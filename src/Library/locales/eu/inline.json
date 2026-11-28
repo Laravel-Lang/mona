@@ -69,7 +69,7 @@
     "The :attribute field must be between :min and :max.": "This value must be between :min and :max.",
     "The :attribute field must be declined when :other is :value.": "This value must be declined when :other is :value.",
     "The :attribute field must be declined.": "This value must be declined.",
-    "The :attribute field must be encoded in :encoding.": "Eremu hau :encodingean kodetu behar da.",
+    "The :attribute field must be encoded in :encoding.": "Eremu honek :encoding kodeketa erabili behar du.",
     "The :attribute field must be greater than :value characters.": "The string must be greater than :value characters.",
     "The :attribute field must be greater than :value kilobytes.": "The file size must be greater than :value kilobytes.",
     "The :attribute field must be greater than :value.": "The value must be greater than :value.",

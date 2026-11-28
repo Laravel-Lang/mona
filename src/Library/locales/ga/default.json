@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Roimhe seo",
     "(and :count more error)": "(agus :count gcinn eile earráid)",
-    "(and :count more errors)": "(agus :count gcinn eile earráid)|(agus :count n-earráid eile)|(agus :count n-earráid eile)",
+    "(and :count more errors)": "(líon na n-earráidí eile: :count)",
     "2FA recovery codes": "Cóid aisghabhála 2FA",
     "30 Days": "30 Lá",
     "60 Days": "60 Laethanta",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Buail comhad nó cliceáil le roghnú",
     "Drop files or click to choose": "Buail comhaid nó cliceáil chun a roghnú",
     "Duplicate": "Dúblach",
-    "Duplicate :name": "Dúblach: ainm",
+    "Duplicate :name": "Dúbláil :name",
     "E-mail": "R-phost",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Is féidir gach cód athshlánaithe a úsáid uair amháin chun rochtain a fháil ar do chuntas agus bainfear é tar éis é a úsáid. Má theastaíonn tuilleadh uait, cliceáil Athghin cóid thuas.",
     "Ecuador": "Eacuadór",

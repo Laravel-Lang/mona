@@ -98,7 +98,7 @@
     "The :attribute field must contain :size items.": "Feumaidh :size nithean a bhith san raon seo.",
     "The :attribute field must contain at least one letter.": "Feumaidh co-dhiù aon litir a bhith san raon seo.",
     "The :attribute field must contain at least one number.": "Feumaidh co-dhiù aon àireamh a bhith san raon seo.",
-    "The :attribute field must contain at least one of the following keys: :values.": "Feumaidh co-dhiù aon de na h-iuchraichean a leanas a bhith san raon seo.",
+    "The :attribute field must contain at least one of the following keys: :values.": "Feumaidh co-dhiù aon dhe na h-iuchraichean a leanas a bhith san raon seo: :values.",
     "The :attribute field must contain at least one symbol.": "Feumaidh co-dhiù aon samhla a bhith san raon seo.",
     "The :attribute field must contain at least one uppercase and one lowercase letter.": "Feumaidh co-dhiù aon litir mhòr agus aon litir bheag a bhith san raon seo.",
     "The :attribute field must contain entries for: :values.": "Feumaidh inntrigidhean a bhith san raon seo airson: :values.",

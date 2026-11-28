@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Anterior",
     "(and :count more error)": "(e :count erro máis)",
-    "(and :count more errors)": "(e :count erros máis)|(e :count erros máis)|(e :count erros máis)",
+    "(and :count more errors)": "(e :count erros máis)",
     "2FA recovery codes": "Códigos de recuperación 2FA",
     "30 Days": "30 días",
     "60 Days": "60 días",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Solta o ficheiro ou fai clic para escoller",
     "Drop files or click to choose": "Solta ficheiros ou fai clic para escoller",
     "Duplicate": "Duplicar",
-    "Duplicate :name": "Duplicado: nome",
+    "Duplicate :name": "Duplicar :name",
     "E-mail": "Correo electrónico",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Cada código de recuperación pódese usar unha vez para acceder á túa conta e eliminarase despois do uso. Se precisas máis, fai clic en Rexenerar códigos arriba.",
     "Ecuador": "Ecuador",

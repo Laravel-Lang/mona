@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(et :count erreur en plus)",
-    "(and :count more errors)": "(et :count erreur en plus)|(et :count erreurs en plus)|(et :count erreurs en plus)",
+    "(and :count more errors)": "(et :count autres erreurs)",
     "2FA recovery codes": "Codes de récupération 2FA",
     "30 Days": "30 jours",
     "60 Days": "60 jours",
@@ -1185,7 +1185,7 @@
     "The existing encrypted environment file is not in readable format. Use --force to overwrite it.": "Le fichier d'environnement chiffré existant n'est pas dans un format lisible. Utilisez --force pour l'écraser.",
     "The existing encryption key is required to update the encrypted environment file.": "La clé de chiffrement existante est requise pour mettre à jour le fichier d'environnement chiffré.",
     "The file was deleted!": "Le fichier a été supprimé !",
-    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "La valeur du champ :attribute est apparue dans une fuite de données. Veuillez choisir une valeur différente.",
+    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "La valeur du champ :attribute est apparue dans une fuite de données. Veuillez choisir une autre valeur pour le champ :attribute.",
     "The given data was invalid.": "La donnée renseignée est incorrecte.",
     "The government won't let us show you what's behind these doors": "Le gouvernement ne nous laissera pas vous montrer ce qui se cache derrière ces portes",
     "The image could not be loaded": "L'image n'a pas pu être chargée",

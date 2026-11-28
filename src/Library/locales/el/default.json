@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(και άλλα :count σφάλματα)",
-    "(and :count more errors)": "(και άλλα :count σφάλματα)|(και άλλα :count λάθη)|(και άλλα :count λάθη)",
+    "(and :count more errors)": "(και άλλα :count λάθη)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 μέρες",
     "60 Days": "60 μέρες",
