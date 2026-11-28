@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(va yana :count ta xato)",
-    "(and :count more errors)": "(va yana :count ta xato)|(va yana :count ta xato)|(va yana :count ta xato)",
+    "(and :count more errors)": "(va yana :count ta xato)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 Kun",
     "60 Days": "60 Kun",

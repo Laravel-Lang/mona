@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(та ще :count помилка)",
-    "(and :count more errors)": "(та ще :count помилка)|(та ще :count помилки)|(та ще :count помилок)",
+    "(and :count more errors)": "(кількість інших помилок: :count)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 днів",
     "60 Days": "60 днів",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Перетягніть файл або натисніть, щоб вибрати",
     "Drop files or click to choose": "Перетягніть файли або натисніть, щоб вибрати",
     "Duplicate": "дублікат",
-    "Duplicate :name": "Дублікат: ім'я",
+    "Duplicate :name": "Дублювати :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Еквадор",

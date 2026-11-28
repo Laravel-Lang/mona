@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«פרייַערדיק",
     "(and :count more error)": "(און :count מער טעות)",
-    "(and :count more errors)": "(און :count מער טעות)|(און :count מער ערראָרס)|(און :count מער ערראָרס)",
+    "(and :count more errors)": "(און נאָך :count גרײַזן)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 טעג",
     "60 Days": "60 טעג",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "פאַלן טעקע אָדער גיט צו קלייַבן",
     "Drop files or click to choose": "פאַלן טעקעס אָדער גיט צו קלייַבן",
     "Duplicate": "דופּליקאַט",
-    "Duplicate :name": "דופּליקאַט: נאָמען",
+    "Duplicate :name": "מאַך אַ קאָפּיע פֿון :name",
     "E-mail": "E- בריוו",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "עקוואַדאָר",

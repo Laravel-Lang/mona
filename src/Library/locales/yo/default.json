@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Tẹle",
     "(and :count more error)": "(ati aṣiṣe :count diẹ sii)",
-    "(and :count more errors)": "(ati aṣiṣe :count diẹ sii)|(ati awọn aṣiṣe :count diẹ sii)|(ati awọn aṣiṣe :count diẹ sii)",
+    "(and :count more errors)": "(àti àwọn àṣìṣe :count mìíràn)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 Ọjọ",
     "60 Days": "60 Ọjọ",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Ju faili silẹ tabi tẹ lati yan",
     "Drop files or click to choose": "Ju awọn faili silẹ tabi tẹ lati yan",
     "Duplicate": "Ṣe pidánpidán",
-    "Duplicate :name": "Àdáwòkọ: orukọ",
+    "Duplicate :name": "Ṣe ẹ̀dà :name",
     "E-mail": "E-meeli",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Efador",

@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Elingaphambili",
     "(and :count more error)": "(kunye nempazamo ezili-:count ngaphezulu)",
-    "(and :count more errors)": "(kunye nempazamo ezili-:count ngaphezulu)|(kunye nezinye iimpazamo ezili-:count)|(kunye nezinye iimpazamo ezili-:count)",
+    "(and :count more errors)": "(kunye nezinye iimpazamo ezili-:count)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "Iintsuku ezingama-30",
     "60 Days": "Iintsuku ezingama-60",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Lahla ifayile okanye ucofe ukukhetha",
     "Drop files or click to choose": "Lahla iifayile okanye ucofe ukukhetha",
     "Duplicate": "Phinda kabini",
-    "Duplicate :name": "Phinda kabini: igama",
+    "Duplicate :name": "Yenza ikopi ye-:name",
     "E-mail": "I-imeyile",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Ekhuwado",

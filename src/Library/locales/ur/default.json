@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«پچھلا",
     "(and :count more error)": "(اور :count مزید غلطی)",
-    "(and :count more errors)": "(اور :count مزید غلطی)|(اور :count مزید غلطیاں)|(اور :count مزید غلطیاں)",
+    "(and :count more errors)": "(اور :count مزید غلطیاں)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 دنوں کے",
     "60 Days": "60 دنوں",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "فائل چھوڑیں یا منتخب کرنے کے لیے کلک کریں۔",
     "Drop files or click to choose": "فائلیں چھوڑیں یا منتخب کرنے کے لیے کلک کریں۔",
     "Duplicate": "نقل",
-    "Duplicate :name": "نقل: نام",
+    "Duplicate :name": ":name کی نقل بنائیں",
     "E-mail": "ای میل",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "ایکواڈور",
