@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Berê",
     "(and :count more error)": "(û :count xeletiyên din)",
-    "(and :count more errors)": "(û :count xeletiyên din)|(û :count xeletiyên din)|(û :count xeletiyên din)",
+    "(and :count more errors)": "(û :count xeletiyên din)",
     "2FA recovery codes": "Kodên hilanînê 2FA",
     "30 Days": "30 Roj",
     "60 Days": "60 Roj",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Pelê davêjin an bikirtînin ku hilbijêrin",
     "Drop files or click to choose": "Pelan davêjin an bikirtînin ku hilbijêrin",
     "Duplicate": "Cote",
-    "Duplicate :name": "Ducarî: nav",
+    "Duplicate :name": ":name kopî bike",
     "E-mail": "E-nameyê",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Her kodek hilanînê dikare carekê were bikar anîn da ku bigihîje hesabê we û piştî karanîna wê were rakirin. Heke hûn bêtir hewce ne, bikirtînin Kodên jorîn ji nû ve çêbikin.",
     "Ecuador": "Ekwador",

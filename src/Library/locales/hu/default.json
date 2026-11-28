@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Előző",
     "(and :count more error)": "(és még :count hiba)",
-    "(and :count more errors)": "(és még :count hiba)|(és még :count hiba)|(és még :count hiba)",
+    "(and :count more errors)": "(és még :count hiba)",
     "2FA recovery codes": "2FA helyreállítási kódok",
     "30 Days": "30 nap",
     "60 Days": "60 nap",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Dobja el a fájlt, vagy kattintson a kiválasztáshoz",
     "Drop files or click to choose": "Dobja el a fájlokat, vagy kattintson a kiválasztáshoz",
     "Duplicate": "Másolat",
-    "Duplicate :name": "Másodpéldány: név",
+    "Duplicate :name": ":name másolása",
     "E-mail": "E-mail cím",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Minden helyreállítási kód egyszer használható fel fiókjához való hozzáféréshez, és használat után eltávolítjuk. Ha többre van szüksége, kattintson a fenti Kódok újragenerálása lehetőségre.",
     "Ecuador": "Ecuador",

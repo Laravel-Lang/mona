@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«ಹಿಂದಿನದು",
     "(and :count more error)": "(ಮತ್ತು :count ಹೆಚ್ಚಿನ ದೋಷಗಳು)",
-    "(and :count more errors)": "(ಮತ್ತು :count ಹೆಚ್ಚಿನ ದೋಷಗಳು)|(ಮತ್ತು :count ಹೆಚ್ಚಿನ ದೋಷಗಳು)|(ಮತ್ತು :count ಹೆಚ್ಚಿನ ದೋಷಗಳು)",
+    "(and :count more errors)": "(ಮತ್ತು :count ಹೆಚ್ಚಿನ ದೋಷಗಳು)",
     "2FA recovery codes": "2FA ಮರುಪಡೆಯುವಿಕೆ ಕೋಡ್‌ಗಳು",
     "30 Days": "30 ದಿನಗಳ",
     "60 Days": "60 ದಿನಗಳ",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "ಫೈಲ್ ಅನ್ನು ಡ್ರಾಪ್ ಮಾಡಿ ಅಥವಾ ಆಯ್ಕೆ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
     "Drop files or click to choose": "ಫೈಲ್‌ಗಳನ್ನು ಡ್ರಾಪ್ ಮಾಡಿ ಅಥವಾ ಆಯ್ಕೆ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
     "Duplicate": "ನಕಲು",
-    "Duplicate :name": "ನಕಲು: ಹೆಸರು",
+    "Duplicate :name": ":name ನಕಲಿಸಿ",
     "E-mail": "ಇ-ಮೇಲ್",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಲು ಪ್ರತಿ ಮರುಪಡೆಯುವಿಕೆ ಕೋಡ್ ಅನ್ನು ಒಮ್ಮೆ ಬಳಸಬಹುದು ಮತ್ತು ಬಳಕೆಯ ನಂತರ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ನಿಮಗೆ ಹೆಚ್ಚಿನ ಅಗತ್ಯವಿದ್ದರೆ, ಮೇಲಿನ ಕೋಡ್‌ಗಳನ್ನು ಮರುಸೃಷ್ಟಿ ಕ್ಲಿಕ್ ಮಾಡಿ.",
     "Ecuador": "ಈಕ್ವೆಡಾರ್",

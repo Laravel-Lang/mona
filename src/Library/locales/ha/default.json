@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Na baya",
     "(and :count more error)": "(da karin kuskure :count)",
-    "(and :count more errors)": "(da karin kuskure :count)|(da ƙarin kurakurai :count)|(da ƙarin kurakurai :count)",
+    "(and :count more errors)": "(da ƙarin kurakurai :count)",
     "2FA recovery codes": "2FA dawo da lambobin",
     "30 Days": "Kwanaki 30",
     "60 Days": "Kwanaki 60",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Ajiye fayil ko danna don zaɓar",
     "Drop files or click to choose": "Ajiye fayiloli ko danna don zaɓar",
     "Duplicate": "Kwafi",
-    "Duplicate :name": "Kwafi: suna",
+    "Duplicate :name": "Yi kwafin :name",
     "E-mail": "Imel",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Ana iya amfani da kowace lambar dawo da sau ɗaya don samun damar asusun ku kuma za a cire bayan amfani. Idan kana buƙatar ƙarin, danna Sabunta lambobin sama.",
     "Ecuador": "Ekador",

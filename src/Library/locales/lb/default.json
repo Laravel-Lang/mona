@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Virdrun",
     "(and :count more error)": "(an :count méi Feeler)",
-    "(and :count more errors)": "(an :count méi Feeler)|(an :count méi Feeler)|(an :count méi Feeler)",
+    "(and :count more errors)": "(an :count méi Feeler)",
     "2FA recovery codes": "2FA Erhuelung Coden",
     "30 Days": "30 Deeg",
     "60 Days": "60 Deeg",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Drop Datei oder klickt fir ze wielen",
     "Drop files or click to choose": "Drop Dateien oder klickt fir ze wielen",
     "Duplicate": "Duplizéiert",
-    "Duplicate :name": "Duplikat: Numm",
+    "Duplicate :name": ":name duplizéieren",
     "E-mail": "E-Mailen",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "All Erhuelungscode kann eemol benotzt ginn fir op Äre Kont ze kommen a gëtt nom Gebrauch geläscht. Wann Dir méi braucht, klickt op Regeneréieren Coden uewen.",
     "Ecuador": "Ecuador",

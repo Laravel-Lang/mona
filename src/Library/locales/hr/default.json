@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "&laquo; Previous",
     "(and :count more error)": "(i još :count greška)",
-    "(and :count more errors)": "(i još :count greška)|(i još :count grešaka)|(i još :count grešaka)",
+    "(and :count more errors)": "(broj dodatnih pogrešaka: :count)",
     "2FA recovery codes": "2FA recovery codes",
     "30 Days": "30 dana",
     "60 Days": "60 dana",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Ispustite datoteku ili kliknite za odabir",
     "Drop files or click to choose": "Ispustite datoteke ili kliknite za odabir",
     "Duplicate": "Duplikat",
-    "Duplicate :name": "Duplikat: ime",
+    "Duplicate :name": "Dupliciraj :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.",
     "Ecuador": "Ekvador",

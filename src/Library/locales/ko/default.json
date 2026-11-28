@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "\" 이전의",
     "(and :count more error)": "(그리고 :count개 이상의 오류)",
-    "(and :count more errors)": "(그리고 :count개 이상의 오류)|(그리고 :count개 이상의 오류)|(그리고 :count개 이상의 오류)",
+    "(and :count more errors)": "(오류 :count개 더 있음)",
     "2FA recovery codes": "2FA 복구 코드",
     "30 Days": "30 일",
     "60 Days": "60 일",
@@ -1158,7 +1158,7 @@
     "The :attribute must contain :size items.": ":attribute은(는) :size개의 항목을 포함해야 합니다.",
     "The :attribute must contain at least one letter.": ":Attribute은(는) 반드시 하나 이상의 문자를 포함해야합니다.",
     "The :attribute must contain at least one number.": ":Attribute은(는) 반드시 하나 이상의 숫자를 포함해야합니다.",
-    "The :attribute must contain at least one symbol.": "attribute은(는) 반드시 하나 이상의 특수 문자를 포함해야합니다.",
+    "The :attribute must contain at least one symbol.": ":attribute 항목에는 특수 문자가 하나 이상 포함되어야 합니다.",
     "The :attribute must contain at least one uppercase and one lowercase letter.": ":Attribute에는 하나 이상의 대문자와 하나의 소문자가 포함되어야 합니다.",
     "The :attribute must end with one of the following: :values.": ":attribute은(는) 다음 중 하나로 끝나야 합니다: :values.",
     "The :attribute must have :value items or more.": ":attribute의 항목 수는 :value개 보다 같거나 많아야 합니다.",

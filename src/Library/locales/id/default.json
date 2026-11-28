@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "\" Sebelumnya",
     "(and :count more error)": "(dan :count kesalahan lainnya)",
-    "(and :count more errors)": "(dan :count kesalahan lainnya)|(dan :count kesalahan lainnya)|(dan :count kesalahan lainnya)",
+    "(and :count more errors)": "(dan :count kesalahan lainnya)",
     "2FA recovery codes": "Kode pemulihan 2FA",
     "30 Days": "30 Hari",
     "60 Days": "60 Hari",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Taruh atau Klik untuk Memilih Berkas",
     "Drop files or click to choose": "Taruh atau Klik untuk Memilih Beberapa Berkas",
     "Duplicate": "Duplikat",
-    "Duplicate :name": "Duplikat: nama",
+    "Duplicate :name": "Duplikasikan :name",
     "E-mail": "E-mail",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Setiap kode pemulihan dapat digunakan satu kali untuk mengakses akun Anda dan akan dihapus setelah digunakan. Jika Anda membutuhkan lebih banyak, klik Regenerasi kode di atas.",
     "Ecuador": "Ekuador",

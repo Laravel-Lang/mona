@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«Fyrri",
     "(and :count more error)": "(og :count villur í viðbót)",
-    "(and :count more errors)": "(og :count villur í viðbót)|(og :count villur í viðbót)|(og :count villur í viðbót)",
+    "(and :count more errors)": "(fjöldi annarra villna: :count)",
     "2FA recovery codes": "2FA endurheimtarkóðar",
     "30 Days": "30 Daga",
     "60 Days": "60 Daga",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "Slepptu skránni eða smelltu til að velja",
     "Drop files or click to choose": "Slepptu skrám eða smelltu til að velja",
     "Duplicate": "Afrit",
-    "Duplicate :name": "Afrit: nafn",
+    "Duplicate :name": "Afrita :name",
     "E-mail": "Tölvupóstur",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Hægt er að nota hvern endurheimtarkóða einu sinni til að fá aðgang að reikningnum þínum og verður fjarlægður eftir notkun. Ef þú þarft meira skaltu smella á Endurnýta kóða hér að ofan.",
     "Ecuador": "Ekvador",

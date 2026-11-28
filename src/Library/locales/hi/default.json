@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "\" पहले का",
     "(and :count more error)": "(और :count और त्रुटि)",
-    "(and :count more errors)": "(और :count और त्रुटि)|(और :count और त्रुटियां)|(और :count और त्रुटियां)",
+    "(and :count more errors)": "(और :count अतिरिक्त त्रुटियाँ)",
     "2FA recovery codes": "2FA पुनर्प्राप्ति कोड",
     "30 Days": "30 दिन",
     "60 Days": "60 दिन",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "फ़ाइल छोड़ें या चुनने के लिए क्लिक करें",
     "Drop files or click to choose": "फ़ाइलें छोड़ें या चुनने के लिए क्लिक करें",
     "Duplicate": "डुप्लिकेट",
-    "Duplicate :name": "डुप्लिकेट: नाम",
+    "Duplicate :name": ":name की प्रतिलिपि बनाएँ",
     "E-mail": "ई-मेल",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "प्रत्येक पुनर्प्राप्ति कोड का उपयोग आपके खाते तक पहुंचने के लिए एक बार किया जा सकता है और उपयोग के बाद हटा दिया जाएगा। यदि आपको और अधिक की आवश्यकता है, तो ऊपर कोड पुन: उत्पन्न करें पर क्लिक करें।",
     "Ecuador": "इक्वेडोर",

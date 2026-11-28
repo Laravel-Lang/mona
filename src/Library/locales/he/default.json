@@ -1,7 +1,7 @@
 {
     "&laquo; Previous": "«קודם",
     "(and :count more error)": "(ועוד :count שגיאות)",
-    "(and :count more errors)": "(ועוד :count שגיאות)|(ועוד :count שגיאות)|(ועוד :count שגיאות)",
+    "(and :count more errors)": "(ועוד :count שגיאות)",
     "2FA recovery codes": "קודי שחזור 2FA",
     "30 Days": "30 ימים",
     "60 Days": "60 ימים",
@@ -313,7 +313,7 @@
     "Drop file or click to choose": "שחרר את הקובץ או לחץ כדי לבחור",
     "Drop files or click to choose": "שחרר קבצים או לחץ כדי לבחור",
     "Duplicate": "לְשַׁכְפֵּל",
-    "Duplicate :name": "שכפול: שם",
+    "Duplicate :name": "שכפול :name",
     "E-mail": "אֶלֶקטרוֹנִי",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "ניתן להשתמש בכל קוד שחזור פעם אחת כדי לגשת לחשבון שלך והוא יוסר לאחר השימוש. אם אתה צריך עוד, לחץ על צור מחדש קודים למעלה.",
     "Ecuador": "אקוודור",
