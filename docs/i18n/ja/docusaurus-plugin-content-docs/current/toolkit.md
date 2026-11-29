@@ -25,6 +25,8 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+これらのレポートに変更があると、ワークフローがプルリクエストを作成または更新し、GitHub App を使って `main` にスカッシュマージします。 [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 意図的に原文と同じ語句は、該当する `_settings.json` の `excludes` に追加します。
 
 ```json

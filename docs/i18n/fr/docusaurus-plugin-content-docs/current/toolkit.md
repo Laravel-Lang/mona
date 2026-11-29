@@ -25,6 +25,8 @@ Utilisez `--output-dir` pour écrire les rapports nommés `<locale>.json` dans u
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Lorsque ces rapports changent, le workflow ouvre ou met à jour une pull request, puis utilise l’application GitHub pour la fusionner dans `main` en un seul commit. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 Ajoutez les expressions volontairement inchangées à `excludes` dans le fichier `_settings.json` concerné.
 
 ```json

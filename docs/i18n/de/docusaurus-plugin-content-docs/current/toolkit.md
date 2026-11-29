@@ -25,6 +25,8 @@ Mit `--output-dir` schreibst du die Berichte als `<locale>.json` in ein separate
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Wenn sich diese Berichte ändern, öffnet oder aktualisiert der Workflow einen Pull Request und übernimmt die Änderungen über die GitHub App per Squash-Merge in `main`. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 Trage absichtlich unveränderte Ausdrücke unter `excludes` in der passenden `_settings.json` ein.
 
 ```json

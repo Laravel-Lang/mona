@@ -25,6 +25,8 @@ Usa `--output-dir` para guardar los informes con el nombre `<locale>.json` en un
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Cuando cambian estos informes, el flujo de trabajo abre o actualiza una solicitud de cambios y usa la aplicación de GitHub para incorporarla a `main` en un solo commit. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 Añade las frases que dejas iguales intencionadamente a `excludes` en el archivo `_settings.json` correspondiente.
 
 ```json

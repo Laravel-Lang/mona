@@ -25,6 +25,8 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+عندما تتغير هذه التقارير، يفتح سير العمل طلب سحب أو يحدّث طلبًا قائمًا، ثم يستخدم تطبيق GitHub لدمجه في `main` ضمن التزام واحد. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 أضف العبارات المترجمة بالنص نفسه عمدًا إلى `excludes` في ملف `_settings.json` المناسب.
 
 ```json

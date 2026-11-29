@@ -25,6 +25,8 @@ Raporları `<locale>.json` dosya adlarıyla ayrı bir dizine yazmak için `--out
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Bu raporlar değiştiğinde iş akışı bir pull request açar veya mevcut isteği günceller. Ardından GitHub App’i kullanarak değişiklikleri tek bir commit hâlinde `main` dalına alır. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 Bilerek aynı bıraktığınız ifadeleri ilgili `_settings.json` dosyasındaki `excludes` listesine ekleyin.
 
 ```json

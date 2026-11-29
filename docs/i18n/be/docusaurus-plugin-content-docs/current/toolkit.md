@@ -25,6 +25,8 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Калі гэтыя справаздачы змяняюцца, працэс GitHub Actions адкрывае або абнаўляе запыт на зліццё, а затым праз GitHub App злівае яго ў галіну `main` адным камітам. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
+
 Дадайце наўмысна нязменныя фразы ў `excludes` адпаведнага файла `_settings.json`.
 
 ```json
