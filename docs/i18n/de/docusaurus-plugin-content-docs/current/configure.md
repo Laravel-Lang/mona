@@ -35,7 +35,7 @@ Wenn du ein Plugin installiert hast, das `john` bereitstellt, setze den Stil in 
 
 Wenn du `php artisan lang:update` ausführst, führt der Publisher die Stildateien für jede installierte Locale zusammen. Für jeden Textbaustein gilt zuerst `john`, sofern der Stil den Textbaustein enthält, dann `informal` und schließlich `default`. Ein französisches Paket kann beispielsweise einen Textbaustein in `locales/fr/john.json` überschreiben, während Deutsch für denselben Textbaustein `locales/de/informal.json` oder `locales/de/default.json` verwendet. Der Publisher wendet diese Reihenfolge getrennt auf die gemeinsame Library und das Paket an, aus dem die Datei stammt. Für diese Datei hat ein passender Textbaustein aus dem Paket Vorrang vor dem Eintrag in der Library.
 
-Die Standardeinstellung lautet `['default', 'inline']`. Der Stil `inline` enthält allgemeine Validierungsmeldungen wie „Dieses Feld muss akzeptiert werden.“ Setze `styles` auf `['default']`, um ausschließlich die Standardformulierungen zu verwenden. Wenn `default` in der Liste fehlt, setzt der Publisher den Eintrag an den Anfang.
+Mit der Standardeinstellung `['default']` verwendet Mona die üblichen Validierungsmeldungen. Der Stil `inline` enthält allgemeine Validierungsmeldungen wie „Dieses Feld muss akzeptiert werden.“ Setze `styles` in `config/localization_main.php` auf `['default', 'inline']`, um diesen Stil zu aktivieren. Wenn `default` in der Liste fehlt, setzt der Publisher den Eintrag an den Anfang.
 
 ## Locale-Aliasse {#locale-aliases}
 

@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### Аліаси, стилі перекладу й форматування файлів {#aliases-translation-styles-and-file-formatting}
 
 - Скопіюйте мапу `aliases` до `config/localization_main.php`. Залиште канонічні коди ключами, а аліаси — значеннями, наприклад `'de_CH' => 'de-CH'`.
-- Замініть `inline` на `styles` у `config/localization_main.php`. Укажіть `'styles' => ['default']`, щоб зберегти попередню типову поведінку зі стандартними повідомленнями перевірки. Якщо ви використовували повідомлення без назви поля, залиште нове типове значення `['default', 'inline']`. Видаліть `LOCALIZATION_INLINE` і `LANG_PUBLISHER_INLINE` із середовищ, де ви їх установили.
+- Замініть `inline` на `styles` у `config/localization_main.php`. Типове значення `['default']` зберігає стандартні повідомлення перевірки. Якщо ви використовували повідомлення без назви поля, задайте `'styles' => ['default', 'inline']`. Видаліть `LOCALIZATION_INLINE` і `LANG_PUBLISHER_INLINE` із середовищ, де ви їх установили.
 - Видаліть ключ `align` і змінні середовища `LOCALIZATION_ALIGN` і `LANG_PUBLISHER_ALIGN`. Щоб вирівняти оператори `=>` в опублікованих масивах PHP, налаштуйте форматувальник PHP вашого проєкту й запустіть його для мовних файлів після публікування. Наприклад, правило `binary_operator_spaces` у Laravel Pint може застосувати `align_single_space_minimal` до `=>`.
 
 ### Автоматична типографіка {#smart-punctuation}

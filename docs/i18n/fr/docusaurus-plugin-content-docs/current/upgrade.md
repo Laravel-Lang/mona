@@ -128,7 +128,7 @@ php artisan vendor:publish --tag=localization
 ### Alias, styles de traduction et formatage des fichiers {#aliases-translation-styles-and-file-formatting}
 
 - Copiez vos correspondances `aliases` dans `config/localization_main.php`. Gardez les codes canoniques comme clés et les alias comme valeurs, par exemple `'de_CH' => 'de-CH'`.
-- Remplacez `inline` par `styles` dans `config/localization_main.php`. Définissez `'styles' => ['default']` pour retrouver les anciens messages de validation standard par défaut. Conservez `['default', 'inline']`, le nouveau réglage par défaut, si vous utilisiez les messages de validation en ligne. Retirez `LOCALIZATION_INLINE` et `LANG_PUBLISHER_INLINE` des environnements où vous les aviez définies.
+- Remplacez `inline` par `styles` dans `config/localization_main.php`. Le réglage par défaut `['default']` conserve les messages de validation standard. Pour continuer à utiliser les messages de validation en ligne, définissez `'styles' => ['default', 'inline']`. Retirez `LOCALIZATION_INLINE` et `LANG_PUBLISHER_INLINE` des environnements où vous les aviez définies.
 - Supprimez la clé `align` et les variables d’environnement `LOCALIZATION_ALIGN` et `LANG_PUBLISHER_ALIGN`. Pour aligner les opérateurs `=>` dans les tableaux PHP publiés, configurez l’outil de formatage PHP de votre projet et exécutez-le sur les fichiers de langue après publication. Par exemple, la règle `binary_operator_spaces` de Laravel Pint permet d’appliquer `align_single_space_minimal` à `=>`.
 
 ### Ponctuation intelligente {#smart-punctuation}

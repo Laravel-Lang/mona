@@ -35,7 +35,7 @@ Después de instalar un complemento que proporcione `john`, ponlo al final de `c
 
 Al ejecutar `php artisan lang:update`, Publisher combina los archivos de estilos de cada configuración regional instalada. Para cada frase, prevalece `john` si la contiene, seguido de `informal` y luego de `default`. Por ejemplo, un paquete en francés puede sustituir una frase en `locales/fr/john.json`, mientras que para esa misma frase el alemán usa `locales/de/informal.json` o `locales/de/default.json`. Publisher aplica el orden por separado a Library, que es compartido, y al paquete que aporta el archivo. Para ese archivo, una frase coincidente del paquete tiene prioridad sobre la entrada de Library.
 
-La configuración predeterminada es `['default', 'inline']`. El estilo `inline` proporciona mensajes de validación genéricos como «Este campo debe aceptarse». Establece `styles` en `['default']` para usar solo la redacción estándar. Si omites `default`, Publisher lo agrega al principio.
+Con la configuración predeterminada `['default']`, Mona usa los mensajes de validación estándar. El estilo `inline` proporciona mensajes de validación genéricos como «Este campo debe aceptarse». Para activar ese estilo, establece `styles` en `['default', 'inline']` en `config/localization_main.php`. Si omites `default`, Publisher lo agrega al principio.
 
 ## Alias de configuración regional {#locale-aliases}
 

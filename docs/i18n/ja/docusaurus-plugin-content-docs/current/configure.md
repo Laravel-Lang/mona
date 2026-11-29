@@ -35,7 +35,7 @@ Laravel は最上位の各設定項目をアプリケーションの値で置き
 
 `php artisan lang:update` を実行すると、Publisher はインストール済みのロケールごとにスタイルのファイルをマージします。各文言について `john` に翻訳があればそれが使われ、続いて `informal`、`default` の順に検索します。たとえば、フランス語パックが `locales/fr/john.json` で 1 つの文言を上書きする一方で、ドイツ語では同じ文言に `locales/de/informal.json` または `locales/de/default.json` が使われます。Publisher は共有の Library と、そのファイルを提供するパックそれぞれに対してこの順序を適用します。そのファイルに同じ文言があれば、パックの翻訳が Library のエントリより優先されます。
 
-既定の設定は `['default', 'inline']` です。`inline` スタイルは、たとえば「このフィールドを承認してください」のような汎用のバリデーションメッセージを提供します。標準の文言のみを使用する場合は、`styles` を `['default']` に設定してください。リストに `default` がなければ、Publisher が先頭に追加します。
+既定値は `['default']` で、標準のバリデーションメッセージが使われます。`inline` スタイルは、たとえば「このフィールドを承認してください」のような汎用のバリデーションメッセージを提供します。このスタイルを有効にするには、`config/localization_main.php` の `styles` を `['default', 'inline']` に設定してください。リストに `default` がなければ、Publisher が先頭に追加します。
 
 ## ロケールのエイリアス {#locale-aliases}
 

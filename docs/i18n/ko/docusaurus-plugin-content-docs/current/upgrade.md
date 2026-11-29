@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### 별칭, 번역 스타일 및 파일 서식 {#aliases-translation-styles-and-file-formatting}
 
 - `aliases` 매핑을 `config/localization_main.php`로 복사합니다. `'de_CH' => 'de-CH'`처럼 표준 코드를 키로, 별칭을 값으로 유지하세요.
-- `config/localization_main.php`에서 `inline`을 `styles`로 바꿉니다. 표준 유효성 검사 메시지를 쓰던 기존 기본 설정을 유지하려면 `'styles' => ['default']`로 설정하세요. 인라인 메시지를 사용했다면 새 기본값인 `['default', 'inline']`을 유지하세요. 설정했던 환경에서 `LOCALIZATION_INLINE`과 `LANG_PUBLISHER_INLINE`을 제거합니다.
+- `config/localization_main.php`에서 `inline`을 `styles`로 바꿉니다. 기본값은 `['default']`이며 표준 유효성 검사 메시지를 사용합니다. 인라인 메시지를 계속 사용하려면 `'styles' => ['default', 'inline']`으로 설정하세요. 설정했던 환경에서 `LOCALIZATION_INLINE`과 `LANG_PUBLISHER_INLINE`을 제거합니다.
 - `align` 키와 `LOCALIZATION_ALIGN`, `LANG_PUBLISHER_ALIGN` 환경 변수를 제거하세요. 게시된 PHP 배열에서 `=>` 연산자를 정렬하려면 프로젝트의 PHP 포매터를 설정하고 게시 후 언어 파일에 실행합니다. 예를 들어 Laravel Pint의 `binary_operator_spaces` 규칙으로 `=>`에 `align_single_space_minimal`을 적용할 수 있습니다.
 
 ### 스마트 문장 부호 {#smart-punctuation}

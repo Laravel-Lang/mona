@@ -35,7 +35,7 @@ Depois de instalar um plugin que fornece `john`, coloque esse estilo por último
 
 Ao executar `php artisan lang:update`, o Publisher mescla os arquivos de estilo de cada localidade instalada. Para cada frase, `john` tem prioridade se contiver a frase, seguido de `informal` e depois de `default`. Por exemplo, um pacote de francês pode substituir uma frase em `locales/fr/john.json`, enquanto o alemão usa `locales/de/informal.json` ou `locales/de/default.json` para essa mesma frase. O Publisher aplica a ordem separadamente à Library compartilhada e ao pacote que fornece o arquivo. Para esse arquivo, uma frase correspondente no pacote prevalece sobre a entrada da Library.
 
-A configuração padrão é `['default', 'inline']`. O estilo `inline` fornece mensagens genéricas de validação, como “This field must be accepted.”. Defina `styles` como `['default']` para usar só o texto padrão. Se você omitir `default` da lista, o Publisher o acrescentará no início.
+Com a configuração padrão `['default']`, o Mona usa as mensagens de validação padrão. O estilo `inline` fornece mensagens genéricas de validação, como “This field must be accepted.” Para ativar esse estilo, defina `styles` como `['default', 'inline']` em `config/localization_main.php`. Se você omitir `default` da lista, o Publisher o acrescentará no início.
 
 ## Aliases de localidades {#locale-aliases}
 

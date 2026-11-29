@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### نام‌های مستعار، سبک‌های ترجمه و قالب‌بندی فایل {#aliases-translation-styles-and-file-formatting}
 
 - نگاشت `aliases` را به `config/localization_main.php` کپی کنید. کد استاندارد را به‌عنوان کلید و نام مستعار را به‌عنوان مقدار نگه دارید، مانند `'de_CH' => 'de-CH'`.
-- در `config/localization_main.php`، `inline` را با `styles` جایگزین کنید. برای حفظ پیش‌فرض پیشین با پیام‌های استاندارد اعتبارسنجی، `'styles' => ['default']` را تنظیم کنید. اگر از پیام‌های درون‌خطی استفاده می‌کردید، `['default', 'inline']` را که پیش‌فرض جدید است نگه دارید. `LOCALIZATION_INLINE` و `LANG_PUBLISHER_INLINE` را از محیط‌هایی که در آن‌ها تنظیم کرده‌اید حذف کنید.
+- در `config/localization_main.php`، `inline` را با `styles` جایگزین کنید. با تنظیم پیش‌فرض `['default']`، پیام‌های استاندارد اعتبارسنجی به کار می‌روند. اگر از پیام‌های درون‌خطی استفاده می‌کردید، برای حفظ آن‌ها `'styles' => ['default', 'inline']` را تنظیم کنید. `LOCALIZATION_INLINE` و `LANG_PUBLISHER_INLINE` را از محیط‌هایی که در آن‌ها تنظیم کرده‌اید حذف کنید.
 - کلید `align` و متغیرهای محیطی `LOCALIZATION_ALIGN` و `LANG_PUBLISHER_ALIGN` را حذف کنید. برای هم‌تراز کردن عملگرهای `=>` در آرایه‌های PHP منتشرشده، قالب‌بند کد PHP پروژه را تنظیم کنید و پس از انتشار روی فایل‌های زبان اجرا کنید. برای نمونه، قاعدهٔ `binary_operator_spaces` در Laravel Pint می‌تواند `align_single_space_minimal` را روی `=>` اعمال کند.
 
 ### نشانه‌گذاری هوشمند {#smart-punctuation}

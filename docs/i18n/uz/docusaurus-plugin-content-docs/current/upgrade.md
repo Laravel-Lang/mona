@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### Muqobil nomlar, tarjima uslublari va fayl formati {#aliases-translation-styles-and-file-formatting}
 
 - `aliases` xaritangizni `config/localization_main.php` fayliga nusxalang. Masalan, `'de_CH' => 'de-CH'` kabi kanonik kodlarni kalit, muqobil nomlarni qiymat sifatida saqlang.
-- `config/localization_main.php` faylida `inline` ni `styles` ga almashtiring. Standart tekshiruv xabarlari ishlatilgan oldingi xatti-harakatni saqlash uchun `'styles' => ['default']` ni belgilang. Maydon yonidagi xabarlardan foydalangan bo‘lsangiz, yangi standart `['default', 'inline']` ni saqlang. `LOCALIZATION_INLINE` va `LANG_PUBLISHER_INLINE` ni ularni belgilagan muhitlaringizdan olib tashlang.
+- `config/localization_main.php` faylida `inline` ni `styles` ga almashtiring. Standart qiymat `['default']` odatdagi tekshiruv xabarlarini saqlaydi. Maydon nomisiz tekshiruv xabarlaridan foydalangan bo‘lsangiz, `'styles' => ['default', 'inline']` ni belgilang. `LOCALIZATION_INLINE` va `LANG_PUBLISHER_INLINE` ni ularni belgilagan muhitlaringizdan olib tashlang.
 - `align` kaliti hamda `LOCALIZATION_ALIGN` va `LANG_PUBLISHER_ALIGN` muhit o‘zgaruvchilarini olib tashlang. Nashr qilingan PHP massivlaridagi `=>` operatorlarini tekislash uchun loyihangizning PHP kod formatlagichini sozlang va fayllar nashr qilingach, uni til fayllariga qo‘llang. Masalan, Laravel Pint’ning `binary_operator_spaces` qoidasi `=>` ga `align_single_space_minimal` ni qo‘llashi mumkin.
 
 ### Aqlli punktuatsiya {#smart-punctuation}

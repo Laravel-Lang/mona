@@ -35,7 +35,7 @@ php artisan vendor:publish --tag=localization_main
 
 عند تشغيل `php artisan lang:update`، تدمج حزمة Publisher ملفات الأساليب لكل إعداد محلي مثبّت. ولكل عبارة، تكون الأولوية لـ `john` إن وردت فيه، ثم `informal`، ثم `default`. مثلًا، يمكن لحزمة فرنسية أن تستبدل عبارة واحدة في `locales/fr/john.json`، بينما تستخدم الألمانية `locales/de/informal.json` أو `locales/de/default.json` للعبارة نفسها. تطبّق Publisher هذا الترتيب بشكل مستقل في Library المشتركة وفي الحزمة التي توفر الملف. وفي هذا الملف، تتقدم العبارة المطابقة في الحزمة على نظيرتها في Library.
 
-الإعداد الافتراضي هو `['default', 'inline']`. يوفّر الأسلوب `inline` رسائل تحقق عامة مثل «يجب الموافقة على هذا الحقل». اضبط `styles` على `['default']` لاستخدام الصياغة القياسية فقط. إذا حذفت `default` من القائمة، تضيفه Publisher في بدايتها.
+الإعداد الافتراضي هو `['default']`، ويستخدم رسائل التحقّق القياسية. يوفّر الأسلوب `inline` رسائل تحقّق عامة مثل «يجب الموافقة على هذا الحقل». لتفعيل هذا الأسلوب، اضبط `styles` على `['default', 'inline']` في `config/localization_main.php`. إذا حذفت `default` من القائمة، تضيفه Publisher في بدايتها.
 
 ## الأسماء البديلة للإعدادات المحلية {#locale-aliases}
 

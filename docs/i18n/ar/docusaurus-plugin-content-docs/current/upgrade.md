@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### الأسماء البديلة وأساليب الترجمة وتنسيق الملفات {#aliases-translation-styles-and-file-formatting}
 
 - انسخ خريطة `aliases` إلى `config/localization_main.php`. احتفظ بالرموز المعتمدة مفاتيح وبالأسماء البديلة قيمًا، مثل `'de_CH' => 'de-CH'`.
-- استبدل `inline` بـ `styles` في `config/localization_main.php`. اضبط `'styles' => ['default']` للإبقاء على الإعداد الافتراضي السابق مع رسائل التحقّق القياسية. وأبقِ `['default', 'inline']`، وهو الإعداد الافتراضي الجديد، إذا كنت تستخدم رسائل لا تذكر اسم الحقل. أزِل `LOCALIZATION_INLINE` و`LANG_PUBLISHER_INLINE` من البيئات التي ضبطتهما فيها.
+- استبدل `inline` بـ `styles` في `config/localization_main.php`. يستخدم الإعداد الافتراضي `['default']` رسائل التحقّق القياسية. إذا كنت تستخدم رسائل لا تذكر اسم الحقل، فاضبط `'styles' => ['default', 'inline']` للإبقاء عليها. أزِل `LOCALIZATION_INLINE` و`LANG_PUBLISHER_INLINE` من البيئات التي ضبطتهما فيها.
 - أزِل المفتاح `align` ومتغيّري البيئة `LOCALIZATION_ALIGN` و`LANG_PUBLISHER_ALIGN`. ولمحاذاة عوامل `=>` في مصفوفات PHP المنشورة، اضبط منسّق شيفرة PHP في مشروعك وشغّله على ملفات اللغة بعد النشر. مثلًا، يمكن لقاعدة `binary_operator_spaces` في Laravel Pint تطبيق `align_single_space_minimal` على `=>`.
 
 ### علامات الترقيم الذكية {#smart-punctuation}

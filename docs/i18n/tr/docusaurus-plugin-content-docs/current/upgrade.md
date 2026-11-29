@@ -128,7 +128,7 @@ php artisan vendor:publish --tag=localization
 ### Takma adlar, çeviri stilleri ve dosya biçimlendirme {#aliases-translation-styles-and-file-formatting}
 
 - `aliases` eşlemenizi `config/localization_main.php` dosyasına kopyalayın. `'de_CH' => 'de-CH'` örneğindeki gibi standart kodları anahtar, takma adları değer olarak tutun.
-- `config/localization_main.php` dosyasında `inline` yerine `styles` kullanın. Standart doğrulama mesajlarını kullanan önceki varsayılanı korumak için `'styles' => ['default']` olarak ayarlayın. Satır içi mesajları kullandıysanız yeni varsayılan olan `['default', 'inline']` değerini koruyun. Ayarladığınız ortamlardan `LOCALIZATION_INLINE` ve `LANG_PUBLISHER_INLINE` değişkenlerini kaldırın.
+- `config/localization_main.php` dosyasında `inline` yerine `styles` kullanın. Varsayılan `['default']` ayarı standart doğrulama mesajlarını korur. Satır içi mesajları kullanmaya devam etmek için `'styles' => ['default', 'inline']` olarak ayarlayın. Ayarladığınız ortamlardan `LOCALIZATION_INLINE` ve `LANG_PUBLISHER_INLINE` değişkenlerini kaldırın.
 - `align` anahtarını ve `LOCALIZATION_ALIGN` ile `LANG_PUBLISHER_ALIGN` ortam değişkenlerini kaldırın. Yayımlanan PHP dizilerindeki `=>` işleçlerini hizalamak için projenizin PHP kod biçimlendiricisini yapılandırın ve yayımdan sonra dil dosyaları üzerinde çalıştırın. Örneğin Laravel Pint’in `binary_operator_spaces` kuralı `=>` için `align_single_space_minimal` uygulayabilir.
 
 ### Akıllı noktalama {#smart-punctuation}

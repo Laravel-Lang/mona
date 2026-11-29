@@ -35,7 +35,7 @@ Laravel은 최상위 설정마다 애플리케이션에 지정된 값으로 바�
 
 `php artisan lang:update`를 실행하면 Publisher가 설치된 각 로캘의 스타일 파일을 병합합니다. 각 문구는 `john`에 있으면 그 값을 사용하고, 없으면 `informal`, `default` 순서로 찾습니다. 예를 들어 프랑스어 팩이 `locales/fr/john.json`에서 문구 하나를 재정의해도 독일어에서는 같은 문구를 `locales/de/informal.json`이나 `locales/de/default.json`에서 가져옵니다. Publisher는 이 순서를 공용 Library와 파일을 제공하는 팩에 각각 적용합니다. 그 파일에서는 팩에 있는 문구가 Library의 같은 항목보다 우선합니다.
 
-기본 설정은 `['default', 'inline']`입니다. `inline` 스타일은 “이 필드는 수락해야 합니다.”와 같은 일반적인 유효성 검사 메시지를 제공합니다. 기본 표현만 사용하려면 `styles`를 `['default']`로 설정하세요. 목록에 `default`가 없으면 Publisher가 맨 앞에 추가합니다.
+기본값은 `['default']`이며 표준 유효성 검사 메시지를 사용합니다. `inline` 스타일은 “이 필드는 수락해야 합니다.”와 같은 일반적인 유효성 검사 메시지를 제공합니다. 이 스타일을 사용하려면 `config/localization_main.php`에서 `styles`를 `['default', 'inline']`으로 설정하세요. 목록에 `default`가 없으면 Publisher가 맨 앞에 추가합니다.
 
 ## 로캘 별칭 {#locale-aliases}
 

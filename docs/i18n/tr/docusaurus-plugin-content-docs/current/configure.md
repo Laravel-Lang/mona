@@ -35,7 +35,7 @@ Yapılandırmayı değiştirdikten sonra varsa önbelleği `php artisan config:c
 
 `php artisan lang:update` çalıştırıldığında Publisher, kurulu her yerel ayar için stil dosyalarını birleştirir. Her ifade için `john` sözlüğünde karşılık varsa onu, yoksa `informal` sözlüğündeki karşılığı, o da yoksa `default` sözlüğündeki karşılığı kullanır. Örneğin bir Fransızca paket `locales/fr/john.json` içindeki bir ifadeyi değiştirebilirken Almanca aynı ifade için `locales/de/informal.json` veya `locales/de/default.json` dosyasını kullanabilir. Publisher, bu sıralamayı ortak Library sözlüğüne ve dosyayı sağlayan pakete ayrı ayrı uygular. Söz konusu dosyada, paketteki eşleşen ifade Library girdisinden önceliklidir.
 
-Varsayılan ayar `['default', 'inline']` değeridir. `inline` stili, “Bu alan kabul edilmelidir.” gibi genel doğrulama mesajları sunar. Yalnızca standart ifadeleri kullanmak için `styles` ayarını `['default']` olarak belirleyin. `default` listede yoksa Publisher onu başa ekler.
+Mona, varsayılan `['default']` ayarıyla standart doğrulama mesajlarını kullanır. `inline` stili, “Bu alan kabul edilmelidir.” gibi genel doğrulama mesajları sunar. Bu stili etkinleştirmek için `config/localization_main.php` dosyasındaki `styles` ayarını `['default', 'inline']` olarak belirleyin. `default` listede yoksa Publisher onu başa ekler.
 
 ## Yerel ayar takma adları {#locale-aliases}
 

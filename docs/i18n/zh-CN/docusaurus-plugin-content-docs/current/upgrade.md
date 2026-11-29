@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### 别名、翻译风格和文件格式 {#aliases-translation-styles-and-file-formatting}
 
 - 将 `aliases` 映射复制到 `config/localization_main.php`。仍然使用规范代码作为键、别名作为值，例如 `'de_CH' => 'de-CH'`。
-- 在 `config/localization_main.php` 中用 `styles` 替换 `inline`。将其设为 `'styles' => ['default']` 可沿用旧版默认的标准验证消息。如果原来使用行内消息，就保留新版默认值 `['default', 'inline']`。从设置过它们的环境中删除 `LOCALIZATION_INLINE` 和 `LANG_PUBLISHER_INLINE`。
+- 在 `config/localization_main.php` 中用 `styles` 替换 `inline`。默认值 `['default']` 使用标准验证消息。如果原来使用行内消息，请设置 `'styles' => ['default', 'inline']` 以继续使用这些消息。从设置过它们的环境中删除 `LOCALIZATION_INLINE` 和 `LANG_PUBLISHER_INLINE`。
 - 删除 `align` 键和 `LOCALIZATION_ALIGN`、`LANG_PUBLISHER_ALIGN` 环境变量。若要对齐发布的 PHP 数组中的 `=>` 运算符，请配置项目的 PHP 代码格式化工具，并在发布后对翻译文件运行它。例如，可用 Laravel Pint 的 `binary_operator_spaces` 规则对 `=>` 应用 `align_single_space_minimal`。
 
 ### 智能标点 {#smart-punctuation}

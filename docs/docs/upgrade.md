@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### Aliases, translation styles, and file formatting
 
 - Copy your `aliases` map to `config/localization_main.php`. Keep canonical codes as keys and aliases as values, such as `'de_CH' => 'de-CH'`.
-- Replace `inline` with `styles` in `config/localization_main.php`. Set `'styles' => ['default']` to keep the previous default with standard validation messages. Keep `['default', 'inline']`, the new default, if you used inline messages. Remove `LOCALIZATION_INLINE` and `LANG_PUBLISHER_INLINE` from the environments where you set them.
+- Replace `inline` with `styles` in `config/localization_main.php`. The default is `['default']`, which uses standard validation messages. To keep using inline messages, set `'styles' => ['default', 'inline']`. Remove `LOCALIZATION_INLINE` and `LANG_PUBLISHER_INLINE` from the environments where you set them.
 - Remove the `align` key and the `LOCALIZATION_ALIGN` and `LANG_PUBLISHER_ALIGN` environment variables. To align the `=>` operators in published PHP arrays, configure your project's PHP code formatter and run it on the language files after publication. For example, Laravel Pint's `binary_operator_spaces` rule can apply `align_single_space_minimal` to `=>`.
 
 ### Smart punctuation

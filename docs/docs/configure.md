@@ -35,7 +35,7 @@ After you install a plugin that provides `john`, put it last in `config/localiza
 
 When you run `php artisan lang:update`, Publisher merges the style files for each installed locale. For each phrase, `john` wins if it supplies the phrase, followed by `informal` and then `default`. For example, a French pack can override one phrase in `locales/fr/john.json`, while German uses `locales/de/informal.json` or `locales/de/default.json` for that same phrase. Publisher applies the order separately to the shared Library and the pack contributing the file. For that file, a matching phrase from the pack takes precedence over the Library's entry.
 
-The default setting is `['default', 'inline']`. The `inline` style provides generic validation messages such as “This field must be accepted.” Set `styles` to `['default']` to use standard wording only. If you omit `default` from the list, Publisher adds it at the beginning.
+The default setting is `['default']`, which uses standard validation messages. The `inline` style provides generic messages such as “This field must be accepted.” To enable it, set `styles` to `['default', 'inline']` in `config/localization_main.php`. If you omit `default` from the list, Publisher adds it at the beginning.
 
 ## Locale aliases
 

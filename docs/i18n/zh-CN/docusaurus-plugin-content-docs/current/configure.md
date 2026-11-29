@@ -35,7 +35,7 @@ Laravel 会用应用中的值覆盖每个顶层配置项。如果修改 `localiz
 
 运行 `php artisan lang:update` 时，Publisher 会合并每个已安装语言区域的风格文件。对于同一短语，若 `john` 提供了对应译文，则优先采用，其次是 `informal`，最后是 `default`。例如，法语包可在 `locales/fr/john.json` 中覆盖某个短语，而德语的对应短语仍来自 `locales/de/informal.json` 或 `locales/de/default.json`。Publisher 分别对共享的 Library 词典和提供文件的翻译包词典应用这一顺序。对该文件而言，翻译包中匹配的短语优先于 Library 中的条目。
 
-默认设置为 `['default', 'inline']`。`inline` 风格提供通用的验证消息，例如「此字段必须被接受」。将 `styles` 设为 `['default']` 可仅使用标准措辞。如果列表中省略了 `default`，Publisher 会将它补到开头。
+默认设置为 `['default']`，使用标准验证消息。`inline` 风格提供通用的验证消息，例如「此字段必须被接受」。如需启用此风格，请在 `config/localization_main.php` 中将 `styles` 设为 `['default', 'inline']`。如果列表中省略了 `default`，Publisher 会将它补到开头。
 
 ## 语言区域别名 {#locale-aliases}
 

@@ -35,7 +35,7 @@ Après avoir installé un plugin qui fournit le style `john`, placez ce style en
 
 Lorsque vous exécutez `php artisan lang:update`, le Publisher fusionne les fichiers de styles de chaque langue installée. Pour chaque expression, `john` a la priorité s’il la définit, puis `informal` et enfin `default`. Par exemple, un pack peut redéfinir une expression française dans `locales/fr/john.json`, tandis que l’allemand utilise `locales/de/informal.json` ou `locales/de/default.json` pour la même expression. Le Publisher applique cet ordre séparément à la bibliothèque partagée Library et au pack qui fournit le fichier. Dans ce fichier, l’expression du pack a priorité sur l’entrée correspondante de Library.
 
-Le réglage par défaut est `['default', 'inline']`. Le style `inline` fournit des messages de validation génériques, par exemple « Ce champ doit être accepté. » Pour utiliser uniquement les formulations standard, définissez `styles` sur `['default']`. Si la liste ne contient pas `default`, le Publisher l’ajoute au début.
+Avec le réglage par défaut `['default']`, Mona utilise les messages de validation standard. Le style `inline` fournit des messages de validation génériques, par exemple « Ce champ doit être accepté. » Pour activer ce style, définissez `styles` sur `['default', 'inline']` dans `config/localization_main.php`. Si la liste ne contient pas `default`, le Publisher l’ajoute au début.
 
 ## Alias de langue {#locale-aliases}
 

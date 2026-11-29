@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### Алијаси, стилови превода и форматирање датотека {#aliases-translation-styles-and-file-formatting}
 
 - Копирајте мапу `aliases` у `config/localization_main.php`. Задржите канонске кодове као кључеве и алијасе као вредности, на пример `'de_CH' => 'de-CH'`.
-- Замените `inline` са `styles` у `config/localization_main.php`. Подесите `'styles' => ['default']` да задржите претходно подразумевано понашање са стандардним порукама валидације. Задржите ново подразумевано подешавање `['default', 'inline']` ако сте користили поруке без назива поља. Уклоните `LOCALIZATION_INLINE` и `LANG_PUBLISHER_INLINE` из окружења у којима сте их подесили.
+- Замените `inline` подешавањем `styles` у датотеци `config/localization_main.php`. Подразумевана вредност `['default']` задржава стандардне поруке валидације. Ако сте користили поруке без назива поља, подесите `'styles' => ['default', 'inline']`. Уклоните `LOCALIZATION_INLINE` и `LANG_PUBLISHER_INLINE` из окружења у којима сте их подесили.
 - Уклоните кључ `align` и променљиве окружења `LOCALIZATION_ALIGN` и `LANG_PUBLISHER_ALIGN`. Да поравнате операторе `=>` у објављеним PHP низовима, подесите алатку пројекта за форматирање PHP кода и покрените је над језичким датотекама после објављивања. На пример, правило `binary_operator_spaces` у Laravel Pint-у може применити `align_single_space_minimal` на `=>`.
 
 ### Паметна интерпункција {#smart-punctuation}

@@ -126,7 +126,7 @@ php artisan vendor:publish --tag=localization
 ### エイリアス、翻訳スタイル、ファイルの書式 {#aliases-translation-styles-and-file-formatting}
 
 - `aliases` の対応表を `config/localization_main.php` にコピーします。`'de_CH' => 'de-CH'` のように、正規コードをキー、エイリアスを値にします。
-- `config/localization_main.php` の `inline` を `styles` に置き換えます。標準のバリデーションメッセージを使う以前の既定動作を維持するには `'styles' => ['default']` を指定します。インラインメッセージを使用していた場合は、新しい既定値の `['default', 'inline']` を使用します。環境で設定していた `LOCALIZATION_INLINE` と `LANG_PUBLISHER_INLINE` は削除します。
+- `config/localization_main.php` の `inline` を `styles` に置き換えます。既定値は `['default']` で、標準のバリデーションメッセージが使われます。インラインメッセージを引き続き使う場合は、`'styles' => ['default', 'inline']` を指定します。環境で設定していた `LOCALIZATION_INLINE` と `LANG_PUBLISHER_INLINE` は削除します。
 - `align` キーと、環境変数 `LOCALIZATION_ALIGN`、`LANG_PUBLISHER_ALIGN` を削除します。公開された PHP 配列で `=>` 演算子を揃えるには、プロジェクトの PHP フォーマッターを設定し、公開後に言語ファイルに適用します。たとえば Laravel Pint の `binary_operator_spaces` ルールでは、`=>` に `align_single_space_minimal` を適用できます。
 
 ### スマート句読法 {#smart-punctuation}

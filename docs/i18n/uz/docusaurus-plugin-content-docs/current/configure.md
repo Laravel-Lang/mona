@@ -35,7 +35,7 @@ Tarjima uslubi tanlangan iboralar ifodasini o‘zgartiradigan nomlangan lug‘at
 
 `php artisan lang:update` buyrug‘ini bajarganingizda, Publisher har bir o‘rnatilgan lokal uchun uslub fayllarini birlashtiradi. Har bir ibora avval `john` lug‘atidan qidiriladi. U yerda topilmasa, `informal`, unda ham bo‘lmasa, `default` qo‘llanadi. Masalan, fransuz tili paketi `locales/fr/john.json` faylida bir iborani almashtirishi, nemis tili esa ayni ibora uchun `locales/de/informal.json` yoki `locales/de/default.json` faylidan foydalanishi mumkin. Publisher bu tartibni umumiy Library lug‘atiga va faylni taqdim etayotgan paketga alohida qo‘llaydi. Mazkur fayl uchun paketdagi mos ibora Library yozuvidan ustun turadi.
 
-Standart sozlama `['default', 'inline']`. `inline` uslubi «Bu maydon qabul qilinishi kerak» kabi umumiy tekshiruv xabarlarini beradi. Faqat standart ifodalardan foydalanish uchun `styles` qiymatini `['default']` qilib belgilang. Ro‘yxatda `default` bo‘lmasa, Publisher uni boshiga qo‘shadi.
+`styles` sozlamasining standart qiymati `['default']` bo‘lib, bunda odatdagi tekshiruv xabarlari ishlatiladi. `inline` uslubi «Bu maydon qabul qilinishi kerak» kabi maydon nomi ko‘rsatilmagan umumiy tekshiruv xabarlarini beradi. Bu uslubni yoqish uchun `config/localization_main.php` faylida `styles` qiymatini `['default', 'inline']` qilib belgilang. Ro‘yxatda `default` bo‘lmasa, Publisher uni boshiga qo‘shadi.
 
 ## Lokallarning muqobil nomlari {#locale-aliases}
 
