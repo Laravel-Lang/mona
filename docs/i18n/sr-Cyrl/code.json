@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Документација за AI агенте (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Можда је ова страница премештена или је њена адреса промењена."
+  },
+  "notFound.backHome": {
+    "message": "Назад на почетну"
+  },
   "localePicker.label": {
     "message": "Локал"
   },

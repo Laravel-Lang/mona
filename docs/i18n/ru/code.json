@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Документация для ИИ-агентов (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Возможно, страницу перенесли или её адрес изменился."
+  },
+  "notFound.backHome": {
+    "message": "На главную"
+  },
   "localePicker.label": {
     "message": "Локаль"
   },

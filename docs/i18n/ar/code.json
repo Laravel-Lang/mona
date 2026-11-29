@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "التوثيق لوكلاء الذكاء الاصطناعي (llms.txt)"
   },
+  "notFound.description": {
+    "message": "ربما نُقلت هذه الصفحة أو تغيّر عنوانها."
+  },
+  "notFound.backHome": {
+    "message": "العودة إلى الصفحة الرئيسية"
+  },
   "localePicker.label": {
     "message": "الإعداد المحلي"
   },

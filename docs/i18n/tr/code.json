@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Yapay zekâ aracıları için belgeler (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Bu sayfa taşınmış veya adresi değişmiş olabilir."
+  },
+  "notFound.backHome": {
+    "message": "Ana sayfaya dön"
+  },
   "localePicker.label": {
     "message": "Yerel ayar"
   },

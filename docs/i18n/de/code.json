@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Dokumentation für KI-Agenten (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Diese Seite wurde möglicherweise verschoben oder ihre Adresse hat sich geändert."
+  },
+  "notFound.backHome": {
+    "message": "Zurück zur Startseite"
+  },
   "localePicker.label": {
     "message": "Locale"
   },

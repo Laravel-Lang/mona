@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Дакументацыя для ШІ-агентаў (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Магчыма, гэтую старонку перанеслі або яе адрас змяніўся."
+  },
+  "notFound.backHome": {
+    "message": "На галоўную"
+  },
   "localePicker.label": {
     "message": "Лакаль"
   },

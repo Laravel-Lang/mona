@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Документація для ШІ-агентів (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Можливо, цю сторінку перемістили або її адреса змінилася."
+  },
+  "notFound.backHome": {
+    "message": "На головну"
+  },
   "localePicker.label": {
     "message": "Локаль"
   },

@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Documentação para agentes de IA (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Esta página pode ter sido movida ou seu endereço pode ter mudado."
+  },
+  "notFound.backHome": {
+    "message": "Voltar ao início"
+  },
   "localePicker.label": {
     "message": "Localidade"
   },

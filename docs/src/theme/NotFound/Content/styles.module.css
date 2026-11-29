@@ -1,0 +1,101 @@
+.page {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: clamp(var(--space-12), 8vw, 7rem) var(--space-4);
+    background:
+        radial-gradient(ellipse at 50% 28%, color-mix(in srgb, var(--color-action) 9%, transparent), transparent 36rem),
+        var(--color-bg);
+    text-align: center;
+}
+
+.content {
+    inline-size: min(100%, 40rem);
+}
+
+.status {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.11em;
+    inline-size: min(100%, 34rem);
+    min-block-size: clamp(8.5rem, 27vw, 14rem);
+    margin-inline: auto;
+    margin-block-end: var(--space-6);
+    color: var(--color-heading);
+    direction: ltr;
+    font-family: var(--font-mono);
+    font-size: clamp(4.5rem, 18vw, 10rem);
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
+}
+
+.status::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(color-mix(in srgb, var(--color-action) 30%, transparent) 1px, transparent 1px)
+        center / 1rem 1rem;
+    mask-image: radial-gradient(ellipse, black 18%, transparent 72%);
+    content: "";
+}
+
+.zero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 0.83em;
+    aspect-ratio: 1;
+    color: var(--color-action);
+}
+
+.zero::before {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed color-mix(in srgb, var(--color-action) 58%, transparent);
+    border-radius: 50%;
+    content: "";
+}
+
+.zero::after {
+    position: absolute;
+    inset-block-start: 13%;
+    inset-inline-end: 13%;
+    inline-size: 0.055em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px var(--color-bg);
+    content: "";
+}
+
+.content h1 {
+    margin-block-end: var(--space-3);
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.content p {
+    max-inline-size: 40ch;
+    margin-inline: auto;
+    margin-block-end: var(--space-8);
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    text-wrap: pretty;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    white-space: normal;
+}
+
+.backLink:dir(rtl) span {
+    transform: scaleX(-1);
+}

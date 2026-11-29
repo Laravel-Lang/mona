@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "AI 智能体文档（llms.txt）"
   },
+  "notFound.description": {
+    "message": "此页面可能已移动，或网址已更改。"
+  },
+  "notFound.backHome": {
+    "message": "返回首页"
+  },
   "localePicker.label": {
     "message": "语言区域"
   },

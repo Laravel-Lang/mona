@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "SI agentlari uchun hujjatlar (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Bu sahifa boshqa joyga ko‘chirilgan yoki uning manzili o‘zgargan bo‘lishi mumkin."
+  },
+  "notFound.backHome": {
+    "message": "Bosh sahifaga qaytish"
+  },
   "localePicker.label": {
     "message": "Lokal"
   },

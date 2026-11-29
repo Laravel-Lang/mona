@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "مستندات برای عامل‌های هوش مصنوعی (llms.txt)"
   },
+  "notFound.description": {
+    "message": "ممکن است این صفحه جابه‌جا شده باشد یا نشانی آن تغییر کرده باشد."
+  },
+  "notFound.backHome": {
+    "message": "بازگشت به صفحهٔ اصلی"
+  },
   "localePicker.label": {
     "message": "زبان منطقه‌ای"
   },

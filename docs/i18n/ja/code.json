@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "AI エージェント向けドキュメント（llms.txt）"
   },
+  "notFound.description": {
+    "message": "ページが移動したか、アドレスが変更された可能性があります。"
+  },
+  "notFound.backHome": {
+    "message": "ホームに戻る"
+  },
   "localePicker.label": {
     "message": "ロケール"
   },

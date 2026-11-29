@@ -50,6 +50,12 @@
   "home.llms": {
     "message": "Documentation pour les agents d’IA (llms.txt)"
   },
+  "notFound.description": {
+    "message": "Cette page a peut-être été déplacée ou son adresse a changé."
+  },
+  "notFound.backHome": {
+    "message": "Retour à l’accueil"
+  },
   "localePicker.label": {
     "message": "Langue"
   },
