@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "Execute o comando a seguir para instalar as traduções de {language}."
   },
+  "translationStatus.label": {
+    "message": "Idioma"
+  },
+  "translationStatus.placeholder": {
+    "message": "Selecione um idioma"
+  },
+  "translationStatus.loading": {
+    "message": "Carregando…"
+  },
+  "translationStatus.complete": {
+    "message": "Todos os textos deste idioma foram traduzidos."
+  },
+  "translationStatus.error": {
+    "message": "Não foi possível carregar o status da tradução. Tente novamente."
+  },
   "theme.IconExternalLink.ariaLabel": {
     "message": "(abre em uma nova aba)",
     "description": "The ARIA label for the external link icon"

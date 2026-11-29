@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "برای نصب ترجمه‌های {language} فرمان زیر را اجرا کنید."
   },
+  "translationStatus.label": {
+    "message": "زبان"
+  },
+  "translationStatus.placeholder": {
+    "message": "زبانی را انتخاب کنید"
+  },
+  "translationStatus.loading": {
+    "message": "در حال بارگیری…"
+  },
+  "translationStatus.complete": {
+    "message": "همهٔ رشته‌های این زبان ترجمه شده‌اند."
+  },
+  "translationStatus.error": {
+    "message": "بارگیری وضعیت ترجمه ممکن نبود. دوباره تلاش کنید."
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "حالت سیستم",
     "description": "The name for the system color mode"

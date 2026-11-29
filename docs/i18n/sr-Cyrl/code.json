@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "Покрените следећу команду да инсталирате преводе за {language}."
   },
+  "translationStatus.label": {
+    "message": "Језик"
+  },
+  "translationStatus.placeholder": {
+    "message": "Изаберите језик"
+  },
+  "translationStatus.loading": {
+    "message": "Учитавање…"
+  },
+  "translationStatus.complete": {
+    "message": "Сви текстови за овај језик су преведени."
+  },
+  "translationStatus.error": {
+    "message": "Није могуће учитати статус превода. Покушајте поново."
+  },
   "theme.ErrorPageContent.title": {
     "message": "Дошло је до грешке на страници.",
     "description": "The title of the fallback page when the page crashed"

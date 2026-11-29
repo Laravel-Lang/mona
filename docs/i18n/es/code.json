@@ -55,5 +55,20 @@
   },
   "localePicker.install": {
     "message": "Para instalar las traducciones de {language}, ejecuta el comando que se muestra a continuación."
+  },
+  "translationStatus.label": {
+    "message": "Idioma"
+  },
+  "translationStatus.placeholder": {
+    "message": "Selecciona un idioma"
+  },
+  "translationStatus.loading": {
+    "message": "Cargando…"
+  },
+  "translationStatus.complete": {
+    "message": "Todas las cadenas de este idioma están traducidas."
+  },
+  "translationStatus.error": {
+    "message": "No se pudo cargar el estado de la traducción. Vuelve a intentarlo."
   }
 }

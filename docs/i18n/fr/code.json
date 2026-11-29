@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "Exécutez la commande suivante pour installer les traductions de {language}."
   },
+  "translationStatus.label": {
+    "message": "Langue"
+  },
+  "translationStatus.placeholder": {
+    "message": "Sélectionnez une langue"
+  },
+  "translationStatus.loading": {
+    "message": "Chargement…"
+  },
+  "translationStatus.complete": {
+    "message": "Toutes les chaînes de cette langue sont traduites."
+  },
+  "translationStatus.error": {
+    "message": "Impossible de charger l’état de la traduction. Veuillez réessayer."
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "mode système",
     "description": "The name for the system color mode"

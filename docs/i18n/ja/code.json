@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "{language} の翻訳をインストールするには、以下のコマンドを実行してください。"
   },
+  "translationStatus.label": {
+    "message": "言語"
+  },
+  "translationStatus.placeholder": {
+    "message": "言語を選択"
+  },
+  "translationStatus.loading": {
+    "message": "読み込み中…"
+  },
+  "translationStatus.complete": {
+    "message": "このロケールのすべての文字列が翻訳されています。"
+  },
+  "translationStatus.error": {
+    "message": "翻訳状況を読み込めませんでした。もう一度お試しください。"
+  },
   "theme.IconExternalLink.ariaLabel": {
     "message": "（新しいタブで開きます）",
     "description": "The ARIA label for the external link icon"

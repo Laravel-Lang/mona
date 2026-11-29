@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "Чтобы установить переводы для локали «{language}», выполните следующую команду."
   },
+  "translationStatus.label": {
+    "message": "Язык"
+  },
+  "translationStatus.placeholder": {
+    "message": "Выберите язык"
+  },
+  "translationStatus.loading": {
+    "message": "Загрузка…"
+  },
+  "translationStatus.complete": {
+    "message": "Все строки для этой локали переведены."
+  },
+  "translationStatus.error": {
+    "message": "Не удалось загрузить статус перевода. Попробуйте ещё раз."
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "системный режим",
     "description": "The name for the system color mode"

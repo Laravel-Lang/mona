@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "Щоб установити переклади для локалі {language}, виконайте цю команду."
   },
+  "translationStatus.label": {
+    "message": "Мова"
+  },
+  "translationStatus.placeholder": {
+    "message": "Виберіть мову"
+  },
+  "translationStatus.loading": {
+    "message": "Завантаження…"
+  },
+  "translationStatus.complete": {
+    "message": "Усі рядки для цієї локалі перекладено."
+  },
+  "translationStatus.error": {
+    "message": "Не вдалося завантажити стан перекладу. Спробуйте ще раз."
+  },
   "theme.IconExternalLink.ariaLabel": {
     "message": "(відкривається в новій вкладці)",
     "description": "The ARIA label for the external link icon"

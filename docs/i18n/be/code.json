@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "Выканайце наступную каманду, каб усталяваць пераклады для лакалі «{language}»."
   },
+  "translationStatus.label": {
+    "message": "Мова"
+  },
+  "translationStatus.placeholder": {
+    "message": "Выберыце мову"
+  },
+  "translationStatus.loading": {
+    "message": "Загрузка…"
+  },
+  "translationStatus.complete": {
+    "message": "Усе радкі для гэтай лакалі перакладзеныя."
+  },
+  "translationStatus.error": {
+    "message": "Не ўдалося загрузіць стан перакладу. Паспрабуйце яшчэ раз."
+  },
   "theme.ErrorPageContent.title": {
     "message": "На гэтай старонцы ўзнікла памылка.",
     "description": "The title of the fallback page when the page crashed"

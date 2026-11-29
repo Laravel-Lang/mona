@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "运行以下命令安装 {language} 的译文。"
   },
+  "translationStatus.label": {
+    "message": "语言"
+  },
+  "translationStatus.placeholder": {
+    "message": "请选择语言"
+  },
+  "translationStatus.loading": {
+    "message": "正在加载…"
+  },
+  "translationStatus.complete": {
+    "message": "此语言的所有字符串均已翻译。"
+  },
+  "translationStatus.error": {
+    "message": "无法加载翻译状态，请重试。"
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "跟随系统",
     "description": "The name for the system color mode"

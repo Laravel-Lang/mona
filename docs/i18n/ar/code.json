@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "شغّل الأمر التالي لتثبيت ترجمات {language}."
   },
+  "translationStatus.label": {
+    "message": "اللغة"
+  },
+  "translationStatus.placeholder": {
+    "message": "اختر لغة"
+  },
+  "translationStatus.loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "translationStatus.complete": {
+    "message": "اكتملت ترجمة جميع النصوص لهذه اللغة."
+  },
+  "translationStatus.error": {
+    "message": "تعذّر تحميل حالة الترجمة. يُرجى المحاولة مرة أخرى."
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "وضع النظام",
     "description": "The name for the system color mode"

@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "{language} uchun tarjimalarni o‘rnatish uchun quyidagi buyruqni bajaring."
   },
+  "translationStatus.label": {
+    "message": "Til"
+  },
+  "translationStatus.placeholder": {
+    "message": "Tilni tanlang"
+  },
+  "translationStatus.loading": {
+    "message": "Yuklanmoqda…"
+  },
+  "translationStatus.complete": {
+    "message": "Bu til uchun barcha matnlar tarjima qilingan."
+  },
+  "translationStatus.error": {
+    "message": "Tarjima holatini yuklab bo‘lmadi. Qayta urinib ko‘ring."
+  },
   "theme.ErrorPageContent.title": {
     "message": "Sahifada xatolik yuz berdi.",
     "description": "The title of the fallback page when the page crashed"

@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "{language} çevirilerini kurmak için aşağıdaki komutu çalıştırın."
   },
+  "translationStatus.label": {
+    "message": "Dil"
+  },
+  "translationStatus.placeholder": {
+    "message": "Bir dil seçin"
+  },
+  "translationStatus.loading": {
+    "message": "Yükleniyor…"
+  },
+  "translationStatus.complete": {
+    "message": "Bu dile ait tüm metinler çevrildi."
+  },
+  "translationStatus.error": {
+    "message": "Çeviri durumu yüklenemedi. Lütfen tekrar deneyin."
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "sistem modu",
     "description": "The name for the system color mode"

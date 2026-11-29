@@ -17,7 +17,7 @@ const sidebars: SidebarsConfig = {
         {
             type: "category",
             label: "Project",
-            items: ["release-notes", "contributing", "security-policy", "license"],
+            items: ["release-notes", "contributing", "translation-status", "security-policy", "license"],
         },
     ],
 };

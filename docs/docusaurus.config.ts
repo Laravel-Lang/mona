@@ -2,6 +2,7 @@ import type {Options, ThemeConfig} from "@docusaurus/preset-classic";
 import type {Config} from "@docusaurus/types";
 import {themes as prismThemes} from "prism-react-renderer";
 import documentationArtifacts from "./plugins/documentation-artifacts";
+import translationStatus from "./plugins/translation-status";
 
 const config: Config = {
     title: "Laravel Lang",
@@ -59,7 +60,7 @@ const config: Config = {
             } satisfies Options,
         ],
     ],
-    plugins: [documentationArtifacts],
+    plugins: [documentationArtifacts, translationStatus],
     themeConfig: {
         colorMode: {respectPrefersColorScheme: true},
         navbar: {

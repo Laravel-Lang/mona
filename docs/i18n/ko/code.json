@@ -56,6 +56,21 @@
   "localePicker.install": {
     "message": "{language} 번역을 설치하려면 아래 명령을 실행하세요."
   },
+  "translationStatus.label": {
+    "message": "언어"
+  },
+  "translationStatus.placeholder": {
+    "message": "언어를 선택하세요"
+  },
+  "translationStatus.loading": {
+    "message": "불러오는 중…"
+  },
+  "translationStatus.complete": {
+    "message": "이 언어의 모든 문자열이 번역되었습니다."
+  },
+  "translationStatus.error": {
+    "message": "번역 상태를 불러오지 못했습니다. 다시 시도해 주세요."
+  },
   "theme.colorToggle.ariaLabel.mode.system": {
     "message": "시스템 모드",
     "description": "The name for the system color mode"
