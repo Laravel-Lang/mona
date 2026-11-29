@@ -3,6 +3,8 @@ import type {Config} from "@docusaurus/types";
 import {themes as prismThemes} from "prism-react-renderer";
 import documentationArtifacts from "./plugins/documentation-artifacts";
 
+const repositoryUrl = "https://github.com/Laravel-Lang/mona";
+
 const config: Config = {
     title: "Laravel Lang",
     url: "https://laravel-lang.com",
@@ -72,11 +74,12 @@ const config: Config = {
                 {type: "docSidebar", sidebarId: "documentation", label: "Documentation", position: "left"},
                 {type: "docsVersionDropdown", position: "right"},
                 {type: "localeDropdown", position: "right"},
+                {href: repositoryUrl, position: "right", className: "navbar-github-link", "aria-label": "GitHub"},
             ],
         },
         footer: {
             links: [
-                {label: "GitHub", href: "https://github.com/Laravel-Lang/mona"},
+                {label: "GitHub", href: repositoryUrl},
             ],
             copyright: "Copyright © 2013-{year} Laravel-Lang Team",
         },

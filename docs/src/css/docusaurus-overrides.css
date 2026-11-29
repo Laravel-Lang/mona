@@ -34,6 +34,22 @@
     color: var(--color-action);
 }
 
+.navbar-github-link::before {
+    content: "";
+    display: block;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    background-color: currentColor;
+    mask: url("../../static/images/github-mark.svg") center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+    .navbar-github-link::before {
+        forced-color-adjust: none;
+        background-color: LinkText;
+    }
+}
+
 pagefind-modal-trigger,
 pagefind-modal {
     --pf-text: var(--color-text);
