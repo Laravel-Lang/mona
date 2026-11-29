@@ -31,7 +31,7 @@ Aynı ifadenin satır içi karşılığı `src/Library/locales/fr/inline.json` d
 }
 ```
 
-Mona ile yayımlanan çeviriler için Library’deki `default.json` ve `inline.json` dosyalarını düzenleyin. Bazı paketlerde eski `php.json` ve `json.json` sözlükleri de vardır. Paket durumunu hesaplayan otomatik iş akışı bu dosyaları kullanır.
+Mona ile yayımlanan çeviriler için Library’deki `default.json` ve `inline.json` dosyalarını düzenleyin. **Translation Status** iş akışı `src/Library/locales/` dizinindeki ortak sözlükleri okur.
 
 Ülke, para birimi veya yerel ayar adlarını güncellemek için ilgili paketin `data/` dizinindeki sözlüğü düzenleyin. [Yerel ayarlar ve çevrilmiş adlar](./locales.md) sayfasına bakın.
 
@@ -65,12 +65,12 @@ Bağımlılık iş akışı, diğer yerel paketleri gösteren bir Composer `path
 
 ## Yerel kontrolleri çalıştırma {#run-local-checks}
 
-Sözlük değişikliklerinde kök dizine JavaScript bağımlılıklarını kurun ve Biome kontrollerini çalıştırın. Toolkit’in `status` komutu, değeri kaynak anahtarıyla aynı olan girdileri raporlar. Sözlükte henüz bulunmayan ifadeler için paketin kaynak dosyalarını inceleyin. Oluşan raporları `git status --short` ile kontrol edin. [Toolkit komutları](./toolkit.md)
+Sözlük değişikliklerinde kök dizine JavaScript bağımlılıklarını kurun ve Biome kontrollerini çalıştırın. Aşağıdaki Toolkit `status` komutu, kayıtlı değeri kaynak anahtarıyla aynı olan girdileri listeleyen raporları `src/Library/statuses/<locale>.json` yoluna yazar. Sözlükte henüz bulunmayan ifadeler için paketin kaynak dosyalarını inceleyin. Oluşan raporları `git status --short` ile kontrol edin. [Toolkit komutları](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 PHP değişiklikleri için depo kökünden Pest ve PHPStan çalıştırın. Model oluşturma testleri Testbench uygulama dizinini paylaştığı için özellik testlerini CI’daki gibi sıralı çalıştırın. Mimari testler paralel çalışabilir. Tek bir özelliği test etmek için ilgili dosyayı veya dizini Pest’e verin.

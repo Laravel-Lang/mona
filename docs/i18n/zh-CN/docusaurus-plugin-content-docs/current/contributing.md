@@ -31,7 +31,7 @@ description: "在本地检出 Mona，为译文、PHP 包和文档作出贡献。
 }
 ```
 
-要修改 Mona 发布的译文，请编辑 Library 中的 `default.json` 和 `inline.json`。部分包仍保留旧版的 `php.json` 和 `json.json` 词典，生成翻译包状态报告的自动化工作流也会读取这些文件。
+要修改 Mona 发布的译文，请编辑 Library 中的 `default.json` 和 `inline.json`。**Translation Status** 工作流会读取 `src/Library/locales/` 中的共享词典。
 
 要更新国家或地区、货币或语言区域名称，请编辑相应包的 `data/` 目录下的词典。请参阅[语言区域和译名](./locales.md)。
 
@@ -65,12 +65,12 @@ php vendor/bin/testbench help lang:update
 
 ## 在本地运行检查 {#run-local-checks}
 
-修改词典后，在仓库根目录安装 JavaScript 依赖并运行 Biome 检查。Toolkit 的 `status` 命令会报告值与源键相同的条目。请检查翻译包的源文件以找出词典中尚无条目的短语，并用 `git status --short` 查看生成的报告。[Toolkit 命令](./toolkit.md)
+修改词典后，在仓库根目录安装 JavaScript 依赖并运行 Biome 检查。下方的 Toolkit `status` 命令将报告写入 `src/Library/statuses/<locale>.json`。报告会列出已保存的值与源键相同的条目。请检查翻译包的源文件以找出词典中尚无条目的短语，并用 `git status --short` 查看生成的报告。[Toolkit 命令](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 修改 PHP 代码后，在仓库根目录运行 Pest 和 PHPStan。模型生成测试共用 Testbench 的应用目录，因此功能测试应与 CI 一样串行运行。架构测试可以并行运行。要检查单个功能，请将其测试文件或目录作为参数传给 Pest。

@@ -31,7 +31,7 @@ description: "ساهم في الترجمات وحزم PHP والتوثيق من 
 }
 ```
 
-لترجمات Mona المنشورة، عدّل `default.json` و`inline.json` في Library. لا تزال بعض الحزم تحتوي على قاموسَي `php.json` و`json.json` من الإصدارات السابقة، ويستخدمهما سير العمل الآلي لحالة ترجمات الحزم.
+لترجمات Mona المنشورة، عدّل `default.json` و`inline.json` في Library. يفحص سير العمل **Translation Status** القواميس المشتركة في `src/Library/locales/`.
 
 لتحديث أسماء البلدان أو العملات أو الإعدادات المحلية، حرّر القاموس في مجلد `data/` الخاص بالحزمة المعنية. راجع [الإعدادات المحلية والأسماء المترجمة](./locales.md).
 
@@ -65,12 +65,12 @@ php vendor/bin/testbench help lang:update
 
 ## تشغيل الفحوصات محليًا {#run-local-checks}
 
-لتغييرات القواميس، ثبّت تبعيات JavaScript في جذر المستودع وشغّل فحوص Biome. يكتب أمر `status` تقارير عن المدخلات التي تطابق قيمتها مفتاح المصدر. راجع ملفات مصدر الحزمة للعثور على العبارات الغائبة عن القاموس. افحص التقارير الناتجة باستخدام `git status --short`. [أوامر Toolkit](./toolkit.md)
+لتغييرات القواميس، ثبّت تبعيات JavaScript في جذر المستودع وشغّل فحوص Biome. يكتب أمر `status` التقارير في `src/Library/statuses/<locale>.json`، ويُدرج فيها المدخلات التي تطابق قيمتها المحفوظة مفتاح المصدر. راجع ملفات مصدر الحزمة للعثور على العبارات الغائبة عن القاموس. افحص التقارير الناتجة باستخدام `git status --short`. [أوامر Toolkit](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 لتغييرات PHP، شغّل Pest وPHPStan من جذر المستودع. شغّل اختبارات السلوك بالتسلسل كما في CI، لأنها تتشارك مجلد تطبيق Testbench عند توليد النماذج. يمكن تشغيل اختبارات البنية بالتوازي. لاختبار ميزة واحدة، مرّر مسار ملفها أو مجلدها إلى Pest.

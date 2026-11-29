@@ -31,7 +31,7 @@ Masalan, `src/Library/locales/fr/default.json` faylidagi fransuzcha standart yoz
 }
 ```
 
-Mona e’lon qiladigan tarjimalar uchun Library’dagi `default.json` va `inline.json` fayllarini tahrirlang. Ba’zi paketlarda eski `php.json` va `json.json` lug‘atlari saqlangan. Paket holatining avtomatik hisoboti ham shu fayllardan foydalanadi.
+Mona e’lon qiladigan tarjimalar uchun Library’dagi `default.json` va `inline.json` fayllarini tahrirlang. **Translation Status** jarayoni `src/Library/locales/` katalogidagi umumiy lug‘atlarni o‘qiydi.
 
 Mamlakat, valyuta yoki lokal nomlarini yangilash uchun tegishli paketning `data/` katalogidagi lug‘atni tahrirlang. [Lokallar va tarjima qilingan nomlar](./locales.md) bo‘limiga qarang.
 
@@ -65,12 +65,12 @@ Bog‘liqliklar uchun CI jarayoni mahalliy nusxadagi boshqa paketlarni ko‘rsat
 
 ## Mahalliy tekshiruvlarni bajarish {#run-local-checks}
 
-Lug‘at o‘zgarganda repozitoriy ildizida JavaScript bog‘liqliklarini o‘rnating va Biome tekshiruvlarini bajaring. Toolkit’dagi `status` buyrug‘i qiymati manba kalitiga teng yozuvlar uchun hisobot yaratadi. Lug‘atda yo‘q iboralarni paketning manba fayllaridan tekshiring. Yaratilgan hisobotlarni `git status --short` bilan ko‘rib chiqing. [Toolkit buyruqlari](./toolkit.md)
+Lug‘at o‘zgarganda repozitoriy ildizida JavaScript bog‘liqliklarini o‘rnating va Biome tekshiruvlarini bajaring. Quyidagi Toolkit `status` buyrug‘i hisobotlarni `src/Library/statuses/<locale>.json` yo‘liga yozadi. Hisobotlarda saqlangan qiymati manba kalitiga teng yozuvlar ko‘rsatiladi. Lug‘atda yo‘q iboralarni paketning manba fayllaridan tekshiring. Yaratilgan hisobotlarni `git status --short` bilan ko‘rib chiqing. [Toolkit buyruqlari](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 PHP o‘zgarishlari uchun repozitoriy ildizida Pest va PHPStan’ni ishga tushiring. Modellarni yaratish sinovlari Testbench ilovasi katalogidan birgalikda foydalanadi, shuning uchun funksional sinovlarni CI’dagi kabi ketma-ket bajaring. Arxitektura sinovlarini parallel bajarish mumkin. Bitta funksiyani tekshirish uchun Pest’ga mos fayl yoki katalogni bering.

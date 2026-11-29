@@ -31,7 +31,7 @@ description: "Mona를 체크아웃해 번역, PHP 패키지, 문서에 기여합
 }
 ```
 
-Mona에서 배포하는 번역은 Library의 `default.json`과 `inline.json`에서 수정합니다. 일부 팩에는 이전 형식인 `php.json`과 `json.json` 사전이 남아 있으며, 팩의 번역 상태를 집계하는 자동 워크플로에서도 사용합니다.
+Mona에서 배포하는 번역은 Library의 `default.json`과 `inline.json`에서 수정합니다. **Translation Status** 워크플로는 `src/Library/locales/`의 공유 사전을 읽습니다.
 
 국가, 통화 또는 로캘의 이름을 바꾸려면 해당 패키지의 `data/` 디렉터리에 있는 사전을 수정하세요. [로캘과 번역된 이름](./locales.md)을 참조하세요.
 
@@ -65,12 +65,12 @@ php vendor/bin/testbench help lang:update
 
 ## 로컬 검사 실행하기 {#run-local-checks}
 
-사전을 변경했다면 루트에서 JavaScript 의존성을 설치하고 Biome 검사를 실행합니다. Toolkit의 `status` 명령은 저장된 값이 소스 키와 같은 항목을 보고합니다. 사전에 없는 문구는 팩의 소스 파일에서 확인하고 생성된 보고서는 `git status --short`로 검토하세요. [Toolkit 명령](./toolkit.md)
+사전을 변경했다면 루트에서 JavaScript 의존성을 설치하고 Biome 검사를 실행합니다. 아래의 Toolkit `status` 명령은 저장된 값이 소스 키와 같은 항목을 `src/Library/statuses/<locale>.json`에 기록합니다. 사전에 없는 문구는 팩의 소스 파일에서 확인하고 생성된 보고서는 `git status --short`로 검토하세요. [Toolkit 명령](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 PHP 변경 사항은 저장소 루트에서 Pest와 PHPStan으로 검사합니다. 모델 생성 테스트가 Testbench 애플리케이션 디렉터리를 공유하므로 기능 테스트는 CI와 같이 순차 실행합니다. 아키텍처 테스트는 병렬 실행할 수 있습니다. 한 기능에 집중하려면 테스트 파일이나 디렉터리를 Pest에 전달합니다.

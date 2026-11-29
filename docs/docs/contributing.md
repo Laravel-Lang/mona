@@ -31,7 +31,7 @@ The corresponding inline entry in `src/Library/locales/fr/inline.json` refers to
 }
 ```
 
-For published Mona translations, work in Library's `default.json` and `inline.json`. Some packs still contain legacy `php.json` and `json.json` dictionaries, which are also used by the automated pack status workflow.
+For published Mona translations, work in Library's `default.json` and `inline.json`. The **Translation Status** workflow checks the shared dictionaries in `src/Library/locales/`.
 
 To update country, currency, or locale names, edit the locale JSON file under `src/CountryNames/data/`, `src/CurrencyNames/data/`, or `src/LocaleNames/data/`. See [locales and translated names](./locales.md).
 
@@ -65,12 +65,12 @@ Package dependency CI installs each package separately with a Composer path repo
 
 ## Run local checks
 
-For dictionary changes, install the root JavaScript dependencies and run the Biome checks. Toolkit's `status` command writes reports for entries whose saved value is identical to their source key. Check the pack's source files for phrases that have no dictionary entry yet. Use `git status --short` to review any generated reports. [Toolkit commands](./toolkit.md)
+For dictionary changes, install the root JavaScript dependencies and run the Biome checks. The `status` command below writes reports to `src/Library/statuses/<locale>.json`. Each report lists entries whose saved value is identical to their source key. Check the pack's source files for phrases that have no dictionary entry yet. Use `git status --short` to review any generated reports. [Toolkit commands](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 For PHP changes, run Pest and PHPStan from the repository root. Run feature tests serially, as CI does, because model generation tests share the Testbench application directory. The architecture tests can run in parallel. To focus on one feature, pass its file or directory to Pest.

@@ -31,7 +31,7 @@ description: "Mona のチェックアウトから翻訳、PHP パッケージ、
 }
 ```
 
-Mona で公開する翻訳は Library の `default.json` と `inline.json` を編集します。一部のパックには旧形式の `php.json` と `json.json` が残っており、パックの翻訳状況を集計する自動ワークフローもこれらを使用します。
+Mona で公開する翻訳は Library の `default.json` と `inline.json` を編集します。**Translation Status** ワークフローは `src/Library/locales/` の共有辞書を確認します。
 
 国名、通貨名、ロケール名を更新するには、該当するパッケージの `data/` ディレクトリにある辞書を編集してください。[ロケールと翻訳済みの名称](./locales.md)も参照してください。
 
@@ -65,12 +65,12 @@ php vendor/bin/testbench help lang:update
 
 ## ローカルで検証する {#run-local-checks}
 
-辞書を変更した場合は、ルートで JavaScript の依存関係をインストールし、Biome の検証を実行します。Toolkit の `status` は値が原文キーと一致する項目を報告します。辞書にない文言はパックの原文ファイルで確認し、生成されたレポートは `git status --short` で確認してください。[Toolkit のコマンド](./toolkit.md)
+辞書を変更した場合は、ルートで JavaScript の依存関係をインストールし、Biome の検証を実行します。Toolkit の `status` は `src/Library/statuses/<locale>.json` にレポートを出力します。レポートには、保存されている値が原文キーと一致する項目が含まれます。辞書にない文言はパックの原文ファイルで確認し、生成されたレポートは `git status --short` で確認してください。[Toolkit のコマンド](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 PHP を変更した場合は、リポジトリのルートで Pest と PHPStan を実行します。モデル生成のテストは Testbench のアプリケーションディレクトリを共有するため、機能テストは CI と同様に直列で実行します。アーキテクチャテストは並列実行できます。単一機能を検証するには、そのファイルやディレクトリを Pest に渡します。

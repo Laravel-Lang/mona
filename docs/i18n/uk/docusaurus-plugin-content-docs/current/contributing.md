@@ -31,7 +31,7 @@ description: "Долучайтеся до роботи над переклада
 }
 ```
 
-Для перекладів, які Mona публікує в застосунку, редагуйте `default.json` та `inline.json` у Library. У деяких пакетах лишилися словники старого формату `php.json` і `json.json`. Їх також читає автоматична перевірка стану перекладів пакетів.
+Для перекладів, які Mona публікує в застосунку, редагуйте `default.json` та `inline.json` у Library. Процес **Translation Status** читає спільні словники з `src/Library/locales/`.
 
 Щоб оновити назви країн, валют або локалей, відредагуйте JSON-файл потрібної локалі в `src/CountryNames/data/`, `src/CurrencyNames/data/` або `src/LocaleNames/data/`. Див. [Локалі й перекладені назви](./locales.md).
 
@@ -65,12 +65,12 @@ php vendor/bin/testbench help lang:update
 
 ## Локальні перевірки {#run-local-checks}
 
-Після змін у словнику встановіть залежності JavaScript у корені репозиторію й запустіть перевірки Biome. Команда Toolkit `status` записує звіти про записи, значення яких збігається з вихідним ключем. Перевірте вихідні файли пакета, щоб знайти фрази, для яких ще немає запису у словнику. Перегляньте згенеровані звіти через `git status --short`. [Команди Toolkit](./toolkit.md)
+Після змін у словнику встановіть залежності JavaScript у корені репозиторію й запустіть перевірки Biome. Наведена нижче команда Toolkit `status` зберігає звіти в `src/Library/statuses/<locale>.json`. У звітах перелічено записи, збережене значення яких збігається з вихідним ключем. Перевірте вихідні файли пакета, щоб знайти фрази, для яких ще немає запису у словнику. Перегляньте згенеровані звіти через `git status --short`. [Команди Toolkit](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Для змін у PHP запустіть Pest і PHPStan із кореня репозиторію. Виконуйте функціональні тести послідовно, як у CI. Тести генерації моделей використовують спільний каталог застосунку Testbench. Архітектурні тести можна запускати паралельно. Щоб перевірити окрему функцію, передайте Pest шлях до файлу чи каталогу її тестів.

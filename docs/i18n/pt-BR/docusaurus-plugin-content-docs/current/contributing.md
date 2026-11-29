@@ -31,7 +31,7 @@ A entrada inline correspondente fica em `src/Library/locales/fr/inline.json`.
 }
 ```
 
-Para traduções que o Mona publica nos aplicativos, edite `default.json` e `inline.json` em Library. Alguns pacotes ainda mantêm os dicionários antigos `php.json` e `json.json`, também usados na verificação automática do status dos pacotes.
+Para traduções que o Mona publica nos aplicativos, edite `default.json` e `inline.json` em Library. O fluxo **Translation Status** verifica os dicionários compartilhados em `src/Library/locales/`.
 
 Para atualizar nomes de países, moedas ou localidades, edite o arquivo JSON da localidade em `src/CountryNames/data/`, `src/CurrencyNames/data/` ou `src/LocaleNames/data/`. Consulte [localidades e nomes traduzidos](./locales.md).
 
@@ -65,12 +65,12 @@ A CI instala cada pacote separadamente. Um repositório Composer do tipo `path` 
 
 ## Executar verificações locais {#run-local-checks}
 
-Para mudanças em dicionários, instale as dependências JavaScript na raiz e execute as verificações do Biome. O comando `status` do Toolkit grava relatórios das entradas cujo valor coincide com a chave de origem. Confira os arquivos de origem do pacote para encontrar frases sem entrada no dicionário. Use `git status --short` para conferir os relatórios gerados. [Comandos do Toolkit](./toolkit.md)
+Para mudanças em dicionários, instale as dependências JavaScript na raiz e execute as verificações do Biome. O comando `status` do Toolkit abaixo grava em `src/Library/statuses/<locale>.json` os relatórios que listam as entradas cujo valor salvo é igual à chave de origem. Confira os arquivos de origem do pacote para encontrar frases sem entrada no dicionário. Use `git status --short` para conferir os relatórios gerados. [Comandos do Toolkit](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Para alterações em PHP, execute Pest e PHPStan na raiz do repositório. Execute os testes funcionais em série, como na CI, porque os testes de geração de modelos compartilham o diretório do aplicativo Testbench. Os testes de arquitetura podem rodar em paralelo. Para testar uma funcionalidade específica, passe seu arquivo ou diretório de testes ao Pest.

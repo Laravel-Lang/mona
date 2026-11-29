@@ -31,7 +31,7 @@ Esta es la entrada en línea correspondiente de `src/Library/locales/fr/inline.j
 }
 ```
 
-Para las traducciones que Mona publica en la aplicación, edita `default.json` e `inline.json` en Library. Algunos paquetes aún contienen los diccionarios anteriores `php.json` y `json.json`, que también se usan en la comprobación automática del estado de los paquetes.
+Para las traducciones que Mona publica en la aplicación, edita `default.json` e `inline.json` en Library. El flujo de trabajo **Translation Status** comprueba los diccionarios compartidos en `src/Library/locales/`.
 
 Para actualizar los nombres de países, monedas o configuraciones regionales, edita el archivo JSON de la configuración regional en `src/CountryNames/data/`, `src/CurrencyNames/data/` o `src/LocaleNames/data/`. Consulta [Configuraciones regionales y nombres traducidos](./locales.md).
 
@@ -65,12 +65,12 @@ La integración continua instala cada paquete por separado. Un repositorio Compo
 
 ## Ejecutar comprobaciones locales {#run-local-checks}
 
-Para cambios en los diccionarios, instala las dependencias de JavaScript en la raíz y ejecuta las comprobaciones de Biome. El comando `status` de Toolkit escribe informes sobre las entradas cuyo valor coincide con la clave de origen. Comprueba los archivos fuente del paquete para localizar frases sin entrada en el diccionario. Usa `git status --short` para revisar los informes generados. [Comandos de Toolkit](./toolkit.md)
+Para cambios en los diccionarios, instala las dependencias de JavaScript en la raíz y ejecuta las comprobaciones de Biome. El comando `status` de Toolkit escribe los informes en `src/Library/statuses/<locale>.json`. Los informes enumeran las entradas cuyo valor guardado coincide con la clave de origen. Comprueba los archivos fuente del paquete para localizar frases sin entrada en el diccionario. Usa `git status --short` para revisar los informes generados. [Comandos de Toolkit](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Para cambios en PHP, ejecuta Pest y PHPStan desde la raíz del repositorio. Ejecuta las pruebas funcionales en serie, como en la integración continua, porque las pruebas de generación de modelos comparten el directorio de la aplicación Testbench. Las pruebas de arquitectura pueden ejecutarse en paralelo. Para probar una función, pasa su archivo o directorio de pruebas a Pest.

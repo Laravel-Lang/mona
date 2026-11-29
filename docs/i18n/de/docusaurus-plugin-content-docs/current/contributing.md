@@ -31,7 +31,7 @@ So sieht der dazugehörige Inline-Eintrag in `src/Library/locales/fr/inline.json
 }
 ```
 
-Bearbeite für Übersetzungen, die Mona in Anwendungen veröffentlicht, `default.json` und `inline.json` in Library. Einige Pakete enthalten noch die früheren Wörterbuchdateien `php.json` und `json.json`. Die automatische Statusprüfung der Pakete verwendet sie ebenfalls.
+Bearbeite für Übersetzungen, die Mona in Anwendungen veröffentlicht, `default.json` und `inline.json` in Library. Der Workflow **Translation Status** prüft die gemeinsamen Wörterbücher in `src/Library/locales/`.
 
 Um Länder-, Währungs- oder Locale-Namen zu aktualisieren, bearbeite die JSON-Datei der Locale unter `src/CountryNames/data/`, `src/CurrencyNames/data/` oder `src/LocaleNames/data/`. Siehe [Locales und übersetzte Namen](./locales.md).
 
@@ -65,12 +65,12 @@ Die CI installiert jedes Paket separat. Ein Composer-Repository vom Typ `path` s
 
 ## Lokale Prüfungen ausführen {#run-local-checks}
 
-Installiere nach Änderungen an Wörterbüchern die JavaScript-Abhängigkeiten im Stammverzeichnis und führe die Biome-Prüfungen aus. Der Toolkit-Befehl `status` erstellt Berichte über Einträge, deren Wert mit dem Quellschlüssel übereinstimmt. Prüfe die Quelldateien des Pakets auf Texte, für die das Wörterbuch noch keinen Eintrag enthält. Mit `git status --short` kannst du die erzeugten Berichte prüfen. [Toolkit-Befehle](./toolkit.md)
+Installiere nach Änderungen an Wörterbüchern die JavaScript-Abhängigkeiten im Stammverzeichnis und führe die Biome-Prüfungen aus. Der Toolkit-Befehl `status` schreibt die Berichte nach `src/Library/statuses/<locale>.json`. Sie listen Einträge auf, deren gespeicherter Wert mit dem Quellschlüssel übereinstimmt. Prüfe die Quelldateien des Pakets auf Texte, für die das Wörterbuch noch keinen Eintrag enthält. Mit `git status --short` kannst du die erzeugten Berichte prüfen. [Toolkit-Befehle](./toolkit.md)
 
 ```bash
 npm install
 npx biome check src/Library/locales/fr/default.json
-php src/Toolkit/bin/toolkit status src/Library
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Führe bei PHP-Änderungen Pest und PHPStan im Stammverzeichnis aus. Starte die Funktionstests wie in der CI nacheinander, weil die Tests zur Modellerzeugung das Verzeichnis der Testbench-Anwendung gemeinsam nutzen. Architekturtests können parallel laufen. Für einen einzelnen Funktionsbereich übergib Pest die entsprechende Testdatei oder das Testverzeichnis.
