@@ -3,7 +3,11 @@ title: Mona로 업그레이드하기
 description: Laravel-Lang 의존성, 설정, 게시된 번역 및 애플리케이션 통합을 업그레이드합니다.
 ---
 
+:::tip[Mona 소개]
+
 Mona는 Laravel-Lang 패키지를 함께 릴리스하는 저장소입니다. 애플리케이션에 필요한 개별 Composer 패키지는 계속 사용하세요.
+
+:::
 
 :::info[왜 버전 20인가요?]
 
@@ -47,6 +51,16 @@ Mona에서는 모든 패키지에 동일한 버전 번호를 붙여 함께 릴�
 이제 Laravel-Lang은 게시되는 언어 파일 경로와 모델의 번역 행을 비롯해 저장하는 값에 표준 로캘 코드를 사용합니다. Laravel의 현재 및 대체 로캘에도 표준 코드를 사용합니다. 실행 중에는 URL 세그먼트와 언어 선택기에 별칭을 사용하세요. 로캘 코드를 반환하는 파사드 메서드는 기본적으로 설정된 별칭을 사용하며, 별칭이 없으면 표준 코드를 반환합니다. 예를 들어 `localization_main.aliases`에 `'pt_BR' => 'pt-br'`을 설정하면 `/pt-br/account` URL을 유지하면서 `lang/pt_BR.json`에 게시하고 데이터베이스에는 `pt_BR`을 저장합니다.
 
 :::
+
+## 에이전트로 업그레이드하기 {#upgrade-with-an-agent}
+
+에이전트에 다음 프롬프트를 입력하세요.
+
+```text
+업그레이드 가이드를 읽고 Laravel-Lang을 Mona로 업그레이드하세요.
+
+https://laravel-lang.com/ko/upgrade
+```
 
 ## 의존성 업데이트 {#updating-dependencies}
 

@@ -3,7 +3,11 @@ title: Upgrade to Mona
 description: Upgrade Laravel-Lang dependencies, configuration, published translations, and application integrations.
 ---
 
+:::tip[About Mona]
+
 Mona is the repository that releases the Laravel-Lang packages together. Keep using the individual Composer packages your application needs.
+
+:::
 
 :::info[Why version 20?]
 
@@ -49,6 +53,16 @@ Publisher had the highest version number, and `17.0` would have been its next ma
 Laravel-Lang now uses canonical locale codes for values it stores, including published language paths and model translation rows. Laravel's active and fallback locales also use canonical codes. At runtime, use aliases for URL segments and language selectors. Facade methods that return locale codes use the configured alias by default, or the canonical code when no alias is configured. For example, configure `'pt_BR' => 'pt-br'` in `localization_main.aliases` to keep `/pt-br/account` while publishing to `lang/pt_BR.json` and storing `pt_BR` in the database.
 
 :::
+
+## Upgrade with an agent {#upgrade-with-an-agent}
+
+Give your agent the following prompt.
+
+```text
+Read the upgrade guide and upgrade Laravel-Lang to Mona.
+
+https://laravel-lang.com/upgrade
+```
 
 ## Updating dependencies
 

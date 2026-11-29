@@ -3,7 +3,11 @@ title: 升级到 Mona
 description: 升级 Laravel-Lang 依赖、配置、已发布的译文和应用集成。
 ---
 
+:::tip[关于 Mona]
+
 Mona 是统一发布 Laravel-Lang 各包的仓库。应用仍可继续使用各自需要的 Composer 包。
+
+:::
 
 :::info[为什么是 20 版？]
 
@@ -47,6 +51,16 @@ Laravel-Lang 最初只有 `laravel-lang/lang`，后来逐渐发展成由多个�
 Laravel-Lang 现在使用规范语言区域代码存储数据，包括已发布的翻译文件路径和模型翻译记录。Laravel 当前和回退语言区域同样使用规范代码。运行时可在 URL 路径段和语言选择器中使用别名。返回语言区域代码的门面方法默认使用已配置的别名。未配置时返回规范代码。例如，在 `localization_main.aliases` 中配置 `'pt_BR' => 'pt-br'` 后，仍可使用 `/pt-br/account`，而文件发布到 `lang/pt_BR.json`，数据库中保存 `pt_BR`。
 
 :::
+
+## 使用智能体升级 {#upgrade-with-an-agent}
+
+将以下提示词交给你的智能体。
+
+```text
+阅读升级指南，将 Laravel-Lang 升级到 Mona。
+
+https://laravel-lang.com/zh-CN/upgrade
+```
 
 ## 更新依赖 {#updating-dependencies}
 

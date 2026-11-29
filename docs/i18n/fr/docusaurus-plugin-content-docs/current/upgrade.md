@@ -3,7 +3,11 @@ title: "Mettre à niveau vers Mona"
 description: "Mettez à niveau les dépendances et la configuration de Laravel-Lang, les traductions publiées et les intégrations de votre application."
 ---
 
+:::tip[À propos de Mona]
+
 Mona est le dépôt qui publie les paquets Laravel-Lang ensemble. Continuez d’utiliser les paquets Composer dont votre application a besoin.
+
+:::
 
 :::info[Pourquoi la version 20 ?]
 
@@ -49,6 +53,16 @@ Publisher avait le numéro de version le plus élevé. Sa prochaine version maje
 Laravel-Lang utilise désormais les codes de langue canoniques pour les valeurs stockées, notamment les chemins des traductions publiées et les lignes de traduction des modèles. Laravel utilise aussi des codes canoniques pour la langue active et la langue de repli. À l’exécution, utilisez les alias pour les segments d’URL et les sélecteurs de langue. Les méthodes de façade qui renvoient des codes utilisent par défaut l’alias configuré, ou le code canonique en l’absence d’alias. Par exemple, ajoutez `'pt_BR' => 'pt-br'` dans `localization_main.aliases` pour garder l’URL `/pt-br/account` tout en publiant dans `lang/pt_BR.json` et en stockant `pt_BR` dans la base de données.
 
 :::
+
+## Mettre à niveau avec un agent {#upgrade-with-an-agent}
+
+Donnez l’instruction suivante à votre agent.
+
+```text
+Lisez le guide, puis mettez à niveau Laravel-Lang vers Mona.
+
+https://laravel-lang.com/fr/upgrade
+```
 
 ## Mettre à jour les dépendances {#updating-dependencies}
 

@@ -3,7 +3,11 @@ title: "Mona’ga yangilash"
 description: "Laravel-Lang bog‘liqliklari, sozlamalar, nashr qilingan tarjimalar va ilova integratsiyalarini yangilang."
 ---
 
+:::tip[Mona haqida]
+
 Mona — Laravel-Lang paketlari birga chiqariladigan repozitoriy. Ilovangizga kerak bo‘lgan alohida Composer paketlaridan foydalanishda davom eting.
+
+:::
 
 :::info[Nega aynan 20-versiya?]
 
@@ -47,6 +51,16 @@ Endi paketlarni Mona monorepozitoriysidan bitta umumiy versiya raqami bilan birg
 Laravel-Lang endi saqlanadigan qiymatlar uchun, jumladan nashr qilingan til fayllari yo‘llari va model tarjimasi satrlarida kanonik lokal kodlarini ishlatadi. Laravel’ning faol va zaxira lokallari ham kanonik kodlarni qo‘llaydi. Ilova ishlayotganda URL segmentlari va til tanlash vositalari uchun muqobil nomlardan foydalaning. Lokal kodlarini qaytaradigan fasad metodlari standart holatda sozlangan muqobil nomni, u sozlanmagan bo‘lsa, kanonik kodni ishlatadi. Masalan, `lang/pt_BR.json` ga nashr qilish va bazada `pt_BR` ni saqlash bilan birga `/pt-br/account` yo‘lini saqlab qolish uchun `localization_main.aliases` da `'pt_BR' => 'pt-br'` ni belgilang.
 
 :::
+
+## Agent yordamida yangilash {#upgrade-with-an-agent}
+
+Agentingizga quyidagi topshiriqni bering.
+
+```text
+Yangilash qo‘llanmasini o‘qing va Laravel-Lang’ni Mona’ga yangilang.
+
+https://laravel-lang.com/uz/upgrade
+```
 
 ## Bog‘liqliklarni yangilash {#updating-dependencies}
 

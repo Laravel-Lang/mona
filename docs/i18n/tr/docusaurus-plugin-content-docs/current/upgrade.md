@@ -3,7 +3,11 @@ title: "Mona’ya yükseltme"
 description: "Laravel-Lang bağımlılıklarını, yapılandırmayı, yayımlanmış çevirileri ve uygulama entegrasyonlarını yükseltin."
 ---
 
+:::tip[Mona hakkında]
+
 Mona, Laravel-Lang paketlerinin birlikte yayımlandığı depodur. Uygulamanızın gerektirdiği Composer paketlerini ayrı ayrı kullanmaya devam edin.
+
+:::
 
 :::info[Neden 20. sürüm?]
 
@@ -49,6 +53,16 @@ En yüksek sürüm numarası Publisher’a aitti, dolayısıyla bir sonraki ana 
 Laravel-Lang artık yayımlanan dil dosyalarının yolları ve model çeviri satırları dahil olmak üzere sakladığı değerlerde standart yerel ayar kodları kullanır. Laravel’in etkin ve yedek yerel ayarları da standart kodları kullanır. Çalışma zamanında URL bölümlerinde ve dil seçicilerde takma adları kullanın. Yerel ayar kodu döndüren facade metotları, varsayılan olarak yapılandırılmış takma adı, takma ad yoksa standart kodu kullanır. Örneğin çevirileri `lang/pt_BR.json` dosyasına yazıp veritabanında `pt_BR` saklarken `/pt-br/account` adresini korumak için `localization_main.aliases` ayarına `'pt_BR' => 'pt-br'` ekleyin.
 
 :::
+
+## Bir ajanla yükseltme {#upgrade-with-an-agent}
+
+Ajanınıza aşağıdaki istemi verin.
+
+```text
+Yükseltme kılavuzunu okuyun ve Laravel-Lang’i Mona’ya yükseltin.
+
+https://laravel-lang.com/tr/upgrade
+```
 
 ## Bağımlılıkları güncelleme {#updating-dependencies}
 

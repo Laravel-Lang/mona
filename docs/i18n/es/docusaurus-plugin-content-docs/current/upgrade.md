@@ -3,7 +3,11 @@ title: Actualizar a Mona
 description: Actualiza las dependencias de Laravel-Lang, la configuración, las traducciones publicadas y las integraciones de la aplicación.
 ---
 
+:::tip[Acerca de Mona]
+
 Mona es el repositorio que publica conjuntamente los paquetes de Laravel-Lang. Sigue usando los paquetes individuales de Composer que necesite tu aplicación.
+
+:::
 
 :::info[¿Por qué la versión 20?]
 
@@ -49,6 +53,16 @@ Publisher tenía el número de versión más alto, así que `17.0` habría sido 
 Laravel-Lang usa ahora códigos canónicos de configuración regional para los valores que almacena, entre ellos las rutas de idiomas publicadas y las filas de traducción de modelos. Las configuraciones regionales activa y de reserva de Laravel también usan códigos canónicos. En tiempo de ejecución, usa alias en los segmentos de URL y los selectores de idioma. Los métodos de fachada que devuelven códigos de configuración regional usan de forma predeterminada el alias configurado o, si no existe, el código canónico. Por ejemplo, configura `'pt_BR' => 'pt-br'` en `localization_main.aliases` para conservar `/pt-br/account` mientras publicas en `lang/pt_BR.json` y almacenas `pt_BR` en la base de datos.
 
 :::
+
+## Actualizar con un agente {#upgrade-with-an-agent}
+
+Dale a tu agente la siguiente instrucción.
+
+```text
+Lee la guía de actualización y actualiza Laravel-Lang a Mona.
+
+https://laravel-lang.com/es/upgrade
+```
 
 ## Actualizar dependencias {#updating-dependencies}
 
