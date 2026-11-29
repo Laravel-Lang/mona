@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 レポートを別のディレクトリに `<locale>.json` として書き出すには、`--output-dir` を指定します。相対パスは現在の作業ディレクトリを基準に解決され、書き出すレポートがある場合に出力先ディレクトリが作成されます。
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 意図的に原文と同じ語句は、該当する `_settings.json` の `excludes` に追加します。

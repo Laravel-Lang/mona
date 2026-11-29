@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 Укажіть `--output-dir`, щоб записувати звіти у файли `<locale>.json` в окремому каталозі. Для відносних шляхів команда використовує поточний робочий каталог як базовий. Якщо каталогу призначення ще немає, команда створює його під час запису першого звіту.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Додайте фрази, які навмисно залишилися без змін, у `excludes` відповідного файла `_settings.json`.

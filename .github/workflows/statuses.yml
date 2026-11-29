@@ -35,13 +35,7 @@ jobs:
                     npm i
 
             -   name: Update status
-                run: |
-                    php src/Toolkit/bin/toolkit status src/Actions
-                    php src/Toolkit/bin/toolkit status src/Attributes
-                    php src/Toolkit/bin/toolkit status src/HttpStatuses
-                    php src/Toolkit/bin/toolkit status src/Lang
-                    php src/Toolkit/bin/toolkit status src/MoonShine
-                    php src/Toolkit/bin/toolkit status src/StarterKits
+                run: php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 
             -   name: Fix styles
                 run: |
@@ -54,7 +48,7 @@ jobs:
                 with:
                     branch: projects/status
                     delete-branch: true
-                    add-paths: ':(glob)src/*/locales/*/_status.json'
+                    add-paths: src/Library/statuses
                     title: "[source]: Translations status has been updated"
                     commit-message: 📃 Translation statuses have been updated
                     body: 📃 Translation statuses have been updated

@@ -22,7 +22,7 @@ Por defecto, el comando escribe `locales/<locale>/_status.json` dentro del proye
 Usa `--output-dir` para guardar los informes con el nombre `<locale>.json` en un directorio aparte. El comando resuelve las rutas relativas a partir del directorio de trabajo actual y crea el directorio de destino cuando tiene un informe que escribir.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Añade las frases que dejas iguales intencionadamente a `excludes` en el archivo `_settings.json` correspondiente.

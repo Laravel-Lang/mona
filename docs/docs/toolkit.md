@@ -24,7 +24,7 @@ By default, the command writes `locales/<locale>/_status.json` within the projec
 Pass `--output-dir` to write `<locale>.json` reports to a separate directory. The command resolves relative paths from the current working directory and creates the destination when it has a report to write.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 To exclude a phrase whose translation is intentionally identical to the source, add it to `excludes` in the appropriate `_settings.json`.

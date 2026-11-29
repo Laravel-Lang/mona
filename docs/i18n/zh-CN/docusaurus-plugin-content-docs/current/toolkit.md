@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 传入 `--output-dir` 可将 `<locale>.json` 报告写入单独的目录。命令以当前工作目录为基准解析相对路径，并在有报告需要写入时创建目标目录。
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 对于有意保留原文的短语，将其加入对应 `_settings.json` 文件的 `excludes`。

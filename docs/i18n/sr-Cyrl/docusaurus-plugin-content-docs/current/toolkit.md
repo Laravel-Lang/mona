@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 Наведите опцију `--output-dir` да бисте извештаје уписали као датотеке `<locale>.json` у засебан директоријум. Команда тумачи релативне путање у односу на тренутни радни директоријум и прави одредишни директоријум када има извештај за упис.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Додајте намерно неизмењене изразе у `excludes` одговарајуће датотеке `_settings.json`.

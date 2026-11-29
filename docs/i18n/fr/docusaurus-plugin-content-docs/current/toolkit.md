@@ -22,7 +22,7 @@ Par défaut, la commande écrit `locales/<locale>/_status.json` dans le projet. 
 Utilisez `--output-dir` pour écrire les rapports nommés `<locale>.json` dans un répertoire distinct. La commande résout les chemins relatifs à partir du répertoire de travail courant et crée le répertoire de destination lorsqu’elle a un rapport à écrire.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Ajoutez les expressions volontairement inchangées à `excludes` dans le fichier `_settings.json` concerné.

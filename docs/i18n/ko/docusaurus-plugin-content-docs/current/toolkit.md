@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 `--output-dir`을 지정하면 별도의 디렉터리에 `<locale>.json` 보고서를 작성합니다. 상대 경로는 현재 작업 디렉터리를 기준으로 해석하며, 작성할 보고서가 있을 때 대상 디렉터리를 만듭니다.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 의도적으로 원문과 같게 번역한 문구는 해당 `_settings.json` 파일의 `excludes`에 추가하세요.

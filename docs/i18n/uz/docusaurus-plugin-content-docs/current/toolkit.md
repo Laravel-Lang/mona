@@ -22,7 +22,7 @@ Standart holatda buyruq loyiha ichiga `locales/<locale>/_status.json` faylini yo
 Hisobotlarni alohida katalogga `<locale>.json` fayllari sifatida yozish uchun `--output-dir` parametrini ko‘rsating. Joriy ish katalogi nisbiy yo‘llar uchun asos bo‘ladi. Agar belgilangan katalog hali mavjud bo‘lmasa, buyruq uni birinchi hisobotni yozayotganda yaratadi.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Ataylab o‘zgartirilmagan iboralarni tegishli `_settings.json` faylidagi `excludes` ro‘yxatiga qo‘shing.

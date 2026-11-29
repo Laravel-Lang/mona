@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 استخدم الخيار `--output-dir` لكتابة التقارير في مجلد منفصل بأسماء على النمط `<locale>.json`. يفسّر الأمر المسارات النسبية انطلاقًا من مجلد العمل الحالي، وينشئ مجلد الإخراج عند الحاجة إلى كتابة تقرير.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 أضف العبارات المترجمة بالنص نفسه عمدًا إلى `excludes` في ملف `_settings.json` المناسب.

@@ -22,7 +22,7 @@ Standardmäßig schreibt der Befehl `locales/<locale>/_status.json` in das Proje
 Mit `--output-dir` schreibst du die Berichte als `<locale>.json` in ein separates Verzeichnis. Der Befehl löst relative Pfade ausgehend vom aktuellen Arbeitsverzeichnis auf und legt das Zielverzeichnis an, sobald er einen Bericht schreibt.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Trage absichtlich unveränderte Ausdrücke unter `excludes` in der passenden `_settings.json` ein.

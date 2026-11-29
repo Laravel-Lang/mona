@@ -22,7 +22,7 @@ Komut varsayılan olarak proje içinde `locales/<locale>/_status.json` dosyasın
 Raporları `<locale>.json` dosya adlarıyla ayrı bir dizine yazmak için `--output-dir` seçeneğini kullanın. Komut, göreli yolları geçerli çalışma dizinine göre çözümler ve yazılacak bir rapor olduğunda hedef dizini oluşturur.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Bilerek aynı bıraktığınız ifadeleri ilgili `_settings.json` dosyasındaki `excludes` listesine ekleyin.

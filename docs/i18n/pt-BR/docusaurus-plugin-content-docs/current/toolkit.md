@@ -22,7 +22,7 @@ Por padrão, o comando grava `locales/<locale>/_status.json` no projeto. Ele lis
 Use `--output-dir` para gravar os relatórios com o nome `<locale>.json` em um diretório separado. O comando resolve caminhos relativos a partir do diretório de trabalho atual e cria o diretório de destino quando há um relatório a gravar.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 Adicione as expressões mantidas iguais de propósito a `excludes` no arquivo `_settings.json` correspondente.

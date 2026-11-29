@@ -22,7 +22,7 @@ php src/Toolkit/bin/toolkit status src/Lang
 برای نوشتن گزارش‌های `<locale>.json` در پوشه‌ای جداگانه، از گزینهٔ `--output-dir` استفاده کنید. فرمان پوشهٔ کاری فعلی را مبنای مسیرهای نسبی قرار می‌دهد و وقتی گزارشی برای نوشتن وجود داشته باشد، پوشهٔ مقصد را می‌سازد.
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Library --output-dir=workbench/status
+php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
 عبارت‌هایی را که عمداً یکسان مانده‌اند در `excludes` پروندهٔ `_settings.json` مربوط اضافه کنید.
