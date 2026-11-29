@@ -25,8 +25,6 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-이 보고서에 변경 사항이 있으면 워크플로가 풀 리퀘스트를 열거나 업데이트한 뒤 GitHub App을 사용해 `main`에 스쿼시 병합합니다. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 의도적으로 원문과 같게 번역한 문구는 해당 `_settings.json` 파일의 `excludes`에 추가하세요.
 
 ```json

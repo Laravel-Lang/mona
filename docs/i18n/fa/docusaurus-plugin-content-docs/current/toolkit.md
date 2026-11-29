@@ -25,8 +25,6 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-وقتی این گزارش‌ها تغییر می‌کنند، گردش‌کار یک درخواست ادغام باز می‌کند یا درخواست موجود را به‌روز می‌کند، سپس با برنامهٔ GitHub آن را در قالب یک کامیت در `main` ادغام می‌کند. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 عبارت‌هایی را که عمداً یکسان مانده‌اند در `excludes` پروندهٔ `_settings.json` مربوط اضافه کنید.
 
 ```json

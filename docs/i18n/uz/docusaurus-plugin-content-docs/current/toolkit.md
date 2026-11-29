@@ -25,8 +25,6 @@ Hisobotlarni alohida katalogga `<locale>.json` fayllari sifatida yozish uchun `-
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-Bu hisobotlar o‘zgarganda, GitHub Actions ish jarayoni pull request ochadi yoki yangilaydi, so‘ng GitHub ilovasi yordamida uni bitta kommit qilib `main` tarmog‘iga birlashtiradi. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 Ataylab o‘zgartirilmagan iboralarni tegishli `_settings.json` faylidagi `excludes` ro‘yxatiga qo‘shing.
 
 ```json

@@ -25,8 +25,6 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-При изменении этих отчётов процесс GitHub Actions открывает или обновляет пул-реквест, а затем сливает его в ветку `main` одним коммитом через GitHub App. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 Добавьте фразы, которые намеренно совпадают с исходными, в `excludes` соответствующего файла `_settings.json`.
 
 ```json

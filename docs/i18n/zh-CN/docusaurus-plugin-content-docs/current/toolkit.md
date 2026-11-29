@@ -25,8 +25,6 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-这些报告发生变化时，工作流会创建或更新拉取请求，然后通过 GitHub App 将其压缩合并到 `main`。 [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 对于有意保留原文的短语，将其加入对应 `_settings.json` 文件的 `excludes`。
 
 ```json

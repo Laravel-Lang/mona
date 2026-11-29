@@ -25,8 +25,6 @@ php src/Toolkit/bin/toolkit status src/Lang
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-Када се ови извештаји промене, ток рада у GitHub Actions-у отвара или ажурира захтев за повлачење, а затим га помоћу GitHub апликације спаја у грану `main` као један комит. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 Додајте намерно неизмењене изразе у `excludes` одговарајуће датотеке `_settings.json`.
 
 ```json

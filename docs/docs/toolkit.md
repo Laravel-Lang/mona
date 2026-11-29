@@ -27,8 +27,6 @@ Pass `--output-dir` to write `<locale>.json` reports to a separate directory. Th
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
-When these reports change, the workflow opens or updates a pull request and uses the GitHub App to squash-merge it into `main`. [Translation Status](https://github.com/Laravel-Lang/mona/actions/workflows/statuses.yml)
-
 To exclude a phrase whose translation is intentionally identical to the source, add it to `excludes` in the appropriate `_settings.json`.
 
 ```json
