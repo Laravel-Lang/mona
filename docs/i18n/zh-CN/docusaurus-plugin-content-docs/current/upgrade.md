@@ -59,8 +59,10 @@ Laravel-Lang 现在使用规范语言区域代码存储数据，包括已发布�
 ```text
 阅读升级指南，将 Laravel-Lang 升级到 Mona。
 
-https://laravel-lang.com/zh-CN/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[面向 AI 智能体的英文升级指南（llms.txt）](https://laravel-lang.com/upgrade/llms.txt)
 
 ## 更新依赖 {#updating-dependencies}
 

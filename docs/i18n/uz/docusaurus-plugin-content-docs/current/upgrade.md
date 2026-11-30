@@ -59,8 +59,10 @@ Agentingizga quyidagi topshiriqni bering.
 ```text
 Yangilash qo‘llanmasini o‘qing va Laravel-Lang’ni Mona’ga yangilang.
 
-https://laravel-lang.com/uz/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[SI agentlari uchun ingliz tilidagi yangilash qo‘llanmasi (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Bog‘liqliklarni yangilash {#updating-dependencies}
 

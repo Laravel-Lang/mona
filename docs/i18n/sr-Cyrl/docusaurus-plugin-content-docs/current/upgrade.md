@@ -59,8 +59,10 @@ Laravel-Lang сада користи канонске кодове локала 
 ```text
 Прочитај водич за надоградњу и надогради Laravel-Lang на Mona.
 
-https://laravel-lang.com/sr-Cyrl/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Водич за надоградњу на енглеском за АИ агенте (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Ажурирање зависности {#updating-dependencies}
 

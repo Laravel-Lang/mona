@@ -59,8 +59,10 @@ Mona هو المستودع الذي يصدر حزم Laravel-Lang معًا. وا�
 ```text
 اقرأ دليل الترقية ورقِّ Laravel-Lang إلى Mona.
 
-https://laravel-lang.com/ar/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[دليل الترقية لوكلاء الذكاء الاصطناعي باللغة الإنجليزية (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## تحديث التبعيات {#updating-dependencies}
 

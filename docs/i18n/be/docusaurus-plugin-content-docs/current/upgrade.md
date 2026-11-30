@@ -59,8 +59,10 @@ Laravel-Lang цяпер выкарыстоўвае кананічныя коды
 ```text
 Прачытай інструкцыю па абнаўленні і абнаві Laravel-Lang да Mona.
 
-https://laravel-lang.com/be/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Англамоўны дапаможнік па абнаўленні для ШІ-агентаў (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Абнаўленне залежнасцей {#updating-dependencies}
 

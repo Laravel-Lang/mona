@@ -61,8 +61,10 @@ Dale a tu agente la siguiente instrucción.
 ```text
 Lee la guía de actualización y actualiza Laravel-Lang a Mona.
 
-https://laravel-lang.com/es/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Guía de actualización en inglés para agentes de IA (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Actualizar dependencias {#updating-dependencies}
 

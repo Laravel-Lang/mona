@@ -61,8 +61,10 @@ Give your agent the following prompt.
 ```text
 Read the upgrade guide and upgrade Laravel-Lang to Mona.
 
-https://laravel-lang.com/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Upgrade guide for AI agents (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Updating dependencies
 

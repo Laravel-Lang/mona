@@ -59,8 +59,10 @@ Laravel-Lang では、公開する言語ファイルのパスやモデルの翻�
 ```text
 アップグレードガイドを読んで、Laravel-Lang を Mona にアップグレードしてください。
 
-https://laravel-lang.com/ja/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[AI エージェント向けの英語版アップグレードガイド（llms.txt）](https://laravel-lang.com/upgrade/llms.txt)
 
 ## 依存関係を更新する {#updating-dependencies}
 

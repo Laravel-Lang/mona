@@ -61,8 +61,10 @@ Ajanınıza aşağıdaki istemi verin.
 ```text
 Yükseltme kılavuzunu okuyun ve Laravel-Lang’i Mona’ya yükseltin.
 
-https://laravel-lang.com/tr/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Yapay zekâ aracıları için İngilizce yükseltme kılavuzu (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Bağımlılıkları güncelleme {#updating-dependencies}
 

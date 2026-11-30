@@ -59,8 +59,10 @@ Laravel-Lang اکنون مقادیر ذخیره‌شده، از جمله مسی�
 ```text
 راهنمای ارتقا را بخوان و Laravel-Lang را به Mona ارتقا بده.
 
-https://laravel-lang.com/fa/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[راهنمای ارتقا به زبان انگلیسی برای عامل‌های هوش مصنوعی (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## به‌روزرسانی وابستگی‌ها {#updating-dependencies}
 

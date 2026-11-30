@@ -59,8 +59,10 @@ Mona에서는 모든 패키지에 동일한 버전 번호를 붙여 함께 릴�
 ```text
 업그레이드 가이드를 읽고 Laravel-Lang을 Mona로 업그레이드하세요.
 
-https://laravel-lang.com/ko/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[AI 에이전트용 영어 업그레이드 가이드(llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## 의존성 업데이트 {#updating-dependencies}
 

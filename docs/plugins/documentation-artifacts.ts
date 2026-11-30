@@ -30,7 +30,7 @@ function redirectPage(target: string, language: string, direction: string, messa
 `;
 }
 
-function formatDocumentBody(body: string, canonicalUrl: URL): string {
+function formatDocumentBody(body: string, canonicalUrl: URL, nestHeadings: boolean): string {
     // Preserve fenced examples while nesting headings and rebasing links.
     const chunks = body.split(/(^ {0,3}```[^\r\n]*\r?\n[\s\S]*?^ {0,3}```[ \t]*$)/gm);
 
@@ -39,15 +39,14 @@ function formatDocumentBody(body: string, canonicalUrl: URL): string {
             return chunk;
         }
 
-        return chunk
-            .replace(/^(#{1,5})(?=[ \t])/gm, "$1#")
-            .replace(/\]\(((?:\.{1,2}\/|#)[^)\s]+)\)/g, (_, link: string) => {
-                const url = new URL(link, canonicalUrl);
-                if (link.startsWith(".")) {
-                    url.pathname = url.pathname.replace(/\.md$/, "");
-                }
-                return `](${url})`;
-            });
+        const text = nestHeadings ? chunk.replace(/^(#{1,5})(?=[ \t])/gm, "$1#") : chunk;
+        return text.replace(/\]\(((?:\.{1,2}\/|#)[^)\s]+)\)/g, (_, link: string) => {
+            const url = new URL(link, canonicalUrl);
+            if (link.startsWith(".")) {
+                url.pathname = url.pathname.replace(/\.md$/, "");
+            }
+            return `](${url})`;
+        });
     }).join("");
 }
 
@@ -78,7 +77,7 @@ export default function documentationArtifacts({baseUrl, siteDir, siteConfig, i1
             assert(current && legacy && start, "Expected the current and legacy documentation and the start page.");
 
             const pages = [start, ...current.docs.filter((doc) => doc !== start && !doc.unlisted)];
-            const sections = await Promise.all(pages.map(async ({title, source, permalink}) => {
+            const sections = await Promise.all(pages.map(async ({id, title, source, permalink}) => {
                 if (!source.endsWith(".md")) {
                     return `## ${title}\n\n[Read the documentation](${new URL(permalink, siteConfig.url)})`;
                 }
@@ -94,7 +93,14 @@ export default function documentationArtifacts({baseUrl, siteDir, siteConfig, i1
                     return "";
                 }
 
-                return `## ${title}\n\n${formatDocumentBody(body, new URL(permalink, siteConfig.url))}`;
+                const canonicalUrl = new URL(permalink, siteConfig.url);
+                if (id === "upgrade") {
+                    const llmsFilename = join(outDir, "upgrade", "llms.txt");
+                    await mkdir(dirname(llmsFilename), {recursive: true});
+                    await writeFile(llmsFilename, `# ${title}\n\n${formatDocumentBody(body, canonicalUrl, false)}\n`);
+                }
+
+                return `## ${title}\n\n${formatDocumentBody(body, canonicalUrl, true)}`;
             }));
 
             if (isDefaultLocale) {

@@ -61,8 +61,10 @@ Gib deinem Agenten den folgenden Prompt.
 ```text
 Lies die Upgrade-Anleitung und aktualisiere Laravel-Lang auf Mona.
 
-https://laravel-lang.com/de/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Englischer Upgrade-Leitfaden für KI-Agenten (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Abhängigkeiten aktualisieren {#updating-dependencies}
 

@@ -59,8 +59,10 @@ Laravel-Lang тепер використовує канонічні коди л�
 ```text
 Прочитай посібник з апгрейду й онови Laravel-Lang до Mona.
 
-https://laravel-lang.com/uk/upgrade
+https://laravel-lang.com/upgrade/llms.txt
 ```
+
+[Посібник з оновлення англійською для ШІ-агентів (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
 
 ## Оновлення залежностей {#updating-dependencies}
 
