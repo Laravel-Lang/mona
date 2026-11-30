@@ -42,4 +42,9 @@ final class DownloadArchiveException extends RuntimeException
     {
         return new self('Unable to extract the ZIP archive.');
     }
+
+    public static function limitsExceeded(): self
+    {
+        return new self('The ZIP archive exceeds the limits for entry count or expanded size.');
+    }
 }

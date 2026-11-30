@@ -17,4 +17,9 @@ final class InvalidTranslationsRelationException extends TypeError
     {
         return new self('The translations relation must contain only translation models.');
     }
+
+    public static function expectedSharedConnection(): self
+    {
+        return new self('The model and its translations must use the same database connection.');
+    }
 }
