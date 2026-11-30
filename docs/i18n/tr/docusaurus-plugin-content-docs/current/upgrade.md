@@ -66,7 +66,7 @@ https://laravel-lang.com/upgrade/llms.txt
 
 ## Bağımlılıkları güncelleme {#updating-dependencies}
 
-Mevcut sürüm Laravel 12 ve 13’ü destekler ve PHP `^8.3` gerektirir. Uygulamanızın `composer.json` dosyasında, aşağıdaki paketlerden `require` veya `require-dev` altında yer alanların her biri için sürüm kısıtını `^20.0` olarak belirleyin. Yalnızca `laravel-lang/common` kurduysanız sadece onun kısıtını değiştirmeniz gerekir.
+Mona 20.x PHP `^8.3` gerektirir. Composer gereksinimleri Laravel 12 veya 13 ile kuruluma izin verir. Uygulamanızın `composer.json` dosyasında, aşağıdaki paketlerden `require` veya `require-dev` altında yer alanların her biri için sürüm kısıtını `^20.0` olarak belirleyin. Yalnızca `laravel-lang/common` kurduysanız sadece onun kısıtını değiştirmeniz gerekir.
 
 `20.x` sürümünü kurmadan veya bu sürüme yükseltmeden önce gereken Composer paketi sürümünün Packagist’te bulunduğunu doğrulayın. Mona sürümü ve karşılık gelen Composer paketleri farklı zamanlarda yayımlanabilir.
 

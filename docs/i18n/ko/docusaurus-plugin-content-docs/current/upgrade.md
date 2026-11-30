@@ -64,7 +64,7 @@ https://laravel-lang.com/upgrade/llms.txt
 
 ## 의존성 업데이트 {#updating-dependencies}
 
-현재 버전은 Laravel 12와 13을 지원하며 PHP `^8.3`이 필요합니다. 애플리케이션의 `composer.json`에서 아래 패키지 중 `require` 또는 `require-dev`에 있는 항목의 버전 제약을 `^20.0`으로 설정하세요. `laravel-lang/common`만 설치했다면 이 항목만 바꾸면 됩니다.
+Mona 20.x에는 PHP `^8.3`이 필요하며, Composer 요구 사항에 따라 Laravel 12 또는 13과 함께 설치할 수 있습니다. 애플리케이션의 `composer.json`에서 아래 패키지 중 `require` 또는 `require-dev`에 있는 항목의 버전 제약을 `^20.0`으로 설정하세요. `laravel-lang/common`만 설치했다면 이 항목만 바꾸면 됩니다.
 
 `20.x`로 설치하거나 업그레이드하기 전에 필요한 Composer 패키지 버전이 Packagist에 등록되었는지 확인하세요. Mona 릴리스와 그에 해당하는 Composer 패키지가 공개되는 시점은 다를 수 있습니다.
 

@@ -64,7 +64,7 @@ https://laravel-lang.com/upgrade/llms.txt
 
 ## 依存関係を更新する {#updating-dependencies}
 
-現行バージョンは Laravel 12 と 13 に対応し、PHP `^8.3` が必要です。アプリケーションの `composer.json` で、`require` または `require-dev` にある以下の各パッケージのバージョン制約を `^20.0` に設定します。`laravel-lang/common` だけをインストールしている場合は、その依存関係だけを変更してください。
+Mona 20.x には PHP `^8.3` が必要です。Composer の依存関係の条件では、Laravel 12 または 13 と組み合わせてインストールできます。アプリケーションの `composer.json` で、`require` または `require-dev` にある以下の各パッケージのバージョン制約を `^20.0` に設定します。`laravel-lang/common` だけをインストールしている場合は、その依存関係だけを変更してください。
 
 `20.x` をインストールまたはアップグレードする前に、必要な Composer パッケージのバージョンが Packagist にあることを確認してください。Mona のリリースと対応する Composer パッケージは公開時期が異なる場合があります。
 

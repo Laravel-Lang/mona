@@ -66,7 +66,7 @@ https://laravel-lang.com/upgrade/llms.txt
 
 ## Abhängigkeiten aktualisieren {#updating-dependencies}
 
-Die aktuelle Version unterstützt Laravel 12 und 13 und benötigt PHP `^8.3`. Setze in `composer.json` deiner Anwendung die Versionsvorgabe für jedes der unten aufgeführten Pakete, das in `require` oder `require-dev` steht, auf `^20.0`. Hast du nur `laravel-lang/common` installiert, musst du nur diese Anforderung ändern.
+Mona 20.x benötigt PHP `^8.3`. Die Composer-Anforderungen erlauben die Installation mit Laravel 12 oder 13. Setze in `composer.json` deiner Anwendung die Versionsvorgabe für jedes der unten aufgeführten Pakete, das in `require` oder `require-dev` steht, auf `^20.0`. Hast du nur `laravel-lang/common` installiert, musst du nur diese Anforderung ändern.
 
 Prüfe vor der Installation von `20.x` oder dem Upgrade, ob die benötigte Composer-Paketversion auf Packagist verfügbar ist. Das Mona-Release und die passenden Composer-Pakete können zu unterschiedlichen Zeiten erscheinen.
 

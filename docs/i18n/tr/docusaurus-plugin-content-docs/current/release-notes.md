@@ -5,11 +5,15 @@ description: "Laravel-Lang’in sürümleme ve platform uyumluluğu."
 
 ## Sürümleme ve uyumluluk {#versioning-and-compatibility}
 
-Laravel-Lang, Semantik Sürümleme kurallarını izler. Geriye dönük uyumluluğu bozan değişiklikler ve platform desteğinin kaldırılması ana sürümlerde yapılır. Resmî paketler aynı sürüm numarasını kullanır. [Semantik Sürümleme](https://semver.org/)
+Laravel-Lang, Semantik Sürümleme kurallarını izler. Bir platformla uyumluluğun kaldırılması da dahil olmak üzere geriye dönük uyumluluğu bozan değişiklikler ana sürümlerde yapılır. Resmî paketler aynı sürüm numarasını kullanır. [Semantik Sürümleme](https://semver.org/)
 
-Mevcut sürüm PHP `^8.3` gerektirir ve Laravel 12 ile 13’ü destekler. Kullandığınız Laravel sürümü daha yeni bir PHP sürümü gerektirebilir. Common, bağımlılıkları aracılığıyla `intl` ve `json` eklentilerini de gerektirir.
+Mona 20.x PHP `^8.3` gerektirir. Composer gereksinimleri Laravel 12 veya 13 ile kuruluma izin verir. Kullandığınız Laravel sürümü daha yeni bir PHP sürümü gerektirebilir. Common, bağımlılıkları aracılığıyla `intl` ve `json` eklentilerini de gerektirir.
 
-Sürüm etiketlerini ve yama notlarını [Mona sürümlerinde](https://github.com/Laravel-Lang/mona/releases) bulabilirsiniz. Laravel’in bakım takvimi için [Laravel destek politikasına](https://laravel.com/docs/releases#support-policy) bakın.
+Sürüm etiketlerini ve yama notlarını [Mona sürümlerinde](https://github.com/Laravel-Lang/mona/releases) bulabilirsiniz.
+
+## Destek politikası {#support-policy}
+
+Laravel-Lang, her uyumlu Laravel sürümünü Laravel o sürümün bakımını sürdürdüğü sürece destekler. Yalnızca güvenlik düzeltmelerinin yayımlandığı dönem de buna dahildir çünkü bu düzeltmeler Laravel-Lang paketlerini etkileyebilir. **Security Fixes Until** sütunu her sürüm için desteğin sona erdiği tarihi gösterir. [Laravel destek politikası](https://laravel.com/framework/docs/releases#support-policy)
 
 ## Paketlerin kullanılabilirliği {#package-availability}
 

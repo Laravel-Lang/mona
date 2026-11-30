@@ -64,7 +64,7 @@ https://laravel-lang.com/upgrade/llms.txt
 
 ## Bog‘liqliklarni yangilash {#updating-dependencies}
 
-Joriy versiya Laravel 12 va 13 ni qo‘llab-quvvatlaydi hamda PHP `^8.3` ni talab qiladi. Ilovangizning `composer.json` faylida `require` yoki `require-dev` ichida bor quyidagi har bir paket uchun `^20.0` cheklovini belgilang. Faqat `laravel-lang/common` ni o‘rnatgan bo‘lsangiz, shu talabning o‘zini o‘zgartirish kifoya.
+Mona 20.x PHP `^8.3` ni talab qiladi. Composer’dagi versiya cheklovlari paketlarni Laravel 12 yoki 13 bilan o‘rnatishga imkon beradi. Ilovangizning `composer.json` faylida `require` yoki `require-dev` ichida bor quyidagi har bir paket uchun `^20.0` cheklovini belgilang. Faqat `laravel-lang/common` ni o‘rnatgan bo‘lsangiz, shu talabning o‘zini o‘zgartirish kifoya.
 
 `20.x` ni o‘rnatish yoki unga yangilashdan oldin kerakli Composer paketi versiyasi Packagist’da mavjudligini tekshiring. Mona relizi va unga mos Composer paketlari turli vaqtda e’lon qilinishi mumkin.
 

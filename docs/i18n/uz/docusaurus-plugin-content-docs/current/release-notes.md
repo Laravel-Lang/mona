@@ -5,11 +5,15 @@ description: "Laravel-Lang versiyalash tartibi va platformalar bilan mosligi."
 
 ## Versiyalash va moslik {#versioning-and-compatibility}
 
-Laravel-Lang semantik versiyalashga amal qiladi. Moslikni buzuvchi o‘zgarishlar va platformani qo‘llab-quvvatlashni to‘xtatish yirik relizlarda amalga oshiriladi. Rasmiy paketlar bir xil versiya raqamiga ega. [Semantik versiyalash](https://semver.org/)
+Laravel-Lang semantik versiyalashga amal qiladi. Moslikni buzuvchi o‘zgarishlar, jumladan platforma bilan moslikni bekor qilish, yirik relizlarda amalga oshiriladi. Rasmiy paketlar bir xil versiya raqamiga ega. [Semantik versiyalash](https://semver.org/)
 
-Joriy versiya PHP `^8.3` ni talab qiladi va Laravel 12 hamda 13 ni qo‘llab-quvvatlaydi. Laravel versiyangiz yangiroq PHP versiyasini talab qilishi mumkin. Common o‘z bog‘liqliklari orqali `intl` va `json` kengaytmalarini ham talab qiladi.
+Mona 20.x PHP `^8.3` ni talab qiladi. Composer’dagi versiya cheklovlari paketlarni Laravel 12 yoki 13 bilan o‘rnatishga imkon beradi. Laravel versiyangiz yangiroq PHP versiyasini talab qilishi mumkin. Common o‘z bog‘liqliklari orqali `intl` va `json` kengaytmalarini ham talab qiladi.
 
-Reliz teglari va tuzatish qaydlari [Mona relizlarida](https://github.com/Laravel-Lang/mona/releases) mavjud. Laravel’ga xizmat ko‘rsatish muddatlari uchun [Laravel qo‘llab-quvvatlash siyosatiga](https://laravel.com/docs/releases#support-policy) qarang.
+Reliz teglari va tuzatish qaydlari [Mona relizlarida](https://github.com/Laravel-Lang/mona/releases) mavjud.
+
+## Qo‘llab-quvvatlash siyosati {#support-policy}
+
+Laravel-Lang Laravel’ning mos versiyalarini Laravel jamoasi ularni qo‘llab-quvvatlagan davr mobaynida, shu jumladan faqat xavfsizlik tuzatishlari chiqariladigan bosqichda ham qo‘llab-quvvatlaydi. Laravel’dagi xavfsizlik tuzatishlari Laravel-Lang paketlariga ta’sir qilishi mumkin. Har bir versiyani qo‘llab-quvvatlashning tugash sanasi **Security Fixes Until** ustunida ko‘rsatilgan. [Laravel qo‘llab-quvvatlash siyosati](https://laravel.com/framework/docs/releases#support-policy)
 
 ## Paketlarning mavjudligi {#package-availability}
 

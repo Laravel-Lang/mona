@@ -5,11 +5,15 @@ description: Laravel-Lang のバージョン管理とプラットフォームの
 
 ## バージョン管理と互換性 {#versioning-and-compatibility}
 
-Laravel-Lang はセマンティック バージョニングに従います。互換性を破る変更やプラットフォームのサポート終了はメジャーリリースで行います。公式パッケージは同じリリースバージョンを使用します。[セマンティック バージョニング](https://semver.org/)
+Laravel-Lang はセマンティック バージョニングに従います。プラットフォームとの互換性をなくす変更を含め、互換性を破る変更はメジャーリリースで行います。公式パッケージは同じリリースバージョンを使用します。[セマンティック バージョニング](https://semver.org/)
 
-現行バージョンは PHP `^8.3` が必要で、Laravel 12 と 13 に対応しています。使用する Laravel のバージョンによっては、より新しい PHP が必要です。Common は依存パッケージを通じて `intl` 拡張機能と `json` 拡張機能も必要とします。
+Mona 20.x には PHP `^8.3` が必要です。Composer の依存関係の条件では、Laravel 12 または 13 と組み合わせてインストールできます。使用する Laravel のバージョンによっては、より新しい PHP が必要です。Common は依存パッケージを通じて `intl` 拡張機能と `json` 拡張機能も必要とします。
 
-リリースタグと更新内容は [Mona のリリース](https://github.com/Laravel-Lang/mona/releases)を参照してください。Laravel のメンテナンス期間は [Laravel のサポートポリシー](https://laravel.com/docs/releases#support-policy)に記載されています。
+リリースタグと更新内容は [Mona のリリース](https://github.com/Laravel-Lang/mona/releases)を参照してください。
+
+## サポートポリシー {#support-policy}
+
+Laravel-Lang は、互換性のある Laravel バージョンを Laravel がメンテナンスしている間サポートします。セキュリティ修正のみが提供される期間も含まれます。これらの修正は Laravel-Lang のパッケージに影響することがあります。各バージョンのサポート終了日は、表の **Security Fixes Until** 列で確認できます。 [Laravel のサポートポリシー](https://laravel.com/framework/docs/releases#support-policy)
 
 ## パッケージの公開状況 {#package-availability}
 

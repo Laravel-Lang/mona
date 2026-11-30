@@ -64,7 +64,7 @@ https://laravel-lang.com/upgrade/llms.txt
 
 ## تحديث التبعيات {#updating-dependencies}
 
-يدعم الإصدار الحالي Laravel 12 و13 ويتطلب PHP `^8.3`. في ملف `composer.json` لتطبيقك، اضبط قيد الإصدار على `^20.0` لكل حزمة من الحزم أدناه مدرجة في `require` أو `require-dev`. إذا ثبّتَّ `laravel-lang/common` وحدها، فهي المتطلب الوحيد الذي تحتاج إلى تغييره.
+يتطلب Mona 20.x إصدار PHP `^8.3`، وتسمح متطلبات Composer بتثبيته مع Laravel 12 أو 13. في ملف `composer.json` لتطبيقك، اضبط قيد الإصدار على `^20.0` لكل حزمة من الحزم أدناه مدرجة في `require` أو `require-dev`. إذا ثبّتَّ `laravel-lang/common` وحدها، فهي المتطلب الوحيد الذي تحتاج إلى تغييره.
 
 قبل تثبيت الإصدار `20.x` أو الترقية إليه، تحقّق من توفر إصدار حزمة Composer التي تحتاج إليها على Packagist. قد يتوفر إصدار Mona قبل حزم Composer المطابقة له.
 
