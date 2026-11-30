@@ -62,8 +62,6 @@ Laravel-Lang 现在使用规范语言区域代码存储数据，包括已发布�
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[面向 AI 智能体的英文升级指南（llms.txt）](https://laravel-lang.com/upgrade/llms.txt)
-
 ## 更新依赖 {#updating-dependencies}
 
 当前版本支持 Laravel 12 和 13，需要 PHP `^8.3`。如果下面的包出现在应用 `composer.json` 的 `require` 或 `require-dev` 中，请将相应版本约束设为 `^20.0`。如果仅安装了 `laravel-lang/common`，只需修改这一项。

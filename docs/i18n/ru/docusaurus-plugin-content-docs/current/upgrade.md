@@ -64,8 +64,6 @@ Laravel-Lang теперь использует канонические коды
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[Руководство по обновлению на английском для ИИ-агентов (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## Обновление зависимостей {#updating-dependencies}
 
 Текущая версия поддерживает Laravel 12 и 13 и требует PHP `^8.3`. В `composer.json` приложения задайте ограничение `^20.0` для каждого пакета из таблицы, присутствующего в `require` или `require-dev`. Если установлен только `laravel-lang/common`, достаточно обновить его.

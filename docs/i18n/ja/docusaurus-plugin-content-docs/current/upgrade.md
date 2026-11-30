@@ -62,8 +62,6 @@ Laravel-Lang では、公開する言語ファイルのパスやモデルの翻�
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[AI エージェント向けの英語版アップグレードガイド（llms.txt）](https://laravel-lang.com/upgrade/llms.txt)
-
 ## 依存関係を更新する {#updating-dependencies}
 
 現行バージョンは Laravel 12 と 13 に対応し、PHP `^8.3` が必要です。アプリケーションの `composer.json` で、`require` または `require-dev` にある以下の各パッケージのバージョン制約を `^20.0` に設定します。`laravel-lang/common` だけをインストールしている場合は、その依存関係だけを変更してください。

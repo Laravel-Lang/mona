@@ -64,8 +64,6 @@ Yükseltme kılavuzunu okuyun ve Laravel-Lang’i Mona’ya yükseltin.
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[Yapay zekâ aracıları için İngilizce yükseltme kılavuzu (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## Bağımlılıkları güncelleme {#updating-dependencies}
 
 Mevcut sürüm Laravel 12 ve 13’ü destekler ve PHP `^8.3` gerektirir. Uygulamanızın `composer.json` dosyasında, aşağıdaki paketlerden `require` veya `require-dev` altında yer alanların her biri için sürüm kısıtını `^20.0` olarak belirleyin. Yalnızca `laravel-lang/common` kurduysanız sadece onun kısıtını değiştirmeniz gerekir.

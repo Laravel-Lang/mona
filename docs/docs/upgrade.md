@@ -64,8 +64,6 @@ Read the upgrade guide and upgrade Laravel-Lang to Mona.
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[Upgrade guide for AI agents (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## Updating dependencies
 
 Mona 20.x supports Laravel 12 and 13 and requires PHP `^8.3`. Check that the stable 20.x versions you need have been published before upgrading. A Mona release and its Composer package releases can become available at different times. [Release notes](./release-notes.md)

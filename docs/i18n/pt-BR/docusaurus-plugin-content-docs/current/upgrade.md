@@ -64,8 +64,6 @@ Leia o guia de atualização e atualize o Laravel-Lang para o Mona.
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[Guia de atualização em inglês para agentes de IA (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## Atualizar as dependências {#updating-dependencies}
 
 A versão atual é compatível com Laravel 12 e 13 e requer PHP `^8.3`. No `composer.json` da aplicação, defina a restrição `^20.0` para cada pacote abaixo que conste em `require` ou `require-dev`. Se você instalou apenas `laravel-lang/common`, esse é o único requisito que precisa mudar.

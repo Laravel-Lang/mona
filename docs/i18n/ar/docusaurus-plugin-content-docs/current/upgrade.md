@@ -62,8 +62,6 @@ Mona هو المستودع الذي يصدر حزم Laravel-Lang معًا. وا�
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[دليل الترقية لوكلاء الذكاء الاصطناعي باللغة الإنجليزية (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## تحديث التبعيات {#updating-dependencies}
 
 يدعم الإصدار الحالي Laravel 12 و13 ويتطلب PHP `^8.3`. في ملف `composer.json` لتطبيقك، اضبط قيد الإصدار على `^20.0` لكل حزمة من الحزم أدناه مدرجة في `require` أو `require-dev`. إذا ثبّتَّ `laravel-lang/common` وحدها، فهي المتطلب الوحيد الذي تحتاج إلى تغييره.

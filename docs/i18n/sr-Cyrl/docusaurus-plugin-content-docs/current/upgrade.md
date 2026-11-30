@@ -62,8 +62,6 @@ Laravel-Lang сада користи канонске кодове локала 
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[Водич за надоградњу на енглеском за АИ агенте (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## Ажурирање зависности {#updating-dependencies}
 
 Тренутна верзија подржава Laravel 12 и 13 и захтева PHP `^8.3`. У `composer.json` апликације подесите ограничење `^20.0` за сваки пакет испод који се појављује у `require` или `require-dev`. Ако сте инсталирали само `laravel-lang/common`, потребно је да промените само ту зависност.

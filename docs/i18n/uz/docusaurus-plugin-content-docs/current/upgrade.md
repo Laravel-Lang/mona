@@ -62,8 +62,6 @@ Yangilash qo‘llanmasini o‘qing va Laravel-Lang’ni Mona’ga yangilang.
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[SI agentlari uchun ingliz tilidagi yangilash qo‘llanmasi (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## Bog‘liqliklarni yangilash {#updating-dependencies}
 
 Joriy versiya Laravel 12 va 13 ni qo‘llab-quvvatlaydi hamda PHP `^8.3` ni talab qiladi. Ilovangizning `composer.json` faylida `require` yoki `require-dev` ichida bor quyidagi har bir paket uchun `^20.0` cheklovini belgilang. Faqat `laravel-lang/common` ni o‘rnatgan bo‘lsangiz, shu talabning o‘zini o‘zgartirish kifoya.

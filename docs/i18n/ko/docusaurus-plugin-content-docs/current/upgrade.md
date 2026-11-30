@@ -62,8 +62,6 @@ Mona에서는 모든 패키지에 동일한 버전 번호를 붙여 함께 릴�
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[AI 에이전트용 영어 업그레이드 가이드(llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## 의존성 업데이트 {#updating-dependencies}
 
 현재 버전은 Laravel 12와 13을 지원하며 PHP `^8.3`이 필요합니다. 애플리케이션의 `composer.json`에서 아래 패키지 중 `require` 또는 `require-dev`에 있는 항목의 버전 제약을 `^20.0`으로 설정하세요. `laravel-lang/common`만 설치했다면 이 항목만 바꾸면 됩니다.

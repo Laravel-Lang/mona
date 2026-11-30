@@ -62,8 +62,6 @@ Laravel-Lang اکنون مقادیر ذخیره‌شده، از جمله مسی�
 https://laravel-lang.com/upgrade/llms.txt
 ```
 
-[راهنمای ارتقا به زبان انگلیسی برای عامل‌های هوش مصنوعی (llms.txt)](https://laravel-lang.com/upgrade/llms.txt)
-
 ## به‌روزرسانی وابستگی‌ها {#updating-dependencies}
 
 نسخهٔ فعلی از Laravel 12 و 13 پشتیبانی می‌کند و به PHP `^8.3` نیاز دارد. در `composer.json` برنامه، قید نسخه را برای هر یک از بسته‌های زیر که در `require` یا `require-dev` است روی `^20.0` تنظیم کنید. اگر فقط `laravel-lang/common` را نصب کرده‌اید، همان یک وابستگی را تغییر دهید.
