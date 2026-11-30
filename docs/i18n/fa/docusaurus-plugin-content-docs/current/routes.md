@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 وقتی میان‌افزار زبان منطقه‌ای را تغییر می‌دهد، رویداد `LaravelLang\Routes\Events\LocaleHasBeenSetEvent` را ارسال می‌کند. ویژگی `locale` آن شیئی از نوع `LaravelLang\LocaleNames\LocaleData` است. برای کد استاندارد از `$event->locale->code` استفاده کنید.
 
 برای اولویت دادن به URL، در `localization_routes.middlewares.prefix` فقط `LocalizationByParameterPrefixMiddlewareMiddleware::class` را نگه دارید. زنجیرهٔ مسیرهای بدون پیشوند را جداگانه تنظیم کنید.
+
+تغییر مسیر زبان، رشتهٔ پرس‌وجو را حفظ می‌کند. درخواست‌های غیر از `GET` و `HEAD` پاسخ `307` می‌گیرند تا روش و بدنه حفظ شوند. اگر میان‌افزار نشست پس از منبع دیگری اجرا شود، مقدار نشست در ابتدای درخواست را می‌خواند.

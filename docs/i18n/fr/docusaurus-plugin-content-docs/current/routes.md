@@ -72,3 +72,5 @@ Le groupe préfixé utilise par défaut, dans cet ordre, le paramètre d’URL, 
 Lorsque le middleware change la langue, il déclenche `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. La propriété `locale` de l’événement est un objet `LaravelLang\LocaleNames\LocaleData`. Utilisez `$event->locale->code` pour obtenir le code canonique.
 
 Pour donner la priorité à l’URL, conservez uniquement `LocalizationByParameterPrefixMiddlewareMiddleware::class` dans `localization_routes.middlewares.prefix`. Configurez séparément la chaîne sans préfixe.
+
+Les redirections de langue conservent la chaîne de requête. Les requêtes autres que `GET` et `HEAD` reçoivent une redirection `307` pour préserver leur méthode et leur corps. Si le middleware de session suit une autre source de locale, il lit la valeur de session présente au début de la requête.

@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Modelda sozlangan maydonlarni tekshirish uchun `isTranslatable('title')` dan, qiymat bor-yo‘qligini tekshirish uchun `hasTranslated('title', 'fr')` dan foydalaning. `forgetTranslation('fr')` fransuzcha satrni, `forgetAllTranslations()` esa modelning barcha tarjima satrlarini o‘chiradi.
 
+Eloquent model va tarjimalarini bitta ma’lumotlar bazasi tranzaksiyasida saqlaydi. Kuzatuvchi saqlashni bekor qilsa, amal `false` qaytaradi va o‘zgarishlar ortga qaytariladi. Istisno ham o‘zgarishlarni bekor qiladi va chaqiruvchiga uzatiladi.
+
 ## Tarjimalarni so‘rash {#query-translations}
 
 `translated()`, `whereTranslation()` va `whereTranslationLike()` `translations()` munosabati orqali so‘rov yuboradi. Standart holatda bu munosabat satrlarni joriy va zaxira lokallar bilan cheklaydi. Bu so‘rov metodlari orqali boshqa lokallarni so‘rash uchun `localization_models.filter` ni `false` qilib belgilang. Bitta modelning barcha satrlarini o‘qish uchun `translationsRaw()` dan foydalaning.

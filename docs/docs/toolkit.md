@@ -56,6 +56,8 @@ php src/Toolkit/bin/toolkit sync:package path/to/translation-pack
 
 Both process directories with a canonical locale code, keep existing translations for active phrases, and preserve underscore-prefixed files such as `_settings.json`. Add translations for new phrases directly to the dictionary.
 
+If pruning removes every entry, `sync:library` writes an empty JSON object and preserves `_settings.json`.
+
 ## Migrate legacy dictionaries
 
 ```bash
@@ -72,11 +74,14 @@ Legacy JSON dictionaries already use source phrases as keys. For PHP dictionarie
 
 Toolkit keeps files in `source/` and deletes the legacy dictionaries and exclusion files it migrates, including when you specify a separate target. See the [upgrade guide](./upgrade.md) for changes to your application or plugin manifest.
 
+`migrate-locales` checks and prepares its inputs before replacing dictionaries. It removes the original dictionaries after publishing the replacements.
+
 ## Import sources from a ZIP archive
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -86,3 +91,5 @@ php src/Toolkit/bin/toolkit download \
 - Selected directories are scanned recursively. PHP and JSON files are copied by filename into the destination. A PHP file with the same filename is replaced. JSON files with the same name are merged, with incoming values taking precedence.
 - Without `--only-copy`, Toolkit scans the repository for literal keys in supported translation calls such as `__()` and `Lang::get()`. If it finds phrases, it writes a JSON source named for the destination's parent directory, such as `framework.json` in the example. Omit `--paths` to run discovery alone. Review the resulting keys before adding them to a pack.
 - The command requires PHP's ZIP extension. It stages changes before publishing and attempts to restore the previous destination if publication fails.
+
+Set `ARCHIVE_URL` to a trusted archive URL and `ARCHIVE_SHA256` to its expected SHA-256 from a trusted source. Copying PHP requires a matching `--sha256`. Downloads and extraction have size limits, and imports to the same destination are serialized.

@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 `isTranslatable('title')` はモデルの翻訳対象フィールドを確認し、`hasTranslated('title', 'fr')` は値が設定されているかを確認します。`forgetTranslation('fr')` はフランス語の行を削除し、`forgetAllTranslations()` はそのモデルのすべての行を削除します。
 
+Eloquent はモデルと翻訳を単一のデータベーストランザクションで保存します。オブザーバーが保存をキャンセルすると、操作は `false` を返し、変更をロールバックします。例外が発生した場合も変更をロールバックし、例外を呼び出し元に伝えます。
+
 ## 翻訳を検索する {#query-translations}
 
 `translated()`、`whereTranslation()`、`whereTranslationLike()` は `translations()` リレーションを経由して検索します。既定では、このリレーションは現在のロケールとフォールバックロケールの行に絞ります。これらのスコープでほかのロケールを検索するには `localization_models.filter` を `false` にします。1 つのモデルのすべての行を読むには `translationsRaw()` を使います。

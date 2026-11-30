@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 `isTranslatable('title')`은 모델에 설정된 필드를 확인하고, `hasTranslated('title', 'fr')`은 채워진 값이 있는지 확인합니다. `forgetTranslation('fr')`은 프랑스어 행을 삭제하고, `forgetAllTranslations()`는 모델의 모든 번역 행을 삭제합니다.
 
+Eloquent는 모델과 번역을 하나의 데이터베이스 트랜잭션에서 저장합니다. 옵저버가 저장을 취소하면 `false`를 반환하고 변경 사항을 롤백합니다. 예외가 발생해도 변경 사항을 롤백하고 예외를 호출자에게 전달합니다.
+
 ## 번역 쿼리하기 {#query-translations}
 
 `translated()`, `whereTranslation()`, `whereTranslationLike()`는 `translations()` 관계를 통해 쿼리합니다. 이 관계는 기본적으로 현재 및 대체 로캘의 행으로 제한됩니다. 이 스코프로 다른 로캘을 조회하려면 `localization_models.filter`를 `false`로 설정하세요. 한 모델의 모든 행을 읽으려면 `translationsRaw()`를 사용합니다.

@@ -41,6 +41,8 @@ Composer 의존성이나 [게시 설정](./configure.md)을 바꾼 뒤에는 `la
 
 프로젝트를 새로 체크아웃했다면 번역을 게시하기 전에 `composer install`을 실행하세요. 생성한 파일을 애플리케이션과 함께 배포하거나 번역 디렉터리에 쓰기 권한이 있을 때 배포 중에 생성하세요. 파일이 없으면 필요한 코드로 `php artisan lang:add fr de_CH --no-interaction`을 실행하세요. 기존 파일은 `php artisan lang:update --no-interaction`으로 갱신하세요.
 
+Publisher는 소스를 읽거나 번역을 쓰기 전에 매니페스트의 경로를 확인합니다. 패키지의 `source/` 디렉터리와 애플리케이션의 언어 디렉터리 안에 있는 경로를 사용하세요. 게시에 실패하면 오류를 보고하고 이전 번역 파일을 유지합니다.
+
 ## 로캘 제거하기 {#remove-locales}
 
 ```bash

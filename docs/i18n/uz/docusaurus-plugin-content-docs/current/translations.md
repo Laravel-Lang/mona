@@ -41,6 +41,8 @@ Composer bog‘liqliklari yoki [nashr sozlamalari](./configure.md) o‘zgargach,
 
 Loyihaning yangi nusxasida tarjimalarni nashr qilishdan oldin `composer install` buyrug‘ini bajaring. Yaratilgan fayllarni ilova bilan birga joylashtiring yoki yozish mumkin bo‘lgan tarjima katalogida joylashtirish vaqtida yarating. Fayllar hali yo‘q bo‘lsa, kerakli kodlar bilan `php artisan lang:add fr de_CH --no-interaction` buyrug‘ini bajaring. Mavjud fayllarni `php artisan lang:update --no-interaction` bilan yangilang.
 
+Publisher manbalarni o‘qish yoki tarjimalarni yozishdan oldin manifestdagi yo‘llarni tekshiradi. Paketning `source/` katalogi va ilovaning til katalogi ichidagi yo‘llardan foydalaning. Nashr muvaffaqiyatsiz tugasa, xato bildiriladi va avvalgi tarjima fayllari saqlanadi.
+
 ## Lokallarni olib tashlash {#remove-locales}
 
 ```bash

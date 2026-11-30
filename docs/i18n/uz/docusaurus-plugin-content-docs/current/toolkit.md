@@ -56,6 +56,8 @@ Ikkala buyruq ham faol iboralarning mavjud tarjimalarini hamda `_settings.json` 
 
 Argument berilmasa, `sync:library` ishchi nusxaning `src/` katalogidan, `sync:package` joriy katalogdan foydalanadi. Ikkalasi kanonik lokal kodi bor kataloglarni qayta ishlaydi.
 
+Tozalash barcha yozuvlarni olib tashlasa, `sync:library` bo‘sh JSON obyektini yozadi va `_settings.json` faylini saqlaydi.
+
 ## Eski lug‘atlarni ko‘chirish {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit yozuvlarni maqsad lug‘atlari bilan birlashtiradi. Kalitlar to‘qnashs
 
 Buyruq `source/` katalogidagi fayllarni saqlaydi. Maqsad sifatida alohida katalog tanlanganida ham, buyruq muvaffaqiyatli ko‘chirilgan eski lug‘at va istisno fayllarini o‘chiradi. Ilova yoki plagin manifestidagi o‘zgarishlar haqida [yangilash qo‘llanmasiga](./upgrade.md) qarang.
 
+`migrate-locales` lug‘atlarni almashtirishdan oldin kirish ma’lumotlarini tekshiradi va tayyorlaydi. Asl lug‘atlar yangi fayllar nashr etilgach o‘chiriladi.
+
 ## ZIP arxividan manbalarni import qilish {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - Buyruq PHP’ning ZIP kengaytmasini talab qiladi. U nashr qilishdan oldin o‘zgarishlarni vaqtincha joyga tayyorlaydi va nashr muvaffaqiyatsiz bo‘lsa, oldingi maqsad katalogini tiklashga urinadi.
 
 `--url` va `--directory` majburiy. `--paths` kataloglari ichki kataloglari bilan birga tekshiriladi. Faqat tarjima kalitlarini izlash uchun `--paths` ni tashlab keting. Kalitlarni paketga qo‘shishdan oldin tekshiring.
+
+`ARCHIVE_URL` ga ishonchli arxiv manzilini, `ARCHIVE_SHA256` ga esa ishonchli manbadan olingan SHA-256 qiymatini kiriting. PHP fayllarini nusxalash uchun `--sha256` mos kelishi kerak. Yuklab olish va arxivni ochish hajmi cheklangan. Bir maqsadga importlar ketma-ket bajariladi.

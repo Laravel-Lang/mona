@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Use `translatable()` to list the configured fields, `isTranslatable('title')` to check one field, and `hasTranslated('title', 'fr')` to check for a filled value. `forgetTranslation('fr')` deletes the French row, and `forgetAllTranslations()` deletes all rows for the model. Both deletion methods take effect immediately.
 
+Eloquent saves the model and its translations in one database transaction. If an observer cancels a save, the operation returns `false` and the database changes roll back. An exception also rolls back the changes and is propagated.
+
 ## Query translations
 
 Models eager-load the `translations()` relation. By default it filters rows to the current and fallback locales. To query another locale directly for a single model, use `translationsRaw()` and filter its `locale` column by canonical code.

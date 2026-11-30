@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 عند تغيير الإعداد المحلي ترسل البرمجية الوسيطة الحدث `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. خاصيته `locale` كائن من نوع `LaravelLang\LocaleNames\LocaleData`. استخدم `$event->locale->code` للحصول على الرمز المعتمد.
 
 لجعل عنوان URL هو المرجع، أبقِ `LocalizationByParameterPrefixMiddlewareMiddleware::class` وحده في `localization_routes.middlewares.prefix`. اضبط سلسلة المسارات دون بادئة بصورة مستقلة.
+
+تحافظ إعادة التوجيه الخاصة باللغة على سلسلة الاستعلام. تُعاد توجيه الطلبات غير `GET` و`HEAD` بالحالة `307` حتى يحتفظ العميل بالطريقة والمحتوى. عندما تعمل برمجية الجلسة الوسيطة بعد مصدر لغة آخر، تقرأ قيمة الجلسة عند بدء الطلب.

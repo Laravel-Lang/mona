@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 Калі мідлвар змяняе лакаль, ён адпраўляе падзею `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. Яе ўласцівасць `locale` — аб’ект `LaravelLang\LocaleNames\LocaleData`. Каб атрымаць кананічны код, выкарыстоўвайце `$event->locale->code`.
 
 Каб лакаль з URL мела прыярытэт, пакіньце ў `localization_routes.middlewares.prefix` толькі `LocalizationByParameterPrefixMiddlewareMiddleware::class`. Наладзьце ланцужок маршрутаў без прэфікса асобна.
+
+Перанакіраванні лакалі захоўваюць радок запыту. Запыты, акрамя `GET` і `HEAD`, атрымліваюць перанакіраванне `307`, каб кліент мог захаваць метад і цела. Калі middleware сесіі ідзе пасля іншай крыніцы лакалі, ён чытае значэнне сесіі на пачатку запыту.

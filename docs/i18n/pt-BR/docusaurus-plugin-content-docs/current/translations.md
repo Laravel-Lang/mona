@@ -41,6 +41,8 @@ Execute `lang:update` depois de alterar dependências do Composer ou [configura�
 
 Em uma cópia nova do projeto, execute `composer install` antes de publicar traduções. Implante os arquivos gerados com a aplicação ou gere-os durante a implantação se houver permissão de escrita no diretório de traduções. Se os arquivos estiverem ausentes, execute `php artisan lang:add fr de_CH --no-interaction` com os códigos necessários. Para atualizar arquivos existentes, execute `php artisan lang:update --no-interaction`.
 
+O Publisher verifica os caminhos do manifesto antes de ler fontes ou gravar traduções. Use caminhos no diretório `source/` do pacote e no diretório de idiomas da aplicação. Se a publicação falhar, ela informa o erro e preserva os arquivos de tradução anteriores.
+
 ## Remover localidades {#remove-locales}
 
 ```bash

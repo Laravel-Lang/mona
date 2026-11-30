@@ -56,6 +56,8 @@ Os dois comandos mantêm as traduções existentes para frases ativas e preserva
 
 Sem argumento, `sync:library` usa o diretório `src/` da cópia do repositório e `sync:package` usa o diretório de trabalho atual. Ambos processam diretórios com códigos canônicos de localidade.
 
+Se a limpeza remover todas as entradas, `sync:library` grava um objeto JSON vazio e preserva `_settings.json`.
+
 ## Migrar dicionários legados {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ O Toolkit transfere diretamente as entradas JSON, que já usam as frases de orig
 
 O Toolkit mantém os arquivos de `source/`. Ele remove os arquivos de dicionário legados e os arquivos `_excludes.json` dos quais transferiu entradas, mesmo quando o destino é separado. Consulte o [guia de atualização](./upgrade.md) para alterações na sua aplicação ou no manifesto do plugin.
 
+`migrate-locales` valida e prepara as entradas antes de substituir os dicionários. Os originais são removidos depois da publicação dos arquivos novos.
+
 ## Importar fontes de um arquivo ZIP {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - O comando exige a extensão ZIP do PHP. Ele prepara as alterações antes da publicação e tenta restaurar o destino anterior se a publicação falhar.
 
 `--url` e `--directory` são obrigatórios. Os diretórios de `--paths` são percorridos recursivamente. Omita `--paths` para buscar apenas chaves de tradução. Revise as chaves encontradas antes de adicioná-las ao pacote.
+
+Defina `ARCHIVE_URL` com a URL de um arquivo confiável e `ARCHIVE_SHA256` com o SHA-256 esperado obtido de uma fonte confiável. A cópia de PHP exige que `--sha256` corresponda ao arquivo. O download e a extração têm limites de tamanho. As importações para um mesmo destino são executadas em sequência.

@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 中间件更改语言区域时会派发 `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`。其 `locale` 属性是 `LaravelLang\LocaleNames\LocaleData` 对象。通过 `$event->locale->code` 读取规范代码。
 
 要让 URL 决定语言区域，请在 `localization_routes.middlewares.prefix` 中仅保留 `LocalizationByParameterPrefixMiddlewareMiddleware::class`。单独配置无前缀路由的中间件链。
+
+区域设置重定向会保留查询字符串。除 `GET` 和 `HEAD` 外的请求会收到 `307`，以便客户端保留请求方法和正文。会话中间件在其他区域设置来源之后运行时，会读取请求开始时的会话值。

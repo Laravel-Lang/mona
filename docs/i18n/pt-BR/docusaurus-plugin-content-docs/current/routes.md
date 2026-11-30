@@ -72,3 +72,5 @@ No grupo com prefixo, a ordem padrão é parâmetro da URL, cookie, cabeçalho, 
 Quando o middleware muda a localidade, ele dispara `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. A propriedade `locale` do evento é um objeto `LaravelLang\LocaleNames\LocaleData`. Use `$event->locale->code` para obter o código canônico.
 
 Para dar prioridade à URL, deixe apenas `LocalizationByParameterPrefixMiddlewareMiddleware::class` em `localization_routes.middlewares.prefix`. Configure separadamente a cadeia sem prefixo.
+
+Os redirecionamentos de idioma preservam a query string. Requisições diferentes de `GET` e `HEAD` recebem `307` para preservar o método e o corpo. Quando o middleware de sessão vem após outra fonte de locale, ele usa o valor da sessão do início da requisição.

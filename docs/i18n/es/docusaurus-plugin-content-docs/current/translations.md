@@ -41,6 +41,8 @@ Ejecuta `lang:update` después de cambiar las dependencias de Composer o la [con
 
 En una copia recién descargada, ejecuta `composer install` antes de publicar traducciones. Despliega los archivos generados con la aplicación o créalos durante el despliegue si el directorio de traducciones admite escritura. Si faltan los archivos, ejecuta `php artisan lang:add fr de_CH --no-interaction` con los códigos necesarios. Si ya existen, actualízalos con `php artisan lang:update --no-interaction`.
 
+Publisher comprueba las rutas del manifiesto antes de leer fuentes o escribir traducciones. Usa rutas dentro de `source/` del paquete y del directorio de idiomas de la aplicación. Si falla la publicación, se informa del error y se conservan los archivos de traducción anteriores.
+
 ## Eliminar configuraciones regionales {#remove-locales}
 
 ```bash

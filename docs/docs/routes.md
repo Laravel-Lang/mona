@@ -70,3 +70,5 @@ For the prefixed group, the default order is URL parameter, cookie, header, sess
 For example, the default prefixed chain can select German for `/fr/products/42` if the signed-in user's locale is `de`. To make the URL authoritative for prefixed routes, keep only `LocalizationByParameterPrefixMiddlewareMiddleware::class` in `localization_routes.middlewares.prefix` and leave the unprefixed chain configured separately.
 
 When the middleware changes the locale, it dispatches `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. Its `locale` property is a `LaravelLang\LocaleNames\LocaleData` object. Use `$event->locale->code` for the canonical code.
+
+Locale redirects preserve the query string. Requests other than `GET` and `HEAD` receive a `307` redirect so the client can retain the method and body. When session middleware follows another locale source, it reads the session value from the start of the request.

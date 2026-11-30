@@ -56,6 +56,8 @@ Beide Befehle behalten bestehende Übersetzungen für aktive Texte und Dateien m
 
 Ohne Argument verwendet `sync:library` das Verzeichnis `src/` des Checkouts und `sync:package` das aktuelle Arbeitsverzeichnis. Beide Befehle verarbeiten Verzeichnisse mit kanonischem Locale-Code.
 
+Wenn die Bereinigung alle Einträge entfernt, schreibt `sync:library` ein leeres JSON-Objekt und behält `_settings.json` bei.
+
 ## Ältere Wörterbücher migrieren {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit übernimmt die alten JSON-Einträge mit ihren vorhandenen Quelltexten al
 
 Die Dateien in `source/` bleiben erhalten. Toolkit löscht die alten Wörterbuchdateien und `_excludes.json`, aus denen es Einträge übernommen hat. Das gilt auch bei einem separaten Ziel. Änderungen an der Anwendung oder am Plugin-Manifest beschreibt der [Upgrade-Leitfaden](./upgrade.md).
 
+`migrate-locales` prüft und verarbeitet die Eingaben, bevor es Wörterbücher ersetzt. Die Originale werden nach Veröffentlichung der neuen Dateien gelöscht.
+
 ## Quellen aus einem ZIP-Archiv importieren {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - Der Befehl benötigt die PHP-Erweiterung ZIP. Er bereitet Änderungen vor der Veröffentlichung vor und versucht, das vorherige Ziel wiederherzustellen, falls die Veröffentlichung fehlschlägt.
 
 `--url` und `--directory` sind Pflicht. Die Verzeichnisse aus `--paths` werden rekursiv durchsucht. Lass `--paths` weg, um nur Übersetzungsschlüssel zu suchen. Prüfe die gefundenen Schlüssel, bevor du sie in ein Paket übernimmst.
+
+Setze `ARCHIVE_URL` auf die URL eines vertrauenswürdigen Archivs und `ARCHIVE_SHA256` auf dessen SHA-256-Prüfsumme aus einer vertrauenswürdigen Quelle. Zum Kopieren von PHP-Dateien muss `--sha256` übereinstimmen. Download und Entpacken haben Größenlimits. Importe in dasselbe Verzeichnis laufen nacheinander.

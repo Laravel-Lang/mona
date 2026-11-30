@@ -56,6 +56,8 @@ php src/Toolkit/bin/toolkit sync:package path/to/translation-pack
 
 عند إغفال المسار، يستخدم `sync:library` دليل `src/` الخاص بالمستودع، ويستخدم `sync:package` دليل العمل الحالي. يعالج كلاهما أدلة الإعدادات المحلية ذات الرموز القياسية.
 
+إذا أزالت عملية التنظيف جميع الإدخالات، يكتب `sync:library` كائن JSON فارغًا ويحافظ على `_settings.json`.
+
 ## ترحيل القواميس القديمة {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ php src/Toolkit/bin/toolkit migrate-locales path/to/legacy-pack --target=path/to
 
 تحتفظ Toolkit بالملفات في `source/` وتحذف ملفات القواميس والاستثناءات القديمة التي نجح ترحيلها، حتى عند استخدام وجهة منفصلة. راجع [دليل الترقية](./upgrade.md) لتغييرات التطبيق أو ملف تعريف الإضافة.
 
+يتحقق `migrate-locales` من المدخلات ويجهزها قبل استبدال القواميس. ويحذف القواميس الأصلية بعد نشر البدائل.
+
 ## استيراد المصادر من أرشيف ZIP {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - يتطلب الأمر امتداد ZIP في PHP. يجهّز التغييرات قبل النشر ويحاول استعادة الوجهة السابقة إذا فشل النشر.
 
 يلزم توفير `--url` و`--directory`. تفحص الأداة الدلائل المحددة في `--paths` وأدلتها الفرعية. احذف `--paths` للبحث عن مفاتيح الترجمة فقط، وراجع المفاتيح الناتجة قبل إضافتها إلى الحزمة.
+
+اضبط `ARCHIVE_URL` على عنوان أرشيف موثوق، و`ARCHIVE_SHA256` على قيمة SHA-256 المتوقعة من مصدر موثوق. يتطلب نسخ ملفات PHP تطابق `--sha256`. تخضع عمليتا التنزيل وفك الضغط لحدود الحجم، وتُنفَّذ عمليات الاستيراد إلى الوجهة نفسها بالتتابع.

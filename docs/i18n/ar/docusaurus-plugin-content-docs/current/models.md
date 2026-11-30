@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 استخدم `isTranslatable('title')` للتحقّق من الحقول المضبوطة في النموذج، و`hasTranslated('title', 'fr')` للتحقّق من وجود قيمة معبّأة. تحذف `forgetTranslation('fr')` صف الفرنسية، وتحذف `forgetAllTranslations()` كل صفوف النموذج.
 
+يحفظ Eloquent النموذج وترجماته في معاملة واحدة. إذا ألغى مراقب عملية الحفظ، تُرجع العملية `false` وتتراجع تغييرات قاعدة البيانات. ويتسبب الاستثناء أيضًا في التراجع عن التغييرات ويُمرَّر إلى المستدعي.
+
 ## الاستعلام عن الترجمات {#query-translations}
 
 تستعلم `translated()` و`whereTranslation()` و`whereTranslationLike()` من خلال العلاقة `translations()`. تصفّي هذه العلاقة الصفوف افتراضيًا إلى الإعدادين المحليين الحالي والاحتياطي. للاستعلام عن إعدادات أخرى عبر هذه النطاقات، اضبط `localization_models.filter` على `false`. ولقراءة جميع صفوف نموذج واحد استخدم `translationsRaw()`.
