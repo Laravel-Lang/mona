@@ -670,27 +670,27 @@ it('retains the public download diagnostic factories for callers', function (Clo
         ->and($exception->getMessage())->toBe($message);
 })->with([
     'missing ZIP extension' => [
-        static fn () => DownloadArchiveException::zipExtensionRequired(),
+        DownloadArchiveException::zipExtensionRequired(...),
         DownloadArchiveException::class,
         'The PHP zip extension is required.',
     ],
     'unreadable entry attributes' => [
-        static fn () => DownloadArchiveException::entryAttributesUnavailable('repo/lang/en.json'),
+        static fn (): DownloadArchiveException => DownloadArchiveException::entryAttributesUnavailable('repo/lang/en.json'),
         DownloadArchiveException::class,
         'Unable to inspect ZIP entry attributes: repo/lang/en.json.',
     ],
     'unavailable working directory' => [
-        static fn () => SourcePathException::workingDirectoryUnavailable(),
+        SourcePathException::workingDirectoryUnavailable(...),
         SourcePathException::class,
         'Unable to resolve the current working directory.',
     ],
     'destination normalization failure' => [
-        static fn () => SourcePathException::destinationNormalizationFailed(),
+        SourcePathException::destinationNormalizationFailed(...),
         SourcePathException::class,
         'Unable to normalize the destination directory.',
     ],
     'resolved destination outside the project' => [
-        static fn () => SourcePathException::outsideProjectRoot('project/source'),
+        static fn (): SourcePathException => SourcePathException::outsideProjectRoot('project/source'),
         SourcePathException::class,
         'Directory escapes the project root: project/source.',
     ],
