@@ -1,0 +1,13 @@
+.git
+.aws
+.codex
+**/.env
+**/.env.*
+**/auth.json
+
+composer.lock
+vendor
+**/node_modules
+.phpunit.cache
+docs/.docusaurus
+docs/build
