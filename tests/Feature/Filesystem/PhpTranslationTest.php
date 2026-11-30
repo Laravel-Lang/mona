@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
 use Illuminate\Filesystem\Filesystem as BaseFilesystem;
 use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidJsonEncodeException;
@@ -254,7 +255,7 @@ test('preserves a directory occupying the destination when writing a translation
         ->and(file_get_contents("$path/keep.txt"))->toBe('Existing contents')
         ->and(glob(dirname($path) . '/.mona-*.tmp'))->toBe([]);
 
-    unlink("$path/keep.txt");
+    File::delete("$path/keep.txt");
     rmdir($path);
     $this->instance(BaseFilesystem::class, new BaseFilesystem);
     app(Filesystem::class)->store($path, 'Retry');
