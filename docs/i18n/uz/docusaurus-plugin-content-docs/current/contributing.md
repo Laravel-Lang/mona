@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+Mona loyihasining OSS Scanner imijini tekshirish uchun ushbu buyruqlarni repozitoriyning ildiz katalogidan bajaring. Imij yig‘ilayotganda bog‘liqliklar tarmoq orqali o‘rnatiladi. So‘ng konteyner Pest’ni tarmoq o‘chirilgan holda ishga tushiradi.
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 Agar marshrut sinovlari Testbench ishlab chiqish sozlamalari sababli `http://localhost:8000` manzilidan foydalansa, Pest’ni ishga tushirishdan oldin sinov jarayonida `APP_URL` qiymatini `http://localhost` qilib belgilang.
 
 `composer style` Composer fayllarini bir xil ko‘rinishga keltiradi hamda Rector va Pint tuzatishlarini qo‘llaydi. Pull request yuborishdan oldin o‘zgarishlarni ko‘rib chiqing. Qatorlar qamrovini o‘lchash uchun Xdebug’ni yoqing va `composer run-script --timeout=0 test:coverage` buyrug‘ini bajaring.

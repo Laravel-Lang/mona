@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+Mona’nın OSS Scanner imajını doğrulamak için bu komutları deponun kök dizininde çalıştırın. İmaj oluşturulurken bağımlılıklar ağ üzerinden kurulur. Ardından kapsayıcı Pest’i ağ bağlantısı olmadan çalıştırır.
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 Rota testleri Testbench geliştirme ayarları nedeniyle `http://localhost:8000` içeren URL’ler oluşturuyorsa Pest’i çalıştırmadan önce test sürecinde `APP_URL` değerini `http://localhost` yapın.
 
 `composer style` Composer dosyalarını normalleştirir ve Rector ile Pint düzeltmelerini uygular. Pull request göndermeden önce değişiklikleri inceleyin. Satır kapsamı için Xdebug’u etkinleştirin ve `composer run-script --timeout=0 test:coverage` komutunu çalıştırın.

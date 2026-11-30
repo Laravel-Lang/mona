@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+Да бисте проверили OSS Scanner слику за Mona, покрените ове команде из корена репозиторијума. Изградња слике инсталира зависности преко мреже. Контејнер затим покреће Pest са искљученом мрежом.
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 Ако тестови рута због развојних подешавања Testbench-а генеришу URL адресе са `http://localhost:8000`, пре покретања Pest-а поставите `APP_URL` у процесу тестирања на `http://localhost`.
 
 Скрипта `composer style` покреће Composer нормализацију и исправке Rector-а и Pint-а. Прегледајте измене пре подношења захтева за повлачење. За покривеност линија укључите Xdebug и покрените `composer run-script --timeout=0 test:coverage`.

@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+Mona의 OSS Scanner 이미지를 확인하려면 저장소 루트에서 다음 명령을 실행하세요. 이미지를 빌드할 때 네트워크를 통해 의존성을 설치한 다음, 네트워크를 비활성화한 컨테이너에서 Pest를 실행합니다.
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 Testbench 개발 설정으로 인해 라우트 테스트가 `http://localhost:8000` URL을 생성한다면 Pest를 실행하기 전에 테스트 프로세스의 `APP_URL`을 `http://localhost`로 설정하세요.
 
 `composer style`은 Composer 파일을 정규화하고 Rector와 Pint의 수정 사항을 적용합니다. 풀 리퀘스트를 제출하기 전에 변경 내용을 확인합니다. 줄 커버리지를 확인하려면 Xdebug를 활성화하고 `composer run-script --timeout=0 test:coverage`를 실행합니다.

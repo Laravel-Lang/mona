@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+Каб праверыць вобраз OSS Scanner для Mona, выканайце гэтыя каманды з кораня рэпазіторыя. Падчас зборкі залежнасці ўсталёўваюцца праз сетку. Затым кантэйнер запускае Pest без доступу да сеткі.
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 Калі тэсты маршрутаў генеруюць URL з `http://localhost:8000` з налад распрацоўкі Testbench, перад запускам Pest задайце `APP_URL` роўным `http://localhost` у працэсе тэставання.
 
 Скрыпт `composer style` запускае нармалізацыю Composer і выпраўленні Rector і Pint. Праглядзіце яго змены перад адпраўкай запыту на зліццё. Каб праверыць пакрыццё радкоў, уключыце Xdebug і выканайце `composer run-script --timeout=0 test:coverage`.

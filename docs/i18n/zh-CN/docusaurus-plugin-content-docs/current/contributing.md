@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+要验证 Mona 的 OSS Scanner 镜像，请在仓库根目录运行以下命令。构建时通过网络安装依赖，然后在禁用网络的容器中运行 Pest。
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 如果路由测试因 Testbench 的开发设置而生成以 `http://localhost:8000` 开头的 URL，请在运行 Pest 前将测试进程的 `APP_URL` 设为 `http://localhost`。
 
 `composer style` 会规范化 Composer 文件并应用 Rector 和 Pint 的修复。提交拉取请求前请检查改动。要查看行覆盖率，请启用 Xdebug 并运行 `composer run-script --timeout=0 test:coverage`。

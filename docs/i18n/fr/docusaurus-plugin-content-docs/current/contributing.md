@@ -81,6 +81,13 @@ php vendor/bin/pest --group=arch --parallel
 composer test:types
 ```
 
+Pour vérifier l’image OSS Scanner de Mona, exécutez ces commandes depuis la racine du dépôt. La construction installe les dépendances via le réseau. Le conteneur exécute ensuite Pest sans accès au réseau.
+
+```bash
+docker build -f .oss-scanner/Dockerfile -t mona-oss-scanner .
+docker run --rm --network none mona-oss-scanner php vendor/bin/pest --exclude-group=arch
+```
+
 Si les tests de routage génèrent des URL avec `http://localhost:8000` à cause de la configuration de développement de Testbench, définissez `APP_URL` sur `http://localhost` dans le processus de test avant de lancer Pest.
 
 Le script `composer style` lance la normalisation des fichiers Composer et les corrections de Rector et de Pint. Vérifiez les modifications avant de soumettre la pull request. Pour mesurer la couverture des lignes, activez Xdebug et exécutez `composer run-script --timeout=0 test:coverage`.
