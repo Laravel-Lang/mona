@@ -127,3 +127,5 @@ npm run serve
 `main` にマージすると、各パッケージのサブツリーが対応するリポジトリの `main` にエクスポートされ、Mona のリリース下書きが更新されます。下書きを確認し、共通のバージョンタグで Mona のリリースを公開します。タグを作成するだけでは公開ワークフローは実行されません。
 
 公開すると、各パッケージリポジトリにタグと対応するリリースが作成され、ドキュメントサイトのビルドとデプロイが始まります。公開後に両方のワークフローを確認してください。公開前に分割結果を確認するには、`main` で **Export Packages** を手動実行し、`dry-run` を有効にします。[パッケージのエクスポート](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [ドキュメント](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
+
+エクスポートでは `main` の古い実行をスキップし、すべてのパッケージタグをプッシュしてから各リリースを作成します。公開に失敗した場合はワークフローを再実行して不足しているリリースを作成します。**Test Dependencies** は別の Laravel アプリケーションにインストールしたパッケージも検証します。

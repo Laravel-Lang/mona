@@ -127,3 +127,5 @@ Abra o endereço exibido por `serve` para conferir a busca e as exportações Ma
 Uma mesclagem na `main` exporta a subárvore de cada pacote para a branch `main` do seu repositório e atualiza o rascunho da versão do Mona. Revise o rascunho e publique a versão no Mona com a tag compartilhada. Os fluxos de lançamento são acionados pelo evento de publicação da versão.
 
 A publicação exporta a tag e cria a versão correspondente no repositório de cada pacote. Também inicia a compilação e a implantação do site de documentação. Confira os dois fluxos após a publicação. Para visualizar as árvores dos pacotes antes da publicação, execute **Export Packages** manualmente na `main` com `dry-run` ativado. [Export Packages](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [Documentation](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
+
+A exportação ignora execuções desatualizadas de `main` e envia todas as tags antes de criar as releases dos pacotes. Se a publicação falhar, execute o workflow novamente para criar as releases que faltam. **Test Dependencies** também verifica os pacotes instalados em uma aplicação Laravel separada.

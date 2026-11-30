@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Use `isTranslatable('title')` para verificar os campos configurados do modelo e `hasTranslated('title', 'fr')` para verificar se há um valor preenchido. `forgetTranslation('fr')` exclui a linha do francês, e `forgetAllTranslations()` exclui todas as linhas do modelo.
 
+O Eloquent salva o modelo e as traduções em uma única transação. Se um observador cancelar o salvamento, a operação retorna `false` e desfaz as alterações. Uma exceção também desfaz as alterações e é propagada.
+
 ## Consultar traduções {#query-translations}
 
 `translated()`, `whereTranslation()` e `whereTranslationLike()` consultam pela relação `translations()`. Por padrão, essa relação filtra as linhas para as localidades atual e de fallback. Para consultar outras localidades com esses escopos, defina `localization_models.filter` como `false`. Para ler todas as linhas de um modelo, use `translationsRaw()`.

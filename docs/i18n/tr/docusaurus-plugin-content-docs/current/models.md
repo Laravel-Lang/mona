@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Modelde yapılandırılmış alanları kontrol etmek için `isTranslatable('title')`, bir değerin doldurulup doldurulmadığını kontrol etmek için `hasTranslated('title', 'fr')` kullanın. `forgetTranslation('fr')` Fransızca satırını, `forgetAllTranslations()` ise modelin tüm çeviri satırlarını siler.
 
+Eloquent modeli ve çevirilerini aynı veritabanı işlemi içinde kaydeder. Bir gözlemci kaydı iptal ederse işlem `false` döndürür ve değişiklikler geri alınır. Bir istisna da değişiklikleri geri alır ve çağırana iletilir.
+
 ## Çevirileri sorgulama {#query-translations}
 
 `translated()`, `whereTranslation()` ve `whereTranslationLike()`, `translations()` ilişkisi üzerinden sorgu çalıştırır. Bu ilişki varsayılan olarak satırları geçerli ve yedek yerel ayarlarla sınırlar. Bu sorgu kapsamlarından diğer yerel ayarları da sorgulamak için `localization_models.filter` ayarını `false` yapın. Tek bir modelin tüm satırlarını okumak için `translationsRaw()` kullanın.

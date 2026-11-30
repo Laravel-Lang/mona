@@ -56,6 +56,8 @@ Her iki komut, etkin ifadelerin mevcut çevirilerini ve `_settings.json` gibi al
 
 Argüman verilmezse `sync:library` çalışma kopyasındaki `src/` dizinini, `sync:package` mevcut çalışma dizinini kullanır. Her ikisi standart yerel ayar koduyla adlandırılmış dizinleri işler.
 
+Temizleme tüm girdileri kaldırırsa `sync:library` boş bir JSON nesnesi yazar ve `_settings.json` dosyasını korur.
+
 ## Eski sözlükleri taşıma {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit, kaynak ifadeleri zaten anahtar olarak kullanan JSON girdilerini doğrud
 
 Toolkit `source/` dizinindeki dosyaları korur. Girdi aktardığı eski sözlük dosyalarını ve `_excludes.json` dosyalarını, ayrı bir hedef seçildiğinde de siler. Uygulamanız veya eklenti manifestiniz için gereken değişikliklere [yükseltme kılavuzundan](./upgrade.md) bakın.
 
+`migrate-locales` sözlükleri değiştirmeden önce girdileri doğrular ve hazırlar. Özgün sözlükleri, yenileri yayımlandıktan sonra siler.
+
 ## ZIP arşivinden kaynak içe aktarma {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - Komut PHP’nin ZIP eklentisini gerektirir. Değişiklikleri yayımdan önce geçici bir alanda hazırlar. Yayım başarısız olursa önceki hedefi geri yüklemeye çalışır.
 
 `--url` ve `--directory` zorunludur. `--paths` ile verilen dizinler özyinelemeli taranır. Yalnızca çeviri anahtarlarını bulmak için `--paths` seçeneğini atlayın. Anahtarları pakete eklemeden önce inceleyin.
+
+`ARCHIVE_URL` değerini güvenilir arşiv adresine, `ARCHIVE_SHA256` değerini güvenilir bir kaynaktan alınan beklenen SHA-256 özetine ayarlayın. PHP dosyalarını kopyalamak için `--sha256` eşleşmelidir. İndirme ve arşivden çıkarma boyut sınırlarına tabidir. Aynı hedefe aktarımlar sırayla çalışır.

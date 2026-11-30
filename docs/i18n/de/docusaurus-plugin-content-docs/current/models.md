@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Prüfe die konfigurierten Felder des Modells mit `isTranslatable('title')` und mit `hasTranslated('title', 'fr')`, ob ein Wert vorhanden ist. `forgetTranslation('fr')` löscht den französischen Datensatz und `forgetAllTranslations()` alle Übersetzungsdatensätze des Modells.
 
+Eloquent speichert das Modell und seine Übersetzungen in einer Datenbanktransaktion. Bricht ein Observer das Speichern ab, gibt der Vorgang `false` zurück und die Änderungen werden zurückgerollt. Bei einer Exception werden die Änderungen ebenfalls zurückgerollt und die Exception wird weitergegeben.
+
 ## Übersetzungen abfragen {#query-translations}
 
 `translated()`, `whereTranslation()` und `whereTranslationLike()` fragen über die Relation `translations()` ab. Standardmäßig beschränkt diese Relation die Datensätze auf die aktuelle Locale und die Fallback-Locale. Setze `localization_models.filter` auf `false`, um andere Locales über diese Scopes abzufragen. Verwende `translationsRaw()`, um alle Datensätze für ein einzelnes Modell zu lesen.

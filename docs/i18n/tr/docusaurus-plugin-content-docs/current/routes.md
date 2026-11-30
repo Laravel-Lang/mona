@@ -72,3 +72,5 @@ Her ara katman, `LaravelLang\Routes\Middlewares` ad alanındaki sınıfı üzeri
 Ara katman yerel ayarı değiştirdiğinde `LaravelLang\Routes\Events\LocaleHasBeenSetEvent` olayını tetikler. Olayın `locale` özelliği bir `LaravelLang\LocaleNames\LocaleData` nesnesidir. Standart kod için `$event->locale->code` kullanın.
 
 URL’nin belirleyici olması için `localization_routes.middlewares.prefix` içinde yalnızca `LocalizationByParameterPrefixMiddlewareMiddleware::class` bırakın. Ön eksiz rota zincirini ayrı yapılandırın.
+
+Yerel ayar yönlendirmeleri sorgu dizesini korur. `GET` ve `HEAD` dışındaki istekler, istemcinin yöntemi ve gövdeyi koruyabilmesi için `307` alır. Oturum ara katmanı başka bir yerel ayar kaynağından sonra çalışırsa isteğin başlangıcındaki oturum değerini okur.

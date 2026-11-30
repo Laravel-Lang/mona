@@ -56,6 +56,8 @@ Les deux commandes gardent les traductions existantes des expressions encore uti
 
 Sans argument, `sync:library` utilise le répertoire `src/` du dépôt et `sync:package` le répertoire de travail courant. Les deux traitent les répertoires portant un code de langue canonique.
 
+Si le nettoyage supprime toutes les entrées, `sync:library` écrit un objet JSON vide et conserve `_settings.json`.
+
 ## Migrer les anciens dictionnaires {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit transfère directement les entrées JSON, qui utilisent déjà les expre
 
 Toolkit conserve les fichiers de `source/`. Il supprime les anciens fichiers de dictionnaire et d’exclusions (`_excludes.json`) dont il a transféré des entrées, même si la destination est distincte. Consultez le [guide de mise à niveau](./upgrade.md) pour adapter votre application ou le manifeste du plugin.
 
+`migrate-locales` vérifie et prépare les entrées avant de remplacer les dictionnaires. Les originaux sont supprimés après la publication des nouveaux fichiers.
+
 ## Importer des sources depuis une archive ZIP {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - La commande nécessite l’extension PHP ZIP. Elle prépare les changements avant de les publier et tente de restaurer l’ancienne destination si la publication échoue.
 
 Les options `--url` et `--directory` sont requises. Les répertoires de `--paths` sont parcourus récursivement. Omettez `--paths` pour rechercher uniquement les clés de traduction. Vérifiez les clés avant de les ajouter au paquet.
+
+Renseignez `ARCHIVE_URL` avec l’URL d’une archive de confiance et `ARCHIVE_SHA256` avec la somme SHA-256 attendue obtenue auprès d’une source fiable. La copie des fichiers PHP exige une somme `--sha256` correspondante. Le téléchargement et l’extraction ont des limites de taille. Les imports vers une même destination s’exécutent successivement.

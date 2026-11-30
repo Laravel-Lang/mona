@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Usa `isTranslatable('title')` para comprobar los campos configurados en el modelo y `hasTranslated('title', 'fr')` para saber si el campo tiene un valor. `forgetTranslation('fr')` elimina la fila del francés y `forgetAllTranslations()` elimina todas las filas del modelo.
 
+Eloquent guarda el modelo y sus traducciones en una transacción de base de datos. Si un observador cancela el guardado, la operación devuelve `false` y revierte los cambios. Una excepción también revierte los cambios y se propaga al llamador.
+
 ## Consultar traducciones {#query-translations}
 
 `translated()`, `whereTranslation()` y `whereTranslationLike()` consultan mediante la relación `translations()`. De forma predeterminada, esta relación limita las filas a las configuraciones regionales actual y de reserva. Para consultar otras configuraciones regionales con estos ámbitos, establece `localization_models.filter` en `false`. Para leer todas las filas de un modelo, usa `translationsRaw()`.

@@ -72,3 +72,5 @@ El orden predeterminado para el grupo con prefijo es parámetro de URL, cookie, 
 Cuando el middleware cambia la configuración regional, emite `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. Su propiedad `locale` es un objeto `LaravelLang\LocaleNames\LocaleData`. Usa `$event->locale->code` para obtener el código canónico.
 
 Para que prevalezca la URL, conserva solo `LocalizationByParameterPrefixMiddlewareMiddleware::class` en `localization_routes.middlewares.prefix`. Configura por separado la cadena sin prefijo.
+
+Las redirecciones de idioma conservan la cadena de consulta. Las solicitudes distintas de `GET` y `HEAD` reciben una redirección `307` para conservar el método y el cuerpo. Si el middleware de sesión se ejecuta después de otra fuente, lee el valor de sesión que había al comenzar la solicitud.

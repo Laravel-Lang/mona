@@ -72,3 +72,5 @@ Für die Gruppe mit Präfix gilt standardmäßig die Reihenfolge URL-Parameter, 
 Wenn die Middleware die Locale ändert, löst sie `LaravelLang\Routes\Events\LocaleHasBeenSetEvent` aus. Die Eigenschaft `locale` des Ereignisses ist ein Objekt vom Typ `LaravelLang\LocaleNames\LocaleData`. Verwende `$event->locale->code` für den kanonischen Code.
 
 Soll die URL maßgeblich sein, verwende in `localization_routes.middlewares.prefix` nur `LocalizationByParameterPrefixMiddlewareMiddleware::class`. Die Kette für Routen ohne Präfix kannst du separat konfigurieren.
+
+Locale-Weiterleitungen behalten den Querystring bei. Anfragen außer `GET` und `HEAD` erhalten `307`, damit der Client Methode und Body beibehalten kann. Folgt die Session-Middleware einer anderen Locale-Quelle, liest sie den Session-Wert vom Beginn der Anfrage.

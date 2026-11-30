@@ -56,6 +56,8 @@ php src/Toolkit/bin/toolkit sync:package path/to/translation-pack
 
 인수를 생략하면 `sync:library`는 체크아웃의 `src/` 디렉터리를, `sync:package`는 현재 작업 디렉터리를 사용합니다. 두 명령 모두 표준 로캘 코드인 디렉터리를 처리합니다.
 
+정리 후 모든 항목이 사라지면 `sync:library`는 빈 JSON 객체를 기록하고 `_settings.json`은 유지합니다.
+
 ## 이전 사전 마이그레이션하기 {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit은 번역을 대상 사전에 병합합니다. 키가 겹치면 마이�
 
 Toolkit은 `source/`의 파일을 보존합니다. 마이그레이션에 성공한 이전 사전 및 제외 목록 파일은 별도의 대상을 지정한 경우에도 삭제됩니다. 애플리케이션 또는 플러그인 매니페스트 변경 사항은 [업그레이드 가이드](./upgrade.md)를 참조하세요.
 
+`migrate-locales`는 사전을 교체하기 전에 입력을 검사하고 결과를 준비합니다. 원본은 새 사전을 게시한 뒤 삭제합니다.
+
 ## ZIP 아카이브에서 소스 가져오기 {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - 이 명령에는 PHP ZIP 확장이 필요합니다. 게시 전에 변경 사항을 임시로 준비하고, 게시에 실패하면 이전 대상의 복원을 시도합니다.
 
 `--url`과 `--directory`는 필수입니다. `--paths` 디렉터리는 재귀적으로 검색합니다. 번역 키만 찾으려면 `--paths`를 생략하세요. 찾은 키를 팩에 추가하기 전에 검토하세요.
+
+`ARCHIVE_URL`에는 신뢰할 수 있는 아카이브 URL을, `ARCHIVE_SHA256`에는 신뢰할 수 있는 출처에서 받은 SHA-256 값을 지정하세요. PHP 파일을 복사하려면 `--sha256` 값이 일치해야 합니다. 다운로드와 압축 해제에는 크기 제한이 있으며, 같은 대상에 대한 가져오기는 순차적으로 실행됩니다.

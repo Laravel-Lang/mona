@@ -41,6 +41,8 @@ Publisher 从应用当前及回退语言区域、翻译目录根下的文件或�
 
 在新检出的项目中，请先运行 `composer install`，再发布译文。部署时可以随应用一起发布生成的文件，也可以在翻译目录可写的情况下现场生成。如果尚无文件，请使用所需的代码运行 `php artisan lang:add fr de_CH --no-interaction`。已有文件可通过 `php artisan lang:update --no-interaction` 更新。
 
+Publisher 会在读取源文件或写入翻译前检查清单中的路径。请使用包的 `source/` 目录和应用语言目录内的路径。如果发布失败，命令会报告错误并保留原有翻译文件。
+
 ## 删除语言区域 {#remove-locales}
 
 ```bash

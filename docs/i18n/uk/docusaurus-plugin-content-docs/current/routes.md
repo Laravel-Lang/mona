@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 Після зміни локалі мідлвар надсилає подію `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. Властивість події `locale` — об'єкт `LaravelLang\LocaleNames\LocaleData`. Канонічний код доступний через `$event->locale->code`.
 
 Щоб URL визначав локаль, залиште в `localization_routes.middlewares.prefix` лише `LocalizationByParameterPrefixMiddlewareMiddleware::class`. Ланцюжок маршрутів без префікса налаштуйте окремо.
+
+Перенаправлення локалізованих маршрутів зберігають рядок запиту. Для методів, крім `GET` і `HEAD`, повертається `307`, щоб клієнт зберіг метод і тіло. Якщо проміжне ПЗ сесії працює після іншого джерела локалі, воно читає значення сесії з початку запиту.

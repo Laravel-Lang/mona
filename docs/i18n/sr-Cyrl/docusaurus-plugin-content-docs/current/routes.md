@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 Када мидлвер промени локал, шаље догађај `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`. Његово својство `locale` је објекат `LaravelLang\LocaleNames\LocaleData`. За канонски код користите `$event->locale->code`.
 
 Да би URL одређивао локал, оставите само `LocalizationByParameterPrefixMiddlewareMiddleware::class` у `localization_routes.middlewares.prefix`. Ланац рута без префикса подесите засебно.
+
+Преусмеравање локала чува ниску упита. Захтеви осим `GET` и `HEAD` добијају `307` да би клијент сачувао метод и тело. Када посредник сесије следи други извор локала, чита вредност сесије са почетка захтева.

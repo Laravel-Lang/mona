@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 ミドルウェアはロケールを変更すると `LaravelLang\Routes\Events\LocaleHasBeenSetEvent` を発行します。`locale` プロパティは `LaravelLang\LocaleNames\LocaleData` オブジェクトです。正規コードを取得するには `$event->locale->code` を使用します。
 
 URL を優先するには、`localization_routes.middlewares.prefix` に `LocalizationByParameterPrefixMiddlewareMiddleware::class` だけを残します。プレフィックスなしのルートのチェーンは別に設定します。
+
+ロケールのリダイレクトはクエリ文字列を保持します。`GET` と `HEAD` 以外のリクエストには、メソッドとボディを維持できるように `307` を返します。セッションミドルウェアが別のロケール取得元の後に実行される場合、リクエスト開始時のセッション値を読み取ります。

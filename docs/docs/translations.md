@@ -35,6 +35,8 @@ Run `lang:update` after changing Composer dependencies or [publication settings]
 
 On a fresh checkout, run `composer install` before publishing. Deploy the generated language files with the application or generate them during deployment, when the language directory is writable. If the files are absent, run `php artisan lang:add fr de_CH --no-interaction` with the application's locale codes to create and populate their directories. If the files are already present, run `php artisan lang:update --no-interaction` to refresh them.
 
+Publisher checks manifest paths before it reads sources or writes translations. Use paths inside the package’s `source/` directory and the application’s language directory. A failed publication reports an error and preserves the previous translation files.
+
 ## Remove locales
 
 ```bash

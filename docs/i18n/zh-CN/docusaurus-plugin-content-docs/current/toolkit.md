@@ -56,6 +56,8 @@ php src/Toolkit/bin/toolkit sync:package path/to/translation-pack
 
 省略参数时，`sync:library` 使用检出目录的 `src/`，`sync:package` 使用当前工作目录。两者都只处理以规范语言区域代码命名的目录。
 
+如果清理移除了所有条目，`sync:library` 会写入空 JSON 对象并保留 `_settings.json`。
+
 ## 迁移旧版词典 {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit 将迁移内容合并到目标词典。如果键冲突，以迁移的译
 
 Toolkit 会保留 `source/` 中的源文件，并删除已成功迁移的旧版词典和排除列表文件，即使指定了单独的目标目录。应用或插件清单的修改请参阅[升级指南](./upgrade.md)。
 
+`migrate-locales` 会在替换词典前检查输入并准备结果，发布新词典后才删除原文件。
+
 ## 从 ZIP 压缩包导入源文件 {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - 命令需要 PHP ZIP 扩展。它会先暂存更改，再发布文件。如果发布失败，会尝试恢复此前的目标目录。
 
 `--url` 和 `--directory` 为必填选项。`--paths` 中指定的目录会递归扫描。仅查找翻译键时可省略 `--paths`。将找到的键加入翻译包前，请先检查。
+
+将 `ARCHIVE_URL` 设为可信压缩包的 URL，并将 `ARCHIVE_SHA256` 设为从可信来源取得的预期 SHA-256。只有 `--sha256` 校验通过才会复制 PHP 文件。下载和解压均有大小限制，导入到同一目标目录的操作按顺序进行。

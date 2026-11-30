@@ -72,3 +72,5 @@ Prefiksli guruhdagi standart tartib: URL parametri, cookie, sarlavha, sessiya, s
 Middleware lokalni o‘zgartirganda `LaravelLang\Routes\Events\LocaleHasBeenSetEvent` hodisasini yuboradi. Uning `locale` xususiyati `LaravelLang\LocaleNames\LocaleData` obyektidir. Kanonik kod uchun `$event->locale->code` dan foydalaning.
 
 URL lokalni belgilashi uchun `localization_routes.middlewares.prefix` da faqat `LocalizationByParameterPrefixMiddlewareMiddleware::class` ni qoldiring. Prefikssiz marshrutlar zanjirini alohida sozlang.
+
+Lokalga oid yo‘naltirishlar so‘rov satrini saqlaydi. `GET` va `HEAD` dan boshqa usullar mijoz usul va tanani saqlab qolishi uchun `307` oladi. Seans vositachisi boshqa lokal manbasidan keyin ishlasa, so‘rov boshidagi seans qiymatini o‘qiydi.

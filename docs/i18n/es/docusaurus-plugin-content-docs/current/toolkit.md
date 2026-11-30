@@ -56,6 +56,8 @@ Ambos conservan las traducciones existentes de las frases activas y los archivos
 
 Sin argumento, `sync:library` usa `src/` de la copia del repositorio y `sync:package` el directorio de trabajo actual. Ambos procesan directorios con códigos canónicos de configuración regional.
 
+Si la limpieza elimina todas las entradas, `sync:library` escribe un objeto JSON vacío y conserva `_settings.json`.
+
 ## Migrar diccionarios de versiones anteriores {#migrate-legacy-dictionaries}
 
 ```bash
@@ -72,11 +74,14 @@ Toolkit traslada directamente las entradas JSON, que ya usan las frases original
 
 Toolkit conserva los archivos de `source/`. Elimina los archivos de diccionario antiguos y los archivos `_excludes.json` de los que ha trasladado entradas, incluso si el destino es independiente. Consulta la [guía de actualización](./upgrade.md) para ver los cambios en tu aplicación o en el manifiesto del complemento.
 
+`migrate-locales` valida y prepara las entradas antes de sustituir los diccionarios. Elimina los originales tras publicar los reemplazos.
+
 ## Importar archivos fuente de un ZIP {#import-sources-from-a-zip-archive}
 
 ```bash
 php src/Toolkit/bin/toolkit download \
-  --url=https://github.com/laravel/framework/archive/refs/heads/12.x.zip \
+  --url="$ARCHIVE_URL" \
+  --sha256="$ARCHIVE_SHA256" \
   --directory=workbench/downloads/framework/12.x \
   --paths=src/Illuminate/Translation/lang/en \
   --only-copy
@@ -88,3 +93,5 @@ php src/Toolkit/bin/toolkit download \
 - El comando requiere la extensión ZIP de PHP. Prepara los cambios antes de publicarlos e intenta restaurar el destino anterior si falla la publicación.
 
 `--url` y `--directory` son obligatorios. Los directorios de `--paths` se recorren de forma recursiva. Omite `--paths` para buscar solo claves de traducción. Revisa las claves antes de incorporarlas al paquete.
+
+Asigna a `ARCHIVE_URL` la URL de un archivo de confianza y a `ARCHIVE_SHA256` su suma SHA-256 obtenida de una fuente de confianza. Para copiar PHP, `--sha256` debe coincidir. La descarga y la extracción tienen límites de tamaño. Las importaciones al mismo destino se ejecutan en serie.

@@ -72,3 +72,5 @@ $url = localizedRoute('products.show', [
 미들웨어가 로캘을 변경하면 `LaravelLang\Routes\Events\LocaleHasBeenSetEvent`를 디스패치합니다. 이벤트의 `locale` 속성은 `LaravelLang\LocaleNames\LocaleData` 객체입니다. 표준 코드는 `$event->locale->code`로 가져옵니다.
 
 URL의 로캘을 우선하려면 `localization_routes.middlewares.prefix`에 `LocalizationByParameterPrefixMiddlewareMiddleware::class`만 남겨 두세요. 접두사 없는 라우트 체인은 별도로 설정하세요.
+
+로케일 리디렉션은 쿼리 문자열을 유지합니다. `GET`과 `HEAD` 이외의 요청은 클라이언트가 메서드와 본문을 유지할 수 있도록 `307`을 반환합니다. 세션 미들웨어가 다른 로케일 소스 뒤에 실행되면 요청 시작 시점의 세션 값을 읽습니다.
