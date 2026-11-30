@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use LaravelLang\LocaleList\Locale;
 use LaravelLang\Routes\Events\LocaleHasBeenSetEvent;
+use LaravelLang\Routes\Facades\LocalizationRoute;
+use LaravelLang\Routes\Middlewares\LocalizationByHeaderMiddleware;
+use LaravelLang\Routes\Middlewares\LocalizationBySessionMiddleware;
 use Workbench\App\Constants\FakeTranslation;
 use Workbench\App\Models\User;
 
@@ -54,3 +57,35 @@ test('a later locale source wins and its choice is restored from the session', f
 
     getJson('/locale-selection')->assertOk()->assertJsonPath('locale', 'de');
 });
+
+test('session and header priority follows the configured order when their choices differ', function (
+    bool $sessionLast,
+    string $initial,
+    string $expected,
+): void {
+    if (! $sessionLast) {
+        config([
+            'localization_routes.middlewares.default' => [
+                LocalizationBySessionMiddleware::class,
+                LocalizationByHeaderMiddleware::class,
+            ],
+        ]);
+
+        LocalizationRoute::clearResolvedInstance();
+    }
+
+    Route::middleware('web')->group(function (): void {
+        Route::localizedGroup(fn () => Route::get('priority', fn (): array => ['locale' => app()->getLocale()]));
+    });
+
+    app()->setLocale($initial);
+    $this->withSession(['Accept-Language' => 'en']);
+
+    getJson('/priority', ['Accept-Language' => 'de'])
+        ->assertOk()->assertJsonPath('locale', $expected)
+        ->assertSessionHas('Accept-Language', $expected);
+})->with([
+    'session last starting at header locale'  => [true, 'de', 'en'],
+    'session last starting at another locale' => [true, 'fr', 'en'],
+    'header last'                             => [false, 'fr', 'de'],
+]);
