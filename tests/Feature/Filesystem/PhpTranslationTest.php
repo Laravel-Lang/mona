@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\File;
 use Illuminate\Filesystem\Filesystem as BaseFilesystem;
+use Illuminate\Support\Facades\File;
 use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidJsonEncodeException;
 use LaravelLang\Exceptions\InvalidTranslationFileContentException;
