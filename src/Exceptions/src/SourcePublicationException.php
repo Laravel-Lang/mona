@@ -14,6 +14,16 @@ final class SourcePublicationException extends RuntimeException
         return new self('Unable to prepare the existing source files.');
     }
 
+    public static function lockUnavailable(string $target): self
+    {
+        return new self("Unable to lock the download destination: $target.");
+    }
+
+    public static function cleanupFailed(string $path): self
+    {
+        return new self("Unable to remove the download workspace: $path.");
+    }
+
     public static function backupFailed(): self
     {
         return new self('Unable to back up the existing source files.');

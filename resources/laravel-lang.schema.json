@@ -68,15 +68,47 @@
             ],
             "properties": {
                 "source": {
-                    "description": "Path relative to the package's translation source directory.",
-                    "type": "string",
-                    "minLength": 1
+                    "description": "Relative PHP or JSON file in the package's source directory. Use forward slashes.",
+                    "$ref": "#/$defs/relativeTranslationPath"
                 },
                 "target": {
-                    "description": "Path relative to the application's language directory, with a {locale} placeholder.",
+                    "description": "Relative file in the application's language directory, with a {locale} placeholder and the same format as the source. Use forward slashes.",
+                    "$ref": "#/$defs/relativeTranslationPath",
                     "type": "string",
                     "pattern": "\\{locale\\}"
                 }
+            },
+            "if": {
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "pattern": "\\.[pP][hH][pP]$"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "pattern": "\\.[pP][hH][pP]$"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "pattern": "\\.[jJ][sS][oO][nN]$"
+                    }
+                }
+            }
+        },
+        "relativeTranslationPath": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*//)(?!.*[. ](?:/|$))[^\\\\:\\u0000-\\u001f\\u007f<>\"|?*]+\\.(?:[pP][hH][pP]|[jJ][sS][oO][nN])(?![\\s\\S])",
+            "not": {
+                "type": "string",
+                "pattern": "(?:^|/)(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³]|[cC][oO][nN][iI][nN]\\$|[cC][oO][nN][oO][uU][tT]\\$) *(?:\\.|/|$)"
             }
         }
     }
