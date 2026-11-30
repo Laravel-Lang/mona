@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\SomeTranslation;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use LaravelLang\Config\Services\ModelLangConfig;
 use LaravelLang\Exceptions\InvalidModelCommandInputException;
@@ -70,6 +71,72 @@ test('from scratch', function (): void {
     expect($helper)->toBeReadableFile()
         ->and(file_get_contents(app_path('Models/Some.php')))
         ->toContain('class Sibling extends Model {} class Some extends Model {', 'use \\' . HasTranslations::class . ';');
+});
+
+test('a failed migration write leaves no generated changes and the command can be repeated', function (): void {
+    $filesystem = new Filesystem;
+    $path       = sys_get_temp_dir() . '/mona-model-retry-' . Str::uuid();
+    $models     = $path . '/models';
+    $source     = $models . '/RetryTranslationModel.php';
+    $original   = '<?php namespace App\\Models; class RetryTranslationModel extends \\Illuminate\\Database\\Eloquent\\Model {}';
+    $database   = app()->databasePath();
+    $model      = 'App\\Models\\RetryTranslationModel';
+    $arguments  = ['model' => $model, '--columns' => ['title']];
+
+    try {
+        $filesystem->ensureDirectoryExists($path . '/database');
+        $filesystem->ensureDirectoryExists($models);
+        $filesystem->put($source, $original);
+        $filesystem->put($path . '/database/migrations', 'This file blocks migration writes.');
+        require $source;
+
+        app()->useDatabasePath($path . '/database');
+        config([
+            'localization_models.directories' => [$models],
+            'localization_models.helpers'     => $path . '/helpers',
+        ]);
+
+        expect(Artisan::call('make:model-translation', $arguments))->not->toBe(0)
+            ->and(Artisan::output())->toContain('migrations')
+            ->and($filesystem->get($source))->toBe($original)
+            ->and($models . '/RetryTranslationModelTranslation.php')->not->toBeFile()
+            ->and($path . '/helpers')->not->toBeDirectory();
+
+        $filesystem->delete($path . '/database/migrations');
+
+        $helper = $path . '/helpers/_ide_helper_models_' . hash('xxh128', $model) . '.php';
+        $filesystem->ensureDirectoryExists($helper);
+
+        expect(Artisan::call('make:model-translation', $arguments))->not->toBe(0)
+            ->and(Artisan::output())->toContain(basename($helper))
+            ->and($filesystem->files($path . '/database/migrations'))->toBeEmpty()
+            ->and($filesystem->get($source))->toBe($original)
+            ->and($models . '/RetryTranslationModelTranslation.php')->not->toBeFile();
+
+        $filesystem->deleteDirectory($helper);
+
+        expect(Artisan::call('make:model-translation', $arguments))->toBe(0)
+            ->and($filesystem->get($source))->toContain('use \\' . HasTranslations::class . ';')
+            ->and($models . '/RetryTranslationModelTranslation.php')->toBeReadableFile()
+            ->and($filesystem->files($path . '/helpers'))->toHaveCount(1);
+
+        $migrations = $filesystem->files($path . '/database/migrations');
+        $generated  = $filesystem->get($source);
+
+        expect($migrations)->toHaveCount(1)
+            ->and(Artisan::call('make:model-translation', $arguments))->toBe(0, Artisan::output())
+            ->and($filesystem->get($source))->toBe($generated)
+            ->and($filesystem->files($path . '/database/migrations'))->toEqual($migrations);
+
+        $filesystem->delete($migrations[0]->getPathname());
+
+        expect(Artisan::call('make:model-translation', $arguments))->toBe(0)
+            ->and($filesystem->get($source))->toBe($generated)
+            ->and($filesystem->files($path . '/database/migrations'))->toHaveCount(1);
+    } finally {
+        app()->useDatabasePath($database);
+        $filesystem->deleteDirectory($path);
+    }
 });
 
 test('rejects invalid models before generating translations', function (string $model, string $message): void {

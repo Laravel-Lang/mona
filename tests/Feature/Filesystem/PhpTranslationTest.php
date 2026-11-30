@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Filesystem\Filesystem as BaseFilesystem;
+use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidJsonEncodeException;
 use LaravelLang\Exceptions\InvalidTranslationFileContentException;
 use LaravelLang\Filesystem\Filesystem;
@@ -125,3 +126,138 @@ test('preserves JSON translations when an encoder without throw-on-error fails',
 
     expect($filesystem->read($path))->toBe($original);
 });
+
+test('preserves the original file when a write fails or is incomplete', function (string $variant, bool $partial): void {
+    $path     = lang_path($variant === 'json' ? 'fr.json' : 'fr/written.php');
+    $original = 'Original bytes';
+    file_put_contents($path, $original);
+
+    $disk = new class extends BaseFilesystem {
+        public ?bool $partial = null;
+
+        public function put($path, $contents, $lock = false): false|int
+        {
+            return match ($this->partial) {
+                true    => parent::put($path, substr($contents, 0, -1), $lock),
+                false   => false,
+                default => parent::put($path, $contents, $lock),
+            };
+        }
+    };
+    $this->instance(BaseFilesystem::class, $disk);
+    $filesystem = app(Filesystem::class);
+    $values     = ['message' => 'Updated'];
+    $write      = match ($variant) {
+        'raw'      => fn () => $filesystem->store($path, '0'),
+        'trailing' => fn () => $filesystem->storePhpArrayWithTrailingKeys($path, $values, ['message']),
+        default    => fn () => $filesystem->storeArray($path, $values),
+    };
+    $disk->partial = $partial;
+
+    expect($write)->toThrow(FileWriteException::class, $path)
+        ->and(file_get_contents($path))->toBe($original)
+        ->and(glob(dirname($path) . '/.mona-*'))->toBe([]);
+
+    $disk->partial = null;
+    $write();
+
+    expect($variant === 'raw' ? $filesystem->fromString($path) : $filesystem->read($path))
+        ->toBe($variant === 'raw' ? '0' : $values);
+})->with(['raw', 'trailing', 'php', 'json'])->with(['writes only some bytes' => true, 'write returns false' => false]);
+
+test('preserves existing translations and avoids creating directories for empty writes', function (): void {
+    $filesystem = app(Filesystem::class);
+    $existing   = lang_path('fr/unchanged.php');
+    $missing    = lang_path('fr/unused/messages.php');
+
+    $filesystem->storeArray($existing, ['message' => 'Original']);
+    $original = $filesystem->fromString($existing);
+
+    foreach ([$existing, $missing] as $path) {
+        $filesystem->storeArray($path, []);
+        $filesystem->store($path, '');
+    }
+
+    expect($filesystem->fromString($existing))->toBe($original)
+        ->and(dirname($missing))->not->toBeDirectory();
+});
+
+test('lists and removes individual translations and directories through the filesystem', function (): void {
+    $filesystem = app(Filesystem::class);
+    $directory  = lang_path('fr/obsolete');
+    $php        = "$directory/nested/messages.php";
+    $json       = "$directory/messages.json";
+
+    $filesystem->storeArray($php, ['message' => 'Obsolete']);
+    $filesystem->storeArray($json, ['message' => 'Obsolete']);
+
+    expect(array_map(static fn (SplFileInfo $file): string => $file->getFilename(), $filesystem->files($directory)))
+        ->toEqualCanonicalizing(['messages.php', 'messages.json']);
+
+    $filesystem->ensureDelete($json);
+
+    expect($json)->not->toBeFile()->and($php)->toBeFile();
+
+    $filesystem->ensureDelete($directory);
+    $filesystem->ensureDelete($directory);
+
+    expect($directory)->not->toBeDirectory()
+        ->and(lang_path('fr'))->toBeDirectory();
+});
+
+test('reports a filesystem warning and can retry the write', function (bool $duringWrite): void {
+    $path    = lang_path('fr/temporary-failure/messages.php');
+    $failure = new ErrorException('Temporary filesystem error');
+    $disk    = $this->partialMock(BaseFilesystem::class);
+    $method  = $duringWrite ? 'put' : 'ensureDirectoryExists';
+    $disk->shouldReceive($method)->once()->andThrow($failure);
+
+    try {
+        app(Filesystem::class)->store($path, 'Original');
+        $this->fail('The write must report the filesystem warning.');
+    } catch (FileWriteException $exception) {
+        expect($exception->getPrevious())->toBe($failure)
+            ->and($path)->not->toBeFile()
+            ->and(glob(dirname($path) . '/.mona-*.tmp'))->toBe([]);
+    }
+
+    $this->instance(BaseFilesystem::class, new BaseFilesystem);
+    $filesystem = app(Filesystem::class);
+    $filesystem->store($path, 'Retry');
+
+    expect($filesystem->fromString($path))->toBe('Retry');
+})->with(['directory setup' => false, 'staged write' => true]);
+
+test('preserves a directory occupying the destination when writing a translation', function (bool $duringWrite): void {
+    $path   = lang_path('fr/new-translation.php');
+    $occupy = static function () use ($path): void {
+        mkdir($path);
+        file_put_contents("$path/keep.txt", 'Existing contents');
+    };
+
+    if ($duringWrite) {
+        $this->partialMock(BaseFilesystem::class)
+            ->shouldReceive('put')
+            ->once()
+            ->andReturnUsing(static function (string $temporary, string $content) use ($occupy): false|int {
+                $occupy();
+
+                return file_put_contents($temporary, $content);
+            });
+    } else {
+        $occupy();
+    }
+
+    $filesystem = app(Filesystem::class);
+
+    expect(fn () => $filesystem->store($path, 'Translation'))->toThrow(FileWriteException::class, $path)
+        ->and(file_get_contents("$path/keep.txt"))->toBe('Existing contents')
+        ->and(glob(dirname($path) . '/.mona-*.tmp'))->toBe([]);
+
+    unlink("$path/keep.txt");
+    rmdir($path);
+    $this->instance(BaseFilesystem::class, new BaseFilesystem);
+    app(Filesystem::class)->store($path, 'Retry');
+
+    expect($filesystem->fromString($path))->toBe('Retry');
+})->with(['before staging' => false, 'while staging' => true]);

@@ -93,6 +93,22 @@ it('prunes obsolete translations and preserves active translations and metadata'
         ->and($this->toolkitFilesystem->get($locales . '/retired/messages.json'))->toBe('{"Obsolete":"Périmé"}');
 })->with(['sync:package', 'sync:library']);
 
+it('persists an empty library dictionary on repeated synchronization', function (): void {
+    $root       = $this->toolkitDirectory;
+    $dictionary = $root . '/Library/locales/fr/default.json';
+    $settings   = $root . '/Library/locales/fr/_settings.json';
+    toolkitFile($root . '/Package/laravel_lang.json', '{}');
+    toolkitFile($root . '/Package/source/messages.json', '{"Hello":"Hello"}');
+    toolkitFile($dictionary, '{"Obsolete":"Périmé"}');
+    toolkitFile($settings, '{"excludes":["Hello"]}');
+
+    for ($run = 0; $run < 2; $run++) {
+        expect(runToolkit('sync:library', ['path' => $root])->getStatusCode())->toBe(Command::SUCCESS)
+            ->and(trim($this->toolkitFilesystem->get($dictionary)))->toBe('{}')
+            ->and($this->toolkitFilesystem->get($settings))->toBe('{"excludes":["Hello"]}');
+    }
+});
+
 it('keeps translations for separate source files that reuse a key', function (string $command): void {
     $root        = $this->toolkitDirectory;
     $package     = $root . '/Package';
@@ -328,4 +344,52 @@ it('reports an error when deleting locales from a missing directory', function (
 
     expect($tester->getStatusCode())->toBe(Command::FAILURE)
         ->and($tester->getErrorOutput())->toContain('The "locales" directory does not exist.');
+});
+
+it('reports a failed locale removal and removes it on retry', function (): void {
+    $root     = $this->toolkitDirectory;
+    $obsolete = $root . '/locales/obsolete';
+    $retained = $root . '/locales/fr/default.json';
+    toolkitFile($obsolete . '/default.json', '{}');
+    toolkitFile($retained, '{}');
+    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
+    $filesystem->shouldReceive('deleteDirectory')->once()->with(
+        Mockery::on(fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $obsolete))
+    )->andReturnFalse();
+
+    $application = new Application;
+    $application->setAutoExit(false);
+    $application->addCommand(new DeleteLocaleCommand($filesystem));
+    $tester = new ApplicationTester($application);
+
+    $status = $tester->run(['command' => 'delete-locale', 'directory' => $root], ['capture_stderr_separately' => true]);
+    expect($status)->toBe(Command::FAILURE)
+        ->and($tester->getErrorOutput())->toContain('Unable to remove the locale directory')
+        ->and(is_file($obsolete . '/default.json'))->toBeTrue();
+
+    expect(runToolkit('delete-locale', ['directory' => $root])->getStatusCode())->toBe(Command::SUCCESS)
+        ->and(is_dir($obsolete))->toBeFalse()
+        ->and($this->toolkitFilesystem->get($retained))->toBe('{}');
+});
+
+it('preserves other locale directories if a deletion candidate disappears during inspection', function (): void {
+    $root        = str_replace('\\', '/', $this->toolkitDirectory);
+    $locales     = $root . '/locales';
+    $retained    = $locales . '/obsolete/default.json';
+    $disappeared = $locales . '/retired';
+    toolkitFile($retained, '{}');
+    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
+    $filesystem->shouldReceive('directories')->once()->with($locales)->andReturn([dirname($retained), $disappeared]);
+
+    $application = new Application;
+    $application->setAutoExit(false);
+    $application->addCommand(new DeleteLocaleCommand($filesystem));
+    $tester = new ApplicationTester($application);
+
+    expect($tester->run(['command' => 'delete-locale', 'directory' => $root], ['capture_stderr_separately' => true]))->toBe(Command::FAILURE)
+        ->and($tester->getErrorOutput())->toContain('Unable to inspect source files')
+        ->and($this->toolkitFilesystem->get($retained))->toBe('{}');
+
+    expect(runToolkit('delete-locale', ['directory' => $root])->getStatusCode())->toBe(Command::SUCCESS)
+        ->and(is_file($retained))->toBeFalse();
 });

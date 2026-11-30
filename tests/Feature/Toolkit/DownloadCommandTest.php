@@ -2,10 +2,15 @@
 
 declare(strict_types=1);
 
+use GuzzleHttp\Psr7\PumpStream;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Http\Client\Factory;
+use LaravelLang\Exceptions\DownloadArchiveException;
+use LaravelLang\Exceptions\SourcePathException;
+use LaravelLang\Exceptions\SourcePublicationException;
 use LaravelLang\Toolkit\Commands\DownloadCommand;
 use LaravelLang\Toolkit\Services\TranslationFilesService;
+use Psr\Http\Message\StreamInterface;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -15,18 +20,11 @@ beforeEach(function (): void {
     $this->downloadFilesystem = new Filesystem;
     $this->downloadRoot       = sys_get_temp_dir() . '/mona-download-' . bin2hex(random_bytes(8));
     $this->downloadFilesystem->ensureDirectoryExists($this->downloadRoot);
-    $this->downloadWorkspaces = [];
-    $this->downloadHttp       = new Factory;
+    $this->downloadHttp = new Factory;
     $this->downloadHttp->preventStrayRequests();
 });
 
 afterEach(function (): void {
-    foreach ($this->downloadWorkspaces as $workspace) {
-        if (str_starts_with(str_replace('\\', '/', $workspace), str_replace('\\', '/', sys_get_temp_dir()) . '/laravel-lang-toolkit-')) {
-            $this->downloadFilesystem->deleteDirectory($workspace);
-        }
-    }
-
     $this->downloadFilesystem->deleteDirectory($this->downloadRoot);
 });
 
@@ -63,13 +61,14 @@ function downloadOptions(string $root, array $options = []): array
     ], $options);
 }
 
-function downloadFake(Factory $http, array &$workspaces, string $body, int $status = 200): void
+function downloadFake(Factory $http, string $body, int $status = 200): void
 {
-    $http->fake(function ($request, array $options) use (&$workspaces, $body, $status) {
-        $workspaces[] = dirname($options['sink']);
+    $http->fake(fn () => Factory::response($body, $status));
+}
 
-        return Factory::response($body, $status);
-    });
+function downloadState(string $target): string
+{
+    return dirname($target) . '/.laravel-lang-download/' . basename($target);
 }
 
 it('exposes only the replacement download options', function (): void {
@@ -77,7 +76,7 @@ it('exposes only the replacement download options', function (): void {
     $application->addCommand(new DownloadCommand($this->downloadFilesystem, $this->downloadHttp));
     $definition = $application->find('download')->getDefinition();
 
-    foreach (['url', 'directory', 'paths', 'only-copy'] as $option) {
+    foreach (['url', 'directory', 'paths', 'only-copy', 'sha256'] as $option) {
         expect($definition->hasOption($option))->toBeTrue();
     }
 
@@ -87,12 +86,6 @@ it('exposes only the replacement download options', function (): void {
 });
 
 it('downloads discovers and merges JSON into the exact destination', function (): void {
-    $filesystem = new class extends Filesystem {
-        public function moveDirectory($from, $to, $overwrite = false): void
-        {
-            throw new RuntimeException('Directory moves can fail across volumes.');
-        }
-    };
     $translations = new TranslationFilesService;
     $target       = $this->downloadRoot . '/source/laravel/framework/13.x';
     $this->downloadFilesystem->ensureDirectoryExists($target);
@@ -108,13 +101,16 @@ it('downloads discovers and merges JSON into the exact destination', function ()
         'unexpected-archive-root/lang/en/en.json'      => '{"failed": "New value", "nested": {"one": "First"}}',
         'unexpected-archive-root/lang/vendor/en.json'  => '{"nested": {"two": "Second"}}',
         'unexpected-archive-root/lang/en/extra.json'   => '{"Example": "Example"}',
-    ]);
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, $body);
-    $tester = downloadTester($filesystem, $this->downloadHttp);
+    ], static function (ZipArchive $zip): void {
+        $zip->addEmptyDir('unexpected-archive-root/lang/empty');
+    });
+    downloadFake($this->downloadHttp, $body);
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
 
     $status = $tester->execute(downloadOptions($this->downloadRoot, [
         '--directory' => $target,
         '--paths'     => ['lang'],
+        '--sha256'    => hash('sha256', $body),
     ]));
 
     expect($status)->toBe(Command::SUCCESS)
@@ -130,11 +126,7 @@ it('downloads discovers and merges JSON into the exact destination', function ()
         ->and($this->downloadFilesystem->get($target . '/auth.php'))->toBe($lastPhp)
         ->and($translations->load($target . '/extra.json'))->toBe(['Example' => 'Example'])
         ->and($this->downloadFilesystem->get($target . '/manual.txt'))->toBe('Keep this file')
-        ->and($this->downloadFilesystem->glob($this->downloadRoot . '/source/.download-*'))->toBe([]);
-    expect($this->downloadWorkspaces)->toHaveCount(1)
-        ->and(str_replace('\\', '/', dirname($this->downloadWorkspaces[0])))->toBe(str_replace('\\', '/', sys_get_temp_dir()))
-        ->and(basename($this->downloadWorkspaces[0]))->toStartWith('laravel-lang-toolkit-')
-        ->and(is_dir($this->downloadWorkspaces[0]))->toBeFalse();
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
     $this->downloadHttp->assertSentCount(1);
 });
 
@@ -150,11 +142,12 @@ it('copies several paths without changing discovered keys in only-copy mode', fu
         'repo/second/en.php'    => '<?php /* Last copy wins. */ return ["second" => "Second"];',
         'repo/first/README.txt' => 'Ignore files that are not translations.',
     ]);
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, $body);
+    downloadFake($this->downloadHttp, $body);
     $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
 
     expect($tester->execute(downloadOptions($this->downloadRoot, [
         '--paths'     => ['first', 'second'],
+        '--sha256'    => strtoupper(hash('sha256', $body)),
         '--only-copy' => true,
     ])))->toBe(Command::SUCCESS)
         ->and((new TranslationFilesService)->load($target . '/en.json'))->toBe([
@@ -165,37 +158,29 @@ it('copies several paths without changing discovered keys in only-copy mode', fu
         ->and($this->downloadFilesystem->exists($target . '/README.txt'))->toBeFalse();
 });
 
-it('copies PHP bytes without parsing or executing downloaded code', function (): void {
-    $target   = $this->downloadRoot . '/source/framework/13.x';
-    $executed = $this->downloadRoot . '/executed.txt';
-    $php      = "<?php\n\n// Keep this formatting and comment.\nfile_put_contents(" . var_export($executed, true) . ", 'BAD');\n" . <<<'PHP'
-        $label = "Don't rewrite \"quotes\"";
+it('requires a verified archive checksum before publishing original PHP bytes', function (): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $php    = "<?php\n\n// Keep this formatting and comment.\nreturn ['greeting' => 'Hello'];\n";
+    $body   = downloadZip($this->downloadRoot, ['repo/lang/en.php' => $php, 'repo/lang/en.json' => '{"Hello":"Hi"}']);
+    downloadFake($this->downloadHttp, $body);
+    $tester    = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
 
-        return [
-            'multiline' => "First
-        Second",
-            'dynamic' => getenv('TRANSLATION_VALUE'),
-        ];
+    expect($tester->execute($arguments))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('requires a trusted archive SHA-256')
+        ->and(is_dir($target))->toBeFalse();
 
-        PHP;
-    $invalid = '<?php return [';
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
-        'repo/lang/en.php'         => $php,
-        'repo/lang/unfinished.php' => $invalid,
-    ]));
-    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+    expect($tester->execute($arguments + ['--sha256' => hash('sha256', 'another archive')]))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('does not match the expected SHA-256')
+        ->and(is_dir($target))->toBeFalse();
 
-    expect($tester->execute(downloadOptions($this->downloadRoot, [
-        '--paths'     => ['lang'],
-        '--only-copy' => true,
-    ])))->toBe(Command::SUCCESS)
+    expect($tester->execute($arguments + ['--sha256' => hash('sha256', $body)]))->toBe(Command::SUCCESS)
         ->and($this->downloadFilesystem->get($target . '/en.php'))->toBe($php)
-        ->and($this->downloadFilesystem->get($target . '/unfinished.php'))->toBe($invalid)
-        ->and(is_file($executed))->toBeFalse();
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'Hi']);
 });
 
 it('discovers keys without copy paths and does not create empty discovery files', function (string $content, bool $expected): void {
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, [
         'repo/app.php' => $content,
     ]));
 
@@ -209,7 +194,7 @@ it('discovers keys without copy paths and does not create empty discovery files'
 ]);
 
 it('resolves a relative final destination from the current directory', function (): void {
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, [
         'repo/app.php' => '<?php __("A message");',
     ]));
     $tester   = downloadTester($this->downloadFilesystem, $this->downloadHttp);
@@ -243,6 +228,7 @@ it('rejects missing or unsafe options before downloading', function (array $opti
     expect($tester->execute(downloadOptions($this->downloadRoot, $options)))->toBe(Command::FAILURE);
     $this->downloadHttp->assertNothingSent();
 })->with([
+    'invalid checksum'               => [['--sha256' => 'bad']],
     'missing URL'                    => [['--url' => '']],
     'missing directory'              => [['--directory' => '']],
     'file URL'                       => [['--url' => 'file:///etc/passwd']],
@@ -250,6 +236,7 @@ it('rejects missing or unsafe options before downloading', function (array $opti
     'filesystem root destination'    => [['--directory' => '/']],
     'Windows drive root destination' => [['--directory' => 'C:/']],
     'Windows drive-relative path'    => [['--directory' => 'C:outside']],
+    'reserved workspace'             => [['--directory' => 'source/.laravel-lang-download/state']],
     'copy traversal'                 => [['--paths' => ['../outside']]],
     'absolute copy path'             => [['--paths' => ['/outside']]],
 ]);
@@ -271,17 +258,15 @@ it('preserves prior files and cleans temporary data on download or processing fa
         'invalid JSON' => downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{broken']),
         'missing path' => downloadZip($this->downloadRoot, ['repo/app.php' => '<?php __("A message");']),
     };
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, $body, $failure === 'HTTP failure' ? 404 : 200);
+    downloadFake($this->downloadHttp, $body, $failure === 'HTTP failure' ? 404 : 200);
     $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
 
     expect($tester->execute(downloadOptions($this->downloadRoot, ['--paths' => ['lang']])))->toBe(Command::FAILURE)
         ->and($tester->getDisplay())->toContain($message)
-        ->and($this->downloadWorkspaces)->toHaveCount(1)
         ->and($this->downloadFilesystem->get($target . '/en.json'))->toBe('{"Original": "Original"}')
         ->and($this->downloadFilesystem->glob($target . '/*'))->toHaveCount(1)
-        ->and($this->downloadFilesystem->glob($this->downloadRoot . '/source/.download-*'))->toBe([])
         ->and($this->downloadFilesystem->get($this->downloadRoot . '/tmp/unrelated/keep.txt'))->toBe('Keep');
-    expect(is_dir($this->downloadWorkspaces[0]))->toBeFalse();
+    expect(is_dir(downloadState($target) . '/work'))->toBeFalse();
 })->with([
     'HTTP failure'    => ['HTTP failure', 'HTTP request returned status code 404'],
     'invalid ZIP'     => ['invalid ZIP', 'The downloaded file is not a readable ZIP archive.'],
@@ -295,37 +280,167 @@ it('preserves prior files and cleans temporary data on download or processing fa
 it('rejects an empty ZIP archive and cleans up the download', function (): void {
     // An empty ZIP consists of the end-of-central-directory record.
     $body = "PK\x05\x06" . str_repeat("\0", 18);
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, $body);
+    downloadFake($this->downloadHttp, $body);
     $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
 
     expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
         ->and($tester->getDisplay())->toContain('The downloaded ZIP archive is empty.')
-        ->and($this->downloadFilesystem->isDirectory($this->downloadWorkspaces[0]))->toBeFalse();
+        ->and(is_dir(downloadState($this->downloadRoot . '/source/framework/13.x') . '/work'))->toBeFalse();
 });
 
-it('reports a ZIP extraction failure without publishing', function (): void {
-    $body = downloadZip($this->downloadRoot, ['repo/app.php' => '<?php __("A message");']);
-    $this->downloadHttp->fake(function ($request, array $options) use ($body) {
-        $workspace                  = dirname($options['sink']);
-        $this->downloadWorkspaces[] = $workspace;
-        $this->downloadFilesystem->put($workspace . '/repository/repo', 'Blocks the repository directory.');
+it('preserves the destination when the local ZIP extraction workspace cannot be written', function (string $blocked): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $work   = downloadState($target) . '/work';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+    $body = downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"Hi"}'], static function (ZipArchive $zip): void {
+        $zip->addEmptyDir('repo/empty');
+    });
+    $this->downloadHttp->fake(function () use ($body, $work, $blocked) {
+        if ($blocked === 'output file') {
+            $this->downloadFilesystem->ensureDirectoryExists($work . '/repository/repo/lang/en.json');
+        } else {
+            $directory = $work . '/repository/repo';
+            $this->downloadFilesystem->ensureDirectoryExists($directory);
+            $this->downloadFilesystem->put($directory . ($blocked === 'explicit directory' ? '/empty' : '/lang'), 'Occupied');
+        }
 
         return Factory::response($body);
     });
-    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
-
-    set_error_handler(static fn (int $level, string $message): bool => str_starts_with($message, 'ZipArchive::extractTo('), E_WARNING);
+    $tester    = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+    set_error_handler(static fn (int $level, string $message): bool => str_starts_with($message, 'mkdir():')
+        || str_starts_with($message, 'fopen('), E_WARNING);
 
     try {
-        $status = $tester->execute(downloadOptions($this->downloadRoot));
+        $status = $tester->execute($arguments);
     } finally {
         restore_error_handler();
     }
 
     expect($status)->toBe(Command::FAILURE)
         ->and($tester->getDisplay())->toContain('Unable to extract the ZIP archive.')
-        ->and($this->downloadFilesystem->isDirectory($this->downloadRoot . '/source'))->toBeFalse()
-        ->and($this->downloadFilesystem->isDirectory($this->downloadWorkspaces[0]))->toBeFalse();
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep')
+        ->and(is_file($target . '/en.json'))->toBeFalse()
+        ->and(is_dir($work))->toBeFalse();
+
+    $http = (new Factory)->preventStrayRequests();
+    downloadFake($http, $body);
+
+    expect(downloadTester($this->downloadFilesystem, $http)->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'Hi']);
+})->with(['explicit directory', 'parent directory', 'output file']);
+
+it('rejects an oversized HTTP response before publication', function (): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+    $this->downloadHttp->fake(fn () => Factory::response('archive', headers: ['Content-Length' => '67108865']));
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+
+    expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('exceeds the limit')
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep')
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
+});
+
+it('preserves the destination when the archive file cannot be opened and succeeds on retry', function (): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $work   = downloadState($target) . '/work';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+    $body = downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"Hi"}']);
+    $this->downloadHttp->fake(function () use ($body, $work) {
+        $this->downloadFilesystem->ensureDirectoryExists($work . '/repository.zip');
+
+        return Factory::response($body);
+    });
+    $tester    = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+    set_error_handler(static fn (int $level, string $message): bool => str_starts_with($message, 'fopen('), E_WARNING);
+
+    try {
+        $status = $tester->execute($arguments);
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($status)->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('Unable to open the archive file for writing.')
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep')
+        ->and(is_dir($work))->toBeFalse();
+
+    $http = (new Factory)->preventStrayRequests();
+    downloadFake($http, $body);
+
+    expect(downloadTester($this->downloadFilesystem, $http)->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'Hi']);
+});
+
+it('enforces the ZIP per-file limit for an ordinary stored entry', function (): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+    $entry = 'repo/release-notes.txt';
+    $body  = downloadZip($this->downloadRoot, [$entry => str_repeat('a', 16 * 1024 * 1024 + 1)], static function (ZipArchive $zip) use ($entry): void {
+        expect($zip->setCompressionName($entry, ZipArchive::CM_STORE))->toBeTrue();
+    });
+    downloadFake($this->downloadHttp, $body);
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+
+    expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('The ZIP archive exceeds the limits for entry count or expanded size.')
+        ->and($this->downloadFilesystem->glob($target . '/*'))->toHaveCount(1)
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep')
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
+});
+
+it('enforces the download size limit on a stream with no declared length', function (): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+    $this->downloadHttp->fake(static function () {
+        $remaining = 64 * 1024 * 1024 + 1;
+
+        return Factory::response(new PumpStream(static function (int $requested) use (&$remaining): false|string {
+            if ($remaining === 0) {
+                return false;
+            }
+
+            $size = min($requested, $remaining);
+            $remaining -= $size;
+
+            return str_repeat('a', $size);
+        }));
+    });
+
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+
+    expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('exceeds the limit')
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep')
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
+});
+
+it('aborts an interrupted response and accepts a complete download on retry', function (): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $body   = downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"Hi"}']);
+    $stream = Mockery::mock(StreamInterface::class);
+    $stream->shouldReceive('getSize')->andReturnNull();
+    $stream->shouldReceive('read')->once()->andReturn('');
+    $stream->shouldReceive('eof')->once()->andReturnFalse();
+    $stream->shouldReceive('close')->once();
+    $this->downloadHttp->fakeSequence()->push($stream)->push($body);
+    $tester    = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+
+    expect($tester->execute($arguments))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('stopped before the end of the response')
+        ->and(is_dir($target))->toBeFalse()
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
+
+    expect($tester->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'Hi']);
 });
 
 it('leaves an existing destination with a symbolic link untouched', function (): void {
@@ -342,7 +457,7 @@ it('leaves an existing destination with a symbolic link untouched', function ():
 
     (new Process($command, $target))->mustRun();
 
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, [
         'repo/app.php' => '<?php __("A message");',
     ]));
     $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
@@ -355,154 +470,245 @@ it('leaves an existing destination with a symbolic link untouched', function ():
         ->and($this->downloadFilesystem->exists($target . '/framework.json'))->toBeFalse();
 });
 
-it('preserves existing files when preparing, copying, or backing up fails', function (string $method, string $filename, string $message): void {
-    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
-    $filesystem->shouldReceive($method)
-        ->once()
-        ->withArgs(fn (string $from, string $to): bool => basename($to) === $filename)
-        ->andReturnUsing(function (string $from, string $to) use ($method): bool {
-            $this->downloadFilesystem->{$method}($from, $to);
-
-            return false;
-        });
-    $target = $this->downloadRoot . '/source/framework/13.x';
+it('preserves existing files if preparation or either directory move fails', function (string $step, bool $throws = false): void {
+    $target = str_replace('\\', '/', $this->downloadRoot) . '/source/framework/13.x';
     $this->downloadFilesystem->ensureDirectoryExists($target);
-    $this->downloadFilesystem->put($target . '/original.txt', 'Original');
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
-        'repo/lang/messages.php' => '<?php return ["message" => "Hello"];',
-    ]));
-    $tester = downloadTester($filesystem, $this->downloadHttp);
-
-    expect($tester->execute(downloadOptions($this->downloadRoot, ['--paths' => ['lang']])))->toBe(Command::FAILURE)
-        ->and($tester->getDisplay())->toContain($message)
-        ->and($this->downloadFilesystem->get($target . '/original.txt'))->toBe('Original')
-        ->and($this->downloadFilesystem->exists($target . '/messages.php'))->toBeFalse()
-        ->and($this->downloadFilesystem->isDirectory($this->downloadWorkspaces[0]))->toBeFalse();
-})->with([
-    'staging'               => ['copyDirectory', 'result', 'Unable to prepare the existing source files.'],
-    'copying a translation' => ['copy', 'messages.php', 'Unable to copy translation file:'],
-    'backing up'            => ['copyDirectory', 'previous', 'Unable to back up the existing source files.'],
-]);
-
-it('reports a filesystem exception during backup and preserves the destination', function (): void {
+    $this->downloadFilesystem->put($target . '/en.json', '{"Hello":"Old"}');
+    $state      = downloadState($target);
     $filesystem = Mockery::mock(Filesystem::class)->makePartial();
-    $filesystem->shouldReceive('copyDirectory')
-        ->once()
-        ->withArgs(fn (string $from, string $to): bool => basename($to) === 'previous')
-        ->andThrow(new RuntimeException('The backup filesystem is unavailable.'));
 
-    $target = $this->downloadRoot . '/source/framework/13.x';
-    $this->downloadFilesystem->ensureDirectoryExists($target);
-    $this->downloadFilesystem->put($target . '/original.txt', 'Original');
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
-        'repo/app.php' => '<?php __("A message");',
-    ]));
-    $tester = downloadTester($filesystem, $this->downloadHttp);
+    if ($step === 'prepare') {
+        $filesystem->shouldReceive('copyDirectory')->once()->with($target, $state . '/result')->andReturnFalse();
+    } else {
+        $from = $step === 'backup' ? $target : $state . '/result';
+        $to   = $step === 'backup' ? $state . '/previous' : $target;
+        $move = $filesystem->shouldReceive('moveDirectory')->once()->with($from, $to);
 
-    expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
-        ->and($tester->getDisplay())->toContain('The backup filesystem is unavailable.')
-        ->and($this->downloadFilesystem->get($target . '/original.txt'))->toBe('Original')
-        ->and($this->downloadFilesystem->exists($target . '/framework.json'))->toBeFalse()
-        ->and($this->downloadFilesystem->isDirectory($this->downloadWorkspaces[0]))->toBeFalse();
-});
-
-it('restores previous files and removes new files after a partial publish fails', function (): void {
-    $filesystem = new class extends Filesystem {
-        public array $deletedDirectories = [];
-
-        public function copyDirectory($from, $to, $options = null)
-        {
-            $copied = parent::copyDirectory($from, $to, $options);
-
-            return str_ends_with(str_replace('\\', '/', $from), '/result') ? false : $copied;
+        if ($throws) {
+            $move->andThrow(new RuntimeException('The filesystem could not move the directory.'));
+        } else {
+            $move->andReturnFalse();
         }
-
-        public function deleteDirectory($directory, $preserve = false)
-        {
-            $this->deletedDirectories[] = str_replace('\\', '/', $directory);
-
-            return parent::deleteDirectory($directory, $preserve);
-        }
-    };
-    $target = $this->downloadRoot . '/source/framework/13.x';
-    $filesystem->ensureDirectoryExists($target);
-    $filesystem->put($target . '/original.txt', 'Original');
-    $filesystem->put($target . '/en.json', '{"Value": "Original"}');
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
-        'repo/app.php'       => '<?php __("A message");',
-        'repo/lang/en.json'  => '{"Value": "Changed"}',
-        'repo/lang/new.json' => '{"New": "New"}',
-    ]));
-    $tester = downloadTester($filesystem, $this->downloadHttp);
-
-    expect($tester->execute(downloadOptions($this->downloadRoot, ['--paths' => ['lang']])))->toBe(Command::FAILURE)
-        ->and($this->downloadWorkspaces)->toHaveCount(1)
-        ->and($filesystem->get($target . '/original.txt'))->toBe('Original')
-        ->and($filesystem->get($target . '/en.json'))->toBe('{"Value": "Original"}')
-        ->and(is_file($target . '/new.json'))->toBeFalse()
-        ->and(is_file($target . '/framework.json'))->toBeFalse()
-        ->and($filesystem->deletedDirectories)->not->toContain(str_replace('\\', '/', $target))
-        ->and(is_dir($this->downloadWorkspaces[0]))->toBeFalse()
-        ->and($filesystem->glob($this->downloadRoot . '/source/.download-*'))->toBe([]);
-});
-
-it('cleans up an incomplete first publish or reports the affected directory', function (bool $canRemove, string $message): void {
-    $target     = str_replace('\\', '/', $this->downloadRoot) . '/source/framework/13.x';
-    $file       = $target . '/framework.json';
-    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
-    $filesystem->shouldReceive('copyDirectory')
-        ->once()
-        ->withArgs(fn (string $from, string $to): bool => $to === $target)
-        ->andReturnUsing(function (string $from, string $to): bool {
-            $this->downloadFilesystem->copyDirectory($from, $to);
-
-            return false;
-        });
-
-    if (! $canRemove) {
-        $filesystem->shouldReceive('delete')->once()->with($file)->andReturnFalse();
     }
 
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
-        'repo/app.php' => '<?php __("A message");',
-    ]));
+    $body = downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"New"}']);
+    downloadFake($this->downloadHttp, $body);
+    $tester    = downloadTester($filesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+
+    expect($tester->execute($arguments))->toBe(Command::FAILURE)
+        ->and($this->downloadFilesystem->get($target . '/en.json'))->toBe('{"Hello":"Old"}')
+        ->and(is_dir($state . '/work'))->toBeFalse()
+        ->and(is_dir($state . '/previous'))->toBeFalse();
+
+    if ($throws) {
+        expect($tester->getDisplay())->toContain('The filesystem could not move the directory.');
+    }
+
+    expect(downloadTester($this->downloadFilesystem, $this->downloadHttp)->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'New']);
+})->with([
+    'prepare'       => ['prepare'],
+    'backup'        => ['backup'],
+    'backup throws' => ['backup', true],
+    'publish'       => ['publish'],
+]);
+
+it('reports a failed PHP copy and preserves the previous destination until retry', function (): void {
+    $target = str_replace('\\', '/', $this->downloadRoot) . '/source/framework/13.x';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $previous = '<?php return ["message" => "Old"];';
+    $incoming = '<?php return ["message" => "New"];';
+    $this->downloadFilesystem->put($target . '/messages.php', $previous);
+    $body = downloadZip($this->downloadRoot, ['repo/lang/messages.php' => $incoming]);
+    downloadFake($this->downloadHttp, $body);
+    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
+    $filesystem->shouldReceive('copy')->once()->withArgs(
+        fn (string $from, string $to): bool => str_ends_with(str_replace('\\', '/', $from), '/repo/lang/messages.php')
+            && $to === downloadState($target) . '/result/messages.php',
+    )->andReturnFalse();
+    $arguments = downloadOptions($this->downloadRoot, [
+        '--paths'     => ['lang'],
+        '--only-copy' => true,
+        '--sha256'    => hash('sha256', $body),
+    ]);
     $tester = downloadTester($filesystem, $this->downloadHttp);
+
+    expect($tester->execute($arguments))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('Unable to copy translation file')
+        ->and($this->downloadFilesystem->get($target . '/messages.php'))->toBe($previous);
+
+    expect(downloadTester($this->downloadFilesystem, $this->downloadHttp)->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->get($target . '/messages.php'))->toBe($incoming);
+});
+
+it('retains the old directory if publication and recovery both fail', function (bool $throws): void {
+    $target = str_replace('\\', '/', $this->downloadRoot) . '/source/framework/13.x';
+    $state  = downloadState($target);
+    $backup = $state . '/previous';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/en.json', '{"Hello":"Old"}');
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"New"}']));
+    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
+    $filesystem->shouldReceive('moveDirectory')->once()->with($state . '/result', $target)->andReturnFalse();
+    $restore = $filesystem->shouldReceive('moveDirectory')->twice()->with($backup, $target);
+
+    if ($throws) {
+        $restore->andThrow(new RuntimeException('The filesystem could not restore the directory.'));
+    } else {
+        $restore->andReturnFalse();
+    }
+    $tester    = downloadTester($filesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+
+    for ($run = 0; $run < 2; $run++) {
+        expect($tester->execute($arguments))->toBe(Command::FAILURE)
+            ->and($tester->getDisplay())->toContain('The previous files are preserved at ' . $backup)
+            ->and($this->downloadFilesystem->get($backup . '/en.json'))->toBe('{"Hello":"Old"}')
+            ->and(is_dir($target))->toBeFalse();
+    }
+
+    $this->downloadHttp->assertSentCount(1);
+
+    expect(downloadTester($this->downloadFilesystem, $this->downloadHttp)->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'New'])
+        ->and(is_dir($backup))->toBeFalse();
+})->with(['unsuccessful move' => false, 'move throws' => true]);
+
+it('preserves the published directory when workspace cleanup fails', function (bool $backupCleanup): void {
+    $target   = str_replace('\\', '/', $this->downloadRoot) . '/source/framework/13.x';
+    $leftover = downloadState($target) . ($backupCleanup ? '/previous' : '/work');
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/en.json', '{"Hello":"Old"}');
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"New"}']));
+    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
+    $filesystem->shouldReceive('deleteDirectory')->twice()->with($leftover)->andReturnFalse();
+    $tester    = downloadTester($filesystem, $this->downloadHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+
+    expect($tester->execute($arguments))->toBe($backupCleanup ? Command::FAILURE : Command::SUCCESS)
+        ->and($tester->getDisplay())->toContain($leftover)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'New'])
+        ->and(is_dir($leftover))->toBeTrue();
+
+    expect($tester->execute($arguments))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('Unable to remove the download workspace')
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'New']);
+    $this->downloadHttp->assertSentCount(1);
+
+    expect(downloadTester($this->downloadFilesystem, $this->downloadHttp)->execute($arguments))->toBe(Command::SUCCESS)
+        ->and(is_dir($leftover))->toBeFalse();
+})->with(['previous snapshot' => true, 'temporary download' => false]);
+
+it('rejects occupied lock and recovery paths before downloading', function (string $name, string $message): void {
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $state  = downloadState($target);
+    $this->downloadFilesystem->ensureDirectoryExists($state);
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+
+    if ($name === 'lock') {
+        $this->downloadFilesystem->ensureDirectoryExists($state . '/lock');
+    } else {
+        $this->downloadFilesystem->put($state . '/work', 'Keep this file too');
+    }
+
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
 
     expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
         ->and($tester->getDisplay())->toContain($message)
-        ->and($this->downloadFilesystem->isDirectory($target))->toBe(! $canRemove)
-        ->and($this->downloadFilesystem->exists($file))->toBe(! $canRemove)
-        ->and($this->downloadFilesystem->isDirectory($this->downloadWorkspaces[0]))->toBeFalse();
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep');
+    $this->downloadHttp->assertNothingSent();
 })->with([
-    'rollback succeeds'          => [true, 'Unable to publish the source files; previous files were preserved.'],
-    'the file cannot be removed' => [false, 'Incomplete files may remain at'],
+    'lock path occupied by a directory' => ['lock', 'Unable to lock the download destination'],
+    'work path occupied by a file'      => ['work', 'Expected a directory without symbolic links'],
 ]);
 
-it('retains the recovery snapshot if the filesystem also refuses rollback', function (): void {
-    $filesystem = new class extends Filesystem {
-        public function copyDirectory($from, $to, $options = null)
-        {
-            $from = str_replace('\\', '/', $from);
-
-            return str_ends_with($from, '/result') || str_ends_with($from, '/previous')
-                ? false
-                : parent::copyDirectory($from, $to, $options);
-        }
-    };
+it('recovers the previous directory at the start of the next download', function (): void {
     $target = $this->downloadRoot . '/source/framework/13.x';
-    $filesystem->ensureDirectoryExists($target);
-    $filesystem->put($target . '/original.txt', 'Original');
-    downloadFake($this->downloadHttp, $this->downloadWorkspaces, downloadZip($this->downloadRoot, [
-        'repo/app.php' => '<?php __("A message");',
-    ]));
-    $tester = downloadTester($filesystem, $this->downloadHttp);
+    $state  = downloadState($target);
+    $this->downloadFilesystem->ensureDirectoryExists($state . '/previous');
+    $this->downloadFilesystem->put($state . '/previous/original.txt', 'Original');
+    $this->downloadFilesystem->ensureDirectoryExists($state . '/result');
+    $this->downloadFilesystem->put($state . '/result/interrupted.txt', 'Staged');
+
+    downloadFake($this->downloadHttp, 'unavailable', 503);
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
 
     expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
-        ->and($this->downloadWorkspaces)->toHaveCount(1);
-    $snapshots = $filesystem->glob($this->downloadWorkspaces[0] . '/previous/original.txt');
+        ->and($this->downloadFilesystem->get($target . '/original.txt'))->toBe('Original')
+        ->and(is_file($target . '/interrupted.txt'))->toBeFalse()
+        ->and(is_dir($state . '/previous'))->toBeFalse()
+        ->and(is_dir($state . '/result'))->toBeFalse();
+});
 
-    expect($snapshots)->toHaveCount(1)
-        ->and($filesystem->get($snapshots[0]))->toBe('Original')
-        ->and($filesystem->get($target . '/original.txt'))->toBe('Original')
-        ->and($tester->getDisplay())->toContain('previous files are preserved');
+it('rejects a second download while the destination is locked', function (): void {
+    $target     = $this->downloadRoot . '/source/framework/13.x';
+    $body       = downloadZip($this->downloadRoot, ['repo/lang/en.json' => '{"Hello":"Hi"}']);
+    $secondHttp = new Factory;
+    $secondHttp->preventStrayRequests();
+    $second    = downloadTester($this->downloadFilesystem, $secondHttp);
+    $arguments = downloadOptions($this->downloadRoot, ['--paths' => ['lang'], '--only-copy' => true]);
+
+    $this->downloadHttp->fake(function () use ($arguments, $body, $second) {
+        expect($second->execute($arguments))->toBe(Command::FAILURE)
+            ->and($second->getDisplay())->toContain('Unable to lock the download destination');
+
+        return Factory::response($body);
+    });
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+
+    expect($tester->execute($arguments))->toBe(Command::SUCCESS)
+        ->and($this->downloadFilesystem->json($target . '/en.json'))->toBe(['Hello' => 'Hi']);
+    $secondHttp->assertNothingSent();
+});
+
+it('retains the public download diagnostic factories for callers', function (Closure $factory, string $type, string $message): void {
+    $exception = $factory();
+
+    expect($exception)->toBeInstanceOf($type)
+        ->and($exception->getMessage())->toBe($message);
+})->with([
+    'missing ZIP extension' => [
+        static fn () => DownloadArchiveException::zipExtensionRequired(),
+        DownloadArchiveException::class,
+        'The PHP zip extension is required.',
+    ],
+    'unreadable entry attributes' => [
+        static fn () => DownloadArchiveException::entryAttributesUnavailable('repo/lang/en.json'),
+        DownloadArchiveException::class,
+        'Unable to inspect ZIP entry attributes: repo/lang/en.json.',
+    ],
+    'unavailable working directory' => [
+        static fn () => SourcePathException::workingDirectoryUnavailable(),
+        SourcePathException::class,
+        'Unable to resolve the current working directory.',
+    ],
+    'destination normalization failure' => [
+        static fn () => SourcePathException::destinationNormalizationFailed(),
+        SourcePathException::class,
+        'Unable to normalize the destination directory.',
+    ],
+    'resolved destination outside the project' => [
+        static fn () => SourcePathException::outsideProjectRoot('project/source'),
+        SourcePathException::class,
+        'Directory escapes the project root: project/source.',
+    ],
+]);
+
+it('preserves the path and original cause when cleaning up an incomplete file fails', function (): void {
+    $cause     = new RuntimeException('Disk is read-only.', 17);
+    $exception = SourcePublicationException::incompleteFileRemovalFailed('source/en.json', $cause);
+
+    expect($exception->getMessage())->toBe('Unable to remove incomplete file: source/en.json.')
+        ->and($exception->getCode())->toBe(17)
+        ->and($exception->getPrevious())->toBe($cause);
+});
+
+it('reports the affected destination when no backup is available', function (): void {
+    $cause     = new RuntimeException('The destination could not be restored.');
+    $exception = SourcePublicationException::restoreFailed('source/framework/13.x', null, $cause);
+
+    expect($exception->getMessage())->toBe('Unable to restore source files. Incomplete files may remain at source/framework/13.x.')
+        ->and($exception->getPrevious())->toBe($cause);
 });

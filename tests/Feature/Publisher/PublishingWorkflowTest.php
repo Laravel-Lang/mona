@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\File;
+use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidLocalesArgumentException;
+use LaravelLang\Exceptions\InvalidTranslationFileContentException;
 use LaravelLang\Exceptions\InvalidTranslationKeyException;
+use LaravelLang\Exceptions\InvalidTranslationPathException;
 use LaravelLang\Exceptions\InvalidTranslationPluginException;
 use LaravelLang\Exceptions\InvalidTranslationSkipPatternException;
 use LaravelLang\Exceptions\PathSearchException;
+use LaravelLang\Exceptions\TranslationRollbackException;
 use LaravelLang\Locales\Facades\Locales;
 use LaravelLang\Publisher\Collectors\PluginCollector;
 use Symfony\Component\Process\Process;
@@ -40,6 +44,107 @@ test('rejects malformed locale arguments passed through Artisan', function (stri
     'single value'      => ['sv', 'The locales argument must be an array.'],
     'non-string member' => [[17], 'Each locale must be a string.'],
 ]);
+
+test('reports when the language directory cannot be created and can retry', function (): void {
+    $parent = base_path('blocked');
+    File::ensureDirectoryExists(dirname($parent));
+    File::put($parent, 'Keep the parent file');
+    app()->useLangPath("$parent/lang");
+
+    artisan('lang:add', ['locales' => ['sv']])
+        ->expectsOutputToContain('Unable to create directory')
+        ->assertFailed()
+        ->run();
+
+    expect(File::get($parent))->toBe('Keep the parent file');
+
+    File::delete($parent);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+});
+
+test('fails safely on an unusable translation lock and can retry', function (string $command): void {
+    writePublisherPackage('tests/lock', [], ['messages.json' => '{locale}.json'], [
+        'source/messages.json' => ['Hello' => 'Hej'],
+    ]);
+
+    $lock    = lang_path('.mona-publisher.lock');
+    $path    = lang_path('sv.json');
+    $options = $command === 'lang:update' ? [] : ['locales' => ['sv']];
+    writePublisherFiles([$path => ['Original' => 'Retained']]);
+    $original = File::get($path);
+    File::ensureDirectoryExists($lock);
+
+    artisan($command, $options)->expectsOutputToContain('Unable to lock the translation directory')->assertFailed()->run();
+
+    expect(File::get($path))->toBe($original)
+        ->and(lang_path('sv'))->not->toBeDirectory()
+        ->and(lang_path('fr.json'))->not->toBeFile();
+
+    rmdir($lock);
+    artisan($command, $options)->assertSuccessful()->run();
+
+    if ($command === 'lang:rm') {
+        expect($path)->not->toBeFile();
+    } else {
+        expect(File::json($path))->toBe(['Hello' => 'Hej', 'Original' => 'Retained']);
+    }
+})->with(['lang:add', 'lang:update', 'lang:rm']);
+
+test('rolls back locale directory creation only for directories it created', function (bool $createdByAnotherProcess): void {
+    $first  = lang_path('sv');
+    $second = lang_path('it');
+    File::ensureDirectoryExists(lang_path());
+
+    $disk = $this->partialMock(Filesystem::class);
+    if ($createdByAnotherProcess) {
+        $disk->shouldReceive('makeDirectory')
+            ->once()
+            ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $first)), 0o755, false, true)
+            ->andReturnUsing(static function (string $path): bool {
+                mkdir($path);
+
+                return false;
+            });
+    }
+    $disk->shouldReceive('makeDirectory')
+        ->once()
+        ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $second)), 0o755, false, true)
+        ->andReturnFalse();
+
+    artisan('lang:add', ['locales' => ['sv', 'it']])
+        ->expectsOutputToContain('Unable to create directory')
+        ->assertFailed()
+        ->run();
+
+    expect(is_dir($first))->toBe($createdByAnotherProcess)
+        ->and($second)->not->toBeDirectory();
+
+    $this->instance(Filesystem::class, new Filesystem);
+    artisan('lang:add', ['locales' => ['sv', 'it']])->assertSuccessful()->run();
+
+    expect($first)->toBeDirectory()->and($second)->toBeDirectory();
+})->with(['created by this command' => false, 'created by another process' => true]);
+
+test('preserves a file occupying a locale directory and can retry the add', function (): void {
+    $blocked = lang_path('it');
+    File::ensureDirectoryExists(dirname($blocked));
+    File::put($blocked, 'Keep the existing file');
+
+    artisan('lang:add', ['locales' => ['sv', 'it']])
+        ->expectsOutputToContain('Unable to create directory')
+        ->assertFailed()
+        ->run();
+
+    expect(File::get($blocked))->toBe('Keep the existing file')
+        ->and(lang_path('sv'))->not->toBeDirectory();
+
+    File::delete($blocked);
+    artisan('lang:add', ['locales' => ['sv', 'it']])->assertSuccessful()->run();
+
+    expect($blocked)->toBeDirectory()->and(lang_path('sv'))->toBeDirectory();
+});
 
 describe('removing locales', function (): void {
     beforeEach(function (): void {
@@ -194,6 +299,31 @@ describe('removing locales', function (): void {
         'vendor JSON file cannot be deleted'  => 'vendor/demo/sv.json',
     ]);
 
+    test('retries removal when only the failed vendor PHP directory remains', function (): void {
+        artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+        [$php, $json, $vendorPhp, $vendorJson] = publisherTranslationPaths('sv');
+
+        $this->partialMock(Filesystem::class)
+            ->shouldReceive('delete')
+            ->once()
+            ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $vendorPhp)))
+            ->andReturnFalse();
+
+        artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('FAILED')->assertFailed()->run();
+
+        expect($php)->not->toBeFile()
+            ->and($json)->not->toBeFile()
+            ->and($vendorJson)->not->toBeFile()
+            ->and($vendorPhp)->toBeFile();
+
+        $this->instance(Filesystem::class, new Filesystem);
+
+        artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('DONE')->assertSuccessful()->run();
+
+        expect(dirname($vendorPhp))->not->toBeDirectory();
+    });
+
     test('reports failure when the locale directory changes before it can be opened', function (): void {
         $path     = lang_path('sv');
         $contents = 'A replacement file from another process';
@@ -212,26 +342,15 @@ describe('removing locales', function (): void {
         expect(File::get($path))->toBe($contents);
     });
 
-    test('removes linked directories in a locale and preserves their targets', function (bool $nested): void {
+    test('removes linked locale entries and preserves their targets', function (string $entry): void {
         $shared    = $this->publisherRoot . '/shared';
         $locale    = lang_path('sv');
-        $directory = $nested ? $locale . '/linked' : $locale;
+        $directory = lang_path($entry);
         $file      = $shared . '/messages.php';
         $messages  = ['greeting' => 'Hej'];
 
-        File::ensureDirectoryExists(dirname($directory));
         writePublisherFiles([$file => $messages]);
-        if (PHP_OS_FAMILY === 'Windows') {
-            (new Process([
-                'powershell.exe',
-                '-NoProfile',
-                '-NonInteractive',
-                '-Command',
-                'New-Item -ItemType Junction -Path $env:MONA_LOCALE_LINK -Target $env:MONA_LOCALE_TARGET -ErrorAction Stop',
-            ], env: ['MONA_LOCALE_LINK' => $directory, 'MONA_LOCALE_TARGET' => $shared]))->mustRun();
-        } elseif (! @symlink($shared, $directory)) {
-            $this->markTestSkipped('Creating directory symlinks is unavailable on this system.');
-        }
+        linkPublisherDirectory($directory, $shared);
 
         try {
             artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('DONE')->assertSuccessful()->run();
@@ -240,11 +359,47 @@ describe('removing locales', function (): void {
                 ->and(@lstat($directory))->toBeFalse()
                 ->and(File::getRequire($file))->toBe($messages);
         } finally {
-            if (@lstat($directory) !== false) {
-                PHP_OS_FAMILY === 'Windows' ? rmdir($directory) : File::delete($directory);
-            }
+            unlinkPublisherDirectory($directory);
         }
-    })->with(['locale root' => false, 'nested directory' => true]);
+    })->with(['locale root' => 'sv', 'nested directory' => 'sv/linked', 'JSON entry' => 'sv.json']);
+
+    test('reports a non-directory language root and can retry', function (): void {
+        File::ensureDirectoryExists(dirname(lang_path()));
+        File::put(lang_path(), 'Keep the existing file');
+
+        artisan('lang:rm', ['locales' => ['sv']])
+            ->expectsOutputToContain('Invalid translation path')
+            ->assertFailed()
+            ->run();
+
+        expect(File::get(lang_path()))->toBe('Keep the existing file');
+
+        File::delete(lang_path());
+        artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('SKIP')->assertSuccessful()->run();
+    });
+
+    test('does not traverse linked parents while removing a locale', function (string $parent, string $remainder): void {
+        $directory = lang_path($parent);
+        $shared    = $this->publisherRoot . '/shared';
+        $php       = "$shared/$remainder" . 'sv/messages.php';
+        $json      = "$shared/$remainder" . 'sv.json';
+
+        writePublisherFiles([$php => ['message' => 'Hej'], $json => ['Hello' => 'Hej']]);
+        linkPublisherDirectory($directory, $shared);
+
+        try {
+            artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('FAILED')->assertFailed()->run();
+
+            expect(File::getRequire($php))->toBe(['message' => 'Hej'])
+                ->and(File::json($json))->toBe(['Hello' => 'Hej']);
+        } finally {
+            unlinkPublisherDirectory($directory);
+        }
+    })->with([
+        'language root' => ['', ''],
+        'vendor root'   => ['vendor', 'demo/'],
+        'namespace'     => ['vendor/demo', ''],
+    ]);
 
     test('keeps translations when the vendor directories cannot be listed', function (): void {
         artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
@@ -763,6 +918,345 @@ test('rejects invalid translation plugin manifests', function (array $plugin, st
     ],
 ]);
 
+test('rejects nonportable paths and mismatched formats in installed manifests', function (string $source, string $target): void {
+    writePublisherPackage('tests/invalid', [], [$source => $target], []);
+
+    expect(fn () => artisan('lang:update')->run())->toThrow(InvalidTranslationPathException::class)
+        ->and(lang_path())->not->toBeDirectory();
+})->with([
+    'empty source'             => ['', '{locale}/messages.php'],
+    'absolute source'          => ['/messages.php', '{locale}/messages.php'],
+    'dot source segment'       => ['./messages.php', '{locale}/messages.php'],
+    'parent source segment'    => ['nested/../messages.php', '{locale}/messages.php'],
+    'source backslash'         => ['nested\\messages.php', '{locale}/messages.php'],
+    'source format'            => ['messages.txt', '{locale}/messages.php'],
+    'missing source'           => ['missing.php', '{locale}/messages.php'],
+    'empty target segment'     => ['messages.php', '{locale}//messages.php'],
+    'drive target'             => ['messages.php', 'C:/{locale}/messages.php'],
+    'parent target segment'    => ['messages.php', '{locale}/../messages.php'],
+    'target without locale'    => ['messages.php', 'messages.php'],
+    'unsupported target'       => ['messages.php', '{locale}/messages.txt'],
+    'mismatched target format' => ['messages.php', '{locale}/messages.json'],
+    'target device name'       => ['messages.php', '{locale}/NUL.php'],
+    'target trailing space'    => ['messages.php', '{locale} /messages.php'],
+]);
+
+test('rejects linked directories in installed mapping paths', function (bool $source, bool $root): void {
+    $package   = base_path('vendor/tests/linked');
+    $shared    = $this->publisherRoot . '/shared';
+    $directory = $source ? ($root ? "$package/source" : "$package/source/nested") : lang_path('de');
+    $file      = "$shared/messages.json";
+    $filename  = $source && ! $root ? 'nested/messages.json' : 'messages.json';
+
+    writePublisherPackage('tests/linked', [], [$filename => '{locale}/messages.json'], $source ? [] : [
+        'source/messages.json' => ['Hello' => 'Hello'],
+    ]);
+    writePublisherFiles([$file => ['Hello' => 'Original']]);
+    linkPublisherDirectory($directory, $shared);
+
+    try {
+        expect(fn () => artisan('lang:update')->run())
+            ->toThrow(InvalidTranslationPathException::class, 'must not pass through a filesystem link')
+            ->and(File::json($file))->toBe(['Hello' => 'Original'])
+            ->and(lang_path('fr/messages.json'))->not->toBeFile();
+    } finally {
+        unlinkPublisherDirectory($directory);
+    }
+})->with([
+    'source root'    => [true, true],
+    'source subpath' => [true, false],
+    'target subpath' => [false, false],
+]);
+
+test('rejects linked dictionary directories without reading their content', function (bool $library): void {
+    $package   = base_path('vendor/tests/dictionaries');
+    $directory = $library ? base_path('vendor/laravel-lang/library/locales') : "$package/locales";
+    $shared    = $this->publisherRoot . '/shared';
+    $file      = "$shared/de/default.json";
+
+    writePublisherPackage('tests/dictionaries', [], ['messages.json' => '{locale}.json'], [
+        'source/messages.json' => ['Hello' => 'Hello'],
+    ]);
+    writePublisherFiles([$file => ['Hello' => 'Shared']]);
+    linkPublisherDirectory($directory, $shared);
+
+    try {
+        expect(fn () => artisan('lang:update')->run())
+            ->toThrow(InvalidTranslationPathException::class, 'must not pass through a filesystem link')
+            ->and(lang_path('de.json'))->not->toBeFile()
+            ->and(File::json($file))->toBe(['Hello' => 'Shared']);
+    } finally {
+        unlinkPublisherDirectory($directory);
+    }
+})->with(['installed package' => false, 'library' => true]);
+
+test('publishes translations from the linked root of a Composer path repository', function (): void {
+    $package   = base_path('vendor/tests/linked');
+    $directory = $this->publisherRoot . '/local-package';
+
+    writePublisherFiles([
+        "$directory/laravel_lang.json" => ['plugins' => [['files' => [
+            ['source' => 'nested/messages.JSON', 'target' => '{locale}/messages.JSON'],
+        ]]]],
+        "$directory/locales/de/default.json" => ['Hello' => 'Hallo'],
+    ]);
+    File::ensureDirectoryExists("$directory/source/nested");
+    File::put("$directory/source/nested/messages.JSON", '{"Hello":"Hello"}');
+    linkPublisherDirectory($package, $directory);
+
+    try {
+        artisan('lang:update')->assertSuccessful()->run();
+
+        expect(File::json(lang_path('de/messages.JSON')))->toBe(['Hello' => 'Hallo']);
+    } finally {
+        unlinkPublisherDirectory($package);
+    }
+});
+
+test('rolls back publication when a file is written only in part and succeeds on retry', function (string $command): void {
+    writePublisherPackage('tests/translations', [], [
+        'messages.php' => '{locale}/messages.php',
+        'second.php'   => '{locale}/messages.php',
+        'new.php'      => '{locale}/nested/new.php',
+        'failure.json' => '{locale}.json',
+    ], [
+        'source/messages.php' => ['message' => 'From the package'],
+        'source/second.php'   => ['message' => 'From the second mapping'],
+        'source/new.php'      => ['message' => 'New translation'],
+        'source/failure.json' => ['Failure probe' => 'From the package'],
+    ]);
+
+    $existing = lang_path('de/messages.php');
+    writePublisherFiles([$existing => ['message' => 'Original']]);
+    $original = File::get($existing);
+    $options  = $command === 'lang:add' ? ['locales' => ['sv']] : [];
+
+    $this->partialMock(Filesystem::class)
+        ->shouldReceive('put')
+        ->once()
+        ->with(Mockery::type('string'), Mockery::on(static fn (string $content): bool => str_contains($content, 'Failure probe')))
+        ->andReturnUsing(static fn (string $path): false|int => file_put_contents($path, 'incomplete'));
+
+    artisan($command, $options)->expectsOutputToContain('Unable to write the complete file')->assertFailed()->run();
+
+    expect(File::get($existing))->toBe($original)
+        ->and(lang_path('de/nested'))->not->toBeDirectory()
+        ->and(lang_path('de.json'))->not->toBeFile()
+        ->and(lang_path('sv'))->not->toBeDirectory()
+        ->and(File::glob(lang_path('de/.mona-*')))->toBe([]);
+
+    $this->instance(Filesystem::class, new Filesystem);
+
+    artisan($command, $options)->assertSuccessful()->run();
+
+    expect(File::getRequire($existing))->toBe(['message' => 'From the second mapping'])
+        ->and(File::getRequire(lang_path('de/nested/new.php')))->toBe(['message' => 'New translation'])
+        ->and(File::json(lang_path('de.json')))->toBe(['Failure probe' => 'From the package']);
+
+    if ($command === 'lang:add') {
+        expect(File::getRequire(lang_path('sv/messages.php')))->toBe(['message' => 'From the second mapping']);
+    }
+})->with(['lang:update', 'lang:add']);
+
+test('rolls back earlier writes when an existing translation cannot be read', function (): void {
+    writePublisherPackage('tests/translations', [], [
+        'messages.php' => '{locale}/messages.php',
+        'invalid.php'  => '{locale}/invalid.php',
+    ], [
+        'source/messages.php' => ['message' => 'From the package'],
+        'source/invalid.php'  => ['probe' => 'Ready'],
+    ]);
+
+    $existing = lang_path('de/messages.php');
+    $invalid  = lang_path('de/invalid.php');
+    writePublisherFiles([$existing => ['message' => 'Original']]);
+    $original = File::get($existing);
+    File::put($invalid, '<?php return "not an array";');
+
+    expect(fn () => artisan('lang:add', ['locales' => ['sv']])->run())
+        ->toThrow(InvalidTranslationFileContentException::class)
+        ->and(File::get($existing))->toBe($original)
+        ->and(File::get($invalid))->toBe('<?php return "not an array";')
+        ->and(lang_path('sv'))->not->toBeDirectory()
+        ->and(File::glob(lang_path('de/.mona-*')))->toBe([]);
+
+    writePublisherFiles([$invalid => ['custom' => 'Retained']]);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(File::getRequire($existing))->toBe(['message' => 'From the package'])
+        ->and(File::getRequire($invalid))->toBe(['custom' => 'Retained', 'probe' => 'Ready']);
+});
+
+test('preserves independent edits and reports partial rollback after a later write fails', function (): void {
+    writePublisherPackage('tests/rollback', [], [
+        'messages.php' => '{locale}/messages.php',
+        'changed.php'  => '{locale}/changed.php',
+        'new.php'      => '{locale}/nested/new.php',
+        'failure.json' => '{locale}.json',
+    ], [
+        'source/messages.php' => ['message' => 'Updated'],
+        'source/changed.php'  => ['message' => 'Updated'],
+        'source/new.php'      => ['message' => 'New translation'],
+        'source/failure.json' => ['Failure probe' => 'Probe'],
+    ]);
+
+    $messages = lang_path('de/messages.php');
+    $changed  = lang_path('de/changed.php');
+    $nested   = lang_path('de/nested');
+    $kept     = "$nested/keep.txt";
+    writePublisherFiles([$messages => ['message' => 'Original'], $changed => ['message' => 'Previous']]);
+    $original = File::get($messages);
+    $previous = File::get($changed);
+    $external = '<?php return ["custom" => "An independent edit during publication"];';
+
+    $this->partialMock(Filesystem::class)
+        ->shouldReceive('put')
+        ->once()
+        ->with(Mockery::type('string'), Mockery::on(static fn (string $content): bool => str_contains($content, 'Failure probe')))
+        ->andReturnUsing(static function () use ($changed, $external, $kept): bool {
+            file_put_contents($changed, $external);
+            file_put_contents($kept, 'Keep the unrelated file');
+
+            return false;
+        });
+
+    try {
+        artisan('lang:update')->run();
+        $this->fail('The command must report an incomplete rollback.');
+    } catch (TranslationRollbackException $exception) {
+        $backups = File::glob(lang_path('de/.mona-*.tmp'));
+
+        expect($exception->getPrevious())->toBeInstanceOf(FileWriteException::class)
+            ->and($exception->getMessage())->toContain('changed.php (backup:', 'nested')
+            ->and($backups)->toHaveCount(1)
+            ->and(File::get($backups[0]))->toBe($previous)
+            ->and(File::get($messages))->toBe($original)
+            ->and(File::get($changed))->toBe($external)
+            ->and(File::get($kept))->toBe('Keep the unrelated file')
+            ->and("$nested/new.php")->not->toBeFile()
+            ->and(lang_path('de.json'))->not->toBeFile();
+    }
+
+    $this->instance(Filesystem::class, new Filesystem);
+    artisan('lang:update')->assertSuccessful()->run();
+
+    expect(File::getRequire($changed))->toBe(['custom' => 'An independent edit during publication', 'message' => 'Updated'])
+        ->and(File::getRequire("$nested/new.php"))->toBe(['message' => 'New translation'])
+        ->and(File::get($kept))->toBe('Keep the unrelated file');
+});
+
+test('preserves translations when a backup fails and succeeds on retry', function (bool $partial): void {
+    writePublisherPackage('tests/backup', [], [
+        'messages.php' => '{locale}/messages.php',
+        'other.php'    => '{locale}/other.php',
+    ], [
+        'source/messages.php' => ['message' => 'Updated'],
+        'source/other.php'    => ['message' => 'Updated'],
+    ]);
+
+    $messages = lang_path('de/messages.php');
+    $other    = lang_path('de/other.php');
+    writePublisherFiles([$messages => ['message' => 'Original'], $other => ['message' => 'Previous']]);
+    $original = File::get($messages);
+    $previous = File::get($other);
+
+    $this->partialMock(Filesystem::class)
+        ->shouldReceive('copy')
+        ->once()
+        ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $other)), Mockery::type('string'))
+        ->andReturnUsing(static function (string $path, string $backup) use ($partial): bool {
+            if ($partial) {
+                file_put_contents($backup, 'Incomplete backup');
+            }
+
+            return $partial;
+        });
+
+    artisan('lang:update')->expectsOutputToContain('Unable to write the complete file')->assertFailed()->run();
+
+    expect(File::get($messages))->toBe($original)
+        ->and(File::get($other))->toBe($previous)
+        ->and(File::glob(lang_path('de/.mona-*.tmp')))->toBe([]);
+
+    $this->instance(Filesystem::class, new Filesystem);
+    artisan('lang:update')->assertSuccessful()->run();
+
+    expect(File::getRequire($messages))->toBe(['message' => 'Updated'])
+        ->and(File::getRequire($other))->toBe(['message' => 'Updated']);
+})->with(['copy fails' => false, 'copy reports success with fewer bytes' => true]);
+
+test('rolls back publication when a newly created destination directory disappears', function (): void {
+    writePublisherPackage('tests/directory', [], [
+        'messages.php' => '{locale}/messages.php',
+        'new.php'      => '{locale}/nested/new.php',
+    ], [
+        'source/messages.php' => ['message' => 'Updated'],
+        'source/new.php'      => ['message' => 'New translation'],
+    ]);
+
+    $messages = lang_path('de/messages.php');
+    $nested   = lang_path('de/nested');
+    writePublisherFiles([$messages => ['message' => 'Original']]);
+    $original = File::get($messages);
+
+    $this->partialMock(Filesystem::class)
+        ->shouldReceive('makeDirectory')
+        ->once()
+        ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $nested)), 0o755, false, true)
+        ->andReturnUsing(static function (string $path): bool {
+            mkdir($path);
+            rmdir($path);
+
+            return true;
+        });
+
+    artisan('lang:update')->expectsOutputToContain('Unable to write the complete file')->assertFailed()->run();
+
+    expect(File::get($messages))->toBe($original)
+        ->and($nested)->not->toBeDirectory()
+        ->and(File::glob(lang_path('de/.mona-*.tmp')))->toBe([]);
+
+    $this->instance(Filesystem::class, new Filesystem);
+    artisan('lang:update')->assertSuccessful()->run();
+
+    expect(File::getRequire($messages))->toBe(['message' => 'Updated'])
+        ->and(File::getRequire("$nested/new.php"))->toBe(['message' => 'New translation']);
+});
+
+test('preserves the original Windows file name and bytes when mappings use different letter case', function (): void {
+    if (PHP_OS_FAMILY !== 'Windows') {
+        $this->markTestSkipped('This regression needs Windows file paths.');
+    }
+
+    writePublisherPackage('tests/translations', [], [
+        'first.php'   => '{locale}/Messages.php',
+        'second.php'  => '{locale}/messages.php',
+        'blocked.php' => '{locale}/blocked.php',
+    ], [
+        'source/first.php'   => ['message' => 'First'],
+        'source/second.php'  => ['message' => 'Second'],
+        'source/blocked.php' => ['message' => 'Third'],
+    ]);
+
+    $existing = lang_path('de/messages.php');
+    $blocked  = lang_path('de/blocked.php');
+    writePublisherFiles([$existing => ['message' => 'Original']]);
+    $original = File::get($existing);
+    File::ensureDirectoryExists($blocked);
+
+    artisan('lang:update')->assertFailed()->run();
+
+    expect(File::get($existing))->toBe($original)
+        ->and(basename(realpath($existing)))->toBe('messages.php')
+        ->and(File::glob(lang_path('de/.mona-*')))->toBe([]);
+
+    rmdir($blocked);
+    artisan('lang:update')->assertSuccessful()->run();
+
+    expect(File::getRequire($existing))->toBe(['message' => 'Second'])
+        ->and(basename(realpath($existing)))->toBe('messages.php');
+});
+
 function publisherTranslationPaths(string $locale): array
 {
     return [
@@ -794,5 +1288,31 @@ function writePublisherFiles(array $files): void
         File::put($path, str_ends_with($path, '.json')
             ? json_encode($content, JSON_THROW_ON_ERROR)
             : '<?php return ' . var_export($content, true) . ';');
+    }
+}
+
+function linkPublisherDirectory(string $path, string $target): void
+{
+    File::ensureDirectoryExists(dirname($path));
+
+    if (PHP_OS_FAMILY === 'Windows') {
+        (new Process([
+            'powershell.exe',
+            '-NoProfile',
+            '-NonInteractive',
+            '-Command',
+            'New-Item -ItemType Junction -Path $env:MONA_LOCALE_LINK -Target $env:MONA_LOCALE_TARGET -ErrorAction Stop',
+        ], env: ['MONA_LOCALE_LINK' => $path, 'MONA_LOCALE_TARGET' => $target]))->mustRun();
+    } elseif (! @symlink($target, $path)) {
+        test()->markTestSkipped('Creating directory symlinks is unavailable on this system.');
+    }
+}
+
+function unlinkPublisherDirectory(string $path): void
+{
+    clearstatcache(true, $path);
+
+    if (@lstat($path) !== false) {
+        PHP_OS_FAMILY === 'Windows' ? rmdir($path) : File::delete($path);
     }
 }
