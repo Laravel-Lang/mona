@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Filesystem\Filesystem;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Config\RectorConfig;
 use RectorLaravel\Rector\Class_\AppendsPropertyToAppendsAttributeRector;
@@ -25,7 +26,10 @@ return RectorConfig::configure()
         __DIR__ . '/workbench',
         __DIR__ . '/rector.php',
     ])
-    ->withSkipPath('tests/Helpers/parallel_fix.php')
+    ->withSkip([
+        __DIR__ . '/tests/Helpers/parallel_fix.php',
+        ...(new Filesystem)->glob(__DIR__ . '/src/*/vendor'),
+    ])
     ->withFileExtensions(['php'])
     ->withParallel()
     ->withPreparedSets(

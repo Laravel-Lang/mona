@@ -37,8 +37,6 @@
         }
     },
     "config": {
-        "preferred-install": "dist",
-        "sort-packages": true,
         "policy": {
             "abandoned": {
                 "block": false,
@@ -47,7 +45,9 @@
             "cooldown": {
                 "period": "3 days"
             }
-        }
+        },
+        "preferred-install": "dist",
+        "sort-packages": true
     },
     "extra": {
         "laravel": {

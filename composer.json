@@ -30,12 +30,12 @@
         "ext-intl": "*",
         "ext-json": "*",
         "ext-zip": "*",
+        "composer-plugin-api": "^2.11.0",
         "brick/varexporter": "^0.7",
         "laravel/prompts": "^0.3.28",
         "league/commonmark": "^2.10.10",
         "symfony/console": "^7.4.24 || ^8.1.12",
-        "symfony/polyfill-php86": "^1.43",
-        "composer-plugin-api": "^2.11.0"
+        "symfony/polyfill-php86": "^1.43"
     },
     "require-dev": {
         "composer/class-map-generator": "^1.9",
@@ -103,10 +103,6 @@
         "sort-packages": true
     },
     "scripts": {
-        "post-autoload-dump": [
-            "@clear",
-            "@prepare"
-        ],
         "post-update-cmd": [
             "@composer update --working-dir src/Actions --no-plugins",
             "@composer update --working-dir src/Attributes --no-plugins",
@@ -130,6 +126,10 @@
             "@composer update --working-dir src/StarterKits --no-plugins",
             "@composer update --working-dir src/Toolkit --no-plugins",
             "@composer update --working-dir src/TranslationsTemplate --no-plugins"
+        ],
+        "post-autoload-dump": [
+            "@clear",
+            "@prepare"
         ],
         "build": "@php vendor/bin/testbench workbench:build --ansi",
         "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
