@@ -61,7 +61,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "20.999.x-dev"
+            "dev-main": "20.x-dev"
         }
     }
 }
