@@ -53,9 +53,6 @@
         "sort-packages": true
     },
     "extra": {
-        "branch-alias": {
-            "dev-main": "20.x-dev"
-        },
         "laravel": {
             "providers": [
                 "LaravelLang\\Config\\LangConfigServiceProvider"
