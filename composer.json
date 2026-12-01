@@ -108,30 +108,6 @@
         }
     },
     "scripts": {
-        "post-update-cmd": [
-            "@composer update --working-dir src/Actions --no-plugins",
-            "@composer update --working-dir src/Attributes --no-plugins",
-            "@composer update --working-dir src/Common --no-plugins",
-            "@composer update --working-dir src/Config --no-plugins",
-            "@composer update --working-dir src/CountryNames --no-plugins",
-            "@composer update --working-dir src/CurrencyNames --no-plugins",
-            "@composer update --working-dir src/Exceptions --no-plugins",
-            "@composer update --working-dir src/Filesystem --no-plugins",
-            "@composer update --working-dir src/HttpStatuses --no-plugins",
-            "@composer update --working-dir src/JsonFallback --no-plugins",
-            "@composer update --working-dir src/Lang --no-plugins",
-            "@composer update --working-dir src/Library --no-plugins",
-            "@composer update --working-dir src/LocaleList --no-plugins",
-            "@composer update --working-dir src/LocaleNames --no-plugins",
-            "@composer update --working-dir src/Locales --no-plugins",
-            "@composer update --working-dir src/Models --no-plugins",
-            "@composer update --working-dir src/MoonShine --no-plugins",
-            "@composer update --working-dir src/Publisher --no-plugins",
-            "@composer update --working-dir src/Routes --no-plugins",
-            "@composer update --working-dir src/StarterKits --no-plugins",
-            "@composer update --working-dir src/Toolkit --no-plugins",
-            "@composer update --working-dir src/TranslationsTemplate --no-plugins"
-        ],
         "post-autoload-dump": [
             "@clear",
             "@prepare"

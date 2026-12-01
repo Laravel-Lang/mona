@@ -9,8 +9,8 @@
 /.junie
 
 # Dependencies
-node_modules
-vendor
+/node_modules
+/vendor
 
 # Cache & Temp
 /.cache

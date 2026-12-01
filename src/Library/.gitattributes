@@ -3,5 +3,3 @@
 .github/ export-ignore
 .gitattributes export-ignore
 /statuses/ export-ignore
-
-composer.lock export-ignore
