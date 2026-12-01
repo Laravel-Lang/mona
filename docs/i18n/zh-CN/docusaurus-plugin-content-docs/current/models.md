@@ -54,6 +54,8 @@ $article->setTranslations('title', [
 
 Eloquent 会在同一数据库事务中保存模型及其翻译。如果观察者取消保存，操作会返回 `false` 并回滚数据库变更。发生异常时也会回滚变更，并将异常传递给调用方。
 
+`replicate()` 和 `replicateQuietly()` 会创建一个不含译文的副本。原模型保留其译文。若要为副本添加译文，请在副本上调用 `setTranslation()` 或 `setTranslations()`，然后调用 `save()`。
+
 ## 查询译文 {#query-translations}
 
 `translated()`、`whereTranslation()` 和 `whereTranslationLike()` 通过 `translations()` 关联查询。默认情况下，此关联只包含当前和回退语言区域的记录。要通过这些查询作用域查询其他语言区域，将 `localization_models.filter` 设为 `false`。要读取单个模型的全部记录，请使用 `translationsRaw()`。

@@ -54,6 +54,8 @@ Use `isTranslatable('title')` para verificar os campos configurados do modelo e 
 
 O Eloquent salva o modelo e as traduções em uma única transação. Se um observador cancelar o salvamento, a operação retorna `false` e desfaz as alterações. Uma exceção também desfaz as alterações e é propagada.
 
+`replicate()` e `replicateQuietly()` criam uma cópia sem traduções. O modelo original mantém suas traduções. Para adicionar traduções à cópia, chame `setTranslation()` ou `setTranslations()` na cópia e, em seguida, chame `save()`.
+
 ## Consultar traduções {#query-translations}
 
 `translated()`, `whereTranslation()` e `whereTranslationLike()` consultam pela relação `translations()`. Por padrão, essa relação filtra as linhas para as localidades atual e de fallback. Para consultar outras localidades com esses escopos, defina `localization_models.filter` como `false`. Para ler todas as linhas de um modelo, use `translationsRaw()`.

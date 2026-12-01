@@ -54,6 +54,8 @@ Use `translatable()` to list the configured fields, `isTranslatable('title')` to
 
 Eloquent saves the model and its translations in one database transaction. If an observer cancels a save, the operation returns `false` and the database changes roll back. An exception also rolls back the changes and is propagated.
 
+`replicate()` and `replicateQuietly()` create a copy without translations. The original model keeps its translations. To add translations to the copy, call `setTranslation()` or `setTranslations()` on it, then call `save()`.
+
 ## Query translations
 
 Models eager-load the `translations()` relation. By default it filters rows to the current and fallback locales. To query another locale directly for a single model, use `translationsRaw()` and filter its `locale` column by canonical code.

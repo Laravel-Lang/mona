@@ -54,6 +54,8 @@ Prüfe die konfigurierten Felder des Modells mit `isTranslatable('title')` und m
 
 Eloquent speichert das Modell und seine Übersetzungen in einer Datenbanktransaktion. Bricht ein Observer das Speichern ab, gibt der Vorgang `false` zurück und die Änderungen werden zurückgerollt. Bei einer Exception werden die Änderungen ebenfalls zurückgerollt und die Exception wird weitergegeben.
 
+`replicate()` und `replicateQuietly()` erstellen eine Kopie ohne Übersetzungen. Das ursprüngliche Modell behält seine Übersetzungen. Um der Kopie Übersetzungen hinzuzufügen, rufe an ihr `setTranslation()` oder `setTranslations()` und anschließend `save()` auf.
+
 ## Übersetzungen abfragen {#query-translations}
 
 `translated()`, `whereTranslation()` und `whereTranslationLike()` fragen über die Relation `translations()` ab. Standardmäßig beschränkt diese Relation die Datensätze auf die aktuelle Locale und die Fallback-Locale. Setze `localization_models.filter` auf `false`, um andere Locales über diese Scopes abzufragen. Verwende `translationsRaw()`, um alle Datensätze für ein einzelnes Modell zu lesen.

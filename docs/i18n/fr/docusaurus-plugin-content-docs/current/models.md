@@ -54,6 +54,8 @@ Utilisez `isTranslatable('title')` pour vérifier les champs configurés dans le
 
 Eloquent enregistre le modèle et ses traductions dans une même transaction. Si un observateur annule l’enregistrement, l’opération renvoie `false` et les modifications sont annulées. Une exception annule aussi les modifications et remonte à l’appelant.
 
+`replicate()` et `replicateQuietly()` créent une copie sans traductions. Le modèle d’origine conserve ses traductions. Pour ajouter des traductions à la copie, appelez `setTranslation()` ou `setTranslations()` sur celle-ci, puis appelez `save()`.
+
 ## Interroger les traductions {#query-translations}
 
 `translated()`, `whereTranslation()` et `whereTranslationLike()` effectuent leurs requêtes via la relation `translations()`. Par défaut, cette relation filtre les lignes sur la langue active et la langue de repli. Pour interroger d’autres langues avec ces méthodes de requête, définissez `localization_models.filter` sur `false`. Pour lire toutes les lignes d’un seul modèle, utilisez `translationsRaw()`.

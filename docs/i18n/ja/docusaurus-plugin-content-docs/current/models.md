@@ -54,6 +54,8 @@ $article->setTranslations('title', [
 
 Eloquent はモデルと翻訳を単一のデータベーストランザクションで保存します。オブザーバーが保存をキャンセルすると、操作は `false` を返し、変更をロールバックします。例外が発生した場合も変更をロールバックし、例外を呼び出し元に伝えます。
 
+`replicate()` と `replicateQuietly()` は翻訳を含まないコピーを作成します。翻訳は元のモデルに残ります。コピーに翻訳を追加するには、コピーで `setTranslation()` または `setTranslations()` を呼び出してから、`save()` を呼び出します。
+
 ## 翻訳を検索する {#query-translations}
 
 `translated()`、`whereTranslation()`、`whereTranslationLike()` は `translations()` リレーションを経由して検索します。既定では、このリレーションは現在のロケールとフォールバックロケールの行に絞ります。これらのスコープでほかのロケールを検索するには `localization_models.filter` を `false` にします。1 つのモデルのすべての行を読むには `translationsRaw()` を使います。

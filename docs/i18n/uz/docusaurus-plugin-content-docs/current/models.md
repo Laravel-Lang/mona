@@ -54,6 +54,8 @@ Modelda sozlangan maydonlarni tekshirish uchun `isTranslatable('title')` dan, qi
 
 Eloquent model va tarjimalarini bitta ma’lumotlar bazasi tranzaksiyasida saqlaydi. Kuzatuvchi saqlashni bekor qilsa, amal `false` qaytaradi va o‘zgarishlar ortga qaytariladi. Istisno ham o‘zgarishlarni bekor qiladi va chaqiruvchiga uzatiladi.
 
+`replicate()` va `replicateQuietly()` metodlari tarjimasiz nusxa yaratadi. Tarjimalar asl modelda qoladi. Nusxaga tarjima qo‘shish uchun unda `setTranslation()` yoki `setTranslations()` metodini, so‘ng `save()` metodini chaqiring.
+
 ## Tarjimalarni so‘rash {#query-translations}
 
 `translated()`, `whereTranslation()` va `whereTranslationLike()` `translations()` munosabati orqali so‘rov yuboradi. Standart holatda bu munosabat satrlarni joriy va zaxira lokallar bilan cheklaydi. Bu so‘rov metodlari orqali boshqa lokallarni so‘rash uchun `localization_models.filter` ni `false` qilib belgilang. Bitta modelning barcha satrlarini o‘qish uchun `translationsRaw()` dan foydalaning.
