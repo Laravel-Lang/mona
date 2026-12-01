@@ -73,6 +73,6 @@ $articles = Article::query()
 
 ## Відстеження змін і оновлення допоміжних файлів IDE {#observe-changes-and-refresh-ide-helpers}
 
-Простір імен `LaravelLang\Models\Events` містить події `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` і `AllTranslationsHasBeenForgetEvent`. Подія встановлення перекладу містить модель, стовпець, необов'язковий аліас локалі, попереднє та нове значення. Вона спрацьовує під час присвоєння атрибута перед наступним збереженням.
+Простір імен `LaravelLang\Models\Events` містить події `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` і `AllTranslationsHasBeenForgetEvent`. Подія встановлення перекладу містить модель, стовпець, необов'язковий аліас локалі, попереднє та нове значення. Вона спрацьовує під час присвоєння атрибута перед наступним збереженням. `TranslationHasBeenForgetEvent` спрацьовує лише після успішного видалення перекладу. Якщо обробник `deleting` в Eloquent повертає `false`, рядок залишається в базі даних і подія видалення не спрацьовує.
 
 Виконайте `php artisan lang:models-helper`, щоб згенерувати заново допоміжні файли для всіх знайдених моделей. Їхній типовий каталог — `vendor/_laravel_lang`. Його можна змінити через `localization_models.helpers`.

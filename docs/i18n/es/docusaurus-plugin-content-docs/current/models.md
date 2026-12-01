@@ -73,6 +73,6 @@ Los modelos precargan la relación `translations()`. `orWhereTranslation()` y `o
 
 ## Observar cambios y actualizar archivos de ayuda del IDE {#observe-changes-and-refresh-ide-helpers}
 
-El espacio de nombres `LaravelLang\Models\Events` contiene `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` y `AllTranslationsHasBeenForgetEvent`. El evento de asignación contiene el modelo, la columna, el alias opcional de configuración regional, el valor anterior y el nuevo valor. Se activa al asignar el atributo, antes de guardar.
+El espacio de nombres `LaravelLang\Models\Events` contiene `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` y `AllTranslationsHasBeenForgetEvent`. El evento de asignación contiene el modelo, la columna, el alias opcional de configuración regional, el valor anterior y el nuevo valor. Se activa al asignar el atributo, antes de guardar. `TranslationHasBeenForgetEvent` solo se activa tras eliminar una traducción correctamente. Si un listener de `deleting` de Eloquent devuelve `false`, la fila se conserva y se omite el evento de eliminación.
 
 Ejecuta `php artisan lang:models-helper` para regenerar los archivos de ayuda de todos los modelos detectados. Su directorio predeterminado es `vendor/_laravel_lang` y se configura en `localization_models.helpers`.

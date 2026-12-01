@@ -73,6 +73,6 @@ Modellar `translations()` aloqasini oldindan yuklaydi. `orWhereTranslation()` va
 
 ## O‘zgarishlarni kuzatish va IDE yordamchi fayllarini yangilash {#observe-changes-and-refresh-ide-helpers}
 
-`LaravelLang\Models\Events` nomlar fazosi `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` va `AllTranslationsHasBeenForgetEvent` hodisalarini o‘z ichiga oladi. Qiymat belgilash hodisasida model, ustun, ixtiyoriy lokal muqobil nomi, oldingi va yangi qiymat mavjud. Hodisa atributga qiymat berilganda, keyingi saqlashdan oldin yuz beradi.
+`LaravelLang\Models\Events` nomlar fazosi `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` va `AllTranslationsHasBeenForgetEvent` hodisalarini o‘z ichiga oladi. Qiymat belgilash hodisasida model, ustun, ixtiyoriy lokal muqobil nomi, oldingi va yangi qiymat mavjud. Hodisa atributga qiymat berilganda, keyingi saqlashdan oldin yuz beradi. `TranslationHasBeenForgetEvent` faqat tarjima muvaffaqiyatli o‘chirilgandan so‘ng yuz beradi. Eloquent’dagi `deleting` hodisasi ishlovchisi `false` qaytarsa, satr saqlanib qoladi va o‘chirish hodisasi yuz bermaydi.
 
 Barcha aniqlangan modellar uchun yordamchi fayllarni qayta yaratish uchun `php artisan lang:models-helper` buyrug‘ini bajaring. Standart katalog `vendor/_laravel_lang` bo‘lib, `localization_models.helpers` orqali sozlanadi.

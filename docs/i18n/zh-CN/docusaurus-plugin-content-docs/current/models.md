@@ -73,6 +73,6 @@ $articles = Article::query()
 
 ## 监听更改和更新 IDE 辅助文件 {#observe-changes-and-refresh-ide-helpers}
 
-`LaravelLang\Models\Events` 命名空间包含 `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent` 和 `AllTranslationsHasBeenForgetEvent`。设置事件包含模型、列、可选的语言区域别名、旧值和新值。它在属性赋值时触发，早于随后的保存。
+`LaravelLang\Models\Events` 命名空间包含 `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent` 和 `AllTranslationsHasBeenForgetEvent`。设置事件包含模型、列、可选的语言区域别名、旧值和新值。它在属性赋值时触发，早于随后的保存。 `TranslationHasBeenForgetEvent` 仅在成功删除译文后触发。如果 Eloquent 的 `deleting` 监听器返回 `false`，记录会保留，并跳过此事件。
 
 运行 `php artisan lang:models-helper`，可为所有已发现的模型重新生成 IDE 辅助文件。文件默认保存在 `vendor/_laravel_lang`，可通过 `localization_models.helpers` 修改。

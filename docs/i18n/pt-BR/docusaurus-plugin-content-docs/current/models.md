@@ -73,6 +73,6 @@ Os modelos carregam a relação `translations()` antecipadamente. `orWhereTransl
 
 ## Observar mudanças e atualizar auxiliares para IDE {#observe-changes-and-refresh-ide-helpers}
 
-O namespace `LaravelLang\Models\Events` contém `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` e `AllTranslationsHasBeenForgetEvent`. O evento de atribuição contém o modelo, a coluna, um alias de localidade opcional, o valor anterior e o novo valor. Ele é disparado na atribuição do atributo, antes da gravação posterior.
+O namespace `LaravelLang\Models\Events` contém `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` e `AllTranslationsHasBeenForgetEvent`. O evento de atribuição contém o modelo, a coluna, um alias de localidade opcional, o valor anterior e o novo valor. Ele é disparado na atribuição do atributo, antes da gravação posterior. `TranslationHasBeenForgetEvent` só é disparado após a exclusão bem-sucedida de uma tradução. Se um ouvinte de `deleting` do Eloquent retornar `false`, a linha é mantida e o evento de exclusão é ignorado.
 
 Execute `php artisan lang:models-helper` para gerar novamente os auxiliares de todos os modelos encontrados. Seu diretório padrão é `vendor/_laravel_lang`, controlado por `localization_models.helpers`.

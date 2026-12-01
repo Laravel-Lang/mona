@@ -73,6 +73,6 @@ $articles = Article::query()
 
 ## مشاهدهٔ تغییرات و به‌روزرسانی فایل‌های کمکی IDE {#observe-changes-and-refresh-ide-helpers}
 
-فضای نام `LaravelLang\Models\Events` رویدادهای `TranslationHasBeenSetEvent`، `TranslationHasBeenForgetEvent` و `AllTranslationsHasBeenForgetEvent` را دارد. رویداد تنظیم شامل مدل، ستون، نام مستعار اختیاری زبان منطقه‌ای، مقدار پیشین و مقدار جدید است. این رویداد هنگام انتساب ویژگی، پیش از ذخیرهٔ بعدی رخ می‌دهد.
+فضای نام `LaravelLang\Models\Events` رویدادهای `TranslationHasBeenSetEvent`، `TranslationHasBeenForgetEvent` و `AllTranslationsHasBeenForgetEvent` را دارد. رویداد تنظیم شامل مدل، ستون، نام مستعار اختیاری زبان منطقه‌ای، مقدار پیشین و مقدار جدید است. این رویداد هنگام انتساب ویژگی، پیش از ذخیرهٔ بعدی رخ می‌دهد. رویداد `TranslationHasBeenForgetEvent` فقط پس از حذف موفق ترجمه رخ می‌دهد. اگر شنوندهٔ `deleting` در Eloquent مقدار `false` برگرداند، ردیف باقی می‌ماند و این رویداد رخ نمی‌دهد.
 
 برای تولید دوبارهٔ فایل‌های کمکی همهٔ مدل‌های شناسایی‌شده، `php artisan lang:models-helper` را اجرا کنید. پوشهٔ پیش‌فرض آن‌ها `vendor/_laravel_lang` است که `localization_models.helpers` آن را تعیین می‌کند.

@@ -73,6 +73,6 @@ $articles = Article::query()
 
 ## مراقبة التغييرات وتحديث الملفات المساعدة لبيئة التطوير {#observe-changes-and-refresh-ide-helpers}
 
-تحتوي مساحة الأسماء `LaravelLang\Models\Events` على `TranslationHasBeenSetEvent` و`TranslationHasBeenForgetEvent` و`AllTranslationsHasBeenForgetEvent`. يحمل حدث التعيين النموذج والعمود والاسم البديل الاختياري للإعداد المحلي والقيمتين القديمة والجديدة. ينطلق عند تعيين السمة قبل الحفظ اللاحق.
+تحتوي مساحة الأسماء `LaravelLang\Models\Events` على `TranslationHasBeenSetEvent` و`TranslationHasBeenForgetEvent` و`AllTranslationsHasBeenForgetEvent`. يحمل حدث التعيين النموذج والعمود والاسم البديل الاختياري للإعداد المحلي والقيمتين القديمة والجديدة. ينطلق عند تعيين السمة قبل الحفظ اللاحق. `TranslationHasBeenForgetEvent` ينطلق فقط بعد حذف ترجمة بنجاح. إذا أعاد مستمع Eloquent للحدث `deleting` القيمة `false`، يبقى الصف ولا ينطلق الحدث.
 
 شغّل `php artisan lang:models-helper` لإعادة توليد الملفات المساعدة لجميع النماذج المكتشفة. مجلدها الافتراضي هو `vendor/_laravel_lang` ويمكن تغييره عبر `localization_models.helpers`.

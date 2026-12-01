@@ -73,6 +73,6 @@ $articles = Article::query()
 
 ## 변경 감지 및 IDE 헬퍼 갱신하기 {#observe-changes-and-refresh-ide-helpers}
 
-`LaravelLang\Models\Events` 네임스페이스에는 `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent`, `AllTranslationsHasBeenForgetEvent`가 있습니다. 값 설정 이벤트에는 모델, 열, 선택적 로캘 별칭, 이전 값과 새 값이 들어 있습니다. 이 이벤트는 후속 저장이 이루어지기 전, 속성에 값을 할당할 때 발생합니다.
+`LaravelLang\Models\Events` 네임스페이스에는 `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent`, `AllTranslationsHasBeenForgetEvent`가 있습니다. 값 설정 이벤트에는 모델, 열, 선택적 로캘 별칭, 이전 값과 새 값이 들어 있습니다. 이 이벤트는 후속 저장이 이루어지기 전, 속성에 값을 할당할 때 발생합니다. `TranslationHasBeenForgetEvent`는 번역을 성공적으로 삭제한 경우에만 발생합니다. Eloquent의 `deleting` 리스너가 `false`를 반환하면 행이 유지되고 이 이벤트는 발생하지 않습니다.
 
 발견된 모든 모델의 헬퍼를 다시 만들려면 `php artisan lang:models-helper`를 실행하세요. 기본 디렉터리는 `vendor/_laravel_lang`이며, `localization_models.helpers`로 설정할 수 있습니다.

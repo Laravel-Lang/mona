@@ -73,6 +73,6 @@ $articles = Article::query()
 
 ## Назіранне за зменамі і абнаўленне дапаможных файлаў IDE {#observe-changes-and-refresh-ide-helpers}
 
-Прастора імёнаў `LaravelLang\Models\Events` змяшчае `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` і `AllTranslationsHasBeenForgetEvent`. Падзея прысваення змяшчае мадэль, слупок, неабавязковы аліяс лакалі, старое і новае значэнні. Яна спрацоўвае пры прысваенні атрыбута перад наступным захаваннем.
+Прастора імёнаў `LaravelLang\Models\Events` змяшчае `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` і `AllTranslationsHasBeenForgetEvent`. Падзея прысваення змяшчае мадэль, слупок, неабавязковы аліяс лакалі, старое і новае значэнні. Яна спрацоўвае пры прысваенні атрыбута перад наступным захаваннем. `TranslationHasBeenForgetEvent` спрацоўвае толькі пасля паспяховага выдалення перакладу. Калі апрацоўшчык падзеі Eloquent `deleting` вяртае `false`, радок застаецца ў базе даных, а падзея не спрацоўвае.
 
 Запусціце `php artisan lang:models-helper`, каб нанова згенераваць дапаможныя файлы для ўсіх знойдзеных мадэляў. Іх каталог па змаўчанні — `vendor/_laravel_lang`. Яго можна змяніць у `localization_models.helpers`.
