@@ -758,6 +758,35 @@ test('preserves formatting and markup when publishing smart punctuation', functi
     ]);
 });
 
+test('replaces PHP translation branches when their value types change', function (string $file): void {
+    writePublisherPackage('tests/translations', [], [$file => "{locale}/$file"], [
+        "source/$file" => [
+            'label'  => 'New label',
+            'nested' => ['label' => 'New nested label', 'options' => ['first' => 'First option']],
+        ],
+    ]);
+
+    $target = lang_path("fr/$file");
+
+    writePublisherFiles([
+        $target => [
+            'label'  => ['old' => 'Old label'],
+            'nested' => [
+                'custom'  => 'Custom message',
+                'label'   => ['old' => 'Old nested label'],
+                'options' => 'Old options',
+            ],
+        ],
+    ]);
+
+    artisan('lang:update')->assertSuccessful()->run();
+
+    expect(File::getRequire($target))->toBe([
+        'label'  => 'New label',
+        'nested' => ['custom' => 'Custom message', 'label' => 'New nested label', 'options' => ['first' => 'First option']],
+    ]);
+})->with(['messages' => 'messages.php', 'validation' => 'validation.php']);
+
 test('resolves scalar PHP source values against the translation dictionary', function (): void {
     writePublisherPackage('tests/translations', [], ['values.php' => '{locale}/values.php'], [
         'source/values.php'       => ['boolean' => false, 'float' => 1.5, 'null' => null],
