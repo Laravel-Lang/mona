@@ -33,7 +33,7 @@ Cada pacote traz o Publisher e a Library compartilhada. Seu manifesto especifica
 
 ## Criar um pacote {#create-a-pack}
 
-Comece pelo modelo de tradução. No `composer.json` do seu pacote, exija `laravel-lang/publisher` e declare as versões compatíveis. Exija `laravel-lang/library` se o pacote depender das traduções compartilhadas. O Publisher procura manifestos em `vendor/*/*/laravel_lang.json` na aplicação. [Modelo de tradução](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Comece pelo modelo de tradução. No `composer.json` do seu pacote, exija `laravel-lang/publisher` e declare as versões compatíveis. Exija `laravel-lang/library` se o pacote depender das traduções compartilhadas. O Publisher procura os manifestos nos caminhos de instalação informados pelo Composer, inclusive quando o diretório de dependências é personalizado com `vendor-dir` ou `COMPOSER_VENDOR_DIR`. [Modelo de tradução](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Coloque o manifesto na raiz do pacote. Este exemplo publica um arquivo JSON e um grupo de tradução PHP para cada localidade instalada.
 

@@ -348,7 +348,7 @@ Artisan을 명령 클래스로 호출한다면 `LaravelLang\Publisher\Console\Ad
 
 서드 파티 번역 팩을 쓴다면 매니페스트 기반 릴리스로 업그레이드하세요. 팩을 유지보수한다면 이전 `LaravelLang\Publisher\Plugins\Provider`를 등록하는 프로바이더 및 Composer 자동 검색 항목을 제거하세요. 해당 프로바이더가 관계없는 Laravel 서비스도 설정한다면 그 등록은 일반 Laravel 서비스 프로바이더에 유지합니다.
 
-1. `vendor/` 아래에 설치되는 팩의 루트에 `laravel_lang.json`을 추가합니다. 각 `Plugin::files()` 항목을 팩의 `source/` 디렉터리 기준 `source` 경로와 애플리케이션 언어 디렉터리 기준 `target` 경로로 바꾸세요. 대상에는 `{locale}`을 사용합니다.
+1. 팩의 루트에 `laravel_lang.json`을 추가합니다. 각 `Plugin::files()` 항목을 팩의 `source/` 디렉터리 기준 `source` 경로와 애플리케이션 언어 디렉터리 기준 `target` 경로로 바꾸세요. 대상에는 `{locale}`을 사용합니다.
 2. Composer 매칭 규칙을 매니페스트로 옮깁니다. 설치된 의존성에는 `vendor`와 `version`을 사용하고, 루트 Composer 프로젝트에는 `project: true`가 있는 별도 항목을 사용합니다. 이전 플러그인이 `$with_project_name = true`로 두 모드를 지원했다면 두 항목을 모두 만드세요.
 3. 사전을 `locales/<code>/<style>.json`으로 변환합니다. 소스 파일의 값이 사전 조회 키입니다. 예를 들어 PHP 항목 `'enable' => 'Enable audit trail'`을 `{locale}/audit.php`에 게시하면 애플리케이션 키는 계속 `audit.enable`입니다. 사전에서 `"Enable audit trail"` 아래에 그 번역을 저장하세요.
 4. Mona 체크아웃에서 아래 Toolkit 명령을 이전 팩에 대해 실행합니다. 이 명령은 이전 JSON 및 PHP 사전에서 `default.json`, `inline.json`을 만들고 로캘 제외 목록을 옮깁니다. 결과를 검토한 뒤 매니페스트 및 소스 파일과 함께 새 팩에 추가하세요. 별칭을 쓴 사전 디렉터리는 표준 코드로 이름을 바꿉니다.

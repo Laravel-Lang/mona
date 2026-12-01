@@ -33,7 +33,7 @@ Chaque pack installe le Publisher et la bibliothèque partagée Library comme d�
 
 ## Créer un pack {#create-a-pack}
 
-Partez du modèle de traduction. Dans le fichier `composer.json` de votre pack, ajoutez `laravel-lang/publisher` aux dépendances et déclarez les versions prises en charge. Ajoutez aussi `laravel-lang/library` si votre pack utilise les traductions partagées. Le Publisher recherche les manifestes dans l’application, sous `vendor/*/*/laravel_lang.json`. [Modèle de pack de traduction](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Partez du modèle de traduction. Dans le fichier `composer.json` de votre pack, ajoutez `laravel-lang/publisher` aux dépendances et déclarez les versions prises en charge. Ajoutez aussi `laravel-lang/library` si votre pack utilise les traductions partagées. Le Publisher recherche les manifestes aux emplacements d’installation indiqués par Composer, y compris lorsque le répertoire des dépendances est défini avec `vendor-dir` ou `COMPOSER_VENDOR_DIR`. [Modèle de pack de traduction](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Placez le manifeste à la racine de votre pack. Cet exemple publie un fichier JSON et un groupe de traductions PHP pour chaque langue installée.
 

@@ -348,7 +348,7 @@ $article->translation('de_CH');
 
 如果使用第三方翻译包，请升级到支持清单的版本。如果维护自己的翻译包，请移除注册旧版 `LaravelLang\Publisher\Plugins\Provider` 的服务提供者和 Composer 自动发现条目。如果该服务提供者还配置了其他 Laravel 服务，请将这些注册保留在常规的 Laravel 服务提供者中。
 
-1. 将 `laravel_lang.json` 添加到安装在 `vendor/` 下的翻译包根目录。将每个 `Plugin::files()` 条目转换成相对于翻译包 `source/` 目录的 `source` 路径，以及相对于应用翻译目录的 `target` 路径。在目标路径中使用 `{locale}`。
+1. 将 `laravel_lang.json` 添加到翻译包的根目录。将每个 `Plugin::files()` 条目转换成相对于翻译包 `source/` 目录的 `source` 路径，以及相对于应用翻译目录的 `target` 路径。在目标路径中使用 `{locale}`。
 2. 将所有 Composer 匹配规则移到清单中。已安装的依赖使用 `vendor` 和 `version`。根 Composer 项目使用带有 `project: true` 的独立条目。如果旧插件使用了 `$with_project_name = true` 并同时支持这两种模式，请分别创建条目。
 3. 将词典转换为 `locales/<code>/<style>.json`。源文件中的值是词典的查找键。例如，将 PHP 条目 `'enable' => 'Enable audit trail'` 发布到 `{locale}/audit.php` 后，应用中的键仍是 `audit.enable`。请在词典中以 `"Enable audit trail"` 为键保存译文。
 4. 在本地检出的 Mona 仓库中，对旧版翻译包运行下面的 Toolkit 命令。它将把旧 JSON 和 PHP 词典转换为 `default.json` 和 `inline.json`，并迁移语言区域排除项。检查生成内容，然后连同清单和源文件一起加入新翻译包。将按别名命名的词典目录改为规范代码。

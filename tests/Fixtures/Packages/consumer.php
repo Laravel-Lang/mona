@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 use function LaravelLang\Routes\localizedRoute;
 
-require __DIR__ . '/vendor/autoload.php';
+require (getenv('COMPOSER_VENDOR_DIR') ?: __DIR__ . '/vendor') . '/autoload.php';
 
 try {
     $app = require __DIR__ . '/bootstrap/app.php';
@@ -23,6 +23,10 @@ try {
 
     if (localizedRoute('catalog.show', ['locale' => 'de', 'item' => 'book'], absolute: false) !== '/de/catalog/book') {
         throw new RuntimeException('The installed Routes package did not generate the correct URL.');
+    }
+
+    if ($app['translator']->get('pagination.next', locale: 'de') !== 'Weiter &raquo;') {
+        throw new RuntimeException('Publisher did not translate pagination using the installed Library package.');
     }
 
     if ($app['translator']->get('Mona package smoke test') !== 'Fallback translation') {
