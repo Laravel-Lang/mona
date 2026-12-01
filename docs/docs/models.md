@@ -39,7 +39,7 @@ $article->title;                         // current locale, then fallback for a 
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-An explicit locale reads that locale's value. Without a locale argument, writes use the current locale and reads fall back to the configured Laravel fallback locale when the current value is `null`. Aliases resolve to canonical codes for lookup and storage. An explicit unknown or uninstalled locale raises `LaravelLang\Exceptions\UnknownLocaleException`.
+An explicit locale reads that locale's value. With the locale argument omitted or set to `null`, writes use the current locale and reads fall back to the configured Laravel fallback locale when the current value is `null`. Aliases resolve to canonical codes for lookup and storage. An explicit unknown or uninstalled locale, including `''` and `'0'`, raises `LaravelLang\Exceptions\UnknownLocaleException`.
 
 Use `setTranslations()` for several values of one field. You can also pass a locale-keyed map to `create()` or `fill()` for each translated field. For writes from HTTP requests, validate the translated field values and locale keys before passing them to the model. The example assumes English and French are installed.
 

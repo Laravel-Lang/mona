@@ -39,7 +39,7 @@ $article->title;                         // 현재 로캘의 값이 null이면 �
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-로캘을 명시하면 해당 로캘의 값을 읽습니다. 로캘 인수가 없으면 현재 로캘에 쓰고, 읽을 때 현재 값이 `null`이면 Laravel에 설정된 대체 로캘을 사용합니다. 별칭은 조회와 저장 시 모두 표준 코드로 변환됩니다. 알 수 없거나 설치되지 않은 로캘을 명시하면 `LaravelLang\Exceptions\UnknownLocaleException`이 발생합니다.
+로캘을 명시하면 해당 로캘의 값을 읽습니다. 로캘 인수를 생략하거나 `null`을 전달하면 현재 로캘에 쓰고, 읽을 때 현재 값이 `null`이면 Laravel에 설정된 대체 로캘을 사용합니다. 별칭은 조회와 저장 시 모두 표준 코드로 변환됩니다. `''`이나 `'0'`처럼 알 수 없거나 설치되지 않은 로캘을 명시하면 `LaravelLang\Exceptions\UnknownLocaleException`이 발생합니다.
 
 한 필드에 여러 값을 설정할 때는 `setTranslations()`를 사용하세요. 각 번역 필드에 대해 로캘을 키로 하는 매핑을 `create()`나 `fill()`에 전달할 수도 있습니다. 예시는 영어와 프랑스어가 설치되어 있다고 가정합니다.
 

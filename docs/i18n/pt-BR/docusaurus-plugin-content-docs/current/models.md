@@ -39,7 +39,7 @@ $article->title;                         // localidade atual e fallback se o val
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Uma localidade explícita lê o valor dessa localidade. Sem informar a localidade, a gravação usa a localidade atual e a leitura recorre à localidade de fallback configurada no Laravel quando o valor atual é `null`. Os aliases são resolvidos para códigos canônicos na consulta e no armazenamento. Uma localidade explicitamente informada que seja desconhecida ou não esteja instalada lança `LaravelLang\Exceptions\UnknownLocaleException`.
+Uma localidade explícita lê o valor dessa localidade. Ao omitir o argumento de localidade ou passar `null`, a gravação usa a localidade atual e a leitura recorre à localidade de fallback configurada no Laravel quando o valor atual é `null`. Os aliases são resolvidos para códigos canônicos na consulta e no armazenamento. Informar explicitamente uma localidade desconhecida ou não instalada, incluindo `''` e `'0'`, lança `LaravelLang\Exceptions\UnknownLocaleException`.
 
 Use `setTranslations()` para gravar vários valores de um campo. Você também pode passar, para cada campo traduzido, um mapa indexado por localidade a `create()` ou `fill()`. O exemplo considera que inglês e francês estão instalados.
 

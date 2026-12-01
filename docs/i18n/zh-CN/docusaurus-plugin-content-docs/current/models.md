@@ -39,7 +39,7 @@ $article->title;                         // 先读取当前语言区域，为 nu
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-显式指定语言区域时，会读取该语言区域的值。省略语言区域参数时，写入使用当前语言区域，读取在当前值为 `null` 时使用 Laravel 配置的回退语言区域。查找和存储时，别名会解析为规范代码。显式指定未知或未安装的语言区域将引发 `LaravelLang\Exceptions\UnknownLocaleException`。
+显式指定语言区域时，会读取该语言区域的值。省略语言区域参数或传入 `null` 时，写入使用当前语言区域，读取在当前值为 `null` 时使用 Laravel 配置的回退语言区域。查找和存储时，别名会解析为规范代码。显式指定未知或未安装的语言区域（包括 `''` 和 `'0'`）将引发 `LaravelLang\Exceptions\UnknownLocaleException`。
 
 要为一个字段设置多种语言的值，请使用 `setTranslations()`。也可以在 `create()` 或 `fill()` 中为每个可翻译字段传入以语言区域为键的映射。下例假定已安装英语和法语。
 

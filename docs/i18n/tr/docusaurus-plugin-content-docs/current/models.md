@@ -39,7 +39,7 @@ $article->title;                         // Önce geçerli yerel ayar, değer nu
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Yerel ayar açıkça verildiğinde o yerel ayarın değeri okunur. Yerel ayar argümanı olmadan, yazma işlemi geçerli yerel ayarı kullanır. Okuma işlemi, geçerli değer `null` olduğunda Laravel’de yapılandırılan yedek yerel ayarı kullanır. Arama ve saklama için takma adlar standart kodlara çözümlenir. Bilinmeyen veya kurulu olmayan bir yerel ayar açıkça verilirse `LaravelLang\Exceptions\UnknownLocaleException` hatası oluşur.
+Yerel ayar açıkça verildiğinde o yerel ayarın değeri okunur. Yerel ayar argümanı atlanır veya `null` verilirse yazma işlemi geçerli yerel ayarı kullanır. Bu durumda okuma işlemi, geçerli değer `null` olduğunda Laravel’de yapılandırılan yedek yerel ayarı kullanır. Arama ve saklama için takma adlar standart kodlara çözümlenir. `''` ve `'0'` dahil olmak üzere bilinmeyen veya kurulu olmayan bir yerel ayar açıkça verilirse `LaravelLang\Exceptions\UnknownLocaleException` hatası oluşur.
 
 Tek bir alanın birkaç değerini ayarlamak için `setTranslations()` kullanın. Her çevrilen alan için `create()` veya `fill()` metoduna yerel ayarla anahtarlanmış bir eşleme de verebilirsiniz. Örnek, İngilizce ve Fransızcanın kurulu olduğunu varsayar.
 

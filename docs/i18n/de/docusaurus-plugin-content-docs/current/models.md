@@ -39,7 +39,7 @@ $article->title;                         // Aktuelle Locale, bei einem null-Wert
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Wenn du eine Locale ausdrücklich angibst, liest das Modell deren Wert. Ohne Locale-Argument wird beim Schreiben die aktuelle Locale verwendet. Beim Lesen greift das Modell auf die in Laravel konfigurierte Fallback-Locale zurück, wenn der aktuelle Wert `null` ist. Für Abfrage und Speicherung löst das Modell Aliasse zu kanonischen Codes auf. Eine ausdrücklich angegebene unbekannte oder nicht installierte Locale löst `LaravelLang\Exceptions\UnknownLocaleException` aus.
+Wenn du eine Locale ausdrücklich angibst, liest das Modell deren Wert. Wenn du das Locale-Argument weglässt oder `null` übergibst, wird beim Schreiben die aktuelle Locale verwendet. Beim Lesen greift das Modell in diesem Fall auf die in Laravel konfigurierte Fallback-Locale zurück, wenn der aktuelle Wert `null` ist. Für Abfrage und Speicherung löst das Modell Aliasse zu kanonischen Codes auf. Eine ausdrücklich angegebene unbekannte oder nicht installierte Locale, darunter `''` und `'0'`, löst `LaravelLang\Exceptions\UnknownLocaleException` aus.
 
 Verwende `setTranslations()` für mehrere Werte desselben Felds. Für jedes übersetzte Feld kannst du auch eine Zuordnung mit Locale-Codes als Schlüsseln an `create()` oder `fill()` übergeben. Im Beispiel sind Englisch und Französisch installiert.
 

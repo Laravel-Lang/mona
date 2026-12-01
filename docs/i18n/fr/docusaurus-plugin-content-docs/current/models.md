@@ -39,7 +39,7 @@ $article->title;                         // current locale, then fallback for a 
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Si vous indiquez une langue, la lecture utilise sa valeur. Sans argument de langue, l’écriture utilise la langue active et la lecture se rabat sur la langue de repli configurée dans Laravel lorsque la valeur active est `null`. Les alias sont convertis en codes canoniques pour la recherche et le stockage. Un code explicitement fourni qui désigne une langue inconnue ou non installée déclenche une exception `LaravelLang\Exceptions\UnknownLocaleException`.
+Si vous indiquez une langue, la lecture utilise sa valeur. Si vous omettez l’argument de langue ou passez `null`, l’écriture utilise la langue active et la lecture se rabat sur la langue de repli configurée dans Laravel lorsque la valeur active est `null`. Les alias sont convertis en codes canoniques pour la recherche et le stockage. Un code explicitement fourni qui désigne une langue inconnue ou non installée, y compris `''` et `'0'`, déclenche une exception `LaravelLang\Exceptions\UnknownLocaleException`.
 
 Utilisez `setTranslations()` pour définir plusieurs valeurs d’un même champ. Vous pouvez aussi passer à `create()` ou `fill()`, pour chaque champ traduit, un tableau indexé par code de langue. L’exemple suppose que l’anglais et le français sont installés.
 

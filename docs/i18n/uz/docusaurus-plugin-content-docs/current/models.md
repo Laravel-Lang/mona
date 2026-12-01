@@ -39,7 +39,7 @@ $article->title;                         // current locale, then fallback for a 
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Lokal aniq berilsa, aynan shu lokalning qiymati o‘qiladi. Lokal argumenti berilmasa, yozish joriy lokalda bajariladi, o‘qishda esa joriy qiymat `null` bo‘lsa, Laravel’da sozlangan zaxira lokal ishlatiladi. Qidirish va saqlashda muqobil nomlar kanonik kodlarga o‘giriladi. Noma’lum yoki o‘rnatilmagan lokal aniq ko‘rsatilsa, `LaravelLang\Exceptions\UnknownLocaleException` istisnosi chiqadi.
+Lokal aniq berilsa, aynan shu lokalning qiymati o‘qiladi. Lokal argumenti berilmasa yoki `null` uzatilsa, yozish joriy lokalda bajariladi, o‘qishda esa joriy qiymat `null` bo‘lsa, Laravel’da sozlangan zaxira lokal ishlatiladi. Qidirish va saqlashda muqobil nomlar kanonik kodlarga o‘giriladi. `''` va `'0'` kabi noma’lum yoki o‘rnatilmagan lokal aniq ko‘rsatilsa, `LaravelLang\Exceptions\UnknownLocaleException` istisnosi chiqadi.
 
 Bitta maydonning bir nechta qiymati uchun `setTranslations()` dan foydalaning. Shuningdek, har bir tarjima qilinadigan maydon uchun `create()` yoki `fill()` ga lokal kalitli xarita uzatishingiz mumkin. Misolda ingliz va fransuz tillari o‘rnatilgan deb hisoblanadi.
 

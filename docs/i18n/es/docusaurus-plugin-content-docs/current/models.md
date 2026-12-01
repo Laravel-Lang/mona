@@ -39,7 +39,7 @@ $article->title;                         // configuración regional actual, lueg
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Si especificas una configuración regional al leer, se obtiene el valor para ella. Sin ese argumento, las escrituras usan la configuración regional actual y las lecturas recurren a la configuración regional de reserva de Laravel si el valor actual es `null`. Los alias se convierten en códigos canónicos para la consulta y el almacenamiento. Si indicas una configuración regional desconocida o no instalada, se produce `LaravelLang\Exceptions\UnknownLocaleException`.
+Si especificas una configuración regional al leer, se obtiene el valor para ella. Si omites ese argumento o pasas `null`, las escrituras usan la configuración regional actual y las lecturas recurren a la configuración regional de reserva de Laravel si el valor actual es `null`. Los alias se convierten en códigos canónicos para la consulta y el almacenamiento. Si indicas una configuración regional desconocida o no instalada, como `''` o `'0'`, se produce `LaravelLang\Exceptions\UnknownLocaleException`.
 
 Usa `setTranslations()` para asignar varios valores a un campo. También puedes pasar a `create()` o `fill()` un mapa por configuración regional para cada campo traducido. El ejemplo supone que el inglés y el francés están instalados.
 
