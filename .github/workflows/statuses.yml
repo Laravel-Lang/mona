@@ -56,22 +56,8 @@ jobs:
                         statuses
                         skip-changelog
 
-            -   name: Create merge token
-                if: steps.pullRequest.outputs.pull-request-number != ''
-                id: merge-token
-                uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-                with:
-                    client-id: ${{ vars.PACKAGE_EXPORT_APP_CLIENT_ID }}
-                    private-key: ${{ secrets.PACKAGE_EXPORT_APP_PRIVATE_KEY }}
-                    permission-contents: write
-
             -   name: Merge PR
                 if: steps.pullRequest.outputs.pull-request-number != ''
                 env:
-                    GH_TOKEN: ${{ steps.merge-token.outputs.token }}
-                    PR_NUMBER: ${{ steps.pullRequest.outputs.pull-request-number }}
-                    PR_HEAD_SHA: ${{ steps.pullRequest.outputs.pull-request-head-sha }}
-                run: |
-                    gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/merge" \
-                        --raw-field merge_method=squash \
-                        --raw-field sha="$PR_HEAD_SHA"
+                    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                run: gh pr merge --merge --delete-branch ${{ steps.pullRequest.outputs.pull-request-number }} --admin
