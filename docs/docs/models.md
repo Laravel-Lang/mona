@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Use `translatable()` to list the configured fields, `isTranslatable('title')` to check one field, and `hasTranslated('title', 'fr')` to check for a filled value. `forgetTranslation('fr')` deletes the French row, and `forgetAllTranslations()` deletes all rows for the model. Both deletion methods take effect immediately.
 
+Reading a missing translation or checking it with `hasTranslated()` does not create a translation row, even if you save the model afterward.
+
 Eloquent saves the model and its translations in one database transaction. If an observer cancels a save, the operation returns `false` and the database changes roll back. An exception also rolls back the changes and is propagated.
 
 ## Query translations

@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Use `isTranslatable('title')` para verificar os campos configurados do modelo e `hasTranslated('title', 'fr')` para verificar se há um valor preenchido. `forgetTranslation('fr')` exclui a linha do francês, e `forgetAllTranslations()` exclui todas as linhas do modelo.
 
+Ler uma tradução ausente ou consultá-la com `hasTranslated()` não cria uma linha de tradução, mesmo que você salve o modelo depois.
+
 O Eloquent salva o modelo e as traduções em uma única transação. Se um observador cancelar o salvamento, a operação retorna `false` e desfaz as alterações. Uma exceção também desfaz as alterações e é propagada.
 
 ## Consultar traduções {#query-translations}

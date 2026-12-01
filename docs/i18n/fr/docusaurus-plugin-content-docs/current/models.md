@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Utilisez `isTranslatable('title')` pour vérifier les champs configurés dans le modèle et `hasTranslated('title', 'fr')` pour vérifier qu’une valeur est renseignée. `forgetTranslation('fr')` supprime la ligne française et `forgetAllTranslations()` supprime toutes les lignes de traduction du modèle.
 
+Lire une traduction manquante ou la vérifier avec `hasTranslated()` ne crée aucune ligne de traduction, même si vous enregistrez ensuite le modèle.
+
 Eloquent enregistre le modèle et ses traductions dans une même transaction. Si un observateur annule l’enregistrement, l’opération renvoie `false` et les modifications sont annulées. Une exception annule aussi les modifications et remonte à l’appelant.
 
 ## Interroger les traductions {#query-translations}

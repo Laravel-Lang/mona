@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 `isTranslatable('title')`은 모델에 설정된 필드를 확인하고, `hasTranslated('title', 'fr')`은 채워진 값이 있는지 확인합니다. `forgetTranslation('fr')`은 프랑스어 행을 삭제하고, `forgetAllTranslations()`는 모델의 모든 번역 행을 삭제합니다.
 
+없는 번역을 읽거나 `hasTranslated()`로 확인해도 이후 모델을 저장할 때 번역 행이 생성되지 않습니다.
+
 Eloquent는 모델과 번역을 하나의 데이터베이스 트랜잭션에서 저장합니다. 옵저버가 저장을 취소하면 `false`를 반환하고 변경 사항을 롤백합니다. 예외가 발생해도 변경 사항을 롤백하고 예외를 호출자에게 전달합니다.
 
 ## 번역 쿼리하기 {#query-translations}

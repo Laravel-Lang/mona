@@ -112,6 +112,32 @@ test('without translations model', function (): void {
     expect($model->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
 });
 
+test('reading a missing translation does not create translations on touch', function (): void {
+    $model = fakeTestModel();
+
+    expect($model->title)->toBeNull();
+    expect($model->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
+    expect($model->hasTranslated(FakeValue::Title, FakeLocale::Fallback))->toBeFalse();
+    expect($model->touch())->toBeTrue();
+
+    assertDatabaseEmpty(TestModelTranslation::class);
+
+    expect(TestModel::translated()->whereKey($model->getKey())->exists())->toBeFalse();
+});
+
+test('saving after reading a missing translation preserves a translation added by another instance', function (): void {
+    $model = fakeTestModel();
+
+    expect($model->title)->toBeNull();
+
+    $writer = TestModel::findOrFail($model->getKey());
+    expect($writer->setTranslation(FakeValue::Title, 'Bonjour', FakeLocale::Default)->save())->toBeTrue();
+
+    expect($model->update(['key' => 'updated']))->toBeTrue();
+    expect($model->fresh()->key)->toBe('updated');
+    expect($model->translationsRaw()->pluck('title', 'locale')->all())->toBe([FakeLocale::Default => 'Bonjour']);
+});
+
 test('loads raw translations as an ordinary Eloquent relation', function (): void {
     $model        = fakeTestModel();
     $translations = [

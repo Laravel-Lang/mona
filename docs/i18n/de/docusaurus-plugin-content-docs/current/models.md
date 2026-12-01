@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Prüfe die konfigurierten Felder des Modells mit `isTranslatable('title')` und mit `hasTranslated('title', 'fr')`, ob ein Wert vorhanden ist. `forgetTranslation('fr')` löscht den französischen Datensatz und `forgetAllTranslations()` alle Übersetzungsdatensätze des Modells.
 
+Das Lesen einer fehlenden Übersetzung oder deren Prüfung mit `hasTranslated()` legt keinen Übersetzungsdatensatz an, auch wenn du das Modell später speicherst.
+
 Eloquent speichert das Modell und seine Übersetzungen in einer Datenbanktransaktion. Bricht ein Observer das Speichern ab, gibt der Vorgang `false` zurück und die Änderungen werden zurückgerollt. Bei einer Exception werden die Änderungen ebenfalls zurückgerollt und die Exception wird weitergegeben.
 
 ## Übersetzungen abfragen {#query-translations}

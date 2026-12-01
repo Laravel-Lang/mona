@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 使用 `isTranslatable('title')` 检查模型中配置的可翻译字段，使用 `hasTranslated('title', 'fr')` 检查是否已有值。`forgetTranslation('fr')` 删除法语记录，`forgetAllTranslations()` 删除该模型的全部翻译记录。
 
+读取缺失的翻译或用 `hasTranslated()` 检查时，即使随后保存模型，也不会因此创建翻译记录。
+
 Eloquent 会在同一数据库事务中保存模型及其翻译。如果观察者取消保存，操作会返回 `false` 并回滚数据库变更。发生异常时也会回滚变更，并将异常传递给调用方。
 
 ## 查询译文 {#query-translations}

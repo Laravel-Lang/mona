@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 `isTranslatable('title')` はモデルの翻訳対象フィールドを確認し、`hasTranslated('title', 'fr')` は値が設定されているかを確認します。`forgetTranslation('fr')` はフランス語の行を削除し、`forgetAllTranslations()` はそのモデルのすべての行を削除します。
 
+存在しない翻訳を読み取ったり `hasTranslated()` で確認したりしても、その後にモデルを保存した際に翻訳行は作成されません。
+
 Eloquent はモデルと翻訳を単一のデータベーストランザクションで保存します。オブザーバーが保存をキャンセルすると、操作は `false` を返し、変更をロールバックします。例外が発生した場合も変更をロールバックし、例外を呼び出し元に伝えます。
 
 ## 翻訳を検索する {#query-translations}

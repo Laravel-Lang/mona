@@ -52,6 +52,8 @@ $article->setTranslations('title', [
 
 Modelda sozlangan maydonlarni tekshirish uchun `isTranslatable('title')` dan, qiymat bor-yo‘qligini tekshirish uchun `hasTranslated('title', 'fr')` dan foydalaning. `forgetTranslation('fr')` fransuzcha satrni, `forgetAllTranslations()` esa modelning barcha tarjima satrlarini o‘chiradi.
 
+Mavjud bo‘lmagan tarjimani o‘qish yoki uni `hasTranslated()` bilan tekshirish tarjima satrini yaratmaydi, hatto modelni keyinroq saqlasangiz ham.
+
 Eloquent model va tarjimalarini bitta ma’lumotlar bazasi tranzaksiyasida saqlaydi. Kuzatuvchi saqlashni bekor qilsa, amal `false` qaytaradi va o‘zgarishlar ortga qaytariladi. Istisno ham o‘zgarishlarni bekor qiladi va chaqiruvchiga uzatiladi.
 
 ## Tarjimalarni so‘rash {#query-translations}

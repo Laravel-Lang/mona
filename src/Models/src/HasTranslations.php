@@ -177,21 +177,32 @@ trait HasTranslations
     {
         $normalized = ($locale ? Locales::fromAlias($locale) : null) ?? Locales::current(false);
 
-        if (! $this->relationLoaded('translations')) {
-            // On first access Eloquent returns the collection before setRelation() keys it by locale.
-            $this->getRelationValue('translations');
-        }
-
-        return $this->translations->getOrPut(
+        return $this->translationCollection()->getOrPut(
             $normalized,
             fn (): Translation => RelationService::initializeLocale($this, $normalized, $this->translationsRaw()),
         );
+    }
+
+    protected function findTranslation(string $locale): ?Translation
+    {
+        return $this->translationCollection()->get($locale)
+            ?? $this->translationsRaw()->where('locale', $locale)->first();
+    }
+
+    /** @return SupportCollection<array-key, Translation> */
+    protected function translationCollection(): SupportCollection
+    {
+        // On first access Eloquent returns the collection before setRelation() keys it by locale.
+        $this->getRelationValue('translations');
+
+        return $this->translations;
     }
 
     protected function translationAttribute(string $column, Locale|LocaleData|string|null $locale): AttributeService
     {
         ValidatorService::column($column, $this->isTranslatable($column), $this->translatable(...));
 
-        return (new AttributeService($this, $this->translation(...), $locale))->validateLocale();
+        return (new AttributeService($this, $this->translation(...), $locale, $this->findTranslation(...)))
+            ->validateLocale();
     }
 }
