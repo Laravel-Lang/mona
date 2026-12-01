@@ -36,7 +36,7 @@
         "laravel-lang/locale-list": "self.version",
         "symfony/polyfill-php86": "^1.43"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
@@ -57,7 +57,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "20.0.x-dev"
+            "dev-main": "20.999"
         }
     }
 }
