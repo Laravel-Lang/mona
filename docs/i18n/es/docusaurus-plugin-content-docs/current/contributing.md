@@ -50,6 +50,8 @@ composer check-platform-reqs
 
 El proyecto Composer de la raíz carga automáticamente el código de `src/<Package>/src/`. Declara las dependencias de cada paquete publicado en su propio archivo `src/<Package>/composer.json`. Las dependencias internas usan `self.version` para poder instalar juntos los paquetes de la misma versión.
 
+El manifiesto de la raíz y los de los paquetes definen `20.0.x-dev` como alias de `dev-main` mediante `extra.branch-alias`. La opción `config.policy.cooldown.ignore` exime a los paquetes `laravel-lang/*` del plazo mínimo que Composer exige esperar tras la publicación de una versión.
+
 Usa la aplicación Testbench de `workbench/` para probar los paquetes en local. `composer serve` prepara Workbench e inicia el servidor de desarrollo. Para consultar rutas o comandos Artisan, ejecuta la interfaz de línea de comandos de Testbench desde la raíz.
 
 ```bash

@@ -31,5 +31,19 @@
         "psr-4": {
             "LaravelLang\\JsonFallback\\": "src/"
         }
+    },
+    "config": {
+        "policy": {
+            "cooldown": {
+                "ignore": {
+                    "laravel-lang/*": "We trust the code in our own packages"
+                }
+            }
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "20.0.x-dev"
+        }
     }
 }

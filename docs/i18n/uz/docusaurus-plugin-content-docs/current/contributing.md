@@ -50,6 +50,8 @@ composer check-platform-reqs
 
 Ildizdagi Composer loyihasi `src/<Package>/src/` dagi kodni avtomatik yuklaydi. Har bir e’lon qilinadigan paket bog‘liqliklarini uning `src/<Package>/composer.json` faylida ko‘rsating. Ichki bog‘liqliklar `self.version` cheklovidan foydalanadi. Bu bir xil relizdagi paketlarni birga o‘rnatish imkonini beradi.
 
+Ildiz manifesti va paket manifestlari `extra.branch-alias` orqali `dev-main` uchun `20.0.x-dev` taxallusini belgilaydi. `config.policy.cooldown.ignore` sozlamasi `laravel-lang/*` paketlarini Composer versiya e’lon qilinganidan keyin qo‘llaydigan minimal kutish muddatidan ozod qiladi.
+
 Paket ishlashini mahalliy tekshirish uchun `workbench/` dagi Testbench ilovasidan foydalaning. `composer serve` ilovani yig‘adi va ishlab chiqish serverini ishga tushiradi. Repozitoriy ildizidan marshrutlar va Artisan buyruqlarini tekshirish uchun Testbench buyruq qatoridan foydalaning.
 
 ```bash

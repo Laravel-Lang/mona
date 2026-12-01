@@ -50,6 +50,8 @@ composer check-platform-reqs
 
 루트 Composer 프로젝트는 `src/<Package>/src/`의 코드를 자동으로 로드합니다. 배포할 패키지의 의존성은 해당 `src/<Package>/composer.json`에 선언합니다. 내부 의존성의 `self.version` 제약을 통해 같은 릴리스의 패키지를 함께 설치할 수 있습니다.
 
+루트 매니페스트와 각 패키지 매니페스트는 `extra.branch-alias`에서 `dev-main`의 별칭을 `20.0.x-dev`로 지정합니다. `config.policy.cooldown.ignore` 설정은 `laravel-lang/*` 패키지를 Composer의 릴리스 게시 후 최소 대기 기간 적용 대상에서 제외합니다.
+
 패키지 동작을 로컬에서 확인하려면 `workbench/`의 Testbench 애플리케이션을 사용합니다. `composer serve`는 애플리케이션을 빌드하고 개발 서버를 시작합니다. 저장소 루트에서 라우트와 Artisan 명령을 보려면 Testbench CLI를 사용하세요.
 
 ```bash

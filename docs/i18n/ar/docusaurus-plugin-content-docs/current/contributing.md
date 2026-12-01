@@ -50,6 +50,8 @@ composer check-platform-reqs
 
 يحمّل مشروع Composer في الجذر الشيفرة من `src/<Package>/src/` تلقائيًا. ضع تبعيات كل حزمة منشورة في ملف `src/<Package>/composer.json` الخاص بها. تستخدم التبعيات الداخلية القيد `self.version` لتثبيت حزم الإصدار نفسه معًا.
 
+تحدد ملفات Composer في الجذر وفي الحزم الاسم المستعار `20.0.x-dev` للفرع `dev-main` عبر `extra.branch-alias`. ويستثني الإعداد `config.policy.cooldown.ignore` حزم `laravel-lang/*` من الحد الأدنى للمدة التي يفرضها Composer بعد نشر الإصدار.
+
 استخدم تطبيق Testbench في `workbench/` لتجربة الحزم محليًا. يبني `composer serve` التطبيق ويشغّل خادم التطوير. لفحص المسارات وأوامر Artisan من جذر المستودع، استخدم واجهة Testbench.
 
 ```bash

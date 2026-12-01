@@ -31,7 +31,19 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {
+        "policy": {
+            "cooldown": {
+                "ignore": {
+                    "laravel-lang/*": "We trust the code in our own packages"
+                }
+            }
+        },
         "preferred-install": "dist",
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "20.0.x-dev"
+        }
     }
 }

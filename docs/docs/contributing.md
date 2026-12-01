@@ -50,6 +50,8 @@ composer check-platform-reqs
 
 The root Composer project autoloads the code in `src/<Package>/src/`. Keep dependencies for each published package in its own `src/<Package>/composer.json`. Internal package constraints use `self.version`, so packages published from the same release can be installed together.
 
+The root and package manifests map `dev-main` to `20.0.x-dev` via `extra.branch-alias`. The `config.policy.cooldown.ignore` setting exempts `laravel-lang/*` from Composer's minimum release age.
+
 Use the Testbench application in `workbench/` to exercise package behavior locally. `composer serve` builds the workbench and starts the development server. To inspect its routes or Artisan commands from the repository root, run the Testbench CLI.
 
 ```bash
