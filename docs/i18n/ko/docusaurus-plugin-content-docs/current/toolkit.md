@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## 번역 상태 확인하기 {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 기본적으로 이 명령은 프로젝트 안에 `locales/<locale>/_status.json`을 작성합니다. 저장한 번역이 원문과 일치하는 항목을 나열하고 스타일별로 묶습니다. `locales/_settings.json`과 `locales/<locale>/_settings.json`의 제외 항목을 합치고 빈 보고서를 지웁니다. 사전에 아예 없는 문구를 찾으려면 팩의 소스 파일과 비교하세요.

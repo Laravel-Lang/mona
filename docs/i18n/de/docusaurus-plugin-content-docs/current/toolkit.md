@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Übersetzungsstatus prüfen {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Standardmäßig schreibt der Befehl `locales/<locale>/_status.json` in das Projekt. Der Bericht führt nach Stil gruppiert die Einträge auf, deren gespeicherte Übersetzung dem Quelltext entspricht. Der Befehl fasst die Ausnahmen aus `locales/_settings.json` und `locales/<locale>/_settings.json` zusammen und löscht leere Berichte. Um Texte zu finden, die in einem Wörterbuch ganz fehlen, vergleiche es mit den Quelldateien des Pakets.

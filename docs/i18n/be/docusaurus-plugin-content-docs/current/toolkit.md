@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Праверка стану перакладаў {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Па змаўчанні каманда запісвае `locales/<locale>/_status.json` унутры праекта. Яна пералічвае запісы, захаваны пераклад якіх супадае з зыходнай фразай, і групуе іх паводле стылю. Каманда аб’ядноўвае выключэнні з `locales/_settings.json` і `locales/<locale>/_settings.json` і выдаляе пустыя справаздачы. Каб знайсці фразы, якіх у слоўніку зусім няма, параўнайце яго з зыходнымі файламі пакета.

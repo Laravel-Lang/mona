@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Провера статуса превода {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Подразумевано команда уписује `locales/<locale>/_status.json` у пројекат. Приказује уносе чији се сачувани превод поклапа са изворним изразом и групише их по стилу. Спаја изузетке из `locales/_settings.json` и `locales/<locale>/_settings.json` и брише празне извештаје. За проналажење израза који уопште нису у речнику, упоредите речник са изворним датотекама пакета.

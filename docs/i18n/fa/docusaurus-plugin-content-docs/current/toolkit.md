@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## بررسی وضعیت ترجمه {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 فرمان به‌طور پیش‌فرض فایل `locales/<locale>/_status.json` را در پروژه می‌نویسد. مدخل‌هایی را فهرست می‌کند که ترجمهٔ ذخیره‌شدهٔ آن‌ها با عبارت منبع یکی است و آن‌ها را بر اساس سبک گروه‌بندی می‌کند. استثناهای `locales/_settings.json` و `locales/<locale>/_settings.json` را ترکیب و گزارش‌های خالی را حذف می‌کند. برای یافتن عبارت‌هایی که اصلاً در واژه‌نامه نیستند، آن را با فایل‌های منبع بسته مقایسه کنید.

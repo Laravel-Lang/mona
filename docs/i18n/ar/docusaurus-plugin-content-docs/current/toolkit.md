@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## التحقّق من حالة الترجمة {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 افتراضيًا، يكتب الأمر `locales/<locale>/_status.json` داخل المشروع. يسرد المدخلات التي تطابق ترجمتها المحفوظة العبارة المصدرية، ويجمعها بحسب الأسلوب. يدمج الاستثناءات من `locales/_settings.json` و`locales/<locale>/_settings.json` ويحذف التقارير الفارغة. للعثور على العبارات الغائبة تمامًا عن قاموس، قارنه بملفات الحزمة المصدرية.
