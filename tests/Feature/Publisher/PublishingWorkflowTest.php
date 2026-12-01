@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidLocalesArgumentException;
 use LaravelLang\Exceptions\InvalidTranslationFileContentException;
@@ -35,6 +37,25 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     File::deleteDirectory($this->publisherRoot);
+});
+
+test('publishes the Russian validation summary', function (): void {
+    $source  = dirname(__DIR__, 3) . '/src';
+    $lang    = base_path('vendor/laravel-lang/lang');
+    $library = base_path('vendor/laravel-lang/library/locales/ru');
+
+    File::copyDirectory("$source/Lang/source/framework", "$lang/source/framework");
+    File::copy("$source/Lang/laravel_lang.json", "$lang/laravel_lang.json");
+    File::ensureDirectoryExists($library);
+    File::copy("$source/Library/locales/ru/default.json", "$library/default.json");
+
+    artisan('lang:add', ['locales' => ['ru']])->assertSuccessful()->run();
+    app()->setLocale('ru');
+
+    $rules = array_fill_keys(['one', 'two', 'three', 'four'], 'required');
+
+    expect(fn () => Validator::make([], $rules)->validate())
+        ->toThrow(ValidationException::class, 'Поле one обязательно. (остальные ошибки: 3)');
 });
 
 test('rejects malformed locale arguments passed through Artisan', function (string $command, mixed $locales, string $message): void {
