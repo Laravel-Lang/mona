@@ -5,6 +5,8 @@ description: 安装翻译包，或发布自己的 Laravel-Lang Composer 插件�
 
 Publisher 会发现通过 Composer 安装的翻译包。翻译包提供 `laravel_lang.json` 清单、PHP 或 JSON 源文件，也可自行提供语言区域词典。
 
+加载符合 `vendor/*/*/laravel_lang.json` 模式的清单前，Publisher 会根据 Composer 的安装记录核对包目录及其解析后的路径。清单必须是普通文件，其解析后的路径必须位于包目录内。
+
 ## 安装翻译包 {#install-a-pack}
 
 在 Laravel 应用中安装翻译包，然后更新已使用的语言区域。例如，Actions 包会添加按钮和其他操作的标签。

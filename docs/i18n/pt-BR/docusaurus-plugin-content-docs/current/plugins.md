@@ -5,6 +5,8 @@ description: Instale pacotes de tradução ou publique seu próprio plugin Compo
 
 O Publisher descobre pacotes de tradução instalados pelo Composer. Um pacote fornece um manifesto `laravel_lang.json`, arquivos de origem PHP ou JSON e, opcionalmente, seus próprios dicionários de localidades.
 
+Antes de carregar um manifesto que corresponda ao padrão `vendor/*/*/laravel_lang.json`, o Publisher confere o diretório do pacote e seu caminho resolvido com base nos dados de instalação do Composer. O manifesto deve ser um arquivo comum cujo caminho resolvido esteja dentro do diretório do pacote.
+
 ## Instalar um pacote {#install-a-pack}
 
 Instale o pacote na aplicação Laravel e atualize as localidades que já usa. Por exemplo, o pacote Actions adiciona rótulos para botões e outras ações.

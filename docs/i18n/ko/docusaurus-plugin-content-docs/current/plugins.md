@@ -5,6 +5,8 @@ description: 번역 팩을 설치하거나 Laravel-Lang용 Composer 플러그인
 
 Publisher는 Composer로 설치된 번역 팩을 찾습니다. 팩은 `laravel_lang.json` 매니페스트, PHP 또는 JSON 소스 파일을 제공하며 필요한 경우 자체 로캘 사전도 포함합니다.
 
+Publisher는 `vendor/*/*/laravel_lang.json` 패턴과 일치하는 매니페스트를 읽기 전에 팩 디렉터리와 그 실제 경로를 Composer의 설치 기록과 대조합니다. 매니페스트는 실제 경로가 팩 디렉터리 안에 있는 일반 파일이어야 합니다.
+
 ## 번역 팩 설치하기 {#install-a-pack}
 
 Laravel 애플리케이션에 팩을 설치하고 현재 사용하는 로캘을 업데이트하세요. 예를 들어 Actions 팩은 버튼과 기타 작업의 레이블을 추가합니다.

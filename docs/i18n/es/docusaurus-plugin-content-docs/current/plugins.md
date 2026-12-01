@@ -5,6 +5,8 @@ description: Instala paquetes de traducción o publica tu propio complemento de 
 
 Publisher detecta los paquetes de traducción instalados con Composer. Cada paquete proporciona un manifiesto `laravel_lang.json`, archivos fuente en PHP o JSON y, de forma opcional, sus propios diccionarios por configuración regional.
 
+Antes de cargar un manifiesto que coincida con el patrón `vendor/*/*/laravel_lang.json`, Publisher comprueba el directorio del paquete y su ruta resuelta según el registro de instalación de Composer. El manifiesto debe ser un archivo normal cuya ruta resuelta esté dentro del directorio del paquete.
+
 ## Instalar un paquete {#install-a-pack}
 
 Instala el paquete en tu aplicación de Laravel y actualiza las configuraciones regionales que ya usas. Por ejemplo, el paquete Actions agrega etiquetas para botones y otras acciones.

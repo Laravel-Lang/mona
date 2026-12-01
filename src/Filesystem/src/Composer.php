@@ -45,6 +45,22 @@ readonly class Composer
         return InstalledVersions::isInstalled($vendor);
     }
 
+    /** @return list<string> */
+    public function installedPaths(): array
+    {
+        $paths = [];
+
+        foreach (InstalledVersions::getAllRawData() as $registry) {
+            foreach ($registry['versions'] as $name => $package) {
+                if ($name !== $registry['root']['name'] && isset($package['install_path'])) {
+                    $paths[] = $package['install_path'];
+                }
+            }
+        }
+
+        return $paths;
+    }
+
     public function hasVersion(?string $vendor, ?string $version): bool
     {
         if (! $vendor || ! $version) {

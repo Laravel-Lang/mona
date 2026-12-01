@@ -5,6 +5,8 @@ description: "Installiere Übersetzungspakete oder veröffentliche ein eigenes C
 
 Der Publisher erkennt mit Composer installierte Übersetzungspakete. Ein Paket stellt ein Manifest `laravel_lang.json`, PHP- oder JSON-Quelldateien und optional eigene Locale-Wörterbücher bereit.
 
+Bevor der Publisher ein Manifest lädt, das dem Muster `vendor/*/*/laravel_lang.json` entspricht, gleicht er das Paketverzeichnis und dessen aufgelösten Pfad mit den Composer-Installationsdaten ab. Das Manifest muss eine reguläre Datei sein, deren aufgelöster Pfad innerhalb des Paketverzeichnisses liegt.
+
 ## Ein Paket installieren {#install-a-pack}
 
 Installiere das Paket in deiner Laravel-Anwendung und aktualisiere die bereits verwendeten Locales. Das Paket Actions ergänzt zum Beispiel Beschriftungen für Schaltflächen und andere Aktionen.

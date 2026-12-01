@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Composer\InstalledVersions;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\File;
 use LaravelLang\Exceptions\FileWriteException;
@@ -20,7 +21,9 @@ use Symfony\Component\Process\Process;
 use function Pest\Laravel\artisan;
 
 beforeEach(function (): void {
-    $this->publisherRoot = sys_get_temp_dir() . '/mona-publisher-' . bin2hex(random_bytes(8));
+    $this->publisherRoot              = sys_get_temp_dir() . '/mona-publisher-' . bin2hex(random_bytes(8));
+    $this->publisherInstalledVersions = InstalledVersions::getAllRawData()[0];
+    $this->publisherPackages          = [];
 
     app()->setBasePath($this->publisherRoot);
     app()->bind(PluginCollector::class);
@@ -34,6 +37,7 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    InstalledVersions::reload($this->publisherInstalledVersions);
     File::deleteDirectory($this->publisherRoot);
 });
 
@@ -818,6 +822,7 @@ test('rejects non-scalar PHP source values before writing the corresponding tran
 
 test('publishes valid entries alongside a non-object plugin entry', function (): void {
     $directory = base_path('vendor/tests/translations');
+    registerPublisherPackage('tests/translations', $directory);
 
     writePublisherFiles([
         "$directory/laravel_lang.json" => ['plugins' => [null, [
@@ -830,6 +835,50 @@ test('publishes valid entries alongside a non-object plugin entry', function ():
     artisan('lang:update')->assertSuccessful()->run();
 
     expect(File::getRequire(lang_path('fr/messages.php')))->toBe(['greeting' => 'Bonjour']);
+});
+
+test('discovers only manifests in their registered Composer package directories', function (): void {
+    $custom       = base_path('vendor/custom/language-pack');
+    $registered   = base_path('vendor/tests/registered');
+    $unregistered = base_path('vendor/tests/unregistered');
+    $different    = base_path('vendor/tests/different');
+    $installed    = base_path('installed/different');
+
+    writePublisherFiles([
+        "$custom/laravel_lang.json"       => ['plugins' => []],
+        "$registered/laravel_lang.json"   => ['plugins' => []],
+        "$unregistered/laravel_lang.json" => ['plugins' => []],
+        "$different/laravel_lang.json"    => ['plugins' => []],
+        "$installed/laravel_lang.json"    => ['plugins' => []],
+    ]);
+    $customName = PHP_OS_FAMILY === 'Windows' && is_dir(base_path('vendor/custom/LANGUAGE-PACK'))
+        ? 'LANGUAGE-PACK'
+        : 'language-pack';
+
+    registerPublisherPackage('tests/custom', base_path("vendor/custom/./$customName"));
+    registerPublisherPackage('tests/registered', $registered);
+    registerPublisherPackage('tests/different', $installed);
+
+    $directories = array_keys(app(PluginCollector::class)->find());
+
+    expect(array_map(realpath(...), $directories))->toBe([realpath($custom), realpath($registered)]);
+});
+
+test('discovers a registered package only through its recorded directory', function (): void {
+    $package = base_path('vendor/tests/registered');
+    $alias   = base_path('vendor/tests/alias');
+
+    writePublisherFiles(["$package/laravel_lang.json" => ['plugins' => []]]);
+    registerPublisherPackage('tests/registered', $package);
+    linkPublisherDirectory($alias, $package);
+
+    try {
+        $directories = array_keys(app(PluginCollector::class)->find());
+
+        expect(array_map(basename(...), $directories))->toBe(['registered']);
+    } finally {
+        unlinkPublisherDirectory($alias);
+    }
 });
 
 test('reports when installed plugin manifests cannot be listed', function (): void {
@@ -1003,6 +1052,7 @@ test('publishes translations from the linked root of a Composer path repository'
     File::ensureDirectoryExists("$directory/source/nested");
     File::put("$directory/source/nested/messages.JSON", '{"Hello":"Hello"}');
     linkPublisherDirectory($package, $directory);
+    registerPublisherPackage('tests/linked', $package);
 
     try {
         artisan('lang:update')->assertSuccessful()->run();
@@ -1279,6 +1329,28 @@ function writePublisherPackage(string $package, array $requirements, array $targ
     foreach (['laravel_lang.json' => $manifest] + $files as $path => $content) {
         writePublisherFiles([base_path("vendor/$package/$path") => $content]);
     }
+
+    registerPublisherPackage($package, base_path("vendor/$package"));
+}
+
+function registerPublisherPackage(string $package, string $path): void
+{
+    $packages           = test()->publisherPackages;
+    $packages[$package] = [
+        'pretty_version'  => '1.0.0',
+        'version'         => '1.0.0.0',
+        'type'            => 'library',
+        'install_path'    => $path,
+        'aliases'         => [],
+        'dev_requirement' => true,
+    ];
+
+    test()->publisherPackages = $packages;
+
+    InstalledVersions::reload([
+        'root'     => test()->publisherInstalledVersions['root'],
+        'versions' => $packages + test()->publisherInstalledVersions['versions'],
+    ]);
 }
 
 function writePublisherFiles(array $files): void

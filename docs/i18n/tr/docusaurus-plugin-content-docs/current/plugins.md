@@ -5,6 +5,8 @@ description: "Çeviri paketleri kurun veya Laravel-Lang için kendi Composer ekl
 
 Publisher, Composer ile kurulan çeviri paketlerini keşfeder. Paket, bir `laravel_lang.json` manifesti, PHP veya JSON kaynak dosyaları ve isteğe bağlı olarak kendi yerel ayar sözlüklerini sunar.
 
+Publisher, `vendor/*/*/laravel_lang.json` kalıbına uyan bir manifesti yüklemeden önce paket dizinini ve çözümlenmiş yolunu Composer kurulum kayıtlarıyla karşılaştırır. Manifest, çözümlenmiş yolu paket dizini içinde kalan normal bir dosya olmalıdır.
+
 ## Paket kurma {#install-a-pack}
 
 Paketi Laravel uygulamanıza kurun ve kullandığınız yerel ayarları güncelleyin. Örneğin Actions paketi, düğmelere ve diğer eylemlere etiketler ekler.

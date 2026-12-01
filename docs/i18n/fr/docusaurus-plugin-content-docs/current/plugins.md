@@ -5,6 +5,8 @@ description: "Installez des packs de traduction ou publiez votre propre plugin C
 
 Le Publisher détecte les packs de traduction installés avec Composer. Un pack fournit un manifeste `laravel_lang.json`, des fichiers sources PHP ou JSON et, éventuellement, ses propres dictionnaires de langue.
 
+Avant de charger un manifeste correspondant à `vendor/*/*/laravel_lang.json`, le Publisher vérifie le répertoire du pack et son chemin résolu d’après les données d’installation de Composer. Le manifeste doit être un fichier ordinaire dont le chemin résolu se trouve dans le répertoire du pack.
+
 ## Installer un pack {#install-a-pack}
 
 Installez le pack dans votre application Laravel et mettez à jour les langues que vous utilisez déjà. Par exemple, le pack Actions ajoute des libellés pour les boutons et autres commandes.

@@ -15,7 +15,11 @@ use LaravelLang\Publisher\TranslationPath;
 
 use function basename;
 use function dirname;
+use function is_file;
+use function preg_replace;
 use function realpath;
+use function str_replace;
+use function strtolower;
 
 class PluginCollector
 {
@@ -34,8 +38,12 @@ class PluginCollector
 
         foreach ($this->settings() as $setting) {
             $directory = dirname($setting);
+            $path      = TranslationPath::within(realpath($directory) ?: $directory, basename($setting));
 
-            $path  = TranslationPath::within(realpath($directory) ?: $directory, basename($setting));
+            if (! is_file($path)) {
+                continue;
+            }
+
             $items = $this->filesystem->fromJson($path, 'plugins');
 
             $items = $this->filter($items);
@@ -137,9 +145,54 @@ class PluginCollector
     /** @return array<string> */
     protected function settings(): array
     {
-        return $this->filesystem->glob(
-            $this->filesystem->vendorPath('*/*/laravel_lang.json')
-        );
+        $manifests = $this->filesystem->glob($this->filesystem->vendorPath('*/*/laravel_lang.json'));
+
+        if ($manifests === []) {
+            return [];
+        }
+
+        $installed = [];
+        foreach ($this->composer->installedPaths() as $path) {
+            $location = $this->packageLocation($path);
+            $root     = realpath($path);
+
+            if ($location !== false && $root !== false) {
+                $installed[$location][$root] = true;
+            }
+        }
+
+        $settings = [];
+        foreach ($manifests as $setting) {
+            $directory = dirname($setting);
+            $location  = $this->packageLocation($directory);
+            $root      = realpath($directory);
+
+            if ($location !== false && $root !== false && isset($installed[$location][$root])) {
+                $settings[] = $setting;
+            }
+        }
+
+        return $settings;
+    }
+
+    protected function packageLocation(string $directory): false|string
+    {
+        if (PHP_OS_FAMILY === 'Windows') {
+            $directory = str_replace('\\', '/', $directory);
+        }
+
+        $directory = preg_replace('~(?:/\.)+(?=/|$)~', '', $directory) ?? $directory;
+
+        // Resolve Composer's relative path segments while preserving the vendor directory entries.
+        $vendor = realpath(dirname($directory, 2));
+
+        if ($vendor === false) {
+            return false;
+        }
+
+        $location = $vendor . '/' . basename(dirname($directory)) . '/' . basename($directory);
+
+        return PHP_OS_FAMILY === 'Windows' ? strtolower($location) : $location;
     }
 
     protected function needSkip(string $path): bool
