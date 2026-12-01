@@ -32,21 +32,9 @@
         "symfony/console": "^7.4 || ^8.1",
         "symfony/finder": "^7.4 || ^8.1"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {
-        "policy": {
-            "abandoned": {
-                "block": false,
-                "audit": "report"
-            },
-            "cooldown": {
-                "period": "3 days",
-                "ignore": {
-                    "laravel-lang/*": "We trust the code in our own packages"
-                }
-            }
-        },
         "preferred-install": "dist",
         "sort-packages": true
     }

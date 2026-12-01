@@ -46,7 +46,7 @@
         "laravel-lang/locales": "self.version",
         "symfony/polyfill-php86": "^1.43"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
@@ -54,18 +54,6 @@
         }
     },
     "config": {
-        "policy": {
-            "abandoned": {
-                "block": false,
-                "audit": "report"
-            },
-            "cooldown": {
-                "period": "3 days",
-                "ignore": {
-                    "laravel-lang/*": "We trust the code in our own packages"
-                }
-            }
-        },
         "preferred-install": "dist",
         "sort-packages": true
     },

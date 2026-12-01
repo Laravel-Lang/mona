@@ -21,7 +21,6 @@ jobs:
                 with:
                     php-version: 8.5
 
-            -   run: composer install
             -   run: composer validate
 
     audit:
@@ -36,7 +35,6 @@ jobs:
                 with:
                     php-version: 8.5
 
-            -   run: composer install
             -   run: composer audit
 
     outdated:
@@ -51,5 +49,4 @@ jobs:
                 with:
                     php-version: 8.5
 
-            -   run: composer install
             -   run: composer outdated

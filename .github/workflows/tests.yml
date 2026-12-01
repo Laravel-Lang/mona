@@ -44,11 +44,7 @@ jobs:
                     php-version: ${{ matrix.php }}
 
             -   name: Install dependencies
-                env:
-                    COMPOSER_SKIP_SCRIPTS: post-update-cmd
-                run: |
-                    composer require --dev --no-update --no-interaction 'laravel/framework:^${{ matrix.laravel }}'
-                    composer update --no-interaction --no-progress
+                run: composer require --dev laravel/framework:^${{ matrix.laravel }}
 
             -   name: Execute tests
                 # Tests that generate models share the Testbench application directory.
@@ -71,8 +67,6 @@ jobs:
                     php-version: ${{ matrix.php }}
 
             -   name: Install Laravel master and Testbench
-                env:
-                    COMPOSER_SKIP_SCRIPTS: post-update-cmd
                 run: |
                     # Pest's Laravel plugin still requires the Laravel 13 series.
                     composer require --dev --no-update --no-interaction \
@@ -98,7 +92,7 @@ jobs:
                     coverage: xdebug
 
             -   name: Install dependencies
-                run: composer install
+                run: composer update
 
             -   name: Execute tests
                 run: composer run-script --timeout=0 test:coverage
@@ -116,7 +110,7 @@ jobs:
                     php-version: 8.5
 
             -   name: Install dependencies
-                run: composer install
+                run: composer update
 
             -   name: Execute tests
                 run: php vendor/bin/pest --group=arch --parallel

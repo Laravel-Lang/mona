@@ -29,7 +29,7 @@ jobs:
                     echo "CAN_FIX=${CAN_FIX}" >> "$GITHUB_ENV"
 
             -   name: Install Composer dependencies
-                run: composer install
+                run: composer update
 
             -   name: Check styles
                 if: env.CAN_FIX == 'false'
@@ -90,7 +90,7 @@ jobs:
                     echo "CAN_FIX=${CAN_FIX}" >> "$GITHUB_ENV"
 
             -   name: Install Composer dependencies
-                run: composer install
+                run: composer update
 
             -   name: Check styles
                 if: env.CAN_FIX == 'false'
@@ -151,7 +151,7 @@ jobs:
                     echo "CAN_FIX=${CAN_FIX}" >> "$GITHUB_ENV"
 
             -   name: Install Composer dependencies
-                run: composer install
+                run: composer update
 
             -   name: Check styles
                 if: env.CAN_FIX == 'false'
@@ -202,11 +202,9 @@ jobs:
                 with:
                     persist-credentials: false
             -   uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-                with:
-                    tools: composer:stable
 
             -   name: Install Composer dependencies
-                run: composer install
+                run: composer update
 
             -   name: Check styles
                 run: php vendor/bin/phpstan analyse --memory-limit=-1

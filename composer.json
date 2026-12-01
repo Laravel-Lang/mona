@@ -102,11 +102,6 @@
         "preferred-install": "dist",
         "sort-packages": true
     },
-    "extra": {
-        "branch-alias": {
-            "dev-main": "20.x-dev"
-        }
-    },
     "scripts": {
         "post-autoload-dump": [
             "@clear",

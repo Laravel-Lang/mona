@@ -26,27 +26,10 @@
         "illuminate/translation": "^12.0 || ^13.0 || dev-master",
         "laravel-lang/exceptions": "self.version"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
+    "minimum-stability": "stable",
     "autoload": {
         "psr-4": {
             "LaravelLang\\JsonFallback\\": "src/"
         }
-    },
-    "config": {
-        "policy": {
-            "abandoned": {
-                "block": false,
-                "audit": "report"
-            },
-            "cooldown": {
-                "period": "3 days",
-                "ignore": {
-                    "laravel-lang/*": "We trust the code in our own packages"
-                }
-            }
-        },
-        "preferred-install": "dist",
-        "sort-packages": true
     }
 }
