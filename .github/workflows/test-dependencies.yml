@@ -4,7 +4,6 @@ on:
     push:
         branches:
             - main
-            - '*.x'
     pull_request:
     workflow_dispatch:
 
@@ -73,7 +72,6 @@ jobs:
                 run: |
                     composer config repositories.monorepo path '../*'
                     composer require --dev --no-update laravel/framework:dev-master --no-interaction
-                    composer update --no-interaction --no-progress
 
     consumer:
         runs-on: ubuntu-latest

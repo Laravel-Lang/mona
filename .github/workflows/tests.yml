@@ -4,7 +4,6 @@ on:
     push:
         branches:
             - main
-            - '*.x'
     pull_request:
 
 permissions: read-all
@@ -74,7 +73,7 @@ jobs:
                         'laravel/framework:dev-master as 13.99.x-dev' \
                         orchestra/testbench:12.x-dev orchestra/testbench-core:12.x-dev \
                         orchestra/workbench:12.x-dev orchestra/canvas:12.x-dev orchestra/canvas-core:12.x-dev
-                    composer update --no-interaction --no-progress
+                    composer install --no-interaction --no-progress
 
             -   name: Execute tests
                 run: php vendor/bin/pest --exclude-group=arch
@@ -93,7 +92,7 @@ jobs:
                     php-version: '8.5'
 
             -   name: Install dependencies
-                run: composer update --no-interaction --no-progress
+                run: composer install --no-interaction --no-progress
 
             -   name: Test filesystem, publishing and Toolkit on Windows
                 run: php vendor/bin/pest tests/Feature/Filesystem tests/Feature/Publisher tests/Feature/Toolkit
@@ -112,7 +111,7 @@ jobs:
                     coverage: xdebug
 
             -   name: Install dependencies
-                run: composer update
+                run: composer install
 
             -   name: Execute tests
                 run: composer run-script --timeout=0 test:coverage
@@ -130,7 +129,7 @@ jobs:
                     php-version: 8.5
 
             -   name: Install dependencies
-                run: composer update
+                run: composer install
 
             -   name: Execute tests
                 run: php vendor/bin/pest --group=arch --parallel

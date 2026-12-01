@@ -50,7 +50,15 @@
     },
     "config": {
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true, "policy": {
+            "abandoned": {
+                "block": false,
+                "audit": "report"
+            },
+            "cooldown": {
+                "period": "3 days"
+            }
+        }
     },
     "extra": {
         "laravel": {

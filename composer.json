@@ -31,23 +31,24 @@
         "ext-json": "*",
         "ext-zip": "*",
         "brick/varexporter": "^0.7",
-        "laravel/prompts": "^0.3.26",
-        "league/commonmark": "^2.10.7",
-        "symfony/console": "^7.4 || ^8.1",
-        "symfony/polyfill-php86": "^1.43"
+        "laravel/prompts": "^0.3.28",
+        "league/commonmark": "^2.10.10",
+        "symfony/console": "^7.4.24 || ^8.1.12",
+        "symfony/polyfill-php86": "^1.43",
+        "composer-plugin-api": "^2.11.0"
     },
     "require-dev": {
         "composer/class-map-generator": "^1.9",
         "composer/semver": "^3.6",
-        "dragon-code/benchmark": "^4.6",
-        "driftingly/rector-laravel": "^2.7",
-        "ergebnis/composer-normalize": "^2.57",
+        "dragon-code/benchmark": "^4.6.1",
+        "driftingly/rector-laravel": "^2.7.3",
+        "ergebnis/composer-normalize": "^2.59",
         "larastan/larastan": "^3.15",
-        "laravel/pint": "^1.32",
-        "orchestra/testbench": "^10.0 || ^11.3",
-        "pestphp/pest": "^4.7.8 || ^5.3.5",
-        "pestphp/pest-plugin-laravel": "^4.0 || ^5.0",
-        "symfony/var-dumper": "^7.4 || ^8.1"
+        "laravel/pint": "^1.32.3",
+        "orchestra/testbench": "^10.12 || ^11.3",
+        "pestphp/pest": "^4.7.8 || ^5.3.7",
+        "pestphp/pest-plugin-laravel": "^4.1 || ^5.0.1",
+        "symfony/var-dumper": "^7.4.24 || ^8.1.12"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
@@ -92,7 +93,10 @@
                 "audit": "report"
             },
             "cooldown": {
-                "period": "3 days"
+                "period": "3 days",
+                "ignore": {
+                    "laravel-lang/*": "We trust the code in our own packages"
+                }
             }
         },
         "preferred-install": "dist",
@@ -102,6 +106,30 @@
         "post-autoload-dump": [
             "@clear",
             "@prepare"
+        ],
+        "post-update-cmd": [
+            "@composer update --working-dir src/Actions --no-plugins",
+            "@composer update --working-dir src/Attributes --no-plugins",
+            "@composer update --working-dir src/Common --no-plugins",
+            "@composer update --working-dir src/Config --no-plugins",
+            "@composer update --working-dir src/CountryNames --no-plugins",
+            "@composer update --working-dir src/CurrencyNames --no-plugins",
+            "@composer update --working-dir src/Exceptions --no-plugins",
+            "@composer update --working-dir src/Filesystem --no-plugins",
+            "@composer update --working-dir src/HttpStatuses --no-plugins",
+            "@composer update --working-dir src/JsonFallback --no-plugins",
+            "@composer update --working-dir src/Lang --no-plugins",
+            "@composer update --working-dir src/Library --no-plugins",
+            "@composer update --working-dir src/LocaleList --no-plugins",
+            "@composer update --working-dir src/LocaleNames --no-plugins",
+            "@composer update --working-dir src/Locales --no-plugins",
+            "@composer update --working-dir src/Models --no-plugins",
+            "@composer update --working-dir src/MoonShine --no-plugins",
+            "@composer update --working-dir src/Publisher --no-plugins",
+            "@composer update --working-dir src/Routes --no-plugins",
+            "@composer update --working-dir src/StarterKits --no-plugins",
+            "@composer update --working-dir src/Toolkit --no-plugins",
+            "@composer update --working-dir src/TranslationsTemplate --no-plugins"
         ],
         "build": "@php vendor/bin/testbench workbench:build --ansi",
         "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
