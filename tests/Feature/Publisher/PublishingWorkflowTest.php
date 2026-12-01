@@ -888,10 +888,14 @@ test('updates nested JSON translations and skips empty sources and excluded styl
         'locales/fr/formal.json'  => ['Hello' => 'Salutations'],
     ]);
 
+    $path = lang_path('fr/nested.json');
+    writePublisherFiles([$path => ['menu' => ['hello' => 'Previous greeting', 'tooltip' => 'Custom tooltip']]]);
+
     artisan('lang:update')->assertSuccessful()->run();
 
-    expect(File::json(lang_path('fr/nested.json')))->toBe(['menu' => ['hello' => 'Bonjour', 'bye' => 'Au revoir']])
-        ->and(lang_path('fr/empty.php'))->not->toBeFile();
+    expect(File::json($path))->toEqual([
+        'menu' => ['hello' => 'Bonjour', 'bye' => 'Au revoir', 'tooltip' => 'Custom tooltip'],
+    ])->and(lang_path('fr/empty.php'))->not->toBeFile();
 });
 
 test('rejects invalid translation plugin manifests', function (array $plugin, string $message): void {
