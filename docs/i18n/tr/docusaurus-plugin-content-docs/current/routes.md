@@ -32,9 +32,13 @@ Geri çağırma işlevi, varsayılan yapılandırmada her iki URL desenini de ka
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-Yerel ayar ara katmanı, rota işleyicisini çağırmadan önce `locale` parametresini işler ve kaldırır. URL’de bilinmeyen veya kurulu olmayan bir yerel ayar istenirse, rota adlandırılmış olduğu sürece istek öneksiz rotaya yönlendirilir.
+Yerel ayar ara katmanı, rota işleyicisini çağırmadan önce `locale` parametresini işler ve kaldırır. URL’de bilinmeyen veya kurulu olmayan bir yerel ayar istenirse ve öneksiz URL hedeflenen adlandırılmış rotayla eşleşirse istek bu URL’ye yönlendirilir.
 
 Laravel grup geri çağrısını iki kez çalıştırır. Dış grubun URL ön eki `admin`, ad ön eki `admin.` ise yerelleştirilmiş rotanın adı `admin.localized.products.show` olur.
+
+Rota, dış grup önekinin hemen ardından bir parametreyle başlıyorsa desteklenen bir yerel ayar koduyla veya yapılandırılmış bir takma adla birebir eşleşen ilk bölüm, yerel ayar öneki olarak ayrılır. Bu kural kurulu olmayan yerel ayarlar için de geçerlidir. İstek önekli rotayla eşleştiğinde normal yönlendirme kuralları uygulanır. Mevcut `where` kısıtlamaları geçerliliğini korur.
+
+`GET /{page?}` için `/de` Almanca ana sayfayı, `/about` öneksiz `about` sayfasını, `/en/de` ise İngilizce `de` sayfasını açar. Sayfayı belirlemek için önek gerekiyorsa yardımcı işlev ve yönlendirmeler, `localization_routes.hide` veya `localization_routes.redirect` etkin olsa da öneki korur. Yerel ayar koduyla eşleşen bir slug’ı yerel ayar öneki olmayan bir URL’de kullanmak için `/pages/{page}` örneğindeki gibi sabit bir bölüm ekleyin.
 
 ## Yerelleştirilmiş URL oluşturma {#generate-a-localized-url}
 

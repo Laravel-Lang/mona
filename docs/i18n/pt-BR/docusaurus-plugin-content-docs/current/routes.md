@@ -32,9 +32,13 @@ Com a configuração padrão, o callback registra os dois padrões de URL.
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-O middleware de localidade consome o parâmetro `locale` antes de chamar o manipulador da rota. Quando a rota tem nome, uma requisição com localidade desconhecida ou não instalada na URL é redirecionada para a rota sem prefixo.
+O middleware de localidade consome o parâmetro `locale` antes de chamar o manipulador da rota. Quando a rota tem nome, uma requisição com localidade desconhecida ou não instalada na URL é redirecionada para o URL sem prefixo se ele corresponder à rota pretendida.
 
 O Laravel executa a função do grupo duas vezes. Com `admin` como prefixo de URL e `admin.` como prefixo de nome do grupo externo, a rota localizada se chama `admin.localized.products.show`.
+
+Quando a rota começa com um parâmetro logo após o prefixo do grupo externo, um primeiro segmento que coincide exatamente com um código de localidade compatível ou um alias configurado fica reservado como prefixo de localidade. A regra vale também para localidades não instaladas, com o redirecionamento habitual quando a requisição corresponde à rota com prefixo. As restrições `where` continuam valendo.
+
+Para `GET /{page?}`, `/de` abre a página inicial em alemão, `/about` abre a página `about` sem prefixo e `/en/de` abre a página `de` em inglês. A função auxiliar e os redirecionamentos mantêm o prefixo quando ele é necessário para identificar a página, mesmo com `localization_routes.hide` ou `localization_routes.redirect` ativado. Para usar slugs que coincidem com códigos de localidade em URLs sem prefixo de localidade, acrescente um segmento fixo, como em `/pages/{page}`.
 
 ## Gerar uma URL localizada {#generate-a-localized-url}
 

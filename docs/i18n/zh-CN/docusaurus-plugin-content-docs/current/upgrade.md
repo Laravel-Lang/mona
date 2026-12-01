@@ -295,7 +295,7 @@ $url = localizedRoute('products.show', [
 
 测试应用使用的每个来源。请求头检测借助 PHP Intl，按 `Accept-Language` 的偏好顺序检查已安装的语言区域，先尝试完整的语言标签，再尝试基础语言。后运行的中间件可覆盖先前选定的语言区域。要让 URL 决定带前缀路由的语言区域，请在这些路由的中间件链中仅保留从 URL 选择语言区域的中间件。
 
-请分别测试 URL 生成和请求处理。`localization_routes.hide` 在生成 URL 时省略回退语言区域的路径段。`localization_routes.redirect` 会将当前语言区域下带前缀的请求重定向到无前缀路由。带前缀且已命名的路由也会将无效或未安装的语言区域重定向到无前缀路由。
+请分别测试 URL 生成和请求处理。无前缀 URL 仍能匹配目标路由时，`localization_routes.hide` 在生成 URL 时省略回退语言区域的路径段，`localization_routes.redirect` 则把当前语言区域下带前缀的请求重定向到无前缀 URL。对于命名路由，如果 URL 指向无效或未安装的语言区域，而页面的 slug 需要语言区域前缀，则会重定向到带回退语言区域前缀的 URL。[本地化路由](./routes.md)
 
 在 `LocaleHasBeenSetEvent` 的监听器中，使用 `$event->locale->code` 获取规范代码，使用 `$event->locale->alias` 获取显示用的别名。事件数据现在为 `LaravelLang\LocaleNames\LocaleData`。选中的语言区域发生变更时，中间件会派发事件，并在会话中保存规范代码。将手动调用的 `LocaleHasBeenSetEvent::dispatch($data)` 替换为 `event(new LocaleHasBeenSetEvent($data))`。[本地化路由](./routes.md)
 
