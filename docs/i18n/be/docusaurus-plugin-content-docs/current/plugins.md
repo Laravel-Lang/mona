@@ -33,7 +33,7 @@ Common уключае гэтыя пакеты. Кожны з іх таксама
 
 ## Стварэнне пакета {#create-a-pack}
 
-Пачніце з шаблона перакладаў. У `composer.json` свайго пакета дадайце залежнасць ад `laravel-lang/publisher` і ўкажыце падтрыманыя версіі. Дадайце залежнасць ад `laravel-lang/library`, калі пакет выкарыстоўвае агульныя пераклады. Publisher шукае маніфесты ў `vendor/*/*/laravel_lang.json` прыкладання. [Шаблон перакладаў](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Пачніце з шаблона перакладаў. У `composer.json` свайго пакета дадайце залежнасць ад `laravel-lang/publisher` і ўкажыце падтрыманыя версіі. Дадайце залежнасць ад `laravel-lang/library`, калі пакет выкарыстоўвае агульныя пераклады. Publisher шукае `laravel_lang.json` у каранёвых каталогах пакетаў, усталяваных праз Composer. [Шаблон перакладаў](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Змясціце маніфест у корань пакета. Гэты прыклад публікуе файл JSON і групу перакладаў PHP для кожнай усталяванай лакалі.
 

@@ -33,7 +33,7 @@ Har bir paket Publisher va umumiy Library’ni bog‘liqlik sifatida o‘rnatadi
 
 ## Paket yaratish {#create-a-pack}
 
-Tarjima andozasidan boshlang. Paketingizning `composer.json` faylida `laravel-lang/publisher` bog‘liqligini va qo‘llab-quvvatlaydigan versiyalarni belgilang. Agar paketingiz umumiy tarjimalarga tayansa, `laravel-lang/library` bog‘liqligini ham kiriting. Publisher ilovada `vendor/*/*/laravel_lang.json` yo‘li bo‘yicha manifestlarni qidiradi. [Tarjima andozasi](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Tarjima andozasidan boshlang. Paketingizning `composer.json` faylida `laravel-lang/publisher` bog‘liqligini va qo‘llab-quvvatlaydigan versiyalarni belgilang. Agar paketingiz umumiy tarjimalarga tayansa, `laravel-lang/library` bog‘liqligini ham kiriting. Publisher `laravel_lang.json` faylini Composer orqali o‘rnatilgan paketlarning ildiz katalogidan qidiradi. [Tarjima andozasi](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Manifestni paketingiz ildiziga joylang. Bu misol har bir o‘rnatilgan lokal uchun JSON fayli va PHP tarjima guruhini nashr qiladi.
 

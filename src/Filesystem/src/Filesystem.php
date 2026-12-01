@@ -36,9 +36,9 @@ readonly class Filesystem
         return $this->basePath('vendor/' . $path);
     }
 
-    public function libraryPath(): string
+    public function libraryPath(): ?string
     {
-        return $this->vendorPath('laravel-lang/library');
+        return Composer::installPath('laravel-lang/library');
     }
 
     /** @return array<string> */

@@ -33,7 +33,7 @@ php artisan lang:update
 
 ## إنشاء حزمة {#create-a-pack}
 
-ابدأ بقالب الترجمة. أضف `laravel-lang/publisher` إلى متطلبات ملف `composer.json` لحزمتك وحدّد الإصدارات المدعومة. أضف `laravel-lang/library` إذا كانت الحزمة تعتمد على الترجمات المشتركة. تبحث Publisher عن ملفات التعريف في المسار `vendor/*/*/laravel_lang.json` داخل التطبيق. [قالب الترجمة](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+ابدأ بقالب الترجمة. أضف `laravel-lang/publisher` إلى متطلبات ملف `composer.json` لحزمتك وحدّد الإصدارات المدعومة. أضف `laravel-lang/library` إذا كانت الحزمة تعتمد على الترجمات المشتركة. تبحث Publisher عن `laravel_lang.json` في جذر الحزم التي ثبّتها Composer. [قالب الترجمة](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 ضع ملف التعريف في جذر الحزمة. ينشر هذا المثال ملف JSON ومجموعة ترجمة PHP لكل إعداد محلي مثبّت.
 

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Composer\Autoload\ClassLoader;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\File;
 use LaravelLang\Exceptions\FileWriteException;
@@ -25,6 +26,9 @@ beforeEach(function (): void {
     app()->setBasePath($this->publisherRoot);
     app()->bind(PluginCollector::class);
 
+    $this->publisherLoader = new ClassLoader(base_path('vendor'));
+    $this->publisherLoader->register(true);
+
     config()->set([
         'app.locale'                => 'fr',
         'app.fallback_locale'       => 'de',
@@ -34,6 +38,8 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    $this->publisherLoader->unregister();
+
     File::deleteDirectory($this->publisherRoot);
 });
 
@@ -455,6 +461,40 @@ describe('removing locales', function (): void {
     });
 });
 
+test('adds translations and the shared dictionary from Composer install paths', function (): void {
+    $vendor  = base_path('dependencies');
+    $package = "$vendor/translations";
+    $library = base_path('packages/shared-translations');
+
+    writePublisherFiles([
+        "$vendor/composer/installed.php" => [
+            'root'     => ['name' => 'tests/application', 'install_path' => base_path()],
+            'versions' => [
+                'tests/translations'   => ['install_path' => $package],
+                'laravel-lang/library' => ['install_path' => $library],
+            ],
+        ],
+        "$package/laravel_lang.json" => ['plugins' => [['files' => [
+            ['source' => 'messages.json', 'target' => '{locale}.json'],
+        ]]]],
+        "$package/source/messages.json"    => ['Hello' => 'Hello', 'Goodbye' => 'Goodbye'],
+        "$package/locales/sv/default.json" => ['Hello' => 'Hej'],
+        "$library/locales/sv/default.json" => ['Goodbye' => 'Hej då'],
+    ]);
+
+    $loader = new ClassLoader($vendor);
+    $loader->register(true);
+
+    try {
+        artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+        expect(lang_path('sv.json'))->toBeFile()
+            ->and(File::json(lang_path('sv.json')))->toEqual(['Hello' => 'Hej', 'Goodbye' => 'Hej då']);
+    } finally {
+        $loader->unregister();
+    }
+});
+
 describe('updating locales from installed manifests', function (): void {
     beforeEach(function (): void {
         writePublisherPackage('tests/compatible', ['vendor' => 'composer/semver', 'version' => '^3.6'], [
@@ -482,6 +522,7 @@ describe('updating locales from installed manifests', function (): void {
             'source/missing.php' => ['status' => 'Forced absent package'],
         ]);
 
+        registerPublisherPackage('laravel-lang/library');
         writePublisherFiles([
             base_path('vendor/laravel-lang/library/locales/fr/default.json') => [
                 'Hello'   => 'From the library',
@@ -598,6 +639,7 @@ test('updates numeric JSON keys using package and style precedence', function ()
     ]);
 
     $path = lang_path('fr.json');
+    registerPublisherPackage('laravel-lang/library');
     writePublisherFiles([
         base_path('vendor/laravel-lang/library/locales/fr/default.json') => [20 => 'Library default', 24 => 'Library default', 27 => 'Library default'],
         base_path('vendor/laravel-lang/library/locales/fr/formal.json')  => [24 => 'Library formal'],
@@ -819,6 +861,7 @@ test('rejects non-scalar PHP source values before writing the corresponding tran
 test('publishes valid entries alongside a non-object plugin entry', function (): void {
     $directory = base_path('vendor/tests/translations');
 
+    registerPublisherPackage('tests/translations');
     writePublisherFiles([
         "$directory/laravel_lang.json" => ['plugins' => [null, [
             'files' => [['source' => 'messages.php', 'target' => '{locale}/messages.php']],
@@ -832,14 +875,18 @@ test('publishes valid entries alongside a non-object plugin entry', function ():
     expect(File::getRequire(lang_path('fr/messages.php')))->toBe(['greeting' => 'Bonjour']);
 });
 
-test('reports when installed plugin manifests cannot be listed', function (): void {
-    $pattern = base_path('vendor/*/*/laravel_lang.json');
+test('ignores a translation manifest in an uninstalled package', function (): void {
+    $directory = base_path('vendor/tests/uninstalled');
+    writePublisherFiles([
+        "$directory/laravel_lang.json" => ['plugins' => [['files' => [
+            ['source' => 'messages.php', 'target' => '{locale}/uninstalled.php'],
+        ]]]],
+        "$directory/source/messages.php" => ['greeting' => 'Hello'],
+    ]);
 
-    $this->partialMock(Filesystem::class)
-        ->shouldReceive('glob')->once()->with($pattern, 0)->andReturnFalse();
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
 
-    expect(fn () => artisan('lang:update')->run())
-        ->toThrow(PathSearchException::class, "Unable to find paths matching [$pattern].");
+    expect(lang_path('sv/uninstalled.php'))->not->toBeFile();
 });
 
 test('updates translations from project manifests based on the root project and force configuration', function (
@@ -977,6 +1024,9 @@ test('rejects linked dictionary directories without reading their content', func
     writePublisherPackage('tests/dictionaries', [], ['messages.json' => '{locale}.json'], [
         'source/messages.json' => ['Hello' => 'Hello'],
     ]);
+    if ($library) {
+        registerPublisherPackage('laravel-lang/library');
+    }
     writePublisherFiles([$file => ['Hello' => 'Shared']]);
     linkPublisherDirectory($directory, $shared);
 
@@ -994,6 +1044,7 @@ test('publishes translations from the linked root of a Composer path repository'
     $package   = base_path('vendor/tests/linked');
     $directory = $this->publisherRoot . '/local-package';
 
+    registerPublisherPackage('tests/linked');
     writePublisherFiles([
         "$directory/laravel_lang.json" => ['plugins' => [['files' => [
             ['source' => 'nested/messages.JSON', 'target' => '{locale}/messages.JSON'],
@@ -1275,10 +1326,23 @@ function writePublisherPackage(string $package, array $requirements, array $targ
         $entries[] = ['source' => $source, 'target' => $target];
     }
 
+    registerPublisherPackage($package);
     $manifest = ['plugins' => [$requirements + ['files' => $entries]]];
     foreach (['laravel_lang.json' => $manifest] + $files as $path => $content) {
         writePublisherFiles([base_path("vendor/$package/$path") => $content]);
     }
+}
+
+function registerPublisherPackage(string $package): void
+{
+    $path = base_path('vendor/composer/installed.php');
+    $data = is_file($path) ? require $path : [
+        'root'     => ['name' => 'laravel-lang/mona', 'install_path' => base_path()],
+        'versions' => [],
+    ];
+    $data['versions'][$package] = ['install_path' => base_path("vendor/$package")];
+
+    writePublisherFiles([$path => $data]);
 }
 
 function writePublisherFiles(array $files): void

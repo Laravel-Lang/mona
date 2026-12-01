@@ -15,6 +15,8 @@ use LaravelLang\Publisher\TranslationPath;
 
 use function basename;
 use function dirname;
+use function file_exists;
+use function is_link;
 use function realpath;
 
 class PluginCollector
@@ -137,9 +139,17 @@ class PluginCollector
     /** @return array<string> */
     protected function settings(): array
     {
-        return $this->filesystem->glob(
-            $this->filesystem->vendorPath('*/*/laravel_lang.json')
-        );
+        $settings = [];
+
+        foreach ($this->composer->installedPaths() as $directory) {
+            $manifest = $directory . '/laravel_lang.json';
+
+            if (file_exists($manifest) || is_link($manifest)) {
+                $settings[] = $manifest;
+            }
+        }
+
+        return $settings;
     }
 
     protected function needSkip(string $path): bool

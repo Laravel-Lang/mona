@@ -8,8 +8,13 @@ use Composer\InstalledVersions;
 use Composer\Semver\Semver;
 use Composer\Semver\VersionParser;
 use Illuminate\Container\Attributes\Config;
+use OutOfBoundsException;
 
+use function basename;
+use function dirname;
 use function in_array;
+use function realpath;
+use function sort;
 
 readonly class Composer
 {
@@ -62,6 +67,42 @@ readonly class Composer
         }
 
         return Semver::satisfies($installed, $version);
+    }
+
+    /** @return list<string> */
+    public function installedPaths(): array
+    {
+        $packages = InstalledVersions::getInstalledPackages();
+        $project  = $this->projectName();
+        $paths    = [];
+
+        sort($packages, SORT_STRING);
+
+        foreach ($packages as $package) {
+            if ($package !== $project && ($path = self::installPath($package)) !== null) {
+                $paths[] = $path;
+            }
+        }
+
+        return $paths;
+    }
+
+    public static function installPath(string $package): ?string
+    {
+        try {
+            $path = InstalledVersions::getInstallPath($package);
+        } catch (OutOfBoundsException) {
+            return null;
+        }
+
+        if ($path === null) {
+            return null;
+        }
+
+        // Resolve Composer's relative segments while keeping the package link in skip paths.
+        $parent = realpath(dirname($path));
+
+        return $parent === false ? $path : $parent . '/' . basename($path);
     }
 
     protected function projectName(): ?string

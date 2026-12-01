@@ -35,7 +35,7 @@ Each pack brings in Publisher and the shared Library. Its manifest specifies whi
 
 Use the [translation template](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate) as a starting point. Give the pack its own Composer name, such as `acme/audit-translations`. Replace the template's `self.version` requirements with Composer constraints for the Laravel-Lang release line you support. Require `laravel-lang/publisher` and add `laravel-lang/library` if your pack relies on the shared translations.
 
-Place the manifest at the root of your pack. Composer installs the pack under the application's vendor directory, where Publisher discovers manifests without a Laravel service provider. This example publishes a JSON file and a PHP translation group for every installed locale.
+Place the manifest at the root of your pack. Publisher looks for it at the pack's Composer installation path without requiring a Laravel service provider. This example publishes a JSON file and a PHP translation group for every installed locale.
 
 ```json
 {

@@ -33,7 +33,7 @@ Cada paquete incorpora Publisher y Library, la biblioteca compartida. Su manifie
 
 ## Crear un paquete {#create-a-pack}
 
-Empieza por la plantilla de traducción. Declara `laravel-lang/publisher` como dependencia en el archivo `composer.json` de tu paquete e indica qué versiones admites. Agrega `laravel-lang/library` si tu paquete depende de las traducciones compartidas. Publisher busca manifiestos en `vendor/*/*/laravel_lang.json` dentro de la aplicación. [Plantilla de traducción](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Empieza por la plantilla de traducción. Declara `laravel-lang/publisher` como dependencia en el archivo `composer.json` de tu paquete e indica qué versiones admites. Agrega `laravel-lang/library` si tu paquete depende de las traducciones compartidas. Publisher busca `laravel_lang.json` en la raíz de los paquetes instalados con Composer. [Plantilla de traducción](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Coloca el manifiesto en la raíz del paquete. Este ejemplo publica un archivo JSON y un grupo de traducciones PHP para cada configuración regional instalada.
 
