@@ -76,3 +76,5 @@ $articles = Article::query()
 `LaravelLang\Models\Events` 命名空间包含 `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent` 和 `AllTranslationsHasBeenForgetEvent`。设置事件包含模型、列、可选的语言区域别名、旧值和新值。它在属性赋值时触发，早于随后的保存。
 
 运行 `php artisan lang:models-helper`，可为所有已发现的模型重新生成 IDE 辅助文件。文件默认保存在 `vendor/_laravel_lang`，可通过 `localization_models.helpers` 修改。
+
+完整重新生成开始时，命令只删除位于配置目录顶层且文件名匹配 `_ide_helper_models_*.php` 的普通文件。如果该目录是符号链接，命令会报错并停止。

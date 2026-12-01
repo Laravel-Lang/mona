@@ -76,3 +76,5 @@ $articles = Article::query()
 تحتوي مساحة الأسماء `LaravelLang\Models\Events` على `TranslationHasBeenSetEvent` و`TranslationHasBeenForgetEvent` و`AllTranslationsHasBeenForgetEvent`. يحمل حدث التعيين النموذج والعمود والاسم البديل الاختياري للإعداد المحلي والقيمتين القديمة والجديدة. ينطلق عند تعيين السمة قبل الحفظ اللاحق.
 
 شغّل `php artisan lang:models-helper` لإعادة توليد الملفات المساعدة لجميع النماذج المكتشفة. مجلدها الافتراضي هو `vendor/_laravel_lang` ويمكن تغييره عبر `localization_models.helpers`.
+
+يقتصر الحذف عند بدء إعادة التوليد الكامل على الملفات العادية الموجودة مباشرةً في المجلد المحدد والتي تطابق أسماؤها النمط `_ide_helper_models_*.php`. يتوقف الأمر بخطأ إذا كان المجلد رابطًا رمزيًا.

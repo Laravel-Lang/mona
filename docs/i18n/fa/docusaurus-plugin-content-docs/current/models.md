@@ -76,3 +76,5 @@ $articles = Article::query()
 فضای نام `LaravelLang\Models\Events` رویدادهای `TranslationHasBeenSetEvent`، `TranslationHasBeenForgetEvent` و `AllTranslationsHasBeenForgetEvent` را دارد. رویداد تنظیم شامل مدل، ستون، نام مستعار اختیاری زبان منطقه‌ای، مقدار پیشین و مقدار جدید است. این رویداد هنگام انتساب ویژگی، پیش از ذخیرهٔ بعدی رخ می‌دهد.
 
 برای تولید دوبارهٔ فایل‌های کمکی همهٔ مدل‌های شناسایی‌شده، `php artisan lang:models-helper` را اجرا کنید. پوشهٔ پیش‌فرض آن‌ها `vendor/_laravel_lang` است که `localization_models.helpers` آن را تعیین می‌کند.
+
+در تولید دوبارهٔ کامل، فرمان ابتدا فقط فایل‌های عادی را حذف می‌کند که مستقیماً در پوشهٔ تنظیم‌شده قرار دارند و نامشان با الگوی `_ide_helper_models_*.php` مطابقت دارد. اگر آن پوشه یک پیوند نمادین باشد، فرمان با خطا متوقف می‌شود.

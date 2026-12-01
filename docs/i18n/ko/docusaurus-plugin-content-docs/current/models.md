@@ -76,3 +76,5 @@ $articles = Article::query()
 `LaravelLang\Models\Events` 네임스페이스에는 `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent`, `AllTranslationsHasBeenForgetEvent`가 있습니다. 값 설정 이벤트에는 모델, 열, 선택적 로캘 별칭, 이전 값과 새 값이 들어 있습니다. 이 이벤트는 후속 저장이 이루어지기 전, 속성에 값을 할당할 때 발생합니다.
 
 발견된 모든 모델의 헬퍼를 다시 만들려면 `php artisan lang:models-helper`를 실행하세요. 기본 디렉터리는 `vendor/_laravel_lang`이며, `localization_models.helpers`로 설정할 수 있습니다.
+
+전체 헬퍼를 다시 생성할 때는 설정된 디렉터리 바로 아래에 있는 일반 파일 중 이름이 `_ide_helper_models_*.php` 패턴과 일치하는 파일만 먼저 삭제합니다. 해당 디렉터리가 심볼릭 링크이면 명령이 오류와 함께 종료됩니다.

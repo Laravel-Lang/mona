@@ -76,3 +76,5 @@ Les modèles préchargent la relation `translations()`. `orWhereTranslation()` e
 L’espace de noms `LaravelLang\Models\Events` contient `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` et `AllTranslationsHasBeenForgetEvent`. L’événement d’affectation contient le modèle, la colonne, l’alias de langue facultatif, l’ancienne valeur et la nouvelle. Il est déclenché pendant l’affectation de l’attribut, avant l’enregistrement qui suit.
 
 Exécutez `php artisan lang:models-helper` pour régénérer les fichiers d’aide de tous les modèles détectés. Ils sont enregistrés par défaut dans `vendor/_laravel_lang`. Ce chemin est défini par `localization_models.helpers`.
+
+Lors d’une régénération complète, la commande commence par supprimer uniquement les fichiers ordinaires dont le nom correspond au motif `_ide_helper_models_*.php` et qui se trouvent directement dans le répertoire configuré. Elle s’arrête avec une erreur si ce répertoire est un lien symbolique.

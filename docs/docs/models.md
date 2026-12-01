@@ -77,4 +77,6 @@ $articles = Article::query()
 
 The `LaravelLang\Models\Events` namespace contains `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent`, and `AllTranslationsHasBeenForgetEvent`. The set event contains the model, column, optional locale alias, old value, and new value. It fires during attribute assignment before the subsequent save. The forget events fire after deletion and carry the model, plus the locale alias for a single-locale deletion.
 
-Run `php artisan lang:models-helper` to rebuild helpers for all discovered models, or `php artisan lang:models-helper 'App\Models\Article'` to refresh one. The full rebuild clears the configured helper directory first. Its default is `vendor/_laravel_lang`, controlled by `localization_models.helpers`.
+Run `php artisan lang:models-helper` to rebuild helpers for all discovered models, or `php artisan lang:models-helper 'App\Models\Article'` to refresh one. The default helper directory is `vendor/_laravel_lang`, controlled by `localization_models.helpers`.
+
+A full rebuild starts by deleting only regular files matching `_ide_helper_models_*.php` directly inside the configured directory. The command stops with an error if that directory is a symbolic link.

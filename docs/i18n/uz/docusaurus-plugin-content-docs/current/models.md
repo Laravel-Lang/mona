@@ -76,3 +76,5 @@ Modellar `translations()` aloqasini oldindan yuklaydi. `orWhereTranslation()` va
 `LaravelLang\Models\Events` nomlar fazosi `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` va `AllTranslationsHasBeenForgetEvent` hodisalarini o‘z ichiga oladi. Qiymat belgilash hodisasida model, ustun, ixtiyoriy lokal muqobil nomi, oldingi va yangi qiymat mavjud. Hodisa atributga qiymat berilganda, keyingi saqlashdan oldin yuz beradi.
 
 Barcha aniqlangan modellar uchun yordamchi fayllarni qayta yaratish uchun `php artisan lang:models-helper` buyrug‘ini bajaring. Standart katalog `vendor/_laravel_lang` bo‘lib, `localization_models.helpers` orqali sozlanadi.
+
+To‘liq qayta yaratishda buyruq avval faqat sozlangan katalogning bevosita ichida joylashgan va nomi `_ide_helper_models_*.php` andozasiga mos keladigan oddiy fayllarni o‘chiradi. Agar katalog ramziy havola bo‘lsa, buyruq xato bilan yakunlanadi.

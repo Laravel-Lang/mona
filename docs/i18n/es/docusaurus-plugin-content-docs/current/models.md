@@ -76,3 +76,5 @@ Los modelos precargan la relación `translations()`. `orWhereTranslation()` y `o
 El espacio de nombres `LaravelLang\Models\Events` contiene `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` y `AllTranslationsHasBeenForgetEvent`. El evento de asignación contiene el modelo, la columna, el alias opcional de configuración regional, el valor anterior y el nuevo valor. Se activa al asignar el atributo, antes de guardar.
 
 Ejecuta `php artisan lang:models-helper` para regenerar los archivos de ayuda de todos los modelos detectados. Su directorio predeterminado es `vendor/_laravel_lang` y se configura en `localization_models.helpers`.
+
+En una regeneración completa, el comando elimina primero solo los archivos regulares cuyos nombres coinciden con el patrón `_ide_helper_models_*.php` y que están directamente en el directorio configurado. Si ese directorio es un enlace simbólico, el comando se detiene con un error.

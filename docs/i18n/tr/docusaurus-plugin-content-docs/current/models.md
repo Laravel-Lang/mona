@@ -76,3 +76,5 @@ Modeller `translations()` ilişkisini önceden yükler. `orWhereTranslation()` v
 `LaravelLang\Models\Events` ad alanı `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` ve `AllTranslationsHasBeenForgetEvent` olaylarını içerir. Değer atama olayı modeli, sütunu, isteğe bağlı yerel ayar takma adını, eski değeri ve yeni değeri içerir. Olay, sonraki kaydetme işleminden önce, özniteliğe değer atanırken tetiklenir.
 
 Bulunan tüm modeller için yardımcı dosyaları yeniden oluşturmak üzere `php artisan lang:models-helper` çalıştırın. Varsayılan dizin `vendor/_laravel_lang` olup `localization_models.helpers` ile ayarlanır.
+
+Tam yeniden oluşturmada komut önce yalnızca yapılandırılan dizinin doğrudan altında bulunan ve adı `_ide_helper_models_*.php` kalıbına uyan normal dosyaları siler. Bu dizin sembolik bir bağlantıysa komut hatayla sonlanır.
