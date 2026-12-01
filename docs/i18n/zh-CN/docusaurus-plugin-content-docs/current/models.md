@@ -24,6 +24,8 @@ php artisan migrate
 
 运行 `php artisan make:model-translation` 可交互选择模型和列。留空时，生成器使用 `title` 和 `description`。之后要新增字段，请创建迁移，并将字段加入翻译模型的可批量赋值属性与类型转换。
 
+生成器检查列名时不区分大小写，并在写入任何文件之前拒绝重复列名以及保留名称 `id`、`item_id` 和 `locale`。
+
 ## 写入和读取已翻译的属性 {#write-and-read-translated-attributes}
 
 [安装法语译文](./translations.md)后，可传入法语的规范代码、别名、`Locale` 枚举项或 `LocaleData` 对象来存储译文。使用基础模型的 `save()` 持久化更改。

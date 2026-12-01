@@ -24,6 +24,8 @@ Se o modelo estiver fora de `app/Models`, adicione seu diretório a [`localizati
 
 Execute `php artisan make:model-translation` para escolher o modelo e as colunas de forma interativa. Se a lista ficar vazia, serão usadas `title` e `description`. Para adicionar um campo depois, crie uma migração e inclua o campo nos atributos preenchíveis e nos casts do modelo de tradução.
 
+O gerador verifica os nomes das colunas sem distinguir maiúsculas de minúsculas e rejeita nomes duplicados e os nomes reservados `id`, `item_id` e `locale` antes de gravar qualquer arquivo.
+
 ## Gravar e ler atributos traduzidos {#write-and-read-translated-attributes}
 
 Com o [francês instalado](./translations.md), você pode armazenar uma tradução informando o código canônico, o alias, o caso do enum `Locale` ou `LocaleData`. Use `save()` no modelo base para persistir as mudanças.

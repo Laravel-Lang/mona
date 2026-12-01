@@ -24,6 +24,8 @@ Si le modèle se trouve en dehors de `app/Models`, ajoutez son répertoire à [`
 
 Lancez `php artisan make:model-translation` pour choisir le modèle et ses colonnes de manière interactive. Sans saisie, le générateur utilise `title` et `description`. Pour ajouter un champ plus tard, créez une migration et ajoutez le champ aux attributs assignables et aux conversions du modèle de traduction.
 
+Le générateur compare les noms des colonnes sans tenir compte de la casse et rejette les doublons ainsi que les noms réservés `id`, `item_id` et `locale` avant d’écrire le moindre fichier.
+
 ## Écrire et lire les attributs traduits {#write-and-read-translated-attributes}
 
 Une fois [le français installé](./translations.md), vous pouvez stocker une traduction en passant son code canonique, son alias, un cas de l’énumération `Locale` ou un objet `LocaleData`. Utilisez la méthode `save()` du modèle principal pour enregistrer les changements.

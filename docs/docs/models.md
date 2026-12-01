@@ -20,6 +20,8 @@ php artisan migrate
 
 The generator adds the `LaravelLang\Models\HasTranslations` trait to the base model and creates the companion `ArticleTranslation` model, a migration, and an IDE helper. Run `php artisan make:model-translation` without arguments to choose a model interactively and enter columns one at a time. The generator uses `title` and `description` when you leave the column list empty.
 
+The generator checks column names case-insensitively and rejects duplicates and the reserved names `id`, `item_id`, and `locale` before writing any files.
+
 The generated migration creates a foreign key back to the article with cascading deletes, a unique `(item_id, locale)` pair, and nullable string columns for the translated values. Review the migration and adjust column types and model casts to suit your data. If you already store these values in the base table, backfill the translation rows under the appropriate canonical locale codes and update callers before dropping the original columns.
 
 If the model is outside `app/Models`, add its directory to [`localization_models.directories`](./configure.md) before running the generator. To add a translated field later, add the column in a new migration and include it in the companion model's fillable fields and casts.

@@ -24,6 +24,8 @@ Model `app/Models` dışındaysa oluşturucuyu çalıştırmadan önce modelin d
 
 Modeli ve sütunları etkileşimli olarak seçmek için `php artisan make:model-translation` çalıştırın. Listeyi boş bırakırsanız üreteç `title` ve `description` kullanır. Sonradan alan eklemek için yeni bir migration oluşturun ve alanı çeviri modelinin doldurulabilir özniteliklerine ve dönüşümlerine ekleyin.
 
+Üreteç, sütun adlarını büyük ve küçük harf ayrımı yapmadan karşılaştırır ve dosyalara yazmadan önce yinelenen adları ve ayrılmış `id`, `item_id` ve `locale` adlarını reddeder.
+
 ## Çevrilmiş öznitelikleri yazma ve okuma {#write-and-read-translated-attributes}
 
 [Fransızca kuruluysa](./translations.md) standart kod, takma ad, `Locale` enum değeri veya `LocaleData` vererek çeviri saklayabilirsiniz. Değişiklikleri kalıcı olarak saklamak için temel modelin `save()` metodunu kullanın.

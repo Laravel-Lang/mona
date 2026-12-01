@@ -24,6 +24,8 @@ Liegt das Modell außerhalb von `app/Models`, ergänze sein Verzeichnis in [`loc
 
 Starte `php artisan make:model-translation`, um Modell und Spalten interaktiv auszuwählen. Ohne Spalteneingabe verwendet der Generator `title` und `description`. Lege für ein späteres Feld eine neue Migration an und ergänze die zuweisbaren Attribute und Casts im Übersetzungsmodell.
 
+Der Generator prüft Spaltennamen ohne Beachtung der Groß- und Kleinschreibung. Er lehnt doppelte und reservierte Namen (`id`, `item_id` und `locale`) ab, bevor er Dateien schreibt.
+
 ## Übersetzte Attribute schreiben und lesen {#write-and-read-translated-attributes}
 
 Wenn [Französisch installiert ist](./translations.md), kannst du eine Übersetzung speichern, indem du den kanonischen Code, den Alias, einen Fall des Enums `Locale` oder `LocaleData` übergibst. Speichere die Änderungen mit `save()` am Basismodell.

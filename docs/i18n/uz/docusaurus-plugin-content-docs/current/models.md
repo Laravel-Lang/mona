@@ -24,6 +24,8 @@ Model `app/Models` dan tashqarida bo‘lsa, generatorni ishga tushirishdan oldin
 
 Model va ustunlarni interaktiv tanlash uchun `php artisan make:model-translation` ni bajaring. Ro‘yxat bo‘sh bo‘lsa, generator `title` va `description` ni ishlatadi. Keyinroq maydon qo‘shish uchun yangi migratsiya yarating va maydonni tarjima modelining to‘ldiriladigan atributlari va o‘girish qoidalariga kiriting.
 
+Generator ustun nomlarini katta va kichik harflarni farqlamasdan tekshiradi hamda fayllarga yozishdan oldin takroriy nomlarni va band qilingan `id`, `item_id` hamda `locale` nomlarini rad etadi.
+
 ## Tarjima qilingan atributlarni yozish va o‘qish {#write-and-read-translated-attributes}
 
 [Fransuz tili o‘rnatilgan](./translations.md) bo‘lsa, uning kanonik kodi, muqobil nomi, `Locale` enum varianti yoki `LocaleData` obyektini uzatib tarjimani yozishingiz mumkin. O‘zgarishlarni saqlash uchun asosiy modelning `save()` metodidan foydalaning.

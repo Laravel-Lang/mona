@@ -24,6 +24,8 @@ php artisan migrate
 
 `php artisan make:model-translation`을 실행해 모델과 열을 대화형으로 지정하세요. 열 목록을 비우면 `title`과 `description`을 사용합니다. 나중에 필드를 추가하려면 마이그레이션을 만들고 번역 모델의 할당 가능 속성과 캐스트에 필드를 추가하세요.
 
+생성기는 열 이름을 대소문자 구분 없이 비교하며, 중복된 이름이나 예약된 이름인 `id`, `item_id`, `locale`이 있으면 파일을 쓰기 전에 오류를 반환합니다.
+
 ## 번역된 속성 쓰기 및 읽기 {#write-and-read-translated-attributes}
 
 [프랑스어를 설치](./translations.md)한 뒤 표준 코드, 별칭, `Locale` 열거형 케이스 또는 `LocaleData`를 전달해 번역을 저장할 수 있습니다. 변경 사항은 기본 모델의 `save()`로 저장하세요.
