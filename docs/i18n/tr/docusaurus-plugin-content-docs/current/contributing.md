@@ -50,8 +50,6 @@ composer check-platform-reqs
 
 Kökteki Composer projesi `src/<Package>/src/` altındaki kodu otomatik yükler. Yayımlanan her paketin bağımlılıklarını kendi `src/<Package>/composer.json` dosyasında tutun. Paketlerin iç bağımlılıklarındaki `self.version` kısıtı, aynı sürümdeki paketleri birlikte kurmaya olanak verir.
 
-Kökteki bildirim dosyası ve paketlerin bildirim dosyaları, `extra.branch-alias` ile `dev-main` için `20.0.x-dev` takma adını tanımlar. `config.policy.cooldown.ignore` ayarı, `laravel-lang/*` paketlerini Composer’ın bir sürüm yayımlandıktan sonra uyguladığı asgari bekleme süresinden muaf tutar.
-
 Paket davranışını yerel olarak denemek için `workbench/` altındaki Testbench uygulamasını kullanın. `composer serve` uygulamayı derler ve geliştirme sunucusunu başlatır. Depo kökünden rotaları ve Artisan komutlarını incelemek için Testbench komut satırını kullanın.
 
 ```bash

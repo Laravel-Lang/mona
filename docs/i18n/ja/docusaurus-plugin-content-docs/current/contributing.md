@@ -50,8 +50,6 @@ composer check-platform-reqs
 
 ルートの Composer プロジェクトは `src/<Package>/src/` のコードを自動読み込みします。公開する各パッケージの依存関係は、それぞれの `src/<Package>/composer.json` に記述します。内部依存関係の `self.version` 制約により、同じリリースのパッケージを一緒にインストールできます。
 
-ルートと各パッケージのマニフェストでは、`extra.branch-alias` で `dev-main` のエイリアスを `20.0.x-dev` に設定しています。`config.policy.cooldown.ignore` により、`laravel-lang/*` は Composer が定めるリリース公開後の最短待機期間の対象外になります。
-
 ローカルでパッケージの動作を試すには、`workbench/` の Testbench アプリケーションを使用します。`composer serve` でアプリケーションをビルドして開発サーバーを起動します。ルートからルート一覧や Artisan コマンドを確認するには Testbench CLI を使います。
 
 ```bash

@@ -50,8 +50,6 @@ composer check-platform-reqs
 
 Das Composer-Projekt im Stammverzeichnis lädt den Code in `src/<Package>/src/` automatisch. Hinterlege die Abhängigkeiten jedes veröffentlichten Pakets in seiner Datei `src/<Package>/composer.json`. Für interne Paketabhängigkeiten gilt `self.version`, damit sich Pakete aus demselben Release gemeinsam installieren lassen.
 
-Das Manifest im Stammverzeichnis und die Paketmanifeste legen über `extra.branch-alias` den Alias `20.0.x-dev` für `dev-main` fest. Die Einstellung `config.policy.cooldown.ignore` nimmt `laravel-lang/*` von der Composer-Mindestwartezeit nach der Veröffentlichung einer Version aus.
-
 Verwende die Testbench-Anwendung in `workbench/`, um das Paketverhalten lokal auszuprobieren. `composer serve` baut die Workbench und startet den Entwicklungsserver. Zum Anzeigen der Routen oder Artisan-Befehle kannst du die Testbench-CLI im Stammverzeichnis ausführen.
 
 ```bash

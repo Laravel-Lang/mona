@@ -32,6 +32,7 @@
     "config": {
         "policy": {
             "cooldown": {
+                "period": "3 days",
                 "ignore": {
                     "laravel-lang/*": "We trust the code in our own packages"
                 }

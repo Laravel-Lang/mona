@@ -50,8 +50,6 @@ composer check-platform-reqs
 
 根目录的 Composer 项目会自动加载 `src/<Package>/src/` 下的代码。请在每个发布包自己的 `src/<Package>/composer.json` 中声明依赖。内部依赖使用 `self.version` 约束，以便将同一版本发布的软件包一起安装。
 
-根目录和各软件包的清单通过 `extra.branch-alias` 将 `dev-main` 映射为 `20.0.x-dev`。`config.policy.cooldown.ignore` 使 `laravel-lang/*` 不受 Composer 最短发布等待期限制。
-
 使用 `workbench/` 中的 Testbench 应用在本地验证包的行为。`composer serve` 会构建该应用并启动开发服务器。要从仓库根目录检查路由和 Artisan 命令，请使用 Testbench 命令行。
 
 ```bash
