@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+If you change dependencies in the root `composer.json` or `package.json`, use the versions configured in the Code Style workflow and run `composer update` or `npm install --package-lock-only` from the repository root. Copy the generated lockfile to `.github/code-style/` and include it in your pull request.
+
 The root Composer project autoloads the code in `src/<Package>/src/`. Keep dependencies for each published package in its own `src/<Package>/composer.json`. Internal package constraints use `self.version`, so packages published from the same release can be installed together.
 
 Use the Testbench application in `workbench/` to exercise package behavior locally. `composer serve` builds the workbench and starts the development server. To inspect its routes or Artisan commands from the repository root, run the Testbench CLI.

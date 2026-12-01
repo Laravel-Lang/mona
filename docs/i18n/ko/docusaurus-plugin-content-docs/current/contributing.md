@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+루트의 `composer.json` 또는 `package.json`에서 의존성을 변경했다면 Code Style 워크플로에 지정된 버전의 도구를 사용하세요. 저장소 루트에서 `composer update` 또는 `npm install --package-lock-only`를 실행해 해당 잠금 파일을 다시 생성하고, 생성한 파일을 `.github/code-style/`에 복사해 풀 리퀘스트에 포함하세요.
+
 루트 Composer 프로젝트는 `src/<Package>/src/`의 코드를 자동으로 로드합니다. 배포할 패키지의 의존성은 해당 `src/<Package>/composer.json`에 선언합니다. 내부 의존성의 `self.version` 제약을 통해 같은 릴리스의 패키지를 함께 설치할 수 있습니다.
 
 패키지 동작을 로컬에서 확인하려면 `workbench/`의 Testbench 애플리케이션을 사용합니다. `composer serve`는 애플리케이션을 빌드하고 개발 서버를 시작합니다. 저장소 루트에서 라우트와 Artisan 명령을 보려면 Testbench CLI를 사용하세요.

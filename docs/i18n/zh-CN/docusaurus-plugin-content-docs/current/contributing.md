@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+如果修改了根目录的 `composer.json` 或 `package.json` 中的依赖，请使用 Code Style 工作流配置的工具版本，在仓库根目录运行 `composer update` 或 `npm install --package-lock-only`，重新生成对应的锁文件。将生成的锁文件复制到 `.github/code-style/`，并随拉取请求一并提交。
+
 根目录的 Composer 项目会自动加载 `src/<Package>/src/` 下的代码。请在每个发布包自己的 `src/<Package>/composer.json` 中声明依赖。内部依赖使用 `self.version` 约束，以便将同一版本发布的软件包一起安装。
 
 使用 `workbench/` 中的 Testbench 应用在本地验证包的行为。`composer serve` 会构建该应用并启动开发服务器。要从仓库根目录检查路由和 Artisan 命令，请使用 Testbench 命令行。

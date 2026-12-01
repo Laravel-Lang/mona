@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+Wenn du Abhängigkeiten in der `composer.json` oder `package.json` im Projektstamm änderst, verwende die im Workflow Code Style konfigurierten Versionen und führe `composer update` oder `npm install --package-lock-only` im Projektstamm aus. Kopiere die erzeugte Lockdatei nach `.github/code-style/` und nimm sie in deinen Pull Request auf.
+
 Das Composer-Projekt im Stammverzeichnis lädt den Code in `src/<Package>/src/` automatisch. Hinterlege die Abhängigkeiten jedes veröffentlichten Pakets in seiner Datei `src/<Package>/composer.json`. Für interne Paketabhängigkeiten gilt `self.version`, damit sich Pakete aus demselben Release gemeinsam installieren lassen.
 
 Verwende die Testbench-Anwendung in `workbench/`, um das Paketverhalten lokal auszuprobieren. `composer serve` baut die Workbench und startet den Entwicklungsserver. Zum Anzeigen der Routen oder Artisan-Befehle kannst du die Testbench-CLI im Stammverzeichnis ausführen.

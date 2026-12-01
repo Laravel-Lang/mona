@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+Kök dizindeki `composer.json` veya `package.json` dosyasının bağımlılıklarını değiştirirseniz ilgili kilit dosyasını depo kökünde `composer update` veya `npm install --package-lock-only` komutuyla yeniden oluşturun. Code Style iş akışında belirtilen araç sürümlerini kullanın. Oluşturulan kilit dosyasını `.github/code-style/` dizinine kopyalayın ve pull request’e ekleyin.
+
 Kökteki Composer projesi `src/<Package>/src/` altındaki kodu otomatik yükler. Yayımlanan her paketin bağımlılıklarını kendi `src/<Package>/composer.json` dosyasında tutun. Paketlerin iç bağımlılıklarındaki `self.version` kısıtı, aynı sürümdeki paketleri birlikte kurmaya olanak verir.
 
 Paket davranışını yerel olarak denemek için `workbench/` altındaki Testbench uygulamasını kullanın. `composer serve` uygulamayı derler ve geliştirme sunucusunu başlatır. Depo kökünden rotaları ve Artisan komutlarını incelemek için Testbench komut satırını kullanın.

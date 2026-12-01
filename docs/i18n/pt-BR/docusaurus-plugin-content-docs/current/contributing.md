@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+Se você alterar as dependências do `composer.json` ou do `package.json` na raiz, use as versões configuradas no workflow Code Style e execute `composer update` ou `npm install --package-lock-only` na raiz do repositório. Copie o arquivo de lock gerado para `.github/code-style/` e inclua-o no seu pull request.
+
 O projeto Composer da raiz carrega automaticamente o código de `src/<Package>/src/`. Declare as dependências de cada pacote publicado no arquivo `src/<Package>/composer.json` correspondente. As dependências internas usam `self.version` para permitir a instalação conjunta de pacotes da mesma versão.
 
 Use o aplicativo Testbench em `workbench/` para testar o comportamento dos pacotes localmente. `composer serve` prepara o Workbench e inicia o servidor de desenvolvimento. Para consultar suas rotas ou comandos Artisan, execute a interface de linha de comando do Testbench na raiz.

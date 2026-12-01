@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+ルートの `composer.json` または `package.json` の依存関係を変更した場合は、Code Style ワークフローで指定されたバージョンのツールを使い、リポジトリのルートで `composer update` または `npm install --package-lock-only` を実行して、対応するロックファイルを再生成してください。生成したロックファイルを `.github/code-style/` にコピーし、プルリクエストに含めてください。
+
 ルートの Composer プロジェクトは `src/<Package>/src/` のコードを自動読み込みします。公開する各パッケージの依存関係は、それぞれの `src/<Package>/composer.json` に記述します。内部依存関係の `self.version` 制約により、同じリリースのパッケージを一緒にインストールできます。
 
 ローカルでパッケージの動作を試すには、`workbench/` の Testbench アプリケーションを使用します。`composer serve` でアプリケーションをビルドして開発サーバーを起動します。ルートからルート一覧や Artisan コマンドを確認するには Testbench CLI を使います。

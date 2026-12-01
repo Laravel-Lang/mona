@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+Если вы меняете зависимости в корневом `composer.json` или `package.json`, используйте версии из workflow Code Style и запустите `composer update` или `npm install --package-lock-only` из корня репозитория. Скопируйте сгенерированный lock-файл в `.github/code-style/` и включите его в свой pull request.
+
 Корневой проект Composer загружает код из `src/<Package>/src/`. Указывайте зависимости каждого публикуемого пакета в его файле `src/<Package>/composer.json`. Для внутренних зависимостей используется ограничение `self.version`, поэтому пакеты из одного релиза устанавливаются вместе.
 
 Для локальной проверки пакетов используйте приложение Testbench в `workbench/`. Команда `composer serve` собирает Workbench и запускает сервер для разработки. Маршруты и команды Artisan можно посмотреть через CLI Testbench из корня репозитория.

@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+Ildizdagi `composer.json` yoki `package.json` faylida bog‘liqliklarni o‘zgartirsangiz, repozitoriy ildizida `composer update` yoki `npm install --package-lock-only` buyrug‘i bilan tegishli lock-faylni qayta yarating. Code Style ish jarayonida ko‘rsatilgan vosita versiyalaridan foydalaning. Yaratilgan faylni `.github/code-style/` katalogiga nusxalang va pull request’ga kiriting.
+
 Ildizdagi Composer loyihasi `src/<Package>/src/` dagi kodni avtomatik yuklaydi. Har bir e’lon qilinadigan paket bog‘liqliklarini uning `src/<Package>/composer.json` faylida ko‘rsating. Ichki bog‘liqliklar `self.version` cheklovidan foydalanadi. Bu bir xil relizdagi paketlarni birga o‘rnatish imkonini beradi.
 
 Paket ishlashini mahalliy tekshirish uchun `workbench/` dagi Testbench ilovasidan foydalaning. `composer serve` ilovani yig‘adi va ishlab chiqish serverini ishga tushiradi. Repozitoriy ildizidan marshrutlar va Artisan buyruqlarini tekshirish uchun Testbench buyruq qatoridan foydalaning.

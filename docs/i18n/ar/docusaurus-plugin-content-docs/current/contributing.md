@@ -48,6 +48,8 @@ composer install
 composer check-platform-reqs
 ```
 
+إذا غيّرت التبعيات في `composer.json` أو `package.json` في جذر المستودع، فاستخدم إصدارات الأدوات المحددة في سير عمل Code Style. أعد توليد ملف القفل المقابل من جذر المستودع بتشغيل `composer update` أو `npm install --package-lock-only`. انسخ ملف القفل الناتج إلى `.github/code-style/` وأدرجه في طلب السحب.
+
 يحمّل مشروع Composer في الجذر الشيفرة من `src/<Package>/src/` تلقائيًا. ضع تبعيات كل حزمة منشورة في ملف `src/<Package>/composer.json` الخاص بها. تستخدم التبعيات الداخلية القيد `self.version` لتثبيت حزم الإصدار نفسه معًا.
 
 استخدم تطبيق Testbench في `workbench/` لتجربة الحزم محليًا. يبني `composer serve` التطبيق ويشغّل خادم التطوير. لفحص المسارات وأوامر Artisan من جذر المستودع، استخدم واجهة Testbench.
