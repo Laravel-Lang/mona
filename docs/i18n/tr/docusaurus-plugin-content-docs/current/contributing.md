@@ -128,8 +128,6 @@ Aramayı ve oluşturulan Markdown çıktılarını kontrol etmek için `serve` k
 
 `main` dalına birleştirme, her paketin alt ağacını kendi deposunun `main` dalına aktarır ve Mona sürüm taslağını günceller. Taslağı inceleyin ve Mona’da ortak sürüm etiketiyle yayımlayın. Yalnızca etiketi oluşturmak sürüm iş akışlarını tetiklemez.
 
-Sürüm etiketi, `main` dalının geçmişindeki bir commit’i göstermelidir. Yeni bir sürüm etiketi gerekiyorsa sürüm yayımlamaya yetkili bir kişiden etiketi oluşturmasını isteyin.
-
 Sürümü yayımlamak, etiketi aktarır ve her paket deposunda karşılık gelen sürümü oluşturur. Belge sitesinin derlemesini ve dağıtımını da tetikler. Yayımdan sonra iki iş akışını da kontrol edin. Paket ayrımlarını önizlemek için `main` dalından **Export Packages** iş akışını `dry-run` seçeneği açık olarak çalıştırın. [Paket aktarımı](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [Belgeler](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 Dışa aktarma `main` için eski çalıştırmaları atlar ve paket sürümlerini oluşturmadan önce tüm paket etiketlerini gönderir. Yayımlama başarısız olursa eksik sürümleri oluşturmak için iş akışını yeniden çalıştırın. **Test Dependencies**, ayrı bir Laravel uygulamasında kurulu paketleri de denetler.

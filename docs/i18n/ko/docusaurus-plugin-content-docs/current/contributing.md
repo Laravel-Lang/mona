@@ -128,8 +128,6 @@ npm run serve
 
 `main`에 병합하면 패키지의 하위 트리가 각 저장소의 `main` 브랜치로 내보내지고 Mona 릴리스 초안이 갱신됩니다. 초안을 검토하고 공통 버전 태그로 Mona 릴리스를 게시합니다. 태그 생성만으로는 릴리스 워크플로가 실행되지 않습니다.
 
-릴리스 태그는 `main` 브랜치의 기록에 포함된 커밋을 가리켜야 합니다. 새 릴리스 태그가 필요하면 권한이 있는 릴리스 담당자에게 생성을 요청하세요.
-
 릴리스를 게시하면 태그를 내보내고 각 패키지 저장소에 해당 릴리스를 생성합니다. 문서 사이트 빌드와 배포도 시작됩니다. 게시 후 두 워크플로를 확인하세요. 미리 패키지 분할 결과를 보려면 `main`에서 **Export Packages**를 수동 실행하고 `dry-run`을 활성화합니다. [패키지 내보내기](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [문서](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 내보내기는 `main`의 이전 실행을 건너뛰고 패키지 릴리스를 만들기 전에 모든 패키지 태그를 푸시합니다. 릴리스 게시에 실패하면 워크플로를 다시 실행해 누락된 릴리스를 만드세요. **Test Dependencies**는 별도의 Laravel 애플리케이션에 설치된 패키지도 검사합니다.

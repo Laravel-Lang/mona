@@ -128,8 +128,6 @@ Ouvrez l’adresse affichée par `serve` pour vérifier la recherche et les expo
 
 Une fusion dans `main` exporte chaque sous-arborescence de paquet vers la branche `main` de son dépôt et met à jour le brouillon de la publication Mona. Relisez le brouillon et publiez la version sur Mona avec le tag de version commun. Les workflows de publication se déclenchent à la publication de la version.
 
-Le tag de version doit pointer vers un commit dans l’historique de `main`. Faites créer tout nouveau tag de version par une personne habilitée à publier les versions.
-
 La publication exporte son tag et crée la version correspondante dans chaque dépôt de paquet. Elle déclenche aussi la compilation et le déploiement du site de documentation. Vérifiez ensuite les deux workflows. Pour prévisualiser les sous-arborescences de paquet avant publication, lancez manuellement **Export Packages** depuis `main` avec `dry-run` activé. [Export Packages](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [Documentation](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 L’export ignore les exécutions obsolètes pour `main` et pousse tous les tags des paquets avant de créer leurs releases. Si une publication échoue, relancez le workflow pour créer les releases manquantes. **Test Dependencies** vérifie aussi les paquets installés dans une application Laravel distincte.
