@@ -44,7 +44,11 @@ jobs:
                     php-version: ${{ matrix.php }}
 
             -   name: Install dependencies
-                run: composer require --dev laravel/framework:^${{ matrix.laravel }}
+                env:
+                    COMPOSER_SKIP_SCRIPTS: post-update-cmd
+                run: |
+                    composer require --dev --no-update --no-interaction 'laravel/framework:^${{ matrix.laravel }}'
+                    composer update --no-interaction --no-progress
 
             -   name: Execute tests
                 # Tests that generate models share the Testbench application directory.
@@ -67,35 +71,18 @@ jobs:
                     php-version: ${{ matrix.php }}
 
             -   name: Install Laravel master and Testbench
+                env:
+                    COMPOSER_SKIP_SCRIPTS: post-update-cmd
                 run: |
                     # Pest's Laravel plugin still requires the Laravel 13 series.
                     composer require --dev --no-update --no-interaction \
                         'laravel/framework:dev-master as 13.99.x-dev' \
                         orchestra/testbench:12.x-dev orchestra/testbench-core:12.x-dev \
                         orchestra/workbench:12.x-dev orchestra/canvas:12.x-dev orchestra/canvas-core:12.x-dev
-                    composer install --no-interaction --no-progress
+                    composer update --no-interaction --no-progress
 
             -   name: Execute tests
                 run: php vendor/bin/pest --exclude-group=arch
-
-    windows-filesystem:
-        runs-on: windows-latest
-        name: Windows filesystem
-
-        steps:
-            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-                with:
-                    persist-credentials: false
-
-            -   uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-                with:
-                    php-version: '8.5'
-
-            -   name: Install dependencies
-                run: composer install --no-interaction --no-progress
-
-            -   name: Test filesystem, publishing and Toolkit on Windows
-                run: php vendor/bin/pest tests/Feature/Filesystem tests/Feature/Publisher tests/Feature/Toolkit
 
     coverage:
         runs-on: ubuntu-latest

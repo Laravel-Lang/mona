@@ -50,7 +50,7 @@
         "pestphp/pest-plugin-laravel": "^4.1 || ^5.0.1",
         "symfony/var-dumper": "^7.4.24 || ^8.1.12"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
@@ -101,6 +101,11 @@
         },
         "preferred-install": "dist",
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "20.999.x-dev"
+        }
     },
     "scripts": {
         "post-update-cmd": [

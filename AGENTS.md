@@ -23,7 +23,8 @@
 
 ## Documentation
 
-- Update the documentation for every configured documentation locale as part of each code change.
+- Update the relevant documentation in every configured documentation locale when a change affects behavior or instructions that readers rely on.
+- Keep `/contributing` focused on how to contribute. For code changes, update it only when contributors need to follow different steps or requirements to set up the project, make changes, run checks, or submit a contribution.
 - In the current version of the documentation, omit version constraints from dependency installation commands unless the user explicitly requests them. For example, use `composer require laravel-lang/models` instead of `composer require "laravel-lang/models:20.*"`.
 
 ## Testing

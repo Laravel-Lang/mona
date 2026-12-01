@@ -34,7 +34,7 @@
         "laravel-lang/locale-names": "self.version",
         "laravel-lang/locales": "self.version"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
@@ -51,13 +51,19 @@
                 "audit": "report"
             },
             "cooldown": {
-                "period": "3 days"
+                "period": "3 days",
+                "ignore": {
+                    "laravel-lang/*": "We trust the code in our own packages"
+                }
             }
         },
         "preferred-install": "dist",
         "sort-packages": true
     },
     "extra": {
+        "branch-alias": {
+            "dev-main": "20.999.x-dev"
+        },
         "laravel": {
             "providers": [
                 "LaravelLang\\Routes\\LangRoutesServiceProvider"
