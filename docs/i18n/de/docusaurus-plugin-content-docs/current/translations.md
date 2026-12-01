@@ -68,3 +68,5 @@ Füge `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` in `boot
 Wenn Französisch die aktuelle Locale und Englisch die Fallback-Locale ist, kann ein fehlender Schlüssel aus `lang/fr.json` jetzt zu seinem Wert in `lang/en.json` aufgelöst werden.
 
 Verwende `Lang::get($key, fallback: false)` über die Fassade `Illuminate\Support\Facades\Lang`, um nur in der angefragten Locale zu suchen.
+
+Wenn `trans_choice()` eine Übersetzung im Fallback-JSON findet, wählt die Funktion die Pluralform nach den Regeln der Fallback-Locale aus.

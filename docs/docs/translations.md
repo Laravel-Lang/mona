@@ -58,3 +58,5 @@ Run `php artisan help lang:add` to check that the command is registered. If it i
 Add `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` to the application providers in `bootstrap/providers.php`. If the application explicitly lists `Illuminate\Translation\TranslationServiceProvider`, replace that entry with the Mona provider. [Laravel provider registration](https://laravel.com/docs/13.x/providers#registering-providers)
 
 With French as the current locale and English as the fallback, a key missing from `lang/fr.json` can now resolve to its value in `lang/en.json`. Use `Lang::get($key, fallback: false)` with the `Illuminate\Support\Facades\Lang` facade when a lookup should stay in the requested locale.
+
+When `trans_choice()` finds a translation in the fallback JSON, it selects the plural form using the fallback locale’s rules.

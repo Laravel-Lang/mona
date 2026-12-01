@@ -68,3 +68,5 @@ Komutun kayıtlı olup olmadığını `php artisan help lang:add` ile kontrol ed
 Geçerli dil Fransızca, yedek dil İngilizce olduğunda `lang/fr.json` dosyasında bulunmayan bir anahtar artık `lang/en.json` dosyasındaki değerine çözümlenebilir.
 
 Aramayı istenen yerel ayarla sınırlamak için `Illuminate\Support\Facades\Lang` üzerinden `Lang::get($key, fallback: false)` çağrısını kullanın.
+
+`trans_choice()` çeviriyi yedek JSON dosyasında bulduğunda çoğul biçimi yedek yerel ayarın kurallarına göre seçer.

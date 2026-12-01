@@ -68,3 +68,5 @@ php artisan lang:rm de_CH
 如果当前语言区域为法语、回退语言区域为英语，那么 `lang/fr.json` 中缺少的键就可以使用 `lang/en.json` 中的值。
 
 如果只需在指定的语言区域查找，请通过 `Illuminate\Support\Facades\Lang` 门面调用 `Lang::get($key, fallback: false)`。
+
+如果 `trans_choice()` 在回退 JSON 中找到译文，它会按照回退语言区域的规则选择复数形式。

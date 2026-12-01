@@ -68,3 +68,5 @@ php artisan lang:rm de_CH
 현재 로캘이 프랑스어이고 대체 로캘이 영어라면, 이제 `lang/fr.json`에 없는 키의 값을 `lang/en.json`에서 가져올 수 있습니다.
 
 요청한 로캘에서만 조회하려면 `Illuminate\Support\Facades\Lang` 파사드를 통해 `Lang::get($key, fallback: false)`를 호출하세요.
+
+`trans_choice()`가 대체 로캘의 JSON에서 번역을 찾으면 해당 로캘의 규칙에 따라 복수형을 선택합니다.

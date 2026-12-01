@@ -68,3 +68,5 @@ Agrega `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` a los p
 Si el francés es la configuración regional actual y el inglés es la de reserva, una clave ausente de `lang/fr.json` puede recuperar ahora su valor de `lang/en.json`.
 
 Si quieres buscar solo en la configuración regional solicitada, usa `Lang::get($key, fallback: false)` mediante la fachada `Illuminate\Support\Facades\Lang`.
+
+Cuando `trans_choice()` encuentra una traducción en el JSON de reserva, la función elige la forma plural según las reglas de la configuración regional de reserva.

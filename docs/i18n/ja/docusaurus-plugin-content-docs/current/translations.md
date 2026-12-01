@@ -68,3 +68,5 @@ JSON にキーが見つからない場合、`laravel-lang/json-fallback` は PHP
 現在のロケールがフランス語で、フォールバックが英語の場合、`lang/fr.json` にないキーの値を `lang/en.json` から取得できます。
 
 指定したロケールのみに検索を限定するには、`Illuminate\Support\Facades\Lang` ファサードで `Lang::get($key, fallback: false)` を呼び出します。
+
+`trans_choice()` がフォールバックロケールの JSON で翻訳を見つけた場合、そのロケールの規則に従って複数形を選びます。

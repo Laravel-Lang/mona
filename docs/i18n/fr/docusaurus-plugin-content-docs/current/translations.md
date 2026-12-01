@@ -68,3 +68,5 @@ Ajoutez `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` aux fo
 Si le français est la langue active et l’anglais la langue de repli, une clé absente de `lang/fr.json` peut désormais correspondre à sa valeur dans `lang/en.json`.
 
 Pour limiter la recherche à la langue demandée, appelez `Lang::get($key, fallback: false)` via la façade `Illuminate\Support\Facades\Lang`.
+
+Lorsque `trans_choice()` trouve une traduction dans le JSON de repli, la fonction choisit la forme plurielle selon les règles de la langue de repli.

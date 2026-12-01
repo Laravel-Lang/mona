@@ -68,3 +68,5 @@ Adicione `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` aos p
 Com o francês como localidade atual e o inglês como fallback, uma chave ausente em `lang/fr.json` pode agora retornar o valor correspondente em `lang/en.json`.
 
 Para restringir a busca à localidade solicitada, use `Lang::get($key, fallback: false)` pela fachada `Illuminate\Support\Facades\Lang`.
+
+Quando `trans_choice()` encontra uma tradução no JSON de fallback, a função escolhe a forma plural de acordo com as regras da localidade de fallback.

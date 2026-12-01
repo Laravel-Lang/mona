@@ -68,3 +68,5 @@ Buyruq har bir lokal uchun `DONE`, `PROTECTED`, `INVALID`, `SKIP` yoki `FAILED` 
 Joriy lokal fransuz tili, zaxira lokal esa ingliz tili bo‘lsa, `lang/fr.json` da yo‘q kalit uchun endi `lang/en.json` dagi qiymat qaytishi mumkin.
 
 Qidiruvni so‘ralgan lokal bilan cheklash uchun `Illuminate\Support\Facades\Lang` fasadi orqali `Lang::get($key, fallback: false)` chaqiruvini ishlating.
+
+`trans_choice()` tarjimani zaxira JSON faylidan topganda, ko‘plik shaklini zaxira lokal qoidalariga ko‘ra tanlaydi.
