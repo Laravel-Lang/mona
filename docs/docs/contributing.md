@@ -128,6 +128,8 @@ Open the address printed by `serve` to check search and the generated Markdown e
 
 Merging into `main` exports each package subtree to its repository's `main` branch and updates the Mona release draft. Review the draft and publish the release in Mona with the shared version tag. A tag alone does not trigger the release workflows.
 
+A release tag must point to a commit in the history of `main`. Have an authorized release publisher create any new release tag.
+
 Publishing the release exports its tag and creates the matching release in each package repository. It also triggers the documentation site build and deployment. Check both workflows after publication. To preview the package splits before publishing, run **Export Packages** manually from `main` with `dry-run` enabled. [Export Packages](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [Documentation](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 Export skips outdated runs for `main` and pushes every package tag before creating any package release. If publishing a package release fails, rerun the workflow to create the missing releases. The **Test Dependencies** workflow also checks the installed packages in a separate Laravel application.

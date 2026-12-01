@@ -75,6 +75,16 @@ jobs:
                     fetch-depth: 0
                     persist-credentials: false
 
+            -   name: Verify release commit is in main history
+                if: github.event_name == 'release'
+                shell: bash
+                run: |
+                    if ! git merge-base --is-ancestor HEAD refs/remotes/origin/main; then
+                        echo "::error::Release commit $GITHUB_SHA could not be verified in main history."
+                        exit 1
+                    fi
+                    echo "Verified release commit $GITHUB_SHA in main history."
+
             -   name: Split package history
                 id: split
                 shell: bash

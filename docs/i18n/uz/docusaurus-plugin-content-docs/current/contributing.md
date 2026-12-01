@@ -128,6 +128,8 @@ Qidiruv va yaratilgan Markdown fayllarini tekshirish uchun `serve` ko‘rsatgan 
 
 `main` tarmog‘iga birlashtirish har bir paket qismini o‘z repozitoriysidagi `main` tarmog‘iga eksport qiladi va Mona reliz qoralamasini yangilaydi. Qoralamani ko‘rib chiqing va Mona’da umumiy versiya tegi bilan relizni e’lon qiling. Faqat teg yaratish reliz jarayonlarini boshlamaydi.
 
+Reliz tegi `main` tarmog‘i tarixidagi kommitga ishora qilishi kerak. Yangi reliz tegi kerak bo‘lsa, vakolatli reliz mas’ulidan uni yaratishni so‘rang.
+
 Relizni e’lon qilish uning tegini eksport qiladi va har bir paket repozitoriysida mos relizni yaratadi. Hujjatlar saytini yig‘ish va joylashtirish ham boshlanadi. Relizdan keyin ikkala jarayonni tekshiring. Paketlar qanday ajratilishini oldindan ko‘rish uchun `main` tarmog‘idan **Export Packages** jarayonini `dry-run` yoqilgan holda ishga tushiring. [Paketlarni eksport qilish](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [Hujjatlar](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 Eksport `main` uchun eskirgan ishga tushirishlarni o‘tkazib yuboradi va paket relizlarini yaratishdan oldin barcha teglarni yuboradi. Nashr muvaffaqiyatsiz tugasa, yetishmayotgan relizlarni yaratish uchun ish jarayonini qayta ishga tushiring. **Test Dependencies** alohida Laravel ilovasiga o‘rnatilgan paketlarni ham tekshiradi.

@@ -128,6 +128,8 @@ npm run serve
 
 Ein Merge in `main` exportiert jeden Paket-Unterbaum in den Branch `main` seines Repositorys und aktualisiert den Release-Entwurf von Mona. Prüfe den Entwurf und veröffentliche das Mona-Release mit dem gemeinsamen Versions-Tag. Die Release-Workflows reagieren auf die Veröffentlichung des Releases.
 
+Ein Release-Tag muss auf einen Commit in der Historie von `main` zeigen. Lass neue Release-Tags von einer Person erstellen, die zur Veröffentlichung von Releases berechtigt ist.
+
 Die Veröffentlichung exportiert den Tag und erstellt das zugehörige Release in jedem Paket-Repository. Sie startet auch den Build und das Deployment der Dokumentationswebsite. Prüfe beide Workflows danach. Um die Aufteilung der Pakete vorab zu prüfen, starte **Export Packages** manuell aus `main` mit aktiviertem `dry-run`. [Export Packages](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [Documentation](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 Der Export überspringt veraltete Läufe für `main` und pusht alle Paket-Tags, bevor er Paket-Releases anlegt. Schlägt die Veröffentlichung fehl, starte den Workflow erneut, um die fehlenden Releases anzulegen. **Test Dependencies** prüft die installierten Pakete auch in einer separaten Laravel-Anwendung.

@@ -128,6 +128,8 @@ npm run serve
 
 合并到 `main` 后，各包的子树会导出到对应仓库的 `main` 分支，Mona 的发布草稿也会更新。检查草稿，然后在 Mona 中使用统一的版本标签发布。仅创建标签不会触发发布工作流。
 
+发布标签必须指向 `main` 分支历史中的提交。需要新标签时，请由获授权的发布人员创建。
+
 发布版本后，工作流会导出标签并在各包仓库中创建对应的版本，同时触发文档网站的构建和部署。发布后请检查这两个工作流。要先预览包的拆分结果，请从 `main` 手动运行 **Export Packages**，并启用 `dry-run`。[导出软件包](https://github.com/Laravel-Lang/mona/actions/workflows/export-packages.yml) · [文档](https://github.com/Laravel-Lang/mona/actions/workflows/docs.yml)
 
 导出流程会跳过 `main` 上已过期的运行，并在创建包的 Release 之前推送所有包的标签。如果发布失败，请重新运行工作流以创建缺失的 Release。**Test Dependencies** 还会在独立的 Laravel 应用中检查已安装的包。
