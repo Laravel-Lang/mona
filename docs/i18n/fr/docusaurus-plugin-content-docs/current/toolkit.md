@@ -76,6 +76,8 @@ Toolkit conserve les fichiers de `source/`. Il supprime les anciens fichiers de 
 
 `migrate-locales` vérifie et prépare les entrées avant de remplacer les dictionnaires. Les originaux sont supprimés après la publication des nouveaux fichiers.
 
+Si des fichiers sources PHP associent des expressions différentes à une même clé, `migrate-locales` indique la clé et les chemins des deux fichiers, puis s’arrête avant toute écriture ou suppression de fichier. La même clé peut figurer dans plusieurs fichiers sources avec la même expression.
+
 ## Importer des sources depuis une archive ZIP {#import-sources-from-a-zip-archive}
 
 ```bash

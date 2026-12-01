@@ -76,6 +76,8 @@ Toolkit 会保留 `source/` 中的源文件，并删除已成功迁移的旧版�
 
 `migrate-locales` 会在替换词典前检查输入并准备结果，发布新词典后才删除原文件。
 
+如果 PHP 源文件为同一个键指定了不同的源短语，`migrate-locales` 会报告该键和两个文件的路径，并在写入或删除任何文件前停止。多个源文件可以为同一个键指定相同的短语。
+
 ## 从 ZIP 压缩包导入源文件 {#import-sources-from-a-zip-archive}
 
 ```bash

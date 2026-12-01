@@ -76,6 +76,8 @@ Die Dateien in `source/` bleiben erhalten. Toolkit löscht die alten Wörterbuch
 
 `migrate-locales` prüft und verarbeitet die Eingaben, bevor es Wörterbücher ersetzt. Die Originale werden nach Veröffentlichung der neuen Dateien gelöscht.
 
+Wenn PHP-Quelldateien demselben Schlüssel unterschiedliche Quelltexte zuweisen, meldet `migrate-locales` den Schlüssel und beide Dateipfade. Der Befehl bricht ab, bevor er Dateien schreibt oder löscht. Derselbe Schlüssel darf in mehreren Quelldateien mit demselben Quelltext vorkommen.
+
 ## Quellen aus einem ZIP-Archiv importieren {#import-sources-from-a-zip-archive}
 
 ```bash

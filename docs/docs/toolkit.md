@@ -76,6 +76,8 @@ Toolkit keeps files in `source/` and deletes the legacy dictionaries and exclusi
 
 `migrate-locales` checks and prepares its inputs before replacing dictionaries. It removes the original dictionaries after publishing the replacements.
 
+If PHP source files assign different phrases to the same key, `migrate-locales` reports the key and both file paths and stops before writing or deleting any files. The same key may appear in multiple source files with the same phrase.
+
 ## Import sources from a ZIP archive
 
 ```bash

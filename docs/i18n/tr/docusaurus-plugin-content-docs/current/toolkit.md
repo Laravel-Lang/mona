@@ -76,6 +76,8 @@ Toolkit `source/` dizinindeki dosyaları korur. Girdi aktardığı eski sözlük
 
 `migrate-locales` sözlükleri değiştirmeden önce girdileri doğrular ve hazırlar. Özgün sözlükleri, yenileri yayımlandıktan sonra siler.
 
+PHP kaynak dosyalarında aynı anahtara farklı ifadeler atanırsa `migrate-locales` anahtarı ve her iki dosyanın yolunu bildirir, ardından dosyaları yazmadan veya silmeden önce durur. Aynı anahtar, aynı ifadeyle birden fazla kaynak dosyada yer alabilir.
+
 ## ZIP arşivinden kaynak içe aktarma {#import-sources-from-a-zip-archive}
 
 ```bash

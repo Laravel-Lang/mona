@@ -76,6 +76,8 @@ Buyruq `source/` katalogidagi fayllarni saqlaydi. Maqsad sifatida alohida katalo
 
 `migrate-locales` lug‘atlarni almashtirishdan oldin kirish ma’lumotlarini tekshiradi va tayyorlaydi. Asl lug‘atlar yangi fayllar nashr etilgach o‘chiriladi.
 
+Agar PHP manba fayllarida bir xil kalitga turli iboralar mos kelsa, `migrate-locales` kalit va ikkala faylning yo‘lini ko‘rsatib, fayllarni yozish yoki o‘chirishdan oldin to‘xtaydi. Bir xil ibora bilan bitta kalit bir nechta manba faylida takrorlanishi mumkin.
+
 ## ZIP arxividan manbalarni import qilish {#import-sources-from-a-zip-archive}
 
 ```bash

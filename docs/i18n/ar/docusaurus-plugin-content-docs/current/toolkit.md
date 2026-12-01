@@ -76,6 +76,8 @@ php src/Toolkit/bin/toolkit migrate-locales path/to/legacy-pack --target=path/to
 
 يتحقق `migrate-locales` من المدخلات ويجهزها قبل استبدال القواميس. ويحذف القواميس الأصلية بعد نشر البدائل.
 
+إذا ربط ملفا مصدر PHP المفتاح نفسه بعبارتين مختلفتين، يعرض `migrate-locales` المفتاح ومساري الملفين، ثم يتوقف قبل كتابة أي ملف أو حذفه. يمكن أن يتكرر المفتاح في أكثر من ملف مصدر ما دامت العبارة المرتبطة به واحدة.
+
 ## استيراد المصادر من أرشيف ZIP {#import-sources-from-a-zip-archive}
 
 ```bash
