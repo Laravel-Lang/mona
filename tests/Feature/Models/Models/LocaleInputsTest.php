@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Eloquent\Model;
 use LaravelLang\Exceptions\UnknownLocaleException;
 use LaravelLang\LocaleList\Locale;
 use LaravelLang\LocaleNames\LocaleData;
@@ -45,7 +46,7 @@ test('all forms of a locale refer to the same translation', function (Locale|Loc
 test('rejects invalid explicit locales without changing the current translation', function (string $locale): void {
     $model = fakeTestModel(main: 'Bonjour');
 
-    expect(fn () => $model->setTranslation('title', 'Salut', $locale))->toThrow(UnknownLocaleException::class);
+    expect(fn (): Model => $model->setTranslation('title', 'Salut', $locale))->toThrow(UnknownLocaleException::class);
 
     expect($model->getTranslation('title', FakeLocale::Default))->toBe('Bonjour');
 })->with([
