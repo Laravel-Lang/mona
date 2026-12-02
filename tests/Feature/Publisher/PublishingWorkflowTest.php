@@ -990,7 +990,7 @@ test('rejects linked manifests in installed packages', function (bool $dangling)
         expect(fn () => artisan('lang:add', ['locales' => ['sv']])->run())
             ->toThrow(InvalidTranslationPathException::class);
     } finally {
-        unlink($manifest);
+        File::delete($manifest);
     }
 })->with(['existing target' => false, 'dangling target' => true]);
 
