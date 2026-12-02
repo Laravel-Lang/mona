@@ -1,0 +1,94 @@
+name: Merge Code Style
+
+on:
+    workflow_run:
+        workflows: [Code Style, Composer, Tests, Test Dependencies]
+        types: [completed]
+        branches: ['code-style-*']
+
+permissions:
+    actions: read
+    contents: read
+    pull-requests: read
+
+jobs:
+    merge:
+        runs-on: ubuntu-latest
+        if: |
+            github.repository == 'Laravel-Lang/mona' &&
+            github.event.workflow_run.event == 'pull_request' &&
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
+        concurrency: code-style-merge-${{ github.event.workflow_run.head_branch }}
+        env:
+            HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+            HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+
+        steps:
+            -   name: Verify the pull request and its CI runs
+                id: checked-pr
+                shell: bash
+                env:
+                    GH_TOKEN: ${{ github.token }}
+                run: |
+                    if [[ ! "$HEAD_BRANCH" =~ ^code-style-[a-z0-9]+$ || ! "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+                        exit 0
+                    fi
+
+                    pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+                        -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$HEAD_BRANCH" |
+                        jq -c --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" --arg sha "$HEAD_SHA" '
+                            map(select(.draft == false and .head.repo.full_name == $repo and
+                                .head.ref == $branch and .head.sha == $sha)) |
+                            if length == 1 then .[0] | {number, author: .user.login} else empty end
+                        ')
+                    if [[ -z "$pr" ]]; then
+                        exit 0
+                    fi
+
+                    author=$(jq -er '.author' <<< "$pr")
+                    signed_by_author=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA" |
+                        jq -r --arg author "$author" '
+                            .author.login == $author and .committer.login == "web-flow" and .commit.verification.verified
+                        ')
+                    if [[ "$signed_by_author" != true ]]; then
+                        echo "Skipping $HEAD_SHA because the PR author did not sign it through GitHub."
+                        exit 0
+                    fi
+
+                    runs=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/actions/runs" \
+                        -f event=pull_request -f branch="$HEAD_BRANCH" -f head_sha="$HEAD_SHA" -f per_page=100)
+                    ci_passed=$(jq -sr --arg repo "$GITHUB_REPOSITORY" --arg author "$author" '
+                        [.[].workflow_runs[] | select(.head_repository.full_name == $repo)] |
+                        group_by(.path) | map(max_by(.id) |
+                            select(.conclusion == "success" and .actor.login == $author) | .path) as $passed |
+                        all(["code-style", "composer", "tests", "test-dependencies"][];
+                            ".github/workflows/\(.).yml" as $path | $passed | index($path) != null)
+                    ' <<< "$runs")
+                    if [[ "$ci_passed" != true ]]; then
+                        echo "Waiting for successful Code Style, Composer, Tests, and Test Dependencies runs at $HEAD_SHA."
+                        exit 0
+                    fi
+
+                    printf 'number=%s\nauthor=%s\n' "$(jq -er '.number' <<< "$pr")" "$author" >> "$GITHUB_OUTPUT"
+
+            -   name: Create Code Style merge token
+                if: steps.checked-pr.outputs.number != ''
+                id: app-token
+                uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+                with:
+                    client-id: ${{ secrets.APP_CODE_STYLE_CLIENT_ID }}
+                    private-key: ${{ secrets.APP_CODE_STYLE_PRIVATE_KEY }}
+                    permission-contents: write
+
+            -   name: Squash merge Code Style PR
+                if: steps.checked-pr.outputs.author == format('{0}[bot]', steps.app-token.outputs.app-slug)
+                shell: bash
+                env:
+                    GH_TOKEN: ${{ steps.app-token.outputs.token }}
+                    PR_NUMBER: ${{ steps.checked-pr.outputs.number }}
+                run: |
+                    echo "[FIX] Squash-merging Code Style PR #$PR_NUMBER at $HEAD_SHA."
+                    gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/merge" \
+                        --raw-field merge_method=squash \
+                        --raw-field sha="$HEAD_SHA" | jq -e '.merged'
