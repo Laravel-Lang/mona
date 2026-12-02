@@ -213,6 +213,29 @@ it('resolves a relative final destination from the current directory', function 
         ->and(is_dir($this->downloadRoot . '/source'))->toBeFalse();
 });
 
+it('rejects a relative destination if the current directory has been removed', function (): void {
+    if (PHP_OS_FAMILY === 'Windows') {
+        $this->markTestSkipped('Windows keeps the current directory open.');
+    }
+
+    $previous = getcwd();
+    $current  = $this->downloadRoot . '/current';
+    $this->downloadFilesystem->ensureDirectoryExists($current);
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+
+    try {
+        expect(chdir($current))->toBeTrue()
+            ->and(rmdir($current))->toBeTrue();
+
+        expect($tester->execute(downloadOptions($this->downloadRoot, ['--directory' => 'chosen/framework/13.x'])))->toBe(Command::FAILURE)
+            ->and($tester->getDisplay())->toContain('Unable to resolve the current working directory.');
+    } finally {
+        chdir($previous);
+    }
+
+    $this->downloadHttp->assertNothingSent();
+});
+
 it('refuses to replace a source path that is already a file', function (): void {
     $this->downloadFilesystem->put($this->downloadRoot . '/source', 'Existing file');
     $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
@@ -395,6 +418,23 @@ it('enforces the ZIP per-file limit for an ordinary stored entry', function (): 
         ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
 });
 
+it('enforces the ZIP entry count limit even when the entries are empty', function (): void {
+    $entries = [];
+
+    for ($index = 1; $index <= 25_001; $index++) {
+        $entries["repo/entry-$index.txt"] = '';
+    }
+
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, $entries));
+    $tester = downloadTester($this->downloadFilesystem, $this->downloadHttp);
+    $target = $this->downloadRoot . '/source/framework/13.x';
+
+    expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('The ZIP archive exceeds the limits for entry count or expanded size.')
+        ->and(is_dir($target))->toBeFalse()
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
+});
+
 it('enforces the download size limit on a stream with no declared length', function (): void {
     $target = $this->downloadRoot . '/source/framework/13.x';
     $this->downloadFilesystem->ensureDirectoryExists($target);
@@ -468,6 +508,29 @@ it('leaves an existing destination with a symbolic link untouched', function ():
         ->and(realpath($link))->toBe(realpath($linkedFile))
         ->and($this->downloadFilesystem->get($linkedFile))->toBe('Original')
         ->and($this->downloadFilesystem->exists($target . '/framework.json'))->toBeFalse();
+});
+
+it('leaves an existing destination with a named pipe untouched', function (): void {
+    if (function_exists('posix_mkfifo') === false) {
+        $this->markTestSkipped('Creating named pipes requires POSIX support.');
+    }
+
+    $target = $this->downloadRoot . '/source/framework/13.x';
+    $pipe   = $target . '/pipe';
+    $this->downloadFilesystem->ensureDirectoryExists($target);
+    $this->downloadFilesystem->put($target . '/keep.txt', 'Keep');
+    expect(posix_mkfifo($pipe, 0o600))->toBeTrue();
+
+    downloadFake($this->downloadHttp, downloadZip($this->downloadRoot, ['repo/app.php' => '<?php __("A message");']));
+    $filesystem = Mockery::mock(Filesystem::class)->makePartial();
+    $filesystem->shouldNotReceive('copyDirectory');
+    $tester = downloadTester($filesystem, $this->downloadHttp);
+
+    expect($tester->execute(downloadOptions($this->downloadRoot)))->toBe(Command::FAILURE)
+        ->and($tester->getDisplay())->toContain('Unable to inspect source files in:')
+        ->and(filetype($pipe))->toBe('fifo')
+        ->and($this->downloadFilesystem->get($target . '/keep.txt'))->toBe('Keep')
+        ->and(is_dir(downloadState($target) . '/work'))->toBeFalse();
 });
 
 it('preserves existing files if preparation or either directory move fails', function (string $step, bool $throws = false): void {

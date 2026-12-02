@@ -49,6 +49,14 @@ test('fallback JSON uses its own plural rules when the current PHP key exists', 
     expect(Lang::choice('collision.apples', 5))->toBe('5 яблок');
 });
 
+test('a PHP translation uses the requested locale for plural rules', function (?string $fallback): void {
+    ensureLang('ru');
+    file_put_contents(lang_path('ru/fruit.php'), '<?php return ["apples" => ":count яблоко|:count яблока|:count яблок"];');
+    Lang::setFallback($fallback);
+
+    expect(Lang::choice('fruit.apples', 5, locale: 'ru'))->toBe('5 яблок');
+})->with(['with fallback' => ['de'], 'without fallback' => [null]]);
+
 test('detects untranslated keys in fallback JSON only when fallback is enabled', function (): void {
     file_put_contents(lang_path('de.json'), json_encode(['Save' => 'Save', 'Discard' => null], JSON_THROW_ON_ERROR));
 

@@ -16,17 +16,19 @@ use Workbench\App\Models\User;
 use function Pest\Laravel\artisan;
 
 test('generate many models', function (): void {
-    $path = sprintf(
-        '%s/_ide_helper_models_%s.php',
-        app(ModelLangConfig::class)->helpers,
-        hash('xxh128', TestModel::class)
-    );
+    $directory = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $path      = "$directory/_ide_helper_models_" . hash('xxh128', TestModel::class) . '.php';
 
-    artisan(ModelsHelperCommand::class)->assertSuccessful()->run();
+    config(['localization_models.helpers' => $directory]);
 
-    expect($path)->toBeReadableFile();
+    try {
+        artisan(ModelsHelperCommand::class)->assertSuccessful()->run();
 
-    expect(file_get_contents($path))->toMatchSnapshot();
+        expect($path)->toBeReadableFile();
+        expect(file_get_contents($path))->toMatchSnapshot();
+    } finally {
+        File::deleteDirectory($directory);
+    }
 });
 
 test('generate one model', function (): void {
@@ -88,6 +90,36 @@ test('full regeneration rejects a file at the helper directory path', function (
         expect(File::get($path))->toBe('Existing content');
     } finally {
         File::delete($path);
+    }
+});
+
+test('full regeneration reports a stale helper file that cannot be removed', function (): void {
+    $path    = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $stale   = "$path/_ide_helper_models_stale.php";
+    $windows = PHP_OS_FAMILY === 'Windows';
+    $blocked = $windows ? $stale : $path;
+
+    try {
+        File::ensureDirectoryExists($path);
+        File::put($stale, 'Existing content');
+        expect(chmod($blocked, $windows ? 0o444 : 0o555))->toBeTrue();
+
+        if (is_writable($blocked)) {
+            test()->markTestSkipped('This environment can write to the read-only fixture.');
+        }
+
+        config(['localization_models.helpers' => $path]);
+
+        artisan(ModelsHelperCommand::class)->expectsOutputToContain('Unable to remove the IDE helper file')->assertFailed()->run();
+
+        expect(File::get($stale))->toBe('Existing content')
+            ->and(File::files($path))->toHaveCount(1);
+    } finally {
+        if (file_exists($blocked)) {
+            chmod($blocked, 0o755);
+        }
+
+        File::deleteDirectory($path);
     }
 });
 

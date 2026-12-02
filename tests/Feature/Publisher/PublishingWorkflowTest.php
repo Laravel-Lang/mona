@@ -918,6 +918,9 @@ test('discovers only manifests in their registered Composer package directories'
     $unregistered = base_path('vendor/tests/unregistered');
     $different    = base_path('vendor/tests/different');
     $installed    = base_path('installed/different');
+    $nonFile      = installPublisherPackage('tests/non-file-manifest');
+
+    File::ensureDirectoryExists("$nonFile/laravel_lang.json");
 
     writePublisherFiles([
         "$custom/laravel_lang.json"       => ['plugins' => []],
@@ -1301,6 +1304,57 @@ test('preserves independent edits and reports partial rollback after a later wri
         ->and(File::get($kept))->toBe('Keep the unrelated file');
 });
 
+test('preserves newly linked destinations when publication and rollback fail', function (): void {
+    writePublisherPackage('tests/linked-rollback', [], [
+        'messages.php' => '{locale}/messages.php',
+        'failure.json' => '{locale}.json',
+    ], [
+        'source/messages.php' => ['message' => 'Updated'],
+        'source/failure.json' => ['Failure probe' => 'Probe'],
+    ]);
+
+    $messages = lang_path('de/messages.php');
+    $blocked  = lang_path('de.json');
+    $shared   = $this->publisherRoot . '/shared';
+    $kept     = "$shared/keep.php";
+    writePublisherFiles([$messages => ['message' => 'Original'], $kept => ['message' => 'Unrelated']]);
+    $original = File::get($messages);
+
+    $this->partialMock(Filesystem::class)
+        ->shouldReceive('put')
+        ->once()
+        ->with(Mockery::type('string'), Mockery::on(static fn (string $content): bool => str_contains($content, 'Failure probe')))
+        ->andReturnUsing(static function (string $temporary, string $contents) use ($messages, $blocked, $shared): false|int {
+            unlink($messages);
+            linkPublisherDirectory($messages, $shared);
+            linkPublisherDirectory($blocked, $shared);
+
+            return file_put_contents($temporary, $contents);
+        });
+
+    try {
+        artisan('lang:update')->run();
+        $this->fail('The command must report an incomplete rollback.');
+    } catch (TranslationRollbackException $exception) {
+        $backups = File::glob(lang_path('de/.mona-*.tmp'));
+
+        expect($exception->getPrevious())->toBeInstanceOf(FileWriteException::class)
+            ->and($exception->getPrevious()->getMessage())->toContain('de.json')
+            ->and($exception->getMessage())->toContain('messages.php (backup:')
+            ->and($backups)->toHaveCount(1)
+            ->and(File::get($backups[0]))->toBe($original)
+            ->and(File::getRequire("$messages/keep.php"))->toBe(['message' => 'Unrelated'])
+            ->and(File::getRequire("$blocked/keep.php"))->toBe(['message' => 'Unrelated'])
+            ->and(File::glob(lang_path('.mona-*.tmp')))->toBe([]);
+    } finally {
+        foreach ([$messages, $blocked] as $path) {
+            if (is_dir($path)) {
+                unlinkPublisherDirectory($path);
+            }
+        }
+    }
+});
+
 test('preserves translations when a backup fails and succeeds on retry', function (bool $partial): void {
     writePublisherPackage('tests/backup', [], [
         'messages.php' => '{locale}/messages.php',
@@ -1379,13 +1433,13 @@ test('rolls back publication when a newly created destination directory disappea
         ->and(File::getRequire("$nested/new.php"))->toBe(['message' => 'New translation']);
 });
 
-test('preserves the original Windows file name and bytes when mappings use different letter case', function (): void {
-    if (PHP_OS_FAMILY !== 'Windows') {
+test('preserves translations when a target is an existing directory and succeeds on retry', function (string $filename): void {
+    if ($filename === 'Messages.php' && PHP_OS_FAMILY !== 'Windows') {
         $this->markTestSkipped('This regression needs Windows file paths.');
     }
 
     writePublisherPackage('tests/translations', [], [
-        'first.php'   => '{locale}/Messages.php',
+        'first.php'   => "{locale}/$filename",
         'second.php'  => '{locale}/messages.php',
         'blocked.php' => '{locale}/blocked.php',
     ], [
@@ -1395,23 +1449,24 @@ test('preserves the original Windows file name and bytes when mappings use diffe
     ]);
 
     $existing = lang_path('de/messages.php');
-    $blocked  = lang_path('de/blocked.php');
-    writePublisherFiles([$existing => ['message' => 'Original']]);
+    $kept     = lang_path('de/blocked.php/keep.php');
+    writePublisherFiles([$existing => ['message' => 'Original'], $kept => ['message' => 'Unrelated']]);
     $original = File::get($existing);
-    File::ensureDirectoryExists($blocked);
 
     artisan('lang:update')->assertFailed()->run();
 
     expect(File::get($existing))->toBe($original)
         ->and(basename(realpath($existing)))->toBe('messages.php')
+        ->and(File::getRequire($kept))->toBe(['message' => 'Unrelated'])
         ->and(File::glob(lang_path('de/.mona-*')))->toBe([]);
 
-    rmdir($blocked);
+    File::deleteDirectory(dirname($kept));
     artisan('lang:update')->assertSuccessful()->run();
 
     expect(File::getRequire($existing))->toBe(['message' => 'Second'])
-        ->and(basename(realpath($existing)))->toBe('messages.php');
-});
+        ->and(basename(realpath($existing)))->toBe('messages.php')
+        ->and(File::getRequire(lang_path('de/blocked.php')))->toBe(['message' => 'Third']);
+})->with(['same file name' => 'messages.php', 'Windows case-insensitive file name' => 'Messages.php']);
 
 function publisherTranslationPaths(string $locale): array
 {

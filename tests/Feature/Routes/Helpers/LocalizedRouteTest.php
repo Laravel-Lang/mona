@@ -52,6 +52,22 @@ test('a generated locale root opens the localized optional page route', function
     get('/' . FakeLocale::Uninstalled)->assertRedirect('/');
 });
 
+test('a multi-segment route reserves locale slugs only in the first parameter', function (): void {
+    setCustomLocale();
+
+    Route::localizedGroup(function (): void {
+        Route::get('/{page}/{section}', fn (string $page, string $section): array => [
+            'locale'  => app()->getLocale(),
+            'page'    => $page,
+            'section' => $section,
+        ]);
+    });
+
+    get('/de/updates')->assertNotFound();
+    get('/news/de')->assertOk()->assertExactJson(['locale' => 'en', 'page' => 'news', 'section' => 'de']);
+    get('/de/news/updates')->assertOk()->assertExactJson(['locale' => 'de', 'page' => 'news', 'section' => 'updates']);
+});
+
 test('fallback locale stays in URLs whose unprefixed page slug is reserved', function (): void {
     setCustomLocale();
     config()->set('app.fallback_locale', FakeLocale::English);
