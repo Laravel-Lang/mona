@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "Dél-Afrikai Köztársaság"
+        "localized": "Dél-afrikai Köztársaság"
     },
     "ak": {
         "code": "GH",
@@ -56,7 +56,7 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
+        "native": "Bosna i Hercegovina",
         "localized": "Bosznia-Hercegovina"
     },
     "ca": {
@@ -67,7 +67,7 @@
     "ceb": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Fülöp-Szigetek"
+        "localized": "Fülöp-szigetek"
     },
     "ckb": {
         "code": "IQ",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Ghána"
     },
     "el": {
@@ -162,7 +162,7 @@
     "fil": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Fülöp-Szigetek"
+        "localized": "Fülöp-szigetek"
     },
     "fr": {
         "code": "FR",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Kongó – Kinshasa"
     },
     "lo": {
@@ -567,7 +567,7 @@
     "tl": {
         "code": "PH",
         "native": "Philippines",
-        "localized": "Fülöp-Szigetek"
+        "localized": "Fülöp-szigetek"
     },
     "tr": {
         "code": "TR",
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Dél-Afrikai Köztársaság"
+        "native": "EMzantsi Afrika",
+        "localized": "Dél-afrikai Köztársaság"
     },
     "yi": {
         "code": "001",
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Hongkong Kkt"
+        "localized": "Hongkong KKT"
     },
     "zh_TW": {
         "code": "TW",
@@ -642,6 +642,6 @@
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "Dél-Afrikai Köztársaság"
+        "localized": "Dél-afrikai Köztársaság"
     }
 }

@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bosna A Hercegovina"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosna a Hercegovina"
     },
     "ca": {
         "code": "ES",
@@ -82,7 +82,7 @@
     "cy": {
         "code": "GB",
         "native": "Y Deyrnas Unedig",
-        "localized": "Spojené Kráľovstvo"
+        "localized": "Spojené kráľovstvo"
     },
     "da": {
         "code": "DK",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Ghana"
     },
     "el": {
@@ -122,7 +122,7 @@
     "en": {
         "code": "US",
         "native": "United States",
-        "localized": "Spojené Štáty"
+        "localized": "Spojené štáty"
     },
     "en_CA": {
         "code": "CA",
@@ -182,7 +182,7 @@
     "gd": {
         "code": "GB",
         "native": "An Rìoghachd Aonaichte",
-        "localized": "Spojené Kráľovstvo"
+        "localized": "Spojené kráľovstvo"
     },
     "gl": {
         "code": "ES",
@@ -202,7 +202,7 @@
     "haw": {
         "code": "US",
         "native": "ʻAmelika Hui Pū ʻIa",
-        "localized": "Spojené Štáty"
+        "localized": "Spojené štáty"
     },
     "he": {
         "code": "IL",
@@ -306,8 +306,8 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
-        "localized": "Konžská Demokratická Republika"
+        "native": "Republíki ya Kongó Demokratíki",
+        "localized": "Konžská demokratická republika"
     },
     "lo": {
         "code": "LA",
@@ -611,7 +611,7 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "Južná Afrika"
     },
     "yi": {
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Hongkong – Oao Číny"
+        "localized": "Hongkong – OAO Číny"
     },
     "zh_TW": {
         "code": "TW",

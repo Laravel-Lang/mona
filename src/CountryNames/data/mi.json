@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "Āwherika Ki Te Tonga"
+        "localized": "Āwherika ki te Tonga"
     },
     "ak": {
         "code": "GH",
@@ -56,7 +56,7 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
+        "native": "Bosna i Hercegovina",
         "localized": "Ba"
     },
     "ca": {
@@ -82,7 +82,7 @@
     "cy": {
         "code": "GB",
         "native": "Y Deyrnas Unedig",
-        "localized": "Te Hononga O Piritene"
+        "localized": "Te Hononga o Piritene"
     },
     "da": {
         "code": "DK",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Kāna"
     },
     "el": {
@@ -122,7 +122,7 @@
     "en": {
         "code": "US",
         "native": "United States",
-        "localized": "Hononga O Amerika"
+        "localized": "Hononga o Amerika"
     },
     "en_CA": {
         "code": "CA",
@@ -132,7 +132,7 @@
     "eo": {
         "code": "001",
         "native": "Mondo",
-        "localized": "Te Ao"
+        "localized": "Te ao"
     },
     "es": {
         "code": "ES",
@@ -182,7 +182,7 @@
     "gd": {
         "code": "GB",
         "native": "An Rìoghachd Aonaichte",
-        "localized": "Te Hononga O Piritene"
+        "localized": "Te Hononga o Piritene"
     },
     "gl": {
         "code": "ES",
@@ -202,7 +202,7 @@
     "haw": {
         "code": "US",
         "native": "ʻAmelika Hui Pū ʻIa",
-        "localized": "Hononga O Amerika"
+        "localized": "Hononga o Amerika"
     },
     "he": {
         "code": "IL",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Kōngo - Kingihāha"
     },
     "lo": {
@@ -342,7 +342,7 @@
     "mk": {
         "code": "MK",
         "native": "Северна Македонија",
-        "localized": "Makerōnia Ki Te Raki"
+        "localized": "Makerōnia ki te Raki"
     },
     "ml": {
         "code": "IN",
@@ -611,13 +611,13 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Āwherika Ki Te Tonga"
+        "native": "EMzantsi Afrika",
+        "localized": "Āwherika ki te Tonga"
     },
     "yi": {
         "code": "001",
         "native": "וועלט",
-        "localized": "Te Ao"
+        "localized": "Te ao"
     },
     "yo": {
         "code": "NG",
@@ -642,6 +642,6 @@
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "Āwherika Ki Te Tonga"
+        "localized": "Āwherika ki te Tonga"
     }
 }

@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Босния Және Герцеговина"
+        "native": "Bosna i Hercegovina",
+        "localized": "Босния және Герцеговина"
     },
     "ca": {
         "code": "ES",
@@ -67,7 +67,7 @@
     "ceb": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Филиппин Аралдары"
+        "localized": "Филиппин аралдары"
     },
     "ckb": {
         "code": "IQ",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Гана"
     },
     "el": {
@@ -162,7 +162,7 @@
     "fil": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Филиппин Аралдары"
+        "localized": "Филиппин аралдары"
     },
     "fr": {
         "code": "FR",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Конго"
     },
     "lo": {
@@ -567,7 +567,7 @@
     "tl": {
         "code": "PH",
         "native": "Philippines",
-        "localized": "Филиппин Аралдары"
+        "localized": "Филиппин аралдары"
     },
     "tr": {
         "code": "TR",
@@ -611,7 +611,7 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "Оңтүстік Африка"
     },
     "yi": {
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Сянган Аәа"
+        "localized": "Сянган АӘА"
     },
     "zh_TW": {
         "code": "TW",

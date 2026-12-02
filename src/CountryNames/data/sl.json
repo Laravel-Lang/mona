@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "Južnoafriška Republika"
+        "localized": "Južnoafriška republika"
     },
     "ak": {
         "code": "GH",
@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bosna In Hercegovina"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosna in Hercegovina"
     },
     "ca": {
         "code": "ES",
@@ -82,7 +82,7 @@
     "cy": {
         "code": "GB",
         "native": "Y Deyrnas Unedig",
-        "localized": "Združeno Kraljestvo"
+        "localized": "Združeno kraljestvo"
     },
     "da": {
         "code": "DK",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Gana"
     },
     "el": {
@@ -122,7 +122,7 @@
     "en": {
         "code": "US",
         "native": "United States",
-        "localized": "Združene Države Amerike"
+        "localized": "Združene države Amerike"
     },
     "en_CA": {
         "code": "CA",
@@ -182,7 +182,7 @@
     "gd": {
         "code": "GB",
         "native": "An Rìoghachd Aonaichte",
-        "localized": "Združeno Kraljestvo"
+        "localized": "Združeno kraljestvo"
     },
     "gl": {
         "code": "ES",
@@ -202,7 +202,7 @@
     "haw": {
         "code": "US",
         "native": "ʻAmelika Hui Pū ʻIa",
-        "localized": "Združene Države Amerike"
+        "localized": "Združene države Amerike"
     },
     "he": {
         "code": "IL",
@@ -306,8 +306,8 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
-        "localized": "Demokratična Republika Kongo"
+        "native": "Republíki ya Kongó Demokratíki",
+        "localized": "Demokratična republika Kongo"
     },
     "lo": {
         "code": "LA",
@@ -517,7 +517,7 @@
     "sr_Latn_ME": {
         "code": "ME",
         "native": "Montenegro",
-        "localized": "Črna Gora"
+        "localized": "Črna gora"
     },
     "su": {
         "code": "ID",
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Južnoafriška Republika"
+        "native": "EMzantsi Afrika",
+        "localized": "Južnoafriška republika"
     },
     "yi": {
         "code": "001",
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Posebno Upravno Območje Ljudske Republike Kitajske Hongkong"
+        "localized": "Posebno upravno območje Ljudske republike Kitajske Hongkong"
     },
     "zh_TW": {
         "code": "TW",
@@ -642,6 +642,6 @@
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "Južnoafriška Republika"
+        "localized": "Južnoafriška republika"
     }
 }

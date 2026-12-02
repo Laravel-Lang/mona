@@ -56,7 +56,7 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
+        "native": "Bosna i Hercegovina",
         "localized": "Boziniya Hezegovina"
     },
     "ca": {
@@ -67,7 +67,7 @@
     "ceb": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Bizinga Bya Firipino"
+        "localized": "Bizinga bya Firipino"
     },
     "ckb": {
         "code": "IQ",
@@ -77,7 +77,7 @@
     "cs": {
         "code": "CZ",
         "native": "Česko",
-        "localized": "Lipubulika Ya Ceeka"
+        "localized": "Lipubulika ya Ceeka"
     },
     "cy": {
         "code": "GB",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Gana"
     },
     "el": {
@@ -162,7 +162,7 @@
     "fil": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Bizinga Bya Firipino"
+        "localized": "Bizinga bya Firipino"
     },
     "fr": {
         "code": "FR",
@@ -282,7 +282,7 @@
     "ko": {
         "code": "KR",
         "native": "대한민국",
-        "localized": "Koreya Ey’omumaserengeta"
+        "localized": "Koreya ey’omumaserengeta"
     },
     "ku": {
         "code": "TR",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Kongo - Zayire"
     },
     "lo": {
@@ -567,7 +567,7 @@
     "tl": {
         "code": "PH",
         "native": "Philippines",
-        "localized": "Bizinga Bya Firipino"
+        "localized": "Bizinga bya Firipino"
     },
     "tr": {
         "code": "TR",
@@ -611,7 +611,7 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "Sawusafirika"
     },
     "yi": {

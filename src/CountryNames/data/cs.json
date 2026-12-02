@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "Jihoafrická Republika"
+        "localized": "Jihoafrická republika"
     },
     "ak": {
         "code": "GH",
@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bosna A Hercegovina"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosna a Hercegovina"
     },
     "ca": {
         "code": "ES",
@@ -82,7 +82,7 @@
     "cy": {
         "code": "GB",
         "native": "Y Deyrnas Unedig",
-        "localized": "Spojené Království"
+        "localized": "Spojené království"
     },
     "da": {
         "code": "DK",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Ghana"
     },
     "el": {
@@ -122,7 +122,7 @@
     "en": {
         "code": "US",
         "native": "United States",
-        "localized": "Spojené Státy"
+        "localized": "Spojené státy"
     },
     "en_CA": {
         "code": "CA",
@@ -182,7 +182,7 @@
     "gd": {
         "code": "GB",
         "native": "An Rìoghachd Aonaichte",
-        "localized": "Spojené Království"
+        "localized": "Spojené království"
     },
     "gl": {
         "code": "ES",
@@ -202,7 +202,7 @@
     "haw": {
         "code": "US",
         "native": "ʻAmelika Hui Pū ʻIa",
-        "localized": "Spojené Státy"
+        "localized": "Spojené státy"
     },
     "he": {
         "code": "IL",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Kongo – Kinshasa"
     },
     "lo": {
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Jihoafrická Republika"
+        "native": "EMzantsi Afrika",
+        "localized": "Jihoafrická republika"
     },
     "yi": {
         "code": "001",
@@ -632,16 +632,16 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Hongkong – Zao Číny"
+        "localized": "Hongkong – ZAO Číny"
     },
     "zh_TW": {
         "code": "TW",
         "native": "台湾",
-        "localized": "Tchaj-Wan"
+        "localized": "Tchaj-wan"
     },
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "Jihoafrická Republika"
+        "localized": "Jihoafrická republika"
     }
 }

@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "L-Afrika T’isfel"
+        "localized": "L-Afrika t’Isfel"
     },
     "ak": {
         "code": "GH",
@@ -56,7 +56,7 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
+        "native": "Bosna i Hercegovina",
         "localized": "Il-Bożnija-Ħerzegovina"
     },
     "ca": {
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Il-Ghana"
     },
     "el": {
@@ -282,7 +282,7 @@
     "ko": {
         "code": "KR",
         "native": "대한민국",
-        "localized": "Il-Korea T’isfel"
+        "localized": "Il-Korea t’Isfel"
     },
     "ku": {
         "code": "TR",
@@ -306,8 +306,8 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
-        "localized": "Ir-Repubblika Demokratika Tal-Kongo"
+        "native": "Republíki ya Kongó Demokratíki",
+        "localized": "Ir-Repubblika Demokratika tal-Kongo"
     },
     "lo": {
         "code": "LA",
@@ -342,7 +342,7 @@
     "mk": {
         "code": "MK",
         "native": "Северна Македонија",
-        "localized": "Il-Maċedonja Ta’ Fuq"
+        "localized": "Il-Maċedonja ta’ Fuq"
     },
     "ml": {
         "code": "IN",
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "L-Afrika T’isfel"
+        "native": "EMzantsi Afrika",
+        "localized": "L-Afrika t’Isfel"
     },
     "yi": {
         "code": "001",
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Ir-Reġjun Amministrattiv Speċjali Ta’ Hong Kong Tar-Repubblika Tal-Poplu Taċ-Ċina"
+        "localized": "Ir-Reġjun Amministrattiv Speċjali ta’ Hong Kong tar-Repubblika tal-Poplu taċ-Ċina"
     },
     "zh_TW": {
         "code": "TW",
@@ -642,6 +642,6 @@
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "L-Afrika T’isfel"
+        "localized": "L-Afrika t’Isfel"
     }
 }

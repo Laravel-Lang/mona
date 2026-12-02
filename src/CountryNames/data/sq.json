@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "Afrika E Jugut"
+        "localized": "Afrika e Jugut"
     },
     "ak": {
         "code": "GH",
@@ -56,7 +56,7 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
+        "native": "Bosna i Hercegovina",
         "localized": "Bosnjë-Hercegovinë"
     },
     "ca": {
@@ -82,7 +82,7 @@
     "cy": {
         "code": "GB",
         "native": "Y Deyrnas Unedig",
-        "localized": "Mbretëria E Bashkuar"
+        "localized": "Mbretëria e Bashkuar"
     },
     "da": {
         "code": "DK",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Ganë"
     },
     "el": {
@@ -122,7 +122,7 @@
     "en": {
         "code": "US",
         "native": "United States",
-        "localized": "Shba"
+        "localized": "SHBA"
     },
     "en_CA": {
         "code": "CA",
@@ -182,7 +182,7 @@
     "gd": {
         "code": "GB",
         "native": "An Rìoghachd Aonaichte",
-        "localized": "Mbretëria E Bashkuar"
+        "localized": "Mbretëria e Bashkuar"
     },
     "gl": {
         "code": "ES",
@@ -202,7 +202,7 @@
     "haw": {
         "code": "US",
         "native": "ʻAmelika Hui Pū ʻIa",
-        "localized": "Shba"
+        "localized": "SHBA"
     },
     "he": {
         "code": "IL",
@@ -282,7 +282,7 @@
     "ko": {
         "code": "KR",
         "native": "대한민국",
-        "localized": "Kore E Jugut"
+        "localized": "Kore e Jugut"
     },
     "ku": {
         "code": "TR",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Kongo-Kinshasa"
     },
     "lo": {
@@ -337,12 +337,12 @@
     "mi": {
         "code": "NZ",
         "native": "Aotearoa",
-        "localized": "Zelandë E Re"
+        "localized": "Zelandë e Re"
     },
     "mk": {
         "code": "MK",
         "native": "Северна Македонија",
-        "localized": "Maqedonia E Veriut"
+        "localized": "Maqedonia e Veriut"
     },
     "ml": {
         "code": "IN",
@@ -517,7 +517,7 @@
     "sr_Latn_ME": {
         "code": "ME",
         "native": "Montenegro",
-        "localized": "Mal I Zi"
+        "localized": "Mal i Zi"
     },
     "su": {
         "code": "ID",
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Afrika E Jugut"
+        "native": "EMzantsi Afrika",
+        "localized": "Afrika e Jugut"
     },
     "yi": {
         "code": "001",
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Rpa I Hong-Kongut"
+        "localized": "RPA i Hong-Kongut"
     },
     "zh_TW": {
         "code": "TW",
@@ -642,6 +642,6 @@
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "Afrika E Jugut"
+        "localized": "Afrika e Jugut"
     }
 }

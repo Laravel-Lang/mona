@@ -2,7 +2,7 @@
     "af": {
         "code": "ZA",
         "native": "Suid-Afrika",
-        "localized": "Afraga A Deas"
+        "localized": "Afraga a Deas"
     },
     "ak": {
         "code": "GH",
@@ -22,7 +22,7 @@
     "as": {
         "code": "IN",
         "native": "ভাৰত",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "az": {
         "code": "AZ",
@@ -42,7 +42,7 @@
     "bho": {
         "code": "IN",
         "native": "भारत",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "bm": {
         "code": "ML",
@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bosna Is Hearsagobhana"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosna is Hearsagobhana"
     },
     "ca": {
         "code": "ES",
@@ -67,7 +67,7 @@
     "ceb": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Na H-Eileanan Filipineach"
+        "localized": "Na h-Eileanan Filipineach"
     },
     "ckb": {
         "code": "IQ",
@@ -77,7 +77,7 @@
     "cs": {
         "code": "CZ",
         "native": "Česko",
-        "localized": "An T-Seic"
+        "localized": "An t-Seic"
     },
     "cy": {
         "code": "GB",
@@ -107,11 +107,11 @@
     "doi": {
         "code": "IN",
         "native": "भारत",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Gàna"
     },
     "el": {
@@ -162,7 +162,7 @@
     "fil": {
         "code": "PH",
         "native": "Pilipinas",
-        "localized": "Na H-Eileanan Filipineach"
+        "localized": "Na h-Eileanan Filipineach"
     },
     "fr": {
         "code": "FR",
@@ -192,7 +192,7 @@
     "gu": {
         "code": "IN",
         "native": "ભારત",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "ha": {
         "code": "NG",
@@ -212,7 +212,7 @@
     "hi": {
         "code": "IN",
         "native": "भारत",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "hr": {
         "code": "HR",
@@ -237,7 +237,7 @@
     "id": {
         "code": "ID",
         "native": "Indonesia",
-        "localized": "Na H-Innd-Innse"
+        "localized": "Na h-Innd-innse"
     },
     "ig": {
         "code": "NG",
@@ -257,7 +257,7 @@
     "ja": {
         "code": "JP",
         "native": "日本",
-        "localized": "An T-Seapan"
+        "localized": "An t-Seapan"
     },
     "ka": {
         "code": "GE",
@@ -277,7 +277,7 @@
     "kn": {
         "code": "IN",
         "native": "ಭಾರತ",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "ko": {
         "code": "KR",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Congo - Kinshasa"
     },
     "lo": {
@@ -327,7 +327,7 @@
     "mai": {
         "code": "IN",
         "native": "भारत",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "mg": {
         "code": "MG",
@@ -342,27 +342,27 @@
     "mk": {
         "code": "MK",
         "native": "Северна Македонија",
-        "localized": "A’ Mhasadon A Tuath"
+        "localized": "A’ Mhasadon a Tuath"
     },
     "ml": {
         "code": "IN",
         "native": "ഇന്ത്യ",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "mn": {
         "code": "MN",
         "native": "Монгол",
-        "localized": "Dùthaich Nam Mongol"
+        "localized": "Dùthaich nam Mongol"
     },
     "mni_Mtei": {
         "code": "IN",
         "native": "India",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "mr": {
         "code": "IN",
         "native": "भारत",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "ms": {
         "code": "MY",
@@ -412,12 +412,12 @@
     "or": {
         "code": "IN",
         "native": "ଭାରତ",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "pa": {
         "code": "IN",
         "native": "ਭਾਰਤ",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "pl": {
         "code": "PL",
@@ -462,7 +462,7 @@
     "sa": {
         "code": "IN",
         "native": "भारतः",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "sc": {
         "code": "IT",
@@ -482,17 +482,17 @@
     "sk": {
         "code": "SK",
         "native": "Slovensko",
-        "localized": "An T-Slòbhac"
+        "localized": "An t-Slòbhac"
     },
     "sl": {
         "code": "SI",
         "native": "Slovenija",
-        "localized": "An T-Slòbhain"
+        "localized": "An t-Slòbhain"
     },
     "sn": {
         "code": "ZW",
         "native": "Zimbabwe",
-        "localized": "An T-Sìombab"
+        "localized": "An t-Sìombab"
     },
     "so": {
         "code": "SO",
@@ -507,12 +507,12 @@
     "sr_Cyrl": {
         "code": "RS",
         "native": "Србија",
-        "localized": "An T-Sèirb"
+        "localized": "An t-Sèirb"
     },
     "sr_Latn": {
         "code": "RS",
         "native": "Serbia",
-        "localized": "An T-Sèirb"
+        "localized": "An t-Sèirb"
     },
     "sr_Latn_ME": {
         "code": "ME",
@@ -522,12 +522,12 @@
     "su": {
         "code": "ID",
         "native": "Indonesia",
-        "localized": "Na H-Innd-Innse"
+        "localized": "Na h-Innd-innse"
     },
     "sv": {
         "code": "SE",
         "native": "Sverige",
-        "localized": "An T-Suain"
+        "localized": "An t-Suain"
     },
     "sw": {
         "code": "TZ",
@@ -537,12 +537,12 @@
     "ta": {
         "code": "IN",
         "native": "இந்தியா",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "te": {
         "code": "IN",
         "native": "భారతదేశం",
-        "localized": "Na H-Innseachan"
+        "localized": "Na h-Innseachan"
     },
     "tg": {
         "code": "TJ",
@@ -552,7 +552,7 @@
     "th": {
         "code": "TH",
         "native": "ไทย",
-        "localized": "Dùthaich Nan Tàidh"
+        "localized": "Dùthaich nan Tàidh"
     },
     "ti": {
         "code": "ET",
@@ -567,7 +567,7 @@
     "tl": {
         "code": "PH",
         "native": "Philippines",
-        "localized": "Na H-Eileanan Filipineach"
+        "localized": "Na h-Eileanan Filipineach"
     },
     "tr": {
         "code": "TR",
@@ -582,7 +582,7 @@
     "ug": {
         "code": "CN",
         "native": "جۇڭگو",
-        "localized": "An T-Sìn"
+        "localized": "An t-Sìn"
     },
     "uk": {
         "code": "UA",
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Afraga A Deas"
+        "native": "EMzantsi Afrika",
+        "localized": "Afraga a Deas"
     },
     "yi": {
         "code": "001",
@@ -627,12 +627,12 @@
     "zh_CN": {
         "code": "CN",
         "native": "中国",
-        "localized": "An T-Sìn"
+        "localized": "An t-Sìn"
     },
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Hong Kong Sar Na Sìne"
+        "localized": "Hong Kong SAR na Sìne"
     },
     "zh_TW": {
         "code": "TW",
@@ -642,6 +642,6 @@
     "zu": {
         "code": "ZA",
         "native": "Iningizimu Afrika",
-        "localized": "Afraga A Deas"
+        "localized": "Afraga a Deas"
     }
 }

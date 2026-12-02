@@ -56,7 +56,7 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
+        "native": "Bosna i Hercegovina",
         "localized": "ബോസ്നിയയും ഹെർസഗോവിനയും"
     },
     "ca": {
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "ഘാന"
     },
     "el": {
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "കോംഗോ - കിൻഷാസ"
     },
     "lo": {
@@ -611,7 +611,7 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "ദക്ഷിണാഫ്രിക്ക"
     },
     "yi": {
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "ഹോങ്കോങ് (Sar) ചൈന"
+        "localized": "ഹോങ്കോങ് (SAR) ചൈന"
     },
     "zh_TW": {
         "code": "TW",

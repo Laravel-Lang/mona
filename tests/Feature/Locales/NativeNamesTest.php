@@ -30,6 +30,16 @@ test('looks up localized names by code, alias and enum', function (string $servi
         ->and($names->one(Locale::German, Locale::French))->toEqual($french);
 })->with('native name services');
 
+test('keeps the casing of country names', function (): void {
+    $names = app(CountryNames::class);
+
+    expect($names->one('de', 'bs')->localized)->toBe('Bosnien und Herzegowina')
+        ->and($names->one('fr', 'ko')->localized)->toBe('Corée du Sud')
+        ->and($names->one('en', 'zh_HK')->localized)->toBe('Hong Kong SAR China')
+        ->and($names->one('tr', 'zh_HK')->localized)->toBe('Çin Hong Kong ÖİB')
+        ->and($names->one(null, 'bs')->native)->toBe('Bosna i Hercegovina');
+});
+
 test('rejects malformed native name data', function (string $service, string $dataset, array $data, string $message): void {
     $this->mock(JsonProcessor::class)->shouldReceive('read')->once()->andReturn($data);
 

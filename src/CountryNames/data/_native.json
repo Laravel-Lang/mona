@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bosna I Hercegovina"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosna i Hercegovina"
     },
     "ca": {
         "code": "ES",
@@ -111,8 +111,8 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
-        "localized": "Ghana Nutome"
+        "native": "Ghana nutome",
+        "localized": "Ghana nutome"
     },
     "el": {
         "code": "GR",
@@ -306,8 +306,8 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
-        "localized": "Republíki Ya Kongó Demokratíki"
+        "native": "Republíki ya Kongó Demokratíki",
+        "localized": "Republíki ya Kongó Demokratíki"
     },
     "lo": {
         "code": "LA",
@@ -611,8 +611,8 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
-        "localized": "Emzantsi Afrika"
+        "native": "EMzantsi Afrika",
+        "localized": "EMzantsi Afrika"
     },
     "yi": {
         "code": "001",

@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bosnia Và Herzegovina"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosnia và Herzegovina"
     },
     "ca": {
         "code": "ES",
@@ -82,7 +82,7 @@
     "cy": {
         "code": "GB",
         "native": "Y Deyrnas Unedig",
-        "localized": "Vương Quốc Anh"
+        "localized": "Vương quốc Anh"
     },
     "da": {
         "code": "DK",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Ghana"
     },
     "el": {
@@ -132,7 +132,7 @@
     "eo": {
         "code": "001",
         "native": "Mondo",
-        "localized": "Thế Giới"
+        "localized": "Thế giới"
     },
     "es": {
         "code": "ES",
@@ -182,7 +182,7 @@
     "gd": {
         "code": "GB",
         "native": "An Rìoghachd Aonaichte",
-        "localized": "Vương Quốc Anh"
+        "localized": "Vương quốc Anh"
     },
     "gl": {
         "code": "ES",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Congo - Kinshasa"
     },
     "lo": {
@@ -611,13 +611,13 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "Nam Phi"
     },
     "yi": {
         "code": "001",
         "native": "וועלט",
-        "localized": "Thế Giới"
+        "localized": "Thế giới"
     },
     "yo": {
         "code": "NG",
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Đặc Khu Hành Chính Hồng Kông, Trung Quốc"
+        "localized": "Đặc khu Hành chính Hồng Kông, Trung Quốc"
     },
     "zh_TW": {
         "code": "TW",

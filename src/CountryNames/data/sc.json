@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Bòsnia E Erzegòvina"
+        "native": "Bosna i Hercegovina",
+        "localized": "Bòsnia e Erzegòvina"
     },
     "ca": {
         "code": "ES",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Ghana"
     },
     "el": {
@@ -282,7 +282,7 @@
     "ko": {
         "code": "KR",
         "native": "대한민국",
-        "localized": "Corea De Su Sud"
+        "localized": "Corea de su Sud"
     },
     "ku": {
         "code": "TR",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Congo - Kinshasa"
     },
     "lo": {
@@ -342,7 +342,7 @@
     "mk": {
         "code": "MK",
         "native": "Северна Македонија",
-        "localized": "Matzedònia De Su Nord"
+        "localized": "Matzedònia de su Nord"
     },
     "ml": {
         "code": "IN",
@@ -611,7 +611,7 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "Sudàfrica"
     },
     "yi": {
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Ras Tzinesa De Hong Kong"
+        "localized": "RAS tzinesa de Hong Kong"
     },
     "zh_TW": {
         "code": "TW",

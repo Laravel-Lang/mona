@@ -56,8 +56,8 @@
     },
     "bs": {
         "code": "BA",
-        "native": "Bosna I Hercegovina",
-        "localized": "Босния И Герцеговина"
+        "native": "Bosna i Hercegovina",
+        "localized": "Босния и Герцеговина"
     },
     "ca": {
         "code": "ES",
@@ -111,7 +111,7 @@
     },
     "ee": {
         "code": "GH",
-        "native": "Ghana Nutome",
+        "native": "Ghana nutome",
         "localized": "Гана"
     },
     "el": {
@@ -132,7 +132,7 @@
     "eo": {
         "code": "001",
         "native": "Mondo",
-        "localized": "Весь Мир"
+        "localized": "Весь мир"
     },
     "es": {
         "code": "ES",
@@ -306,7 +306,7 @@
     },
     "ln": {
         "code": "CD",
-        "native": "Republíki Ya Kongó Demokratíki",
+        "native": "Republíki ya Kongó Demokratíki",
         "localized": "Конго - Киншаса"
     },
     "lo": {
@@ -611,13 +611,13 @@
     },
     "xh": {
         "code": "ZA",
-        "native": "Emzantsi Afrika",
+        "native": "EMzantsi Afrika",
         "localized": "Южно-Африканская Республика"
     },
     "yi": {
         "code": "001",
         "native": "וועלט",
-        "localized": "Весь Мир"
+        "localized": "Весь мир"
     },
     "yo": {
         "code": "NG",
@@ -632,7 +632,7 @@
     "zh_HK": {
         "code": "HK",
         "native": "中国香港特别行政区",
-        "localized": "Гонконг (Сар)"
+        "localized": "Гонконг (САР)"
     },
     "zh_TW": {
         "code": "TW",
