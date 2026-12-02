@@ -993,7 +993,7 @@ test('rejects linked manifests in installed packages', function (bool $dangling)
         expect(fn () => artisan('lang:add', ['locales' => ['sv']])->run())
             ->toThrow(InvalidTranslationPathException::class);
     } finally {
-        unlink($manifest);
+        File::delete($manifest);
     }
 })->with(['existing target' => false, 'dangling target' => true]);
 
@@ -1325,7 +1325,7 @@ test('preserves newly linked destinations when publication and rollback fail', f
         ->once()
         ->with(Mockery::type('string'), Mockery::on(static fn (string $content): bool => str_contains($content, 'Failure probe')))
         ->andReturnUsing(static function (string $temporary, string $contents) use ($messages, $blocked, $shared): false|int {
-            unlink($messages);
+            File::delete($messages);
             linkPublisherDirectory($messages, $shared);
             linkPublisherDirectory($blocked, $shared);
 
