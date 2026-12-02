@@ -32,9 +32,13 @@ Mit der Standardkonfiguration registriert die Callback-Funktion beide URL-Muster
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-Die Locale-Middleware verarbeitet und entfernt den Parameter `locale` vor dem Aufruf des Routen-Handlers. Bei einer Anfrage mit einer unbekannten oder nicht installierten URL-Locale leitet sie zur Route ohne Präfix um, sofern die Route einen Namen hat.
+Die Locale-Middleware verarbeitet und entfernt den Parameter `locale` vor dem Aufruf des Routen-Handlers. Bei einer benannten Route leitet sie eine Anfrage mit einer unbekannten oder nicht installierten URL-Locale zur URL ohne Präfix um, sofern diese zur vorgesehenen Route passt.
 
 Laravel führt den Callback der Gruppe zweimal aus. Hat die äußere Gruppe den URL-Präfix `admin` und den Namenspräfix `admin.`, heißt die lokalisierte Route `admin.localized.products.show`.
+
+Beginnt eine lokalisierte Route an der Position des Locale-Präfixes mit einem dynamischen Parameter, sind unterstützte Locale-Codes und konfigurierte Aliasse bei exakter Übereinstimmung für das Präfix reserviert. Das gilt auch für nicht installierte Locales. Bestehende `where()`-Bedingungen gelten weiterhin.
+
+Ist Deutsch installiert, öffnet `/de` bei `GET /{page?}` die deutsche Startseite. `/about` öffnet die Seite mit dem Slug `about` ohne Präfix. Die englische Seite mit dem Slug `de` erreichst du unter `/en/de`. `localizedRoute()` und Locale-Weiterleitungen behalten das Präfix bei, wenn sich ohne Präfix die passende Route ändern würde. Das gilt auch bei aktiviertem `hide` oder `redirect`. Sollen solche Slugs ohne Locale-Präfix erreichbar sein, füge ein festes Segment wie `/pages/{page}` hinzu.
 
 ## Eine lokalisierte URL generieren {#generate-a-localized-url}
 

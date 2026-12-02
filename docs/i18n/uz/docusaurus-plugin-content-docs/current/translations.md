@@ -29,7 +29,9 @@ php artisan lang:update
 
 Publisher lokallarni ilovaning joriy va zaxira lokali, til katalogi ildizidagi fayl yoki kataloglar hamda `lang/vendor/<package>/` ostidagi JSON fayllaridan aniqlaydi. Bog‘liqlikning PHP tarjima katalogi o‘zi lokalni o‘rnatilgan deb belgilash uchun yetarli emas. Ilova katalogini yaratish uchun o‘sha lokalga `lang:add` buyrug‘ini qo‘llang.
 
-Tarjima paketlari qo‘llab-quvvatlanadigan paket va versiyalarni, shuningdek maqsad fayllarini [plagin manifestlarida](./plugins.md) e’lon qiladi. Publisher umumiy va paket lug‘atlarini birlashtiradi, so‘ng tarjimalarni har bir maqsad fayliga qo‘shadi. U aloqasiz kalitlarni saqlaydi va mos keladigan kalitlarning qiymatini almashtiradi, bu sonli kalitlarga ham tegishli. Lug‘atlarda ibora topilmasa, Publisher manba iborani yozadi. O‘zingizga xos almashtirishlarni alohida tarjima fayllarida saqlang yoki mustaqil yuritadigan maqsad fayllarini [nashrdan chiqarib tashlang](./configure.md#skip-files-and-force-integrations).
+Tarjima paketlari qo‘llab-quvvatlanadigan paket va versiyalarni, shuningdek maqsad fayllarini [plagin manifestlarida](./plugins.md) e’lon qiladi. Publisher umumiy va paket lug‘atlarini birlashtiradi, so‘ng tarjimalarni har bir maqsad fayliga qo‘shadi. U aloqasiz kalitlarni saqlaydi va mos keladigan kalitlarning qiymatini almashtiradi, bu sonli kalitlarga ham tegishli. Agar manbada PHP kalitining qiymati satrdan massivga yoki aksincha o‘zgarsa, Publisher mavjud qiymatni to‘liq almashtiradi. Lug‘atlarda ibora topilmasa, Publisher manba iborani yozadi. O‘zingizga xos almashtirishlarni alohida tarjima fayllarida saqlang yoki mustaqil yuritadigan maqsad fayllarini [nashrdan chiqarib tashlang](./configure.md#skip-files-and-force-integrations).
+
+Publisher ichma-ich JSON obyektini yangilaganda, yangilanishda ko‘rsatilmagan xususiyatlarni saqlaydi. Masalan, `menu` ichidagi `open` yangilanganda, foydalanuvchi qo‘shgan `tooltip` xususiyati saqlanadi.
 
 Publisher yaratilgan PHP tarjima fayllarida barcha kalitlarni, jumladan `'404'` kabi sonli kalitlarni, satr ko‘rinishida aniq yozadi. PHP faylni yuklaganda `'404'` kabi kalitni `404` butun soniga aylantiradi. Bo‘sh bo‘lmagan ichma-ich PHP massivining har bir elementi alohida satrga yoziladi. JSON tarjima lug‘atlari barcha darajalarda satrli kalitlarga ega obyektlar sifatida yoziladi, sonli kalitlar ketma-ket bo‘lganda ham.
 
@@ -68,3 +70,5 @@ Buyruq har bir lokal uchun `DONE`, `PROTECTED`, `INVALID`, `SKIP` yoki `FAILED` 
 Joriy lokal fransuz tili, zaxira lokal esa ingliz tili bo‘lsa, `lang/fr.json` da yo‘q kalit uchun endi `lang/en.json` dagi qiymat qaytishi mumkin.
 
 Qidiruvni so‘ralgan lokal bilan cheklash uchun `Illuminate\Support\Facades\Lang` fasadi orqali `Lang::get($key, fallback: false)` chaqiruvini ishlating.
+
+`trans_choice()` tarjimani zaxira JSON faylidan topganda, ko‘plik shaklini zaxira lokal qoidalariga ko‘ra tanlaydi.

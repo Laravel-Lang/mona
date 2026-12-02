@@ -295,7 +295,7 @@ $url = localizedRoute('products.show', [
 
 애플리케이션이 사용하는 각 소스를 테스트하세요. 헤더 감지는 PHP Intl을 사용해 `Accept-Language`의 선호 순서대로 설치된 로캘을 확인합니다. 전체 언어 태그를 먼저 시도한 후 기본 언어를 확인합니다. 뒤에 실행되는 미들웨어는 앞서 선택된 로캘을 덮어쓸 수 있습니다. 접두사가 붙은 라우트에서 URL의 로캘을 우선하려면 해당 체인에 URL에서 로캘을 가져오는 미들웨어만 남겨 두세요.
 
-URL 생성과 요청 처리를 별도로 테스트하세요. `localization_routes.hide`는 URL 생성 시 대체 로캘 세그먼트를 숨깁니다. `localization_routes.redirect`는 현재 로캘에 대한 접두사 있는 요청을 접두사 없는 라우트로 리디렉션합니다. 이름과 접두사가 있는 라우트는 로캘이 유효하지 않거나 설치되지 않았을 때도 접두사 없는 라우트로 리디렉션합니다.
+URL 생성과 요청 처리를 별도로 테스트하세요. `localization_routes.hide`는 접두사 없는 URL이 의도한 라우트와 일치할 때 생성된 URL에서 대체 로캘을 생략합니다. 같은 조건에서 `localization_routes.redirect`는 현재 로캘에 대한 요청을 접두사 없는 라우트로 리디렉션합니다. 이름이 있는 라우트의 URL에 유효하지 않거나 설치되지 않은 로캘이 있으면 가능한 경우 접두사 없이 리디렉션하고, 슬러그에 접두사가 필요하면 대체 로캘 접두사를 사용합니다. [로캘 접두사 예약 규칙](./routes.md#register-a-localized-route-group)
 
 `LocaleHasBeenSetEvent` 리스너에서는 표준 코드에 `$event->locale->code`를, 표시용 값에는 `$event->locale->alias`를 사용합니다. 페이로드는 이제 `LaravelLang\LocaleNames\LocaleData`입니다. 미들웨어는 선택한 로캘이 바뀌면 이벤트를 보내고 세션에 표준 코드를 저장합니다. 수동 `LocaleHasBeenSetEvent::dispatch($data)` 호출을 `event(new LocaleHasBeenSetEvent($data))`로 교체하세요. [현지화된 라우트](./routes.md)
 
@@ -348,7 +348,7 @@ Artisan을 명령 클래스로 호출한다면 `LaravelLang\Publisher\Console\Ad
 
 서드 파티 번역 팩을 쓴다면 매니페스트 기반 릴리스로 업그레이드하세요. 팩을 유지보수한다면 이전 `LaravelLang\Publisher\Plugins\Provider`를 등록하는 프로바이더 및 Composer 자동 검색 항목을 제거하세요. 해당 프로바이더가 관계없는 Laravel 서비스도 설정한다면 그 등록은 일반 Laravel 서비스 프로바이더에 유지합니다.
 
-1. Composer로 설치하는 팩의 루트에 `laravel_lang.json`을 추가합니다. 각 `Plugin::files()` 항목을 팩의 `source/` 디렉터리 기준 `source` 경로와 애플리케이션 언어 디렉터리 기준 `target` 경로로 바꾸세요. 대상에는 `{locale}`을 사용합니다.
+1. 팩의 루트에 `laravel_lang.json`을 추가합니다. 각 `Plugin::files()` 항목을 팩의 `source/` 디렉터리 기준 `source` 경로와 애플리케이션 언어 디렉터리 기준 `target` 경로로 바꾸세요. 대상에는 `{locale}`을 사용합니다.
 2. Composer 매칭 규칙을 매니페스트로 옮깁니다. 설치된 의존성에는 `vendor`와 `version`을 사용하고, 루트 Composer 프로젝트에는 `project: true`가 있는 별도 항목을 사용합니다. 이전 플러그인이 `$with_project_name = true`로 두 모드를 지원했다면 두 항목을 모두 만드세요.
 3. 사전을 `locales/<code>/<style>.json`으로 변환합니다. 소스 파일의 값이 사전 조회 키입니다. 예를 들어 PHP 항목 `'enable' => 'Enable audit trail'`을 `{locale}/audit.php`에 게시하면 애플리케이션 키는 계속 `audit.enable`입니다. 사전에서 `"Enable audit trail"` 아래에 그 번역을 저장하세요.
 4. Mona 체크아웃에서 아래 Toolkit 명령을 이전 팩에 대해 실행합니다. 이 명령은 이전 JSON 및 PHP 사전에서 `default.json`, `inline.json`을 만들고 로캘 제외 목록을 옮깁니다. 결과를 검토한 뒤 매니페스트 및 소스 파일과 함께 새 팩에 추가하세요. 별칭을 쓴 사전 디렉터리는 표준 코드로 이름을 바꿉니다.

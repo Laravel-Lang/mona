@@ -30,8 +30,10 @@ $manifest = @{
 }
 
 New-Item -ItemType Directory -Path $application | Out-Null
+$previousVendorDirectory = $env:COMPOSER_VENDOR_DIR
 Push-Location -LiteralPath $application
 try {
+    $env:COMPOSER_VENDOR_DIR = Join-Path $application 'dependencies'
     New-Item -ItemType Directory -Path @('bootstrap/cache', 'lang', 'routes', 'storage/logs') | Out-Null
     $manifest | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 composer.json
     Copy-Item (Join-Path $PSScriptRoot '../Models/LaravelApp/artisan') artisan
@@ -87,5 +89,6 @@ Route::localizedGroup(function (): void {
     php artisan route:cache --no-interaction
     php smoke.php
 } finally {
+    $env:COMPOSER_VENDOR_DIR = $previousVendorDirectory
     Pop-Location
 }

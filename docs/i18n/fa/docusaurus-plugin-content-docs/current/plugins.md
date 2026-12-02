@@ -33,7 +33,7 @@ Common شامل این بسته‌هاست. می‌توانید هر یک را �
 
 ## ساخت بسته {#create-a-pack}
 
-از الگوی ترجمه شروع کنید. در `composer.json` بسته، `laravel-lang/publisher` را لازم کنید و نسخه‌های پشتیبانی‌شده را مشخص کنید. اگر بسته به ترجمه‌های مشترک وابسته است، `laravel-lang/library` را هم لازم کنید. Publisher فایل `laravel_lang.json` را در ریشهٔ بسته‌های نصب‌شده با Composer جست‌وجو می‌کند. [الگوی ترجمه](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+از الگوی ترجمه شروع کنید. در `composer.json` بسته، `laravel-lang/publisher` را لازم کنید و نسخه‌های پشتیبانی‌شده را مشخص کنید. اگر بسته به ترجمه‌های مشترک وابسته است، `laravel-lang/library` را هم لازم کنید. Publisher مانیفست‌ها را در مسیرهای نصب بسته‌ها که Composer گزارش می‌کند جست‌وجو می‌کند، حتی اگر پوشهٔ وابستگی‌ها با `vendor-dir` یا `COMPOSER_VENDOR_DIR` تغییر کرده باشد. [الگوی ترجمه](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 مانیفست را در ریشهٔ بسته قرار دهید. این نمونه برای هر زبان منطقه‌ای نصب‌شده یک فایل JSON و یک گروه ترجمهٔ PHP منتشر می‌کند.
 

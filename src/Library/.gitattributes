@@ -1,5 +1,4 @@
 * text=auto
 
-.github/ export-ignore
 .gitattributes export-ignore
 /statuses/ export-ignore

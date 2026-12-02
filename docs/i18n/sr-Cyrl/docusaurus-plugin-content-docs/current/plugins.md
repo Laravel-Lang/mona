@@ -33,7 +33,7 @@ Common садржи ове пакете. Сваки можете да инста
 
 ## Прављење пакета {#create-a-pack}
 
-Почните од шаблона за преводе. У `composer.json` свог пакета наведите зависност `laravel-lang/publisher` и верзије које подржавате. Ако се пакет ослања на заједничке преводе, додајте `laravel-lang/library`. Publisher тражи `laravel_lang.json` у коренским директоријумима пакета инсталираних преко Composer-а. [Шаблон за преводе](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Почните од шаблона за преводе. У `composer.json` свог пакета наведите зависност `laravel-lang/publisher` и верзије које подржавате. Ако се пакет ослања на заједничке преводе, додајте `laravel-lang/library`. Publisher тражи манифесте на путањама инсталације пакета које пријављује Composer, укључујући случај када је директоријум зависности подешен преко `vendor-dir` или `COMPOSER_VENDOR_DIR`. [Шаблон за преводе](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Поставите манифест у корен пакета. Овај пример објављује једну JSON датотеку и једну PHP групу превода за сваки инсталирани локал.
 

@@ -18,6 +18,7 @@ use function dirname;
 use function file_exists;
 use function is_link;
 use function realpath;
+use function sort;
 
 class PluginCollector
 {
@@ -142,12 +143,14 @@ class PluginCollector
         $settings = [];
 
         foreach ($this->composer->installedPaths() as $directory) {
-            $manifest = $directory . '/laravel_lang.json';
+            $path = $directory . '/laravel_lang.json';
 
-            if (file_exists($manifest) || is_link($manifest)) {
-                $settings[] = $manifest;
+            if (file_exists($path) || is_link($path)) {
+                $settings[] = $path;
             }
         }
+
+        sort($settings, SORT_STRING);
 
         return $settings;
     }

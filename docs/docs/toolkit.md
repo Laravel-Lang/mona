@@ -16,7 +16,7 @@ Pass paths relative to the directory where you run the command, or use absolute 
 ## Check translation status
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 By default, the command writes `locales/<locale>/_status.json` within the project. It lists entries whose saved translation matches the source phrase and groups them by style. It combines exclusions from `locales/_settings.json` and `locales/<locale>/_settings.json` and deletes empty reports. To find phrases entirely absent from a dictionary, compare it with the pack's source files.
@@ -75,6 +75,8 @@ Legacy JSON dictionaries already use source phrases as keys. For PHP dictionarie
 Toolkit keeps files in `source/` and deletes the legacy dictionaries and exclusion files it migrates, including when you specify a separate target. See the [upgrade guide](./upgrade.md) for changes to your application or plugin manifest.
 
 `migrate-locales` checks and prepares its inputs before replacing dictionaries. It removes the original dictionaries after publishing the replacements.
+
+If PHP source files assign different phrases to the same key, `migrate-locales` reports the key and both file paths and stops before writing or deleting any files. The same key may appear in multiple source files with the same phrase.
 
 ## Import sources from a ZIP archive
 

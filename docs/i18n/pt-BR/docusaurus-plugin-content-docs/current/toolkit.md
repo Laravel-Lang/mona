@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Verificar o status das traduções {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Por padrão, o comando grava `locales/<locale>/_status.json` no projeto. Ele lista entradas cuja tradução salva corresponde à frase de origem e as agrupa por estilo. Combina as exclusões de `locales/_settings.json` e `locales/<locale>/_settings.json` e exclui relatórios vazios. Para encontrar frases inteiramente ausentes de um dicionário, compare-o com os arquivos de origem do pacote.
@@ -75,6 +75,8 @@ O Toolkit transfere diretamente as entradas JSON, que já usam as frases de orig
 O Toolkit mantém os arquivos de `source/`. Ele remove os arquivos de dicionário legados e os arquivos `_excludes.json` dos quais transferiu entradas, mesmo quando o destino é separado. Consulte o [guia de atualização](./upgrade.md) para alterações na sua aplicação ou no manifesto do plugin.
 
 `migrate-locales` valida e prepara as entradas antes de substituir os dicionários. Os originais são removidos depois da publicação dos arquivos novos.
+
+Se os arquivos PHP de origem associarem frases diferentes à mesma chave, `migrate-locales` informa a chave e os caminhos dos dois arquivos e interrompe a migração antes de gravar ou excluir arquivos. A mesma chave pode aparecer em vários arquivos de origem com a mesma frase.
 
 ## Importar fontes de um arquivo ZIP {#import-sources-from-a-zip-archive}
 

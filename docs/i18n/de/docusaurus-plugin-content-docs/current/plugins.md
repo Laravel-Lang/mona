@@ -33,7 +33,7 @@ Jedes Paket bindet den Publisher und die gemeinsame Library ein. Sein Manifest l
 
 ## Ein Paket erstellen {#create-a-pack}
 
-Beginne mit der Übersetzungsvorlage. Füge in `composer.json` deines Pakets `laravel-lang/publisher` als Abhängigkeit hinzu und gib die unterstützten Versionen an. Falls dein Paket die gemeinsamen Übersetzungen verwendet, füge auch `laravel-lang/library` hinzu. Der Publisher sucht im Stammverzeichnis der mit Composer installierten Pakete nach `laravel_lang.json`. [Übersetzungsvorlage](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Beginne mit der Übersetzungsvorlage. Füge in `composer.json` deines Pakets `laravel-lang/publisher` als Abhängigkeit hinzu und gib die unterstützten Versionen an. Falls dein Paket die gemeinsamen Übersetzungen verwendet, füge auch `laravel-lang/library` hinzu. Der Publisher sucht an den von Composer gemeldeten Installationspfaden nach Manifesten. Das gilt auch für ein über `vendor-dir` oder `COMPOSER_VENDOR_DIR` konfiguriertes Verzeichnis. [Übersetzungsvorlage](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Lege das Manifest im Stammverzeichnis deines Pakets ab. Dieses Beispiel veröffentlicht eine JSON-Datei und eine PHP-Übersetzungsgruppe für jede installierte Locale.
 

@@ -32,9 +32,13 @@ Route::localizedGroup(function (): void {
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-语言区域中间件会在调用路由处理程序前取走 `locale` 参数。如果 URL 指向未知或未安装的语言区域，并且路由有名称，则请求会重定向到无前缀的路由。
+语言区域中间件会在调用路由处理程序前取走 `locale` 参数。对于命名路由，如果 URL 指向未知或未安装的语言区域，且无前缀 URL 仍能匹配目标路由，请求会重定向到该 URL。
 
 Laravel 会执行两次路由组的回调。如果外层组的 URL 前缀是 `admin`，名称前缀是 `admin.`，本地化路由的名称就是 `admin.localized.products.show`。
+
+如果路由在语言区域前缀所在的位置以动态参数开头，则该位置上与受支持的语言区域代码或已配置的别名完全相同的路径段会保留给语言区域前缀。若该语言区域尚未安装，且带前缀的路由匹配，请求会按语言区域重定向规则处理。现有的 `where()` 约束仍然适用。
+
+例如，已安装德语时，对于 `GET /{page?}`，`/de` 打开德语首页，`/about` 打开不带语言区域前缀的 `about` 页面。要访问 slug 为 `de` 的英语页面，请使用 `/en/de`。如果省略前缀会改变匹配结果，即使启用了 `hide` 或 `redirect`，`localizedRoute()` 和语言区域重定向也会保留前缀。若要让这类 slug 使用不带语言区域前缀的 URL，请添加固定路径段，例如 `/pages/{page}`。
 
 ## 生成本地化 URL {#generate-a-localized-url}
 

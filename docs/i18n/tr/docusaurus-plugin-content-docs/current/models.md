@@ -24,6 +24,8 @@ Model `app/Models` dışındaysa oluşturucuyu çalıştırmadan önce modelin d
 
 Modeli ve sütunları etkileşimli olarak seçmek için `php artisan make:model-translation` çalıştırın. Listeyi boş bırakırsanız üreteç `title` ve `description` kullanır. Sonradan alan eklemek için yeni bir migration oluşturun ve alanı çeviri modelinin doldurulabilir özniteliklerine ve dönüşümlerine ekleyin.
 
+Üreteç, sütun adlarını büyük ve küçük harf ayrımı yapmadan karşılaştırır ve dosyalara yazmadan önce yinelenen adları ve ayrılmış `id`, `item_id` ve `locale` adlarını reddeder.
+
 ## Çevrilmiş öznitelikleri yazma ve okuma {#write-and-read-translated-attributes}
 
 [Fransızca kuruluysa](./translations.md) standart kod, takma ad, `Locale` enum değeri veya `LocaleData` vererek çeviri saklayabilirsiniz. Değişiklikleri kalıcı olarak saklamak için temel modelin `save()` metodunu kullanın.
@@ -39,7 +41,7 @@ $article->title;                         // Önce geçerli yerel ayar, değer nu
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Yerel ayar açıkça verildiğinde o yerel ayarın değeri okunur. Yerel ayar argümanı olmadan, yazma işlemi geçerli yerel ayarı kullanır. Okuma işlemi, geçerli değer `null` olduğunda Laravel’de yapılandırılan yedek yerel ayarı kullanır. Arama ve saklama için takma adlar standart kodlara çözümlenir. Bilinmeyen veya kurulu olmayan bir yerel ayar açıkça verilirse `LaravelLang\Exceptions\UnknownLocaleException` hatası oluşur.
+Yerel ayar açıkça verildiğinde o yerel ayarın değeri okunur. Yerel ayar argümanı atlanır veya `null` verilirse yazma işlemi geçerli yerel ayarı kullanır. Bu durumda okuma işlemi, geçerli değer `null` olduğunda Laravel’de yapılandırılan yedek yerel ayarı kullanır. Arama ve saklama için takma adlar standart kodlara çözümlenir. `''` ve `'0'` dahil olmak üzere bilinmeyen veya kurulu olmayan bir yerel ayar açıkça verilirse `LaravelLang\Exceptions\UnknownLocaleException` hatası oluşur.
 
 Tek bir alanın birkaç değerini ayarlamak için `setTranslations()` kullanın. Her çevrilen alan için `create()` veya `fill()` metoduna yerel ayarla anahtarlanmış bir eşleme de verebilirsiniz. Örnek, İngilizce ve Fransızcanın kurulu olduğunu varsayar.
 
@@ -52,7 +54,11 @@ $article->setTranslations('title', [
 
 Modelde yapılandırılmış alanları kontrol etmek için `isTranslatable('title')`, bir değerin doldurulup doldurulmadığını kontrol etmek için `hasTranslated('title', 'fr')` kullanın. `forgetTranslation('fr')` Fransızca satırını, `forgetAllTranslations()` ise modelin tüm çeviri satırlarını siler.
 
+Eksik bir çeviriyi okumak veya `hasTranslated()` ile kontrol etmek, modeli daha sonra kaydetseniz bile bir çeviri satırı oluşturmaz.
+
 Eloquent modeli ve çevirilerini aynı veritabanı işlemi içinde kaydeder. Bir gözlemci kaydı iptal ederse işlem `false` döndürür ve değişiklikler geri alınır. Bir istisna da değişiklikleri geri alır ve çağırana iletilir.
+
+`replicate()` ve `replicateQuietly()` çevirisiz bir kopya oluşturur. Çeviriler özgün modelde kalır. Kopyaya çeviri eklemek için kopya üzerinde `setTranslation()` veya `setTranslations()` metodunu, ardından `save()` metodunu çağırın.
 
 ## Çevirileri sorgulama {#query-translations}
 
@@ -73,6 +79,6 @@ Modeller `translations()` ilişkisini önceden yükler. `orWhereTranslation()` v
 
 ## Değişiklikleri izleme ve IDE yardımcı dosyalarını yenileme {#observe-changes-and-refresh-ide-helpers}
 
-`LaravelLang\Models\Events` ad alanı `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` ve `AllTranslationsHasBeenForgetEvent` olaylarını içerir. Değer atama olayı modeli, sütunu, isteğe bağlı yerel ayar takma adını, eski değeri ve yeni değeri içerir. Olay, sonraki kaydetme işleminden önce, özniteliğe değer atanırken tetiklenir.
+`LaravelLang\Models\Events` ad alanı `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` ve `AllTranslationsHasBeenForgetEvent` olaylarını içerir. Değer atama olayı modeli, sütunu, isteğe bağlı yerel ayar takma adını, eski değeri ve yeni değeri içerir. Olay, sonraki kaydetme işleminden önce, özniteliğe değer atanırken tetiklenir. `TranslationHasBeenForgetEvent` yalnızca çeviri başarıyla silindiğinde tetiklenir. Bir Eloquent `deleting` dinleyicisi `false` döndürürse satır korunur ve silme olayı atlanır.
 
 Bulunan tüm modeller için yardımcı dosyaları yeniden oluşturmak üzere `php artisan lang:models-helper` çalıştırın. Varsayılan dizin `vendor/_laravel_lang` olup `localization_models.helpers` ile ayarlanır.

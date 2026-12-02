@@ -38,7 +38,7 @@ readonly class Filesystem
 
     public function libraryPath(): ?string
     {
-        return Composer::installPath('laravel-lang/library');
+        return Composer::packagePath('laravel-lang/library');
     }
 
     /** @return array<string> */

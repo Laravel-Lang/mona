@@ -25,10 +25,12 @@ it('migrates legacy dictionaries to an explicit or default target', function (bo
     $locale     = $target . '/fr';
     $jsonSource = $project . '/source/messages.json';
     $phpSource  = $project . '/source/framework/12/messages.php';
+    $olderPhp   = $project . '/source/framework/11/messages.php';
 
     $fixtures = [
         $jsonSource                   => '{"greeting":"Hello","invalid":"Invalid :ATTRIBUTE"}',
         $phpSource                    => '<?php return ["nested" => ["name" => "Name", "status" => 403, "unsupported" => true, "invalid" => "Missing :attribute", "required" => "Required :attribute"]];',
+        $olderPhp                     => '<?php return ["nested" => ["name" => "Name", "status" => "403"]];',
         $legacy . '/json.json'        => '{"Hello":"Bonjour","0":"0","Name":"Nom JSON"}',
         $legacy . '/php.json'         => '{"nested.name":"Nom","nested.status":"Interdit","nested.unsupported":"Invalide","nested.obsolete":"Ancien"}',
         $legacy . '/json-inline.json' => '{"Invalid :ATTRIBUTE":"Attribut invalide"}',
@@ -62,7 +64,8 @@ it('migrates legacy dictionaries to an explicit or default target', function (bo
             'description' => 'Keep',
         ])
         ->and($filesystem->get($jsonSource))->toBe($fixtures[$jsonSource])
-        ->and($filesystem->get($phpSource))->toBe($fixtures[$phpSource]);
+        ->and($filesystem->get($phpSource))->toBe($fixtures[$phpSource])
+        ->and($filesystem->get($olderPhp))->toBe($fixtures[$olderPhp]);
 
     foreach (['json.json', 'php.json', 'json-inline.json', 'php-inline.json', '_excludes.json'] as $filename) {
         expect($filesystem->exists($legacy . '/' . $filename))->toBeFalse("Legacy file $filename still exists.");
@@ -74,6 +77,38 @@ it('migrates legacy dictionaries to an explicit or default target', function (bo
     expect(runLocaleMigration($project, $explicitTarget ? $target : null)->getStatusCode())->toBe(Command::SUCCESS)
         ->and(array_map($filesystem->get(...), $paths))->toBe($published);
 })->with(['explicit target' => [true], 'default target' => [false]]);
+
+it('preserves all files when a PHP key maps to different phrases across versions', function (): void {
+    $filesystem = $this->migrationFilesystem;
+    $project    = $this->migrationDirectory . '/project';
+    $target     = $this->migrationDirectory . '/target';
+    $legacy     = $project . '/locales/fr';
+    $fixtures   = [
+        $project . '/source/framework/11/messages.php' => '<?php return ["greeting" => "Hello"];',
+        $project . '/source/framework/12/messages.php' => '<?php return ["greeting" => "Welcome"];',
+        $legacy . '/php.json'                          => '{"greeting":"Bonjour"}',
+        $legacy . '/json-inline.json'                  => '{"Hello":"Salut"}',
+        $legacy . '/_excludes.json'                    => '["Hello"]',
+        $target . '/fr/default.json'                   => '{"Welcome":"Previous"}',
+    ];
+
+    writeMigrationFixtures($filesystem, $fixtures);
+
+    $tester = runLocaleMigration($project, $target);
+
+    expect($tester->getStatusCode())->toBe(Command::FAILURE)
+        ->and(str_replace('\\', '/', $tester->getErrorOutput()))->toContain(
+            'greeting',
+            'source/framework/11/messages.php',
+            'source/framework/12/messages.php',
+        )
+        ->and($filesystem->exists($target . '/fr/inline.json'))->toBeFalse()
+        ->and($filesystem->exists($target . '/fr/_settings.json'))->toBeFalse();
+
+    foreach ($fixtures as $path => $contents) {
+        expect($filesystem->get($path))->toBe($contents);
+    }
+});
 
 it('keeps both dictionaries when either is invalid', function (string $legacyContents, string $targetContents): void {
     $filesystem = $this->migrationFilesystem;

@@ -33,7 +33,7 @@ Common には、以下のパックが含まれています。Composer でパッ�
 
 ## パックを作成する {#create-a-pack}
 
-翻訳テンプレートをもとに作成します。パックの `composer.json` に `laravel-lang/publisher` を依存関係として追加し、対応するバージョンを宣言します。共有翻訳を利用する場合は `laravel-lang/library` も追加します。Publisher は、Composer でインストールされたパックのルートディレクトリで `laravel_lang.json` を探します。[翻訳テンプレート](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+翻訳テンプレートをもとに作成します。パックの `composer.json` に `laravel-lang/publisher` を依存関係として追加し、対応するバージョンを宣言します。共有翻訳を利用する場合は `laravel-lang/library` も追加します。Publisher は Composer が示すパッケージのインストール先からマニフェストを探します。`vendor-dir` や `COMPOSER_VENDOR_DIR` で変更した依存関係ディレクトリにも対応します。[翻訳テンプレート](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 マニフェストをパックのルートに配置します。この例は、インストール済みのロケールごとに JSON ファイルと PHP 翻訳グループを公開します。
 

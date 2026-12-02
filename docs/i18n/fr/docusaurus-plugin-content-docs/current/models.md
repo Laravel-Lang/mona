@@ -24,6 +24,8 @@ Si le modèle se trouve en dehors de `app/Models`, ajoutez son répertoire à [`
 
 Lancez `php artisan make:model-translation` pour choisir le modèle et ses colonnes de manière interactive. Sans saisie, le générateur utilise `title` et `description`. Pour ajouter un champ plus tard, créez une migration et ajoutez le champ aux attributs assignables et aux conversions du modèle de traduction.
 
+Le générateur compare les noms des colonnes sans tenir compte de la casse et rejette les doublons ainsi que les noms réservés `id`, `item_id` et `locale` avant d’écrire le moindre fichier.
+
 ## Écrire et lire les attributs traduits {#write-and-read-translated-attributes}
 
 Une fois [le français installé](./translations.md), vous pouvez stocker une traduction en passant son code canonique, son alias, un cas de l’énumération `Locale` ou un objet `LocaleData`. Utilisez la méthode `save()` du modèle principal pour enregistrer les changements.
@@ -39,7 +41,7 @@ $article->title;                         // current locale, then fallback for a 
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Si vous indiquez une langue, la lecture utilise sa valeur. Sans argument de langue, l’écriture utilise la langue active et la lecture se rabat sur la langue de repli configurée dans Laravel lorsque la valeur active est `null`. Les alias sont convertis en codes canoniques pour la recherche et le stockage. Un code explicitement fourni qui désigne une langue inconnue ou non installée déclenche une exception `LaravelLang\Exceptions\UnknownLocaleException`.
+Si vous indiquez une langue, la lecture utilise sa valeur. Si vous omettez l’argument de langue ou passez `null`, l’écriture utilise la langue active et la lecture se rabat sur la langue de repli configurée dans Laravel lorsque la valeur active est `null`. Les alias sont convertis en codes canoniques pour la recherche et le stockage. Un code explicitement fourni qui désigne une langue inconnue ou non installée, y compris `''` et `'0'`, déclenche une exception `LaravelLang\Exceptions\UnknownLocaleException`.
 
 Utilisez `setTranslations()` pour définir plusieurs valeurs d’un même champ. Vous pouvez aussi passer à `create()` ou `fill()`, pour chaque champ traduit, un tableau indexé par code de langue. L’exemple suppose que l’anglais et le français sont installés.
 
@@ -52,7 +54,11 @@ $article->setTranslations('title', [
 
 Utilisez `isTranslatable('title')` pour vérifier les champs configurés dans le modèle et `hasTranslated('title', 'fr')` pour vérifier qu’une valeur est renseignée. `forgetTranslation('fr')` supprime la ligne française et `forgetAllTranslations()` supprime toutes les lignes de traduction du modèle.
 
+Lire une traduction manquante ou la vérifier avec `hasTranslated()` ne crée aucune ligne de traduction, même si vous enregistrez ensuite le modèle.
+
 Eloquent enregistre le modèle et ses traductions dans une même transaction. Si un observateur annule l’enregistrement, l’opération renvoie `false` et les modifications sont annulées. Une exception annule aussi les modifications et remonte à l’appelant.
+
+`replicate()` et `replicateQuietly()` créent une copie sans traductions. Le modèle d’origine conserve ses traductions. Pour ajouter des traductions à la copie, appelez `setTranslation()` ou `setTranslations()` sur celle-ci, puis appelez `save()`.
 
 ## Interroger les traductions {#query-translations}
 
@@ -73,6 +79,6 @@ Les modèles préchargent la relation `translations()`. `orWhereTranslation()` e
 
 ## Observer les changements et actualiser les fichiers d’aide pour l’IDE {#observe-changes-and-refresh-ide-helpers}
 
-L’espace de noms `LaravelLang\Models\Events` contient `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` et `AllTranslationsHasBeenForgetEvent`. L’événement d’affectation contient le modèle, la colonne, l’alias de langue facultatif, l’ancienne valeur et la nouvelle. Il est déclenché pendant l’affectation de l’attribut, avant l’enregistrement qui suit.
+L’espace de noms `LaravelLang\Models\Events` contient `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` et `AllTranslationsHasBeenForgetEvent`. L’événement d’affectation contient le modèle, la colonne, l’alias de langue facultatif, l’ancienne valeur et la nouvelle. Il est déclenché pendant l’affectation de l’attribut, avant l’enregistrement qui suit. `TranslationHasBeenForgetEvent` se déclenche uniquement après la suppression réussie d’une traduction. Si un écouteur Eloquent de l’événement `deleting` renvoie `false`, la ligne est conservée et l’événement de suppression est ignoré.
 
 Exécutez `php artisan lang:models-helper` pour régénérer les fichiers d’aide de tous les modèles détectés. Ils sont enregistrés par défaut dans `vendor/_laravel_lang`. Ce chemin est défini par `localization_models.helpers`.

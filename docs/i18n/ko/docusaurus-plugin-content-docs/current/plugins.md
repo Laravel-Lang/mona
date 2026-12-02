@@ -33,7 +33,7 @@ Common에는 아래 팩이 포함됩니다. Composer로 각 팩을 개별 설치
 
 ## 번역 팩 만들기 {#create-a-pack}
 
-번역 템플릿에서 시작하세요. 팩의 `composer.json`에 `laravel-lang/publisher`를 의존성으로 추가하고 지원 버전을 선언합니다. 공용 번역을 사용한다면 `laravel-lang/library`도 추가하세요. Publisher는 Composer로 설치한 팩의 루트에서 `laravel_lang.json`을 찾습니다. [번역 템플릿](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+번역 템플릿에서 시작하세요. 팩의 `composer.json`에 `laravel-lang/publisher`를 의존성으로 추가하고 지원 버전을 선언합니다. 공용 번역을 사용한다면 `laravel-lang/library`도 추가하세요. Publisher는 Composer가 알려 주는 패키지 설치 경로에서 매니페스트를 찾습니다. `vendor-dir` 또는 `COMPOSER_VENDOR_DIR`로 지정한 사용자 지정 의존성 디렉터리도 지원합니다. [번역 템플릿](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 매니페스트는 팩 루트에 둡니다. 다음 예제는 설치된 로캘마다 JSON 파일과 PHP 번역 그룹을 게시합니다.
 

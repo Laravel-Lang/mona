@@ -32,9 +32,13 @@ The callback runs twice to register both URL patterns under the default configur
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-The locale middleware consumes the `locale` parameter before invoking the route handler. A request for an unknown or uninstalled URL locale redirects to the unprefixed route when the route is named.
+The locale middleware consumes the `locale` parameter before invoking the route handler. For a named route, a request with an unknown or uninstalled URL locale redirects to the unprefixed URL when it matches the intended route.
 
 You can nest a localized group inside a standard route group. If the outer group has URL prefix `admin` and name prefix `admin.`, the example registers `/admin/{locale}/products/{product}` as `admin.localized.products.show` and its unprefixed counterpart as `admin.products.show`.
+
+When a localized route starts with a dynamic parameter where the locale prefix would appear, exact matches for supported locale codes and configured aliases are reserved for the prefix, even for uninstalled locales. Existing `where()` constraints still apply.
+
+With `GET /{page?}` and German installed, `/de` opens the German root and `/about` opens the unprefixed page with slug `about`. Use `/en/de` for the English page with slug `de`. The `localizedRoute()` helper and locale redirects retain the prefix when omitting it would change the match, including when `hide` or `redirect` is enabled. To serve such slugs without a locale prefix, add a fixed segment such as `/pages/{page}`.
 
 ## Generate a localized URL
 

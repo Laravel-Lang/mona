@@ -29,7 +29,9 @@ php artisan lang:update
 
 Publisher, uygulamanın geçerli ve yedek yerel ayarlarına, dil dizininin kökündeki dosya veya dizinlere ve `lang/vendor/<package>/` altındaki JSON dosyalarına bakarak yerel ayarları belirler. Tek başına bir vendor PHP çeviri dizini ilgili yerel ayarı kurulu saymak için yeterli değildir. Uygulama dizinini oluşturmak için o yerel ayarla `lang:add` komutunu kullanın.
 
-Çeviri paketleri, desteklenen paket ve sürümleri ve hedef dosyaları [eklenti manifestlerinde](./plugins.md) bildirir. Publisher, ortak sözlüklerle paket sözlüklerini birleştirir ve ardından çevirileri her hedef dosyaya işler. İlgisiz anahtarları korur ve sayısal anahtarlar da dâhil olmak üzere eşleşen anahtarların değerlerini değiştirir. Bir ifade sözlüklerde yoksa kaynak ifadeyi yazar. Kendi değişikliklerinizi ayrı dosyalarda tutun veya bakımını üstlendiğiniz hedefleri [yayım dışında bırakın](./configure.md#skip-files-and-force-integrations).
+Çeviri paketleri, desteklenen paket ve sürümleri ve hedef dosyaları [eklenti manifestlerinde](./plugins.md) bildirir. Publisher, ortak sözlüklerle paket sözlüklerini birleştirir ve ardından çevirileri her hedef dosyaya işler. İlgisiz anahtarları korur ve sayısal anahtarlar da dâhil olmak üzere eşleşen anahtarların değerlerini değiştirir. Kaynaktaki bir PHP anahtarının değeri dizeden diziye veya diziden dizeye değişirse Publisher mevcut değeri bütünüyle değiştirir. Bir ifade sözlüklerde yoksa kaynak ifadeyi yazar. Kendi değişikliklerinizi ayrı dosyalarda tutun veya bakımını üstlendiğiniz hedefleri [yayım dışında bırakın](./configure.md#skip-files-and-force-integrations).
+
+Publisher, iç içe bir JSON nesnesini güncellerken güncellemede yer almayan özellikleri korur. Örneğin, `menu` içindeki `open` güncellendiğinde özel `tooltip` özelliği korunur.
 
 Publisher, oluşturulan PHP çeviri dosyalarında `'404'` gibi sayısal anahtarlar da dâhil olmak üzere tüm anahtarları açıkça dize olarak yazar. PHP, dosyayı yüklerken `'404'` gibi bir anahtarı `404` tamsayısına dönüştürür. Boş olmayan iç içe PHP dizilerinde her öğe ayrı bir satıra yazılır. JSON çeviri sözlükleri, sayısal anahtarlar ardışık olduğunda da her düzeyde dize anahtarları olan nesneler olarak yazılır.
 
@@ -68,3 +70,5 @@ Komutun kayıtlı olup olmadığını `php artisan help lang:add` ile kontrol ed
 Geçerli dil Fransızca, yedek dil İngilizce olduğunda `lang/fr.json` dosyasında bulunmayan bir anahtar artık `lang/en.json` dosyasındaki değerine çözümlenebilir.
 
 Aramayı istenen yerel ayarla sınırlamak için `Illuminate\Support\Facades\Lang` üzerinden `Lang::get($key, fallback: false)` çağrısını kullanın.
+
+`trans_choice()` çeviriyi yedek JSON dosyasında bulduğunda çoğul biçimi yedek yerel ayarın kurallarına göre seçer.

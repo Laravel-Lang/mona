@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## 번역 상태 확인하기 {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 기본적으로 이 명령은 프로젝트 안에 `locales/<locale>/_status.json`을 작성합니다. 저장한 번역이 원문과 일치하는 항목을 나열하고 스타일별로 묶습니다. `locales/_settings.json`과 `locales/<locale>/_settings.json`의 제외 항목을 합치고 빈 보고서를 지웁니다. 사전에 아예 없는 문구를 찾으려면 팩의 소스 파일과 비교하세요.
@@ -75,6 +75,8 @@ Toolkit은 번역을 대상 사전에 병합합니다. 키가 겹치면 마이�
 Toolkit은 `source/`의 파일을 보존합니다. 마이그레이션에 성공한 이전 사전 및 제외 목록 파일은 별도의 대상을 지정한 경우에도 삭제됩니다. 애플리케이션 또는 플러그인 매니페스트 변경 사항은 [업그레이드 가이드](./upgrade.md)를 참조하세요.
 
 `migrate-locales`는 사전을 교체하기 전에 입력을 검사하고 결과를 준비합니다. 원본은 새 사전을 게시한 뒤 삭제합니다.
+
+PHP 소스 파일에서 같은 키에 서로 다른 문구를 지정하면 `migrate-locales`는 해당 키와 두 파일의 경로를 표시하고, 파일을 쓰거나 삭제하기 전에 중단합니다. 문구가 같으면 여러 소스 파일에서 같은 키를 사용할 수 있습니다.
 
 ## ZIP 아카이브에서 소스 가져오기 {#import-sources-from-a-zip-archive}
 

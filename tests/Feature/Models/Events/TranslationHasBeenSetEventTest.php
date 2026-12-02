@@ -78,3 +78,24 @@ test('custom locale', function (): void {
             && $event->newValue                                                 === $newText
     );
 });
+
+test('setting a translation reports the value added after an earlier lookup missed', function (): void {
+    config()->set('localization_models.filter', true);
+
+    $writer = fakeTestModel();
+    $writer->setTranslation(FakeValue::Title, 'Hallo', FakeLocale::Fallback)->save();
+    $reader = $writer->fresh();
+
+    expect($reader->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
+
+    $writer->setTranslation(FakeValue::Title, 'Hello', FakeLocale::Custom)->save();
+    expect($reader->setTranslation(FakeValue::Title, 'Hi', FakeLocale::Custom)->save())->toBeTrue();
+
+    Event::assertDispatched(
+        fn (TranslationHasBeenSetEvent $event): bool => $event->model === $reader
+            && $event->oldValue                                       === 'Hello'
+            && $event->newValue                                       === 'Hi'
+    );
+
+    expect($reader->translationsRaw()->where('locale', FakeLocale::Custom)->sole()->title)->toBe('Hi');
+});

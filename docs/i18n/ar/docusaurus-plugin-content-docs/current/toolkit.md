@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## التحقّق من حالة الترجمة {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 افتراضيًا، يكتب الأمر `locales/<locale>/_status.json` داخل المشروع. يسرد المدخلات التي تطابق ترجمتها المحفوظة العبارة المصدرية، ويجمعها بحسب الأسلوب. يدمج الاستثناءات من `locales/_settings.json` و`locales/<locale>/_settings.json` ويحذف التقارير الفارغة. للعثور على العبارات الغائبة تمامًا عن قاموس، قارنه بملفات الحزمة المصدرية.
@@ -75,6 +75,8 @@ php src/Toolkit/bin/toolkit migrate-locales path/to/legacy-pack --target=path/to
 تحتفظ Toolkit بالملفات في `source/` وتحذف ملفات القواميس والاستثناءات القديمة التي نجح ترحيلها، حتى عند استخدام وجهة منفصلة. راجع [دليل الترقية](./upgrade.md) لتغييرات التطبيق أو ملف تعريف الإضافة.
 
 يتحقق `migrate-locales` من المدخلات ويجهزها قبل استبدال القواميس. ويحذف القواميس الأصلية بعد نشر البدائل.
+
+إذا ربط ملفا مصدر PHP المفتاح نفسه بعبارتين مختلفتين، يعرض `migrate-locales` المفتاح ومساري الملفين، ثم يتوقف قبل كتابة أي ملف أو حذفه. يمكن أن يتكرر المفتاح في أكثر من ملف مصدر ما دامت العبارة المرتبطة به واحدة.
 
 ## استيراد المصادر من أرشيف ZIP {#import-sources-from-a-zip-archive}
 

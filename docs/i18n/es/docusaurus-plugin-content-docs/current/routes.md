@@ -32,9 +32,13 @@ Con la configuración predeterminada, la función de retorno registra los dos pa
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-El middleware de configuración regional consume el parámetro `locale` antes de invocar el controlador de la ruta. Si la ruta tiene nombre, una solicitud con una configuración regional desconocida o sin instalar en la URL redirige a la ruta sin prefijo.
+El middleware de configuración regional consume el parámetro `locale` antes de invocar el controlador de la ruta. Si la ruta tiene nombre, una solicitud con una configuración regional desconocida o sin instalar en la URL se redirige a la URL sin prefijo cuando esta coincide con la ruta prevista.
 
 Laravel ejecuta dos veces la función del grupo. Si el grupo exterior tiene el prefijo de URL `admin` y el de nombre `admin.`, la ruta localizada se llama `admin.localized.products.show`.
+
+Si una ruta localizada empieza con un parámetro dinámico en la posición del prefijo de configuración regional, las coincidencias exactas con los códigos admitidos y sus alias configurados quedan reservadas para el prefijo, incluso si la configuración regional no está instalada. Las restricciones `where()` existentes siguen vigentes.
+
+Con `GET /{page?}` y la configuración regional alemana instalada, `/de` abre la página de inicio en alemán y `/about` abre la página sin prefijo con el slug `about`. Usa `/en/de` para la página en inglés con el slug `de`. `localizedRoute()` y las redirecciones conservan el prefijo si omitirlo haría que la URL coincidiera con otra ruta, incluso con `hide` o `redirect` activado. Para que estos slugs funcionen sin prefijo, añade un segmento fijo como `/pages/{page}`.
 
 ## Generar una URL localizada {#generate-a-localized-url}
 

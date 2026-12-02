@@ -24,6 +24,8 @@ php artisan migrate
 
 `php artisan make:model-translation` を実行すると、モデルとカラムを対話的に選べます。カラムを省略すると `title` と `description` が使われます。後でフィールドを追加するには、マイグレーションを作成し、翻訳モデルの一括代入可能な属性とキャストに追加します。
 
+ジェネレーターはカラム名の大文字と小文字を区別せず、重複する名前や予約名 `id`、`item_id`、`locale` を指定すると、ファイルを書き込む前にエラーを返します。
+
 ## 翻訳済み属性を書き込み、読み取る {#write-and-read-translated-attributes}
 
 [フランス語をインストール](./translations.md)していれば、正規コード、エイリアス、列挙型 `Locale` のケース、または `LocaleData` を指定して翻訳を設定できます。変更を永続化するには基本モデルの `save()` を使います。
@@ -39,7 +41,7 @@ $article->title;                         // 現在のロケール。値が null 
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-ロケールを明示すると、そのロケールの値を読み取ります。ロケール引数がなければ、書き込みには現在のロケールが使われ、読み取り時に現在の値が `null` なら、Laravel に設定されたフォールバックロケールが使われます。検索と保存では、エイリアスを正規コードに解決します。明示したロケールが未知または未インストールの場合は `LaravelLang\Exceptions\UnknownLocaleException` が発生します。
+ロケールを明示すると、そのロケールの値を読み取ります。ロケール引数を省略するか `null` を渡すと、書き込みには現在のロケールが使われ、読み取り時に現在の値が `null` なら、Laravel に設定されたフォールバックロケールが使われます。検索と保存では、エイリアスを正規コードに解決します。`''` や `'0'` など、未知または未インストールのロケールを明示すると `LaravelLang\Exceptions\UnknownLocaleException` が発生します。
 
 1 つのフィールドに複数の値を設定するには `setTranslations()` を使います。翻訳対象のフィールドごとにロケールをキーとするマップを、`create()` や `fill()` に渡すこともできます。以下の例では英語とフランス語がインストール済みであることを前提とします。
 
@@ -52,7 +54,11 @@ $article->setTranslations('title', [
 
 `isTranslatable('title')` はモデルの翻訳対象フィールドを確認し、`hasTranslated('title', 'fr')` は値が設定されているかを確認します。`forgetTranslation('fr')` はフランス語の行を削除し、`forgetAllTranslations()` はそのモデルのすべての行を削除します。
 
+存在しない翻訳を読み取ったり `hasTranslated()` で確認したりしても、その後にモデルを保存した際に翻訳行は作成されません。
+
 Eloquent はモデルと翻訳を単一のデータベーストランザクションで保存します。オブザーバーが保存をキャンセルすると、操作は `false` を返し、変更をロールバックします。例外が発生した場合も変更をロールバックし、例外を呼び出し元に伝えます。
+
+`replicate()` と `replicateQuietly()` は翻訳を含まないコピーを作成します。翻訳は元のモデルに残ります。コピーに翻訳を追加するには、コピーで `setTranslation()` または `setTranslations()` を呼び出してから、`save()` を呼び出します。
 
 ## 翻訳を検索する {#query-translations}
 
@@ -73,6 +79,6 @@ $articles = Article::query()
 
 ## 変更を監視して IDE ヘルパーを更新する {#observe-changes-and-refresh-ide-helpers}
 
-`LaravelLang\Models\Events` 名前空間には `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent`、`AllTranslationsHasBeenForgetEvent` が含まれます。設定時のイベントにはモデル、カラム、任意のロケールエイリアス、変更前の値、変更後の値が含まれます。イベントは、後続の保存より前に、属性への代入時に発生します。
+`LaravelLang\Models\Events` 名前空間には `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent`、`AllTranslationsHasBeenForgetEvent` が含まれます。設定時のイベントにはモデル、カラム、任意のロケールエイリアス、変更前の値、変更後の値が含まれます。イベントは、後続の保存より前に、属性への代入時に発生します。 `TranslationHasBeenForgetEvent` は、翻訳が正常に削除された場合にのみ発生します。Eloquent の `deleting` リスナーが `false` を返すと、行は残り、このイベントは発生しません。
 
 検出されたすべてのモデルのヘルパーを再生成するには `php artisan lang:models-helper` を実行します。既定の出力ディレクトリは `vendor/_laravel_lang` で、`localization_models.helpers` で設定できます。

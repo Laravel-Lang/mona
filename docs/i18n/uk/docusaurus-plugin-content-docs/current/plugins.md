@@ -33,7 +33,7 @@ php artisan lang:update
 
 ## Створення пакета {#create-a-pack}
 
-Почніть із шаблону перекладів. У `composer.json` вашого пакета додайте залежність `laravel-lang/publisher` і вкажіть підтримувані версії. Додайте залежність `laravel-lang/library`, якщо ваш пакет використовує спільні переклади. Publisher шукає `laravel_lang.json` у кореневих каталогах пакетів, установлених через Composer. [Шаблон перекладів](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Почніть із шаблону перекладів. У `composer.json` вашого пакета додайте залежність `laravel-lang/publisher` і вкажіть підтримувані версії. Додайте залежність `laravel-lang/library`, якщо ваш пакет використовує спільні переклади. Publisher шукає маніфести за шляхами встановлення пакетів, які повідомляє Composer. Це також працює для каталогу залежностей, заданого через `vendor-dir` або `COMPOSER_VENDOR_DIR`. [Шаблон перекладів](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Розмістіть маніфест у корені пакета. Цей приклад публікує файл JSON і групу перекладів PHP для кожної встановленої локалі.
 

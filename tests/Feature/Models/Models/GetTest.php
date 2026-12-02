@@ -112,6 +112,32 @@ test('without translations model', function (): void {
     expect($model->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
 });
 
+test('reading a missing translation does not create translations on touch', function (): void {
+    $model = fakeTestModel();
+
+    expect($model->title)->toBeNull();
+    expect($model->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
+    expect($model->hasTranslated(FakeValue::Title, FakeLocale::Fallback))->toBeFalse();
+    expect($model->touch())->toBeTrue();
+
+    assertDatabaseEmpty(TestModelTranslation::class);
+
+    expect(TestModel::translated()->whereKey($model->getKey())->exists())->toBeFalse();
+});
+
+test('saving after reading a missing translation preserves a translation added by another instance', function (): void {
+    $model = fakeTestModel();
+
+    expect($model->title)->toBeNull();
+
+    $writer = TestModel::findOrFail($model->getKey());
+    expect($writer->setTranslation(FakeValue::Title, 'Bonjour', FakeLocale::Default)->save())->toBeTrue();
+
+    expect($model->update(['key' => 'updated']))->toBeTrue();
+    expect($model->fresh()->key)->toBe('updated');
+    expect($model->translationsRaw()->pluck('title', 'locale')->all())->toBe([FakeLocale::Default => 'Bonjour']);
+});
+
 test('loads raw translations as an ordinary Eloquent relation', function (): void {
     $model        = fakeTestModel();
     $translations = [
@@ -188,6 +214,48 @@ test('preserves a model constraint on default eager loaded translations', functi
 
     expect($loaded->relationLoaded('translations'))->toBeTrue()
         ->and($loaded->translations->keys()->all())->toBe([FakeLocale::Fallback]);
+});
+
+test('translation reads reuse a raw lookup for the current locale', function (array $titles): void {
+    $saved = TestModel::create(['key' => 'article', FakeValue::Title => $titles]);
+    $model = TestModel::with([
+        'translations' => static fn (HasMany $relation) => $relation->where('locale', FakeLocale::Fallback),
+    ])->findOrFail($saved->getKey());
+
+    $queries = 0;
+    DB::listen(static function () use (&$queries): void {
+        $queries++;
+    });
+
+    expect($model->title)->toBe($titles[FakeLocale::Default] ?? $titles[FakeLocale::Fallback]);
+    expect($model->description)->toBeNull();
+    expect($model->hasTranslated(FakeValue::Title, FakeLocale::Default))->toBe(isset($titles[FakeLocale::Default]));
+    expect($queries)->toBe(1);
+    expect($model->translations->keys()->all())->toBe([FakeLocale::Fallback]);
+})->with([
+    'missing current locale' => [[FakeLocale::Fallback => 'Hallo']],
+    'found current locale'   => [[FakeLocale::Fallback => 'Hallo', FakeLocale::Default => 'Bonjour']],
+]);
+
+test('refresh and forget invalidate translation lookups outside the eager filter', function (): void {
+    config()->set('localization_models.filter', true);
+
+    $writer = TestModel::create(['key' => 'article', FakeValue::Title => [FakeLocale::Fallback => 'Hallo']]);
+    $reader = TestModel::findOrFail($writer->getKey());
+
+    expect($reader->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
+
+    $writer->setTranslation(FakeValue::Title, 'Hello', FakeLocale::Custom)->save();
+    $reader->refresh();
+
+    expect($reader->translations->has(FakeLocale::Custom))->toBeFalse();
+    expect($reader->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBe('Hello');
+
+    $reader->forgetTranslation(FakeLocale::Custom);
+    expect($reader->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBeNull();
+
+    $reader->setTranslation(FakeValue::Title, 'Hi', FakeLocale::Custom);
+    expect($reader->getTranslation(FakeValue::Title, FakeLocale::Custom))->toBe('Hi');
 });
 
 test('lazy loading', function (bool $enabled, int $count, array $locales): void {

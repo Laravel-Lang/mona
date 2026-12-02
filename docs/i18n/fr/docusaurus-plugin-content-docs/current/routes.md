@@ -32,9 +32,13 @@ Avec la configuration par défaut, la fonction de rappel enregistre les deux mot
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-Le middleware de langue traite le paramètre `locale` avant d’appeler le gestionnaire de la route. Si la route est nommée, une requête dont l’URL contient un code de langue inconnu ou non installé redirige vers la route sans préfixe.
+Le middleware de langue traite le paramètre `locale` avant d’appeler le gestionnaire de la route. Pour une route nommée, une requête dont l’URL contient un code de langue inconnu ou non installé est redirigée vers l’URL sans préfixe si celle-ci correspond à la route voulue.
 
 Laravel appelle deux fois la fonction du groupe. Si le groupe parent préfixe ses URL par `admin` et ses noms par `admin.`, la route localisée se nomme `admin.localized.products.show`.
+
+Lorsqu’une route localisée commence par un paramètre dynamique à l’emplacement du préfixe de langue, toute valeur qui correspond exactement à un code de langue pris en charge ou à un alias configuré est réservée au préfixe, même si la langue n’est pas installée. Les contraintes `where()` existantes continuent de s’appliquer.
+
+Avec `GET /{page?}` et l’allemand installé, `/de` ouvre la page d’accueil en allemand et `/about` ouvre la page sans préfixe dont le slug est `about`. Utilisez `/en/de` pour la page en anglais dont le slug est `de`. `localizedRoute()` et les redirections de langue conservent le préfixe si sa suppression change la route correspondante, même avec `hide` ou `redirect` activé. Pour servir de tels slugs sans préfixe de langue, ajoutez un segment fixe comme `/pages/{page}`.
 
 ## Générer une URL localisée {#generate-a-localized-url}
 

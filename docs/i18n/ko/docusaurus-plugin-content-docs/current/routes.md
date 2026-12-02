@@ -32,9 +32,13 @@ Route::localizedGroup(function (): void {
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-로캘 미들웨어는 라우트 핸들러를 호출하기 전에 `locale` 매개변수를 처리하고 제거합니다. 이름이 있는 라우트에서 URL의 로캘이 알 수 없거나 설치되지 않았다면 접두사 없는 라우트로 리디렉션합니다.
+로캘 미들웨어는 라우트 핸들러를 호출하기 전에 `locale` 매개변수를 처리하고 제거합니다. 이름이 있는 라우트에서 URL의 로캘을 알 수 없거나 해당 로캘이 설치되지 않았을 때, 접두사를 뺀 URL이 대상 라우트와 일치하면 해당 URL로 리디렉션합니다.
 
 Laravel은 그룹 콜백을 두 번 실행합니다. 바깥 그룹의 URL 접두사가 `admin`이고 이름 접두사가 `admin.`이면 로캘이 붙은 라우트 이름은 `admin.localized.products.show`가 됩니다.
+
+바깥 그룹의 접두사 바로 뒤에 라우트 매개변수가 오면, 지원되는 로캘 코드나 설정된 별칭과 정확히 일치하는 첫 번째 세그먼트는 로캘 접두사로 예약됩니다. 설치되지 않은 로캘에도 이 규칙이 적용되며, 접두사가 있는 라우트와 일치하면 기존 리디렉션 규칙이 적용됩니다. 기존 `where` 제약 조건도 적용됩니다.
+
+`GET /{page?}`의 경우 `/de`는 독일어 루트 페이지를 열고, `/about`은 접두사 없이 `about` 페이지를 열며, `/en/de`는 영어로 `de` 페이지를 엽니다. 페이지를 구분하는 데 접두사가 필요하면 `localization_routes.hide` 또는 `localization_routes.redirect`를 켜도 헬퍼와 리디렉션은 접두사를 유지합니다. 로캘 코드와 같은 슬러그를 접두사 없는 주소에 사용하려면 `/pages/{page}`처럼 고정 세그먼트를 추가하세요.
 
 ## 현지화 URL 생성하기 {#generate-a-localized-url}
 

@@ -29,7 +29,9 @@ php artisan lang:update
 
 Der Publisher ermittelt Locales anhand der aktuellen Locale und der Fallback-Locale der Anwendung, der Dateien oder Verzeichnisse direkt im Sprachverzeichnis sowie der JSON-Dateien unter `lang/vendor/<package>/`. Ein PHP-Übersetzungsverzeichnis eines Drittanbieters allein zählt nicht als Installation einer Locale. Verwende `lang:add` für diese Locale, um ihr Anwendungsverzeichnis anzulegen.
 
-Übersetzungspakete geben unterstützte Pakete, Versionen und Zieldateien in [Plugin-Manifesten](./plugins.md) an. Der Publisher kombiniert die gemeinsamen Wörterbücher und die Paketwörterbücher und führt ihre Übersetzungen mit jeder Zieldatei zusammen. Dabei behält er andere Schlüssel bei und ersetzt übereinstimmende Schlüssel, auch numerische. Fehlt ein Text in den Wörterbüchern, schreibt der Publisher den Quelltext. Lege eigene Überschreibungen in separaten Übersetzungsdateien ab oder [schließe](./configure.md#skip-files-and-force-integrations) die von dir selbst gepflegten generierten Ziele aus.
+Übersetzungspakete geben unterstützte Pakete, Versionen und Zieldateien in [Plugin-Manifesten](./plugins.md) an. Der Publisher kombiniert die gemeinsamen Wörterbücher und die Paketwörterbücher und führt ihre Übersetzungen mit jeder Zieldatei zusammen. Dabei behält er andere Schlüssel bei und ersetzt übereinstimmende Schlüssel, auch numerische. Ändert sich der Wert eines PHP-Schlüssels in der Quelle von einer Zeichenkette zu einem Array oder umgekehrt, ersetzt der Publisher den vorhandenen Wert vollständig. Fehlt ein Text in den Wörterbüchern, schreibt der Publisher den Quelltext. Lege eigene Überschreibungen in separaten Übersetzungsdateien ab oder [schließe](./configure.md#skip-files-and-force-integrations) die von dir selbst gepflegten generierten Ziele aus.
+
+Beim Aktualisieren eines verschachtelten JSON-Objekts behält der Publisher Eigenschaften bei, die in der Aktualisierung fehlen. Wenn beispielsweise `open` in `menu` aktualisiert wird, bleibt eine benutzerdefinierte Eigenschaft `tooltip` erhalten.
 
 In generierten PHP-Übersetzungsdateien schreibt der Publisher alle Schlüssel ausdrücklich als Zeichenketten, auch numerische Schlüssel wie `'404'`. Beim Laden der Datei wandelt PHP einen Schlüssel wie `'404'` in die Ganzzahl `404` um. In einem nicht leeren verschachtelten PHP-Array erhält jeder Eintrag eine eigene Zeile. JSON-Übersetzungswörterbücher werden auf jeder Ebene als Objekte mit Zeichenkettenschlüsseln geschrieben, auch bei aufeinanderfolgenden numerischen Schlüsseln.
 
@@ -68,3 +70,5 @@ Füge `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` in `boot
 Wenn Französisch die aktuelle Locale und Englisch die Fallback-Locale ist, kann ein fehlender Schlüssel aus `lang/fr.json` jetzt zu seinem Wert in `lang/en.json` aufgelöst werden.
 
 Verwende `Lang::get($key, fallback: false)` über die Fassade `Illuminate\Support\Facades\Lang`, um nur in der angefragten Locale zu suchen.
+
+Wenn `trans_choice()` eine Übersetzung im Fallback-JSON findet, wählt die Funktion die Pluralform nach den Regeln der Fallback-Locale aus.
