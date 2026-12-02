@@ -5,7 +5,7 @@ description: Install translation packs or publish your own Composer plugin for L
 
 Publisher discovers translation packs installed with Composer. A pack provides a `laravel_lang.json` manifest, PHP or JSON source files, and optionally its own locale dictionaries.
 
-Before loading a manifest that matches `vendor/*/*/laravel_lang.json`, Publisher checks the package directory and its resolved path against Composer's installation records. The manifest must be a regular file whose resolved path stays inside the package directory.
+The manifest must be a regular file inside the package directory; linked manifests are rejected.
 
 ## Install a pack
 
@@ -37,7 +37,7 @@ Each pack brings in Publisher and the shared Library. Its manifest specifies whi
 
 Use the [translation template](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate) as a starting point. Give the pack its own Composer name, such as `acme/audit-translations`. Replace the template's `self.version` requirements with Composer constraints for the Laravel-Lang release line you support. Require `laravel-lang/publisher` and add `laravel-lang/library` if your pack relies on the shared translations.
 
-Place the manifest at the root of your pack. Publisher discovers it automatically, so you can omit a Laravel service provider. This example publishes a JSON file and a PHP translation group for every installed locale.
+Place the manifest at the root of your pack. Publisher discovers it automatically at the installation path reported by Composer, including when a custom vendor directory is set through `vendor-dir` or `COMPOSER_VENDOR_DIR`, without a Laravel service provider. This example publishes a JSON file and a PHP translation group for every installed locale.
 
 ```json
 {

@@ -32,9 +32,13 @@ Standart sozlamada qayta chaqiriladigan funksiya ikkala URL andozasini ham ro‘
 | `/products/{product}` | `products.show` |
 | `/{locale}/products/{product}` | `localized.products.show` |
 
-Lokalni aniqlovchi middleware marshrut ishlovchisi chaqirilishidan oldin `locale` parametrini o‘qiydi va marshrut parametrlaridan olib tashlaydi. Marshrut nomlangan bo‘lsa, noma’lum yoki o‘rnatilmagan URL lokali bilan kelgan so‘rov prefikssiz marshrutga yo‘naltiriladi.
+Lokalni aniqlovchi middleware marshrut ishlovchisi chaqirilishidan oldin `locale` parametrini o‘qiydi va marshrut parametrlaridan olib tashlaydi. Noma’lum yoki o‘rnatilmagan lokal bilan kelgan so‘rov prefikssiz URL mo‘ljallangan nomli marshrutga mos kelsa, shu URL’ga yo‘naltiriladi.
 
 Laravel guruh funksiyasini ikki marta ishga tushiradi. Tashqi guruhda URL prefiksi `admin`, nom prefiksi `admin.` bo‘lsa, lokal marshrut nomi `admin.localized.products.show` bo‘ladi.
+
+Marshrut tashqi guruh prefiksidan keyin parametr bilan boshlansa, qo‘llab-quvvatlanadigan lokal kodi yoki sozlangan muqobil nomga aynan mos keladigan birinchi segment lokal prefiksi uchun ajratiladi. Bu qoida o‘rnatilmagan lokallarga ham tegishli. So‘rov prefiksli marshrutga mos kelsa, yo‘naltirishning odatdagi qoidalari qo‘llanadi. Mavjud `where` cheklovlari ham amal qiladi.
+
+`GET /{page?}` uchun `/de` nemis tilidagi bosh sahifani, `/about` prefikssiz `about` sahifasini, `/en/de` esa ingliz tilidagi `de` sahifasini ochadi. Sahifani aniqlash uchun prefiks kerak bo‘lsa, `localization_routes.hide` yoki `localization_routes.redirect` yoqilganida ham yordamchi funksiya va yo‘naltirishlar prefiksni saqlaydi. Lokal kodiga mos keladigan slugni lokal prefiksi bo‘lmagan URL’da ishlatish uchun `/pages/{page}` misolidagi kabi o‘zgarmas segment qo‘shing.
 
 ## Mahalliylashtirilgan URL yaratish {#generate-a-localized-url}
 

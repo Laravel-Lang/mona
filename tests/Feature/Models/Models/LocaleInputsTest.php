@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use LaravelLang\Exceptions\UnknownLocaleException;
 use LaravelLang\LocaleList\Locale;
 use LaravelLang\LocaleNames\LocaleData;
 use LaravelLang\Locales\Facades\Locales;
@@ -39,6 +40,17 @@ test('all forms of a locale refer to the same translation', function (Locale|Loc
     'alias'       => FakeLocale::DefaultAlias,
     'enum'        => Locale::French,
     'locale data' => fn (): LocaleData => new LocaleData(FakeLocale::Default, FakeLocale::DefaultAlias, 'Français', 'Français'),
+]);
+
+test('rejects invalid explicit locales without changing the current translation', function (string $locale): void {
+    $model = fakeTestModel(main: 'Bonjour');
+
+    expect(fn () => $model->setTranslation('title', 'Salut', $locale))->toThrow(UnknownLocaleException::class);
+
+    expect($model->getTranslation('title', FakeLocale::Default))->toBe('Bonjour');
+})->with([
+    'empty string' => '',
+    'zero string'  => '0',
 ]);
 
 test('the translation filter omits a third installed locale while the raw relation keeps it', function (bool $filter): void {

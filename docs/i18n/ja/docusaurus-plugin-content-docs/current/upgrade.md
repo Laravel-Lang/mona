@@ -295,7 +295,7 @@ $url = localizedRoute('products.show', [
 
 アプリケーションが使用する取得元をそれぞれテストします。ヘッダーの検出では PHP Intl を使い、`Accept-Language` の優先順位に従って、インストール済みのロケールを調べます。完全な言語タグを先に、基底言語をその後に確認します。後続のミドルウェアが先に選ばれたロケールを上書きすることがあります。プレフィックス付きルートで URL のロケールを優先するには、そのルートのチェーンに URL からロケールを取得するミドルウェアだけを残します。
 
-URL の生成とリクエスト処理は別々にテストしてください。`localization_routes.hide` は生成する URL からフォールバックロケールのセグメントを省略します。`localization_routes.redirect` は現在のロケールに対するプレフィックス付きリクエストをプレフィックスなしのルートへ転送します。名前付きのプレフィックス付きルートでロケールが無効または未インストールの場合も、プレフィックスなしのルートへ転送されます。
+URL の生成とリクエスト処理は別々にテストしてください。`localization_routes.hide` は生成する URL からフォールバックロケールのセグメントを省略します。`localization_routes.redirect` は現在のロケールへのリクエストをプレフィックスなしの URL にリダイレクトします。どちらも、プレフィックスなしの URL が対象のルートに一致する場合に限り、プレフィックスを省きます。名前付きのプレフィックス付きルートでロケールが無効または未インストールの場合、一致するプレフィックスなしの URL にリダイレクトします。スラッグにプレフィックスが必要な場合は、フォールバックロケール付きの URL にリダイレクトします。予約されるロケールコードとエイリアスの規則は [ローカライズされたルート](./routes.md) を参照してください。
 
 `LocaleHasBeenSetEvent` のリスナーでは、正規コードに `$event->locale->code`、表示に `$event->locale->alias` を使います。ペイロードは `LaravelLang\LocaleNames\LocaleData` に変わりました。ミドルウェアは、選択したロケールが変わったときにイベントを送信し、正規コードをセッションに保存します。手動で実行する `LocaleHasBeenSetEvent::dispatch($data)` は `event(new LocaleHasBeenSetEvent($data))` に置き換えます。[ローカライズされたルート](./routes.md)
 
@@ -348,7 +348,7 @@ $article->translation('de_CH');
 
 サードパーティー製の翻訳パックを使用している場合は、マニフェスト方式に対応したリリースへ更新します。パックの管理者は、旧 `LaravelLang\Publisher\Plugins\Provider` を登録するプロバイダーと Composer の自動検出エントリを削除してください。同じプロバイダーで無関係な Laravel サービスも設定している場合は、通常の Laravel サービスプロバイダーでその登録を保持します。
 
-1. `vendor/` 以下にインストールされるパックのルートへ `laravel_lang.json` を追加します。`Plugin::files()` の各エントリを、パックの `source/` からの相対パスである `source` と、アプリケーションの言語ディレクトリからの相対パスである `target` に変換します。`target` には `{locale}` を使用してください。
+1. パックのルートへ `laravel_lang.json` を追加します。`Plugin::files()` の各エントリを、パックの `source/` からの相対パスである `source` と、アプリケーションの言語ディレクトリからの相対パスである `target` に変換します。`target` には `{locale}` を使用してください。
 2. Composer の照合ルールはマニフェストへ移します。インストール済みの依存パッケージには `vendor` と `version` を使い、ルートの Composer プロジェクトには `project: true` を指定した別エントリを使います。旧プラグインに `$with_project_name = true` があり、両モードに対応していた場合は、両方のエントリを作成します。
 3. 辞書を `locales/<code>/<style>.json` へ変換します。ソースファイルの値が辞書の検索キーになります。たとえば、PHP エントリ `'enable' => 'Enable audit trail'` を `{locale}/audit.php` へ公開すると、引き続きアプリケーションのキー `audit.enable` ができます。翻訳は辞書の `"Enable audit trail"` キーに格納してください。
 4. Mona をチェックアウトし、以下の Toolkit コマンドを旧パックに対して実行します。旧版の JSON と PHP の辞書から `default.json` と `inline.json` が作成され、ロケールの除外設定も引き継がれます。出力を確認し、マニフェストとソースファイルとともに新しいパックに追加します。エイリアスに基づく辞書ディレクトリ名は正規コードへ変更してください。

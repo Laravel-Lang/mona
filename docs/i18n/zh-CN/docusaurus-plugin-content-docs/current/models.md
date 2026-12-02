@@ -24,6 +24,8 @@ php artisan migrate
 
 运行 `php artisan make:model-translation` 可交互选择模型和列。留空时，生成器使用 `title` 和 `description`。之后要新增字段，请创建迁移，并将字段加入翻译模型的可批量赋值属性与类型转换。
 
+生成器检查列名时不区分大小写，并在写入任何文件之前拒绝重复列名以及保留名称 `id`、`item_id` 和 `locale`。
+
 ## 写入和读取已翻译的属性 {#write-and-read-translated-attributes}
 
 [安装法语译文](./translations.md)后，可传入法语的规范代码、别名、`Locale` 枚举项或 `LocaleData` 对象来存储译文。使用基础模型的 `save()` 持久化更改。
@@ -39,7 +41,7 @@ $article->title;                         // 先读取当前语言区域，为 nu
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-显式指定语言区域时，会读取该语言区域的值。省略语言区域参数时，写入使用当前语言区域，读取在当前值为 `null` 时使用 Laravel 配置的回退语言区域。查找和存储时，别名会解析为规范代码。显式指定未知或未安装的语言区域将引发 `LaravelLang\Exceptions\UnknownLocaleException`。
+显式指定语言区域时，会读取该语言区域的值。省略语言区域参数或传入 `null` 时，写入使用当前语言区域，读取在当前值为 `null` 时使用 Laravel 配置的回退语言区域。查找和存储时，别名会解析为规范代码。显式指定未知或未安装的语言区域（包括 `''` 和 `'0'`）将引发 `LaravelLang\Exceptions\UnknownLocaleException`。
 
 要为一个字段设置多种语言的值，请使用 `setTranslations()`。也可以在 `create()` 或 `fill()` 中为每个可翻译字段传入以语言区域为键的映射。下例假定已安装英语和法语。
 
@@ -52,7 +54,11 @@ $article->setTranslations('title', [
 
 使用 `isTranslatable('title')` 检查模型中配置的可翻译字段，使用 `hasTranslated('title', 'fr')` 检查是否已有值。`forgetTranslation('fr')` 删除法语记录，`forgetAllTranslations()` 删除该模型的全部翻译记录。
 
+读取缺失的翻译或用 `hasTranslated()` 检查时，即使随后保存模型，也不会因此创建翻译记录。
+
 Eloquent 会在同一数据库事务中保存模型及其翻译。如果观察者取消保存，操作会返回 `false` 并回滚数据库变更。发生异常时也会回滚变更，并将异常传递给调用方。
+
+`replicate()` 和 `replicateQuietly()` 会创建一个不含译文的副本。原模型保留其译文。若要为副本添加译文，请在副本上调用 `setTranslation()` 或 `setTranslations()`，然后调用 `save()`。
 
 ## 查询译文 {#query-translations}
 
@@ -73,6 +79,8 @@ $articles = Article::query()
 
 ## 监听更改和更新 IDE 辅助文件 {#observe-changes-and-refresh-ide-helpers}
 
-`LaravelLang\Models\Events` 命名空间包含 `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent` 和 `AllTranslationsHasBeenForgetEvent`。设置事件包含模型、列、可选的语言区域别名、旧值和新值。它在属性赋值时触发，早于随后的保存。
+`LaravelLang\Models\Events` 命名空间包含 `TranslationHasBeenSetEvent`、`TranslationHasBeenForgetEvent` 和 `AllTranslationsHasBeenForgetEvent`。设置事件包含模型、列、可选的语言区域别名、旧值和新值。它在属性赋值时触发，早于随后的保存。 `TranslationHasBeenForgetEvent` 仅在成功删除译文后触发。如果 Eloquent 的 `deleting` 监听器返回 `false`，记录会保留，并跳过此事件。
 
 运行 `php artisan lang:models-helper`，可为所有已发现的模型重新生成 IDE 辅助文件。文件默认保存在 `vendor/_laravel_lang`，可通过 `localization_models.helpers` 修改。
+
+完整重新生成开始时，命令只删除位于配置目录顶层且文件名匹配 `_ide_helper_models_*.php` 的普通文件。如果该目录是符号链接，命令会报错并停止。

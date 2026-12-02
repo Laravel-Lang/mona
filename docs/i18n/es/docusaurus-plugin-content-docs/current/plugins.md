@@ -5,7 +5,7 @@ description: Instala paquetes de traducción o publica tu propio complemento de 
 
 Publisher detecta los paquetes de traducción instalados con Composer. Cada paquete proporciona un manifiesto `laravel_lang.json`, archivos fuente en PHP o JSON y, de forma opcional, sus propios diccionarios por configuración regional.
 
-Antes de cargar un manifiesto que coincida con el patrón `vendor/*/*/laravel_lang.json`, Publisher comprueba el directorio del paquete y su ruta resuelta según el registro de instalación de Composer. El manifiesto debe ser un archivo normal cuya ruta resuelta esté dentro del directorio del paquete.
+El manifiesto debe ser un archivo normal cuya ruta resuelta esté dentro del directorio del paquete.
 
 ## Instalar un paquete {#install-a-pack}
 
@@ -35,7 +35,7 @@ Cada paquete incorpora Publisher y Library, la biblioteca compartida. Su manifie
 
 ## Crear un paquete {#create-a-pack}
 
-Empieza por la plantilla de traducción. Declara `laravel-lang/publisher` como dependencia en el archivo `composer.json` de tu paquete e indica qué versiones admites. Agrega `laravel-lang/library` si tu paquete depende de las traducciones compartidas. Publisher busca manifiestos en `vendor/*/*/laravel_lang.json` dentro de la aplicación. [Plantilla de traducción](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Empieza por la plantilla de traducción. Declara `laravel-lang/publisher` como dependencia en el archivo `composer.json` de tu paquete e indica qué versiones admites. Agrega `laravel-lang/library` si tu paquete depende de las traducciones compartidas. Publisher busca los manifiestos en las rutas de instalación que indica Composer, incluso cuando se configura un directorio de dependencias personalizado con `vendor-dir` o `COMPOSER_VENDOR_DIR`. [Plantilla de traducción](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Coloca el manifiesto en la raíz del paquete. Este ejemplo publica un archivo JSON y un grupo de traducciones PHP para cada configuración regional instalada.
 

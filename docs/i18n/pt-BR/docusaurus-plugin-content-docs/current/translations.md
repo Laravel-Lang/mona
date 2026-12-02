@@ -29,7 +29,9 @@ php artisan lang:update
 
 O Publisher identifica localidades a partir das localidades atual e de fallback da aplicação, de arquivos ou diretórios na raiz do diretório de idiomas e de arquivos JSON em `lang/vendor/<package>/`. Um diretório de traduções PHP de uma dependência, por si só, não faz uma localidade ser considerada instalada. Use `lang:add` com essa localidade para criar o diretório correspondente na aplicação.
 
-Os pacotes de tradução declaram os pacotes, versões e arquivos de destino compatíveis em [manifestos de plugins](./plugins.md). O Publisher combina os dicionários compartilhados e os dos pacotes, depois mescla as traduções em cada arquivo de destino. Ele preserva as chaves sem correspondência e substitui as chaves correspondentes, inclusive as numéricas. Quando uma frase está ausente dos dicionários, o Publisher grava a frase de origem. Mantenha suas substituições em arquivos de tradução separados ou [ignore](./configure.md#skip-files-and-force-integrations) os destinos gerados que você mantém.
+Os pacotes de tradução declaram os pacotes, versões e arquivos de destino compatíveis em [manifestos de plugins](./plugins.md). O Publisher combina os dicionários compartilhados e os dos pacotes, depois mescla as traduções em cada arquivo de destino. Ele preserva as chaves sem correspondência e substitui as chaves correspondentes, inclusive as numéricas. Se o valor de uma chave PHP mudar de string para array ou vice-versa na origem, o Publisher substitui todo o valor existente. Quando uma frase está ausente dos dicionários, o Publisher grava a frase de origem. Mantenha suas substituições em arquivos de tradução separados ou [ignore](./configure.md#skip-files-and-force-integrations) os destinos gerados que você mantém.
+
+Ao atualizar um objeto JSON aninhado, o Publisher preserva as propriedades que não aparecem na atualização. Por exemplo, ao atualizar `open` dentro de `menu`, uma propriedade personalizada `tooltip` é preservada.
 
 Nos arquivos de tradução PHP gerados, o Publisher escreve explicitamente todas as chaves como strings, inclusive chaves numéricas como `'404'`. Ao carregar o arquivo, o PHP converte uma chave como `'404'` no inteiro `404`. Cada item de um array PHP aninhado não vazio fica em uma linha própria. Os dicionários de tradução JSON são gravados como objetos com chaves de texto em todos os níveis, inclusive quando as chaves numéricas são consecutivas.
 
@@ -68,3 +70,5 @@ Adicione `LaravelLang\JsonFallback\LangJsonFallbackServiceProvider::class` aos p
 Com o francês como localidade atual e o inglês como fallback, uma chave ausente em `lang/fr.json` pode agora retornar o valor correspondente em `lang/en.json`.
 
 Para restringir a busca à localidade solicitada, use `Lang::get($key, fallback: false)` pela fachada `Illuminate\Support\Facades\Lang`.
+
+Quando `trans_choice()` encontra uma tradução no JSON de fallback, a função escolhe a forma plural de acordo com as regras da localidade de fallback.

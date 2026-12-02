@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## 翻訳状況を確認する {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 デフォルトでは、このコマンドはプロジェクト内に `locales/<locale>/_status.json` を書き出します。保存された翻訳が原文と同じエントリをスタイル別に列挙します。`locales/_settings.json` と `locales/<locale>/_settings.json` の除外設定を組み合わせ、空のレポートは削除します。辞書にまったく含まれない文言を見つけるには、パックのソースファイルと比較してください。
@@ -75,6 +75,8 @@ Toolkit は翻訳を移行先の辞書にマージします。キーが重複し
 Toolkit は `source/` のファイルを保持します。移行に成功した旧版の辞書ファイルと除外リストは、別の移行先を指定した場合も削除されます。アプリケーションやプラグインマニフェストの変更については[アップグレードガイド](./upgrade.md)を参照してください。
 
 `migrate-locales` は辞書を置き換える前に入力を検証し、新しい辞書を準備します。元の辞書は新しいファイルを公開した後で削除します。
+
+PHP のソースファイルで同じキーに異なる文言が割り当てられている場合、`migrate-locales` はキーと両方のファイルのパスを表示し、ファイルを書き込んだり削除したりする前に停止します。同じ文言であれば、複数のソースファイルで同じキーを使用できます。
 
 ## ZIP アーカイブから原文をインポートする {#import-sources-from-a-zip-archive}
 

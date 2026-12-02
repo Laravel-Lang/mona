@@ -5,7 +5,7 @@ description: Instale pacotes de tradução ou publique seu próprio plugin Compo
 
 O Publisher descobre pacotes de tradução instalados pelo Composer. Um pacote fornece um manifesto `laravel_lang.json`, arquivos de origem PHP ou JSON e, opcionalmente, seus próprios dicionários de localidades.
 
-Antes de carregar um manifesto que corresponda ao padrão `vendor/*/*/laravel_lang.json`, o Publisher confere o diretório do pacote e seu caminho resolvido com base nos dados de instalação do Composer. O manifesto deve ser um arquivo comum cujo caminho resolvido esteja dentro do diretório do pacote.
+O manifesto deve ser um arquivo comum cujo caminho resolvido esteja dentro do diretório do pacote.
 
 ## Instalar um pacote {#install-a-pack}
 
@@ -35,7 +35,7 @@ Cada pacote traz o Publisher e a Library compartilhada. Seu manifesto especifica
 
 ## Criar um pacote {#create-a-pack}
 
-Comece pelo modelo de tradução. No `composer.json` do seu pacote, exija `laravel-lang/publisher` e declare as versões compatíveis. Exija `laravel-lang/library` se o pacote depender das traduções compartilhadas. O Publisher procura manifestos em `vendor/*/*/laravel_lang.json` na aplicação. [Modelo de tradução](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Comece pelo modelo de tradução. No `composer.json` do seu pacote, exija `laravel-lang/publisher` e declare as versões compatíveis. Exija `laravel-lang/library` se o pacote depender das traduções compartilhadas. O Publisher procura os manifestos nos caminhos de instalação informados pelo Composer, inclusive quando o diretório de dependências é personalizado com `vendor-dir` ou `COMPOSER_VENDOR_DIR`. [Modelo de tradução](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Coloque o manifesto na raiz do pacote. Este exemplo publica um arquivo JSON e um grupo de tradução PHP para cada localidade instalada.
 

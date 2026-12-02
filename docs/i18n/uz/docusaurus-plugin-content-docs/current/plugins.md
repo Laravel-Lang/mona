@@ -5,7 +5,7 @@ description: "Tarjima paketlarini o‘rnating yoki Laravel-Lang uchun o‘z Comp
 
 Publisher Composer orqali o‘rnatilgan tarjima paketlarini aniqlaydi. Paket `laravel_lang.json` manifesti, PHP yoki JSON manba fayllari va ixtiyoriy ravishda o‘z lokal lug‘atlarini taqdim etadi.
 
-Publisher `vendor/*/*/laravel_lang.json` andozasiga mos manifestni yuklashdan oldin paket katalogi va uning haqiqiy yo‘lini Composer’ning o‘rnatish yozuvlari bilan solishtiradi. Manifest haqiqiy yo‘li paket katalogi ichida joylashgan oddiy fayl bo‘lishi kerak.
+Manifest haqiqiy yo‘li paket katalogi ichida joylashgan oddiy fayl bo‘lishi kerak.
 
 ## Paketni o‘rnatish {#install-a-pack}
 
@@ -35,7 +35,7 @@ Har bir paket Publisher va umumiy Library’ni bog‘liqlik sifatida o‘rnatadi
 
 ## Paket yaratish {#create-a-pack}
 
-Tarjima andozasidan boshlang. Paketingizning `composer.json` faylida `laravel-lang/publisher` bog‘liqligini va qo‘llab-quvvatlaydigan versiyalarni belgilang. Agar paketingiz umumiy tarjimalarga tayansa, `laravel-lang/library` bog‘liqligini ham kiriting. Publisher ilovada `vendor/*/*/laravel_lang.json` yo‘li bo‘yicha manifestlarni qidiradi. [Tarjima andozasi](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Tarjima andozasidan boshlang. Paketingizning `composer.json` faylida `laravel-lang/publisher` bog‘liqligini va qo‘llab-quvvatlaydigan versiyalarni belgilang. Agar paketingiz umumiy tarjimalarga tayansa, `laravel-lang/library` bog‘liqligini ham kiriting. Publisher manifestlarni Composer ko‘rsatgan paket o‘rnatish yo‘llaridan qidiradi. Bu `vendor-dir` yoki `COMPOSER_VENDOR_DIR` orqali belgilangan bog‘liqliklar katalogi bilan ham ishlaydi. [Tarjima andozasi](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Manifestni paketingiz ildiziga joylang. Bu misol har bir o‘rnatilgan lokal uchun JSON fayli va PHP tarjima guruhini nashr qiladi.
 

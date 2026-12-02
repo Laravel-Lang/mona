@@ -295,7 +295,7 @@ $url = localizedRoute('products.show', [
 
 测试应用使用的每个来源。请求头检测借助 PHP Intl，按 `Accept-Language` 的偏好顺序检查已安装的语言区域，先尝试完整的语言标签，再尝试基础语言。后运行的中间件可覆盖先前选定的语言区域。要让 URL 决定带前缀路由的语言区域，请在这些路由的中间件链中仅保留从 URL 选择语言区域的中间件。
 
-请分别测试 URL 生成和请求处理。`localization_routes.hide` 在生成 URL 时省略回退语言区域的路径段。`localization_routes.redirect` 会将当前语言区域下带前缀的请求重定向到无前缀路由。带前缀且已命名的路由也会将无效或未安装的语言区域重定向到无前缀路由。
+请分别测试 URL 生成和请求处理。无前缀 URL 仍能匹配目标路由时，`localization_routes.hide` 在生成 URL 时省略回退语言区域的路径段，`localization_routes.redirect` 则把当前语言区域下带前缀的请求重定向到无前缀 URL。对于命名路由，如果 URL 指向无效或未安装的语言区域，而页面的 slug 需要语言区域前缀，则会重定向到带回退语言区域前缀的 URL。[本地化路由](./routes.md)
 
 在 `LocaleHasBeenSetEvent` 的监听器中，使用 `$event->locale->code` 获取规范代码，使用 `$event->locale->alias` 获取显示用的别名。事件数据现在为 `LaravelLang\LocaleNames\LocaleData`。选中的语言区域发生变更时，中间件会派发事件，并在会话中保存规范代码。将手动调用的 `LocaleHasBeenSetEvent::dispatch($data)` 替换为 `event(new LocaleHasBeenSetEvent($data))`。[本地化路由](./routes.md)
 
@@ -348,7 +348,7 @@ $article->translation('de_CH');
 
 如果使用第三方翻译包，请升级到支持清单的版本。如果维护自己的翻译包，请移除注册旧版 `LaravelLang\Publisher\Plugins\Provider` 的服务提供者和 Composer 自动发现条目。如果该服务提供者还配置了其他 Laravel 服务，请将这些注册保留在常规的 Laravel 服务提供者中。
 
-1. 将 `laravel_lang.json` 添加到安装在 `vendor/` 下的翻译包根目录。将每个 `Plugin::files()` 条目转换成相对于翻译包 `source/` 目录的 `source` 路径，以及相对于应用翻译目录的 `target` 路径。在目标路径中使用 `{locale}`。
+1. 将 `laravel_lang.json` 添加到翻译包的根目录。将每个 `Plugin::files()` 条目转换成相对于翻译包 `source/` 目录的 `source` 路径，以及相对于应用翻译目录的 `target` 路径。在目标路径中使用 `{locale}`。
 2. 将所有 Composer 匹配规则移到清单中。已安装的依赖使用 `vendor` 和 `version`。根 Composer 项目使用带有 `project: true` 的独立条目。如果旧插件使用了 `$with_project_name = true` 并同时支持这两种模式，请分别创建条目。
 3. 将词典转换为 `locales/<code>/<style>.json`。源文件中的值是词典的查找键。例如，将 PHP 条目 `'enable' => 'Enable audit trail'` 发布到 `{locale}/audit.php` 后，应用中的键仍是 `audit.enable`。请在词典中以 `"Enable audit trail"` 为键保存译文。
 4. 在本地检出的 Mona 仓库中，对旧版翻译包运行下面的 Toolkit 命令。它将把旧 JSON 和 PHP 词典转换为 `default.json` 和 `inline.json`，并迁移语言区域排除项。检查生成内容，然后连同清单和源文件一起加入新翻译包。将按别名命名的词典目录改为规范代码。

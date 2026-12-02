@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Übersetzungsstatus prüfen {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Standardmäßig schreibt der Befehl `locales/<locale>/_status.json` in das Projekt. Der Bericht führt nach Stil gruppiert die Einträge auf, deren gespeicherte Übersetzung dem Quelltext entspricht. Der Befehl fasst die Ausnahmen aus `locales/_settings.json` und `locales/<locale>/_settings.json` zusammen und löscht leere Berichte. Um Texte zu finden, die in einem Wörterbuch ganz fehlen, vergleiche es mit den Quelldateien des Pakets.
@@ -75,6 +75,8 @@ Toolkit übernimmt die alten JSON-Einträge mit ihren vorhandenen Quelltexten al
 Die Dateien in `source/` bleiben erhalten. Toolkit löscht die alten Wörterbuchdateien und `_excludes.json`, aus denen es Einträge übernommen hat. Das gilt auch bei einem separaten Ziel. Änderungen an der Anwendung oder am Plugin-Manifest beschreibt der [Upgrade-Leitfaden](./upgrade.md).
 
 `migrate-locales` prüft und verarbeitet die Eingaben, bevor es Wörterbücher ersetzt. Die Originale werden nach Veröffentlichung der neuen Dateien gelöscht.
+
+Wenn PHP-Quelldateien demselben Schlüssel unterschiedliche Quelltexte zuweisen, meldet `migrate-locales` den Schlüssel und beide Dateipfade. Der Befehl bricht ab, bevor er Dateien schreibt oder löscht. Derselbe Schlüssel darf in mehreren Quelldateien mit demselben Quelltext vorkommen.
 
 ## Quellen aus einem ZIP-Archiv importieren {#import-sources-from-a-zip-archive}
 

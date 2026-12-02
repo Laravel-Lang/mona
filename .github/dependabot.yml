@@ -7,4 +7,3 @@ updates:
             - dependabot
         directories:
             - "/"
-            - "/src/*/.github/workflows"

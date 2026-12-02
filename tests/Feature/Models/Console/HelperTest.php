@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use LaravelLang\Config\Services\ModelLangConfig;
 use LaravelLang\Exceptions\InvalidModelClassException;
 use LaravelLang\Exceptions\InvalidModelCommandInputException;
 use LaravelLang\Models\Console\ModelsHelperCommand;
 use LaravelLang\Models\Eloquent\Translation;
+use Symfony\Component\Process\Process;
 use Workbench\App\Models\TestModel;
 use Workbench\App\Models\User;
 
@@ -41,6 +44,92 @@ test('generate one model', function (): void {
 
     expect(file_get_contents($path))->toMatchSnapshot();
 });
+
+test('full regeneration only removes generated files directly in the helper directory', function (): void {
+    $path    = sys_get_temp_dir() . '/mona-helpers-[' . Str::uuid() . ']';
+    $stale   = "$path/_ide_helper_models_stale.php";
+    $current = "$path/_ide_helper_models_" . hash('xxh128', TestModel::class) . '.php';
+    $kept    = [
+        "$path/notes.php",
+        "$path/_ide_helper_models_notes.txt",
+        "$path/_ide_helper_models_directory.php/_ide_helper_models_nested.php",
+    ];
+
+    try {
+        foreach ([$stale, $current, ...$kept] as $file) {
+            File::ensureDirectoryExists(dirname($file));
+            File::put($file, 'Existing content');
+        }
+
+        config(['localization_models.helpers' => $path]);
+
+        artisan(ModelsHelperCommand::class)->assertSuccessful()->run();
+
+        expect($stale)->not->toBeFile()
+            ->and(File::get($current))->not->toBe('Existing content');
+
+        foreach ($kept as $file) {
+            expect($file)->toBeReadableFile()->and(File::get($file))->toBe('Existing content');
+        }
+    } finally {
+        File::deleteDirectory($path);
+    }
+});
+
+test('full regeneration rejects a file at the helper directory path', function (): void {
+    $path = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    File::put($path, 'Existing content');
+
+    try {
+        config(['localization_models.helpers' => $path . '/']);
+
+        artisan(ModelsHelperCommand::class)->expectsOutputToContain('IDE helper directory')->assertFailed()->run();
+
+        expect(File::get($path))->toBe('Existing content');
+    } finally {
+        File::delete($path);
+    }
+});
+
+test('full regeneration rejects a linked helper directory', function (string $suffix): void {
+    $path   = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $target = "$path/target";
+    $link   = "$path/helpers";
+    $stale  = "$target/_ide_helper_models_stale.php";
+
+    try {
+        File::ensureDirectoryExists($target);
+        File::put($stale, 'Existing content');
+
+        if (PHP_OS_FAMILY === 'Windows') {
+            (new Process([
+                'powershell.exe',
+                '-NoProfile',
+                '-NonInteractive',
+                '-Command',
+                'New-Item -ItemType Junction -Path $env:MONA_HELPERS_LINK -Target $env:MONA_HELPERS_TARGET -ErrorAction Stop',
+            ], env: ['MONA_HELPERS_LINK' => $link, 'MONA_HELPERS_TARGET' => $target]))->mustRun();
+        } elseif (! @symlink($target, $link)) {
+            test()->markTestSkipped('Creating directory symlinks is unavailable on this system.');
+        }
+
+        config(['localization_models.helpers' => $link . $suffix]);
+
+        artisan(ModelsHelperCommand::class)->expectsOutputToContain('IDE helper directory')->assertFailed()->run();
+
+        expect(File::get($stale))->toBe('Existing content');
+    } finally {
+        if (PHP_OS_FAMILY === 'Windows') {
+            @rmdir($link);
+        } else {
+            File::delete($link);
+        }
+
+        if (realpath($link) === false && ! is_link($link)) {
+            File::deleteDirectory($path);
+        }
+    }
+})->with(['', '/', '/./']);
 
 test('rejects a non-string model argument when generating helpers', function (): void {
     artisan(ModelsHelperCommand::class, ['model' => 123])->run();

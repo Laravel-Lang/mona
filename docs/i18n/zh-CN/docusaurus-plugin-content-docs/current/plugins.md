@@ -5,7 +5,7 @@ description: 安装翻译包，或发布自己的 Laravel-Lang Composer 插件�
 
 Publisher 会发现通过 Composer 安装的翻译包。翻译包提供 `laravel_lang.json` 清单、PHP 或 JSON 源文件，也可自行提供语言区域词典。
 
-加载符合 `vendor/*/*/laravel_lang.json` 模式的清单前，Publisher 会根据 Composer 的安装记录核对包目录及其解析后的路径。清单必须是普通文件，其解析后的路径必须位于包目录内。
+清单必须是普通文件，其解析后的路径必须位于包目录内。
 
 ## 安装翻译包 {#install-a-pack}
 
@@ -35,7 +35,7 @@ Common 包含以下翻译包，也可以使用 Composer 单独安装。
 
 ## 创建翻译包 {#create-a-pack}
 
-从翻译模板开始。在翻译包的 `composer.json` 中要求安装 `laravel-lang/publisher`，并声明支持的版本。如果翻译包依赖共享译文，还需要 `laravel-lang/library`。Publisher 会在应用的 `vendor/*/*/laravel_lang.json` 中查找清单。[翻译模板](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+从翻译模板开始。在翻译包的 `composer.json` 中要求安装 `laravel-lang/publisher`，并声明支持的版本。如果翻译包依赖共享译文，还需要 `laravel-lang/library`。Publisher 会按照 Composer 提供的包安装路径查找清单，也支持通过 `vendor-dir` 或 `COMPOSER_VENDOR_DIR` 自定义依赖目录。[翻译模板](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 将清单放在翻译包的根目录。下例为每个已安装的语言区域发布一个 JSON 文件和一个 PHP 翻译组。
 

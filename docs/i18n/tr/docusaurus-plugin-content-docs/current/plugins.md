@@ -5,7 +5,7 @@ description: "Çeviri paketleri kurun veya Laravel-Lang için kendi Composer ekl
 
 Publisher, Composer ile kurulan çeviri paketlerini keşfeder. Paket, bir `laravel_lang.json` manifesti, PHP veya JSON kaynak dosyaları ve isteğe bağlı olarak kendi yerel ayar sözlüklerini sunar.
 
-Publisher, `vendor/*/*/laravel_lang.json` kalıbına uyan bir manifesti yüklemeden önce paket dizinini ve çözümlenmiş yolunu Composer kurulum kayıtlarıyla karşılaştırır. Manifest, çözümlenmiş yolu paket dizini içinde kalan normal bir dosya olmalıdır.
+Manifest, çözümlenmiş yolu paket dizini içinde kalan normal bir dosya olmalıdır.
 
 ## Paket kurma {#install-a-pack}
 
@@ -35,7 +35,7 @@ Her paket Publisher’ı ve ortak Library paketini bağımlılık olarak getirir
 
 ## Paket oluşturma {#create-a-pack}
 
-Çeviri şablonundan başlayın. Paketinizin `composer.json` dosyasına `laravel-lang/publisher` bağımlılığını ekleyin ve desteklediğiniz sürümleri belirtin. Paketiniz ortak çevirilere dayanıyorsa `laravel-lang/library` bağımlılığını da ekleyin. Publisher, uygulamada `vendor/*/*/laravel_lang.json` yolundaki manifestleri arar. [Çeviri şablonu](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Çeviri şablonundan başlayın. Paketinizin `composer.json` dosyasına `laravel-lang/publisher` bağımlılığını ekleyin ve desteklediğiniz sürümleri belirtin. Paketiniz ortak çevirilere dayanıyorsa `laravel-lang/library` bağımlılığını da ekleyin. Publisher, manifestleri Composer’ın bildirdiği paket kurulum yollarında arar. `vendor-dir` veya `COMPOSER_VENDOR_DIR` ile belirtilen özel bağımlılık dizinleri de desteklenir. [Çeviri şablonu](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Manifesti paketinizin kök dizinine yerleştirin. Bu örnek, kurulu her yerel ayar için bir JSON dosyası ve bir PHP çeviri grubu yayımlar.
 

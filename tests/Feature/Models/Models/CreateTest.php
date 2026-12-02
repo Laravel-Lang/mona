@@ -45,13 +45,10 @@ test('single', function (): void {
         FakeValue::Description => 'qwerty 20',
     ]);
 
-    assertDatabaseHas(TestModelTranslation::class, [
+    assertDatabaseMissing(TestModelTranslation::class, [
         'item_id' => $model->id,
 
         'locale' => Locale::German,
-
-        FakeValue::Title       => null,
-        FakeValue::Description => null,
     ]);
 
     assertDatabaseMissing(TestModelTranslation::class, [

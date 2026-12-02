@@ -38,6 +38,17 @@ test('fallback JSON takes precedence over current PHP when fallback is enabled',
         ->and(Lang::get('collision.greeting', ['name' => 'Mona'], fallback: false))->toBe('PHP Mona');
 });
 
+test('fallback JSON uses its own plural rules when the current PHP key exists', function (): void {
+    app()->setLocale('en');
+    app()->setFallbackLocale('ru');
+    file_put_contents(lang_path('en/collision.php'), '<?php return ["apples" => ":count apple|:count apples"];');
+    file_put_contents(lang_path('ru.json'), json_encode([
+        'collision.apples' => ':count яблоко|:count яблока|:count яблок',
+    ], JSON_THROW_ON_ERROR));
+
+    expect(Lang::choice('collision.apples', 5))->toBe('5 яблок');
+});
+
 test('detects untranslated keys in fallback JSON only when fallback is enabled', function (): void {
     file_put_contents(lang_path('de.json'), json_encode(['Save' => 'Save', 'Discard' => null], JSON_THROW_ON_ERROR));
 

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use LaravelLang\Config\Services\RouteLangConfig;
 use LaravelLang\Exceptions\InvalidLocaleInputException;
 use LaravelLang\Locales\Facades\Locales;
@@ -29,6 +30,79 @@ test('route groups', function (): void {
 
     expect(localizedRoute('via.group.macro', ['key' => 'bar', 'locale' => $fallback]))
         ->toEndWith("localhost/$fallback/group/macro/bar");
+});
+
+test('a generated locale root opens the localized optional page route', function (): void {
+    setCustomLocale();
+
+    Route::localizedGroup(function (): void {
+        Route::get('/{page?}', fn (?string $page = null): array => [
+            'locale' => app()->getLocale(),
+            'page'   => $page,
+        ])->name('pages.show');
+    });
+    Route::getRoutes()->refreshNameLookups();
+
+    $url = localizedRoute('pages.show', ['locale' => FakeLocale::Fallback], absolute: false);
+
+    expect($url)->toBe('/de');
+
+    get('/deals')->assertOk()->assertExactJson(['locale' => 'en', 'page' => 'deals']);
+    get($url)->assertOk()->assertExactJson(['locale' => 'de', 'page' => null]);
+    get('/' . FakeLocale::Uninstalled)->assertRedirect('/');
+});
+
+test('fallback locale stays in URLs whose unprefixed page slug is reserved', function (): void {
+    setCustomLocale();
+    config()->set('app.fallback_locale', FakeLocale::English);
+    config()->set('localization_routes.hide', true);
+    config()->set('localization_routes.redirect', true);
+    LocalizationRoute::clearResolvedInstance(RouteService::class);
+
+    Route::localizedGroup(function (): void {
+        Route::get('/{page?}', fn (?string $page = null): array => [
+            'locale' => app()->getLocale(),
+            'page'   => $page,
+        ])->name('pages.show');
+    });
+    Route::getRoutes()->refreshNameLookups();
+
+    $url = localizedRoute('pages.show', ['page' => 'de'], absolute: false);
+
+    expect($url)->toBe('/en/de')
+        ->and(localizedRoute('pages.show', ['page' => 'about'], absolute: false))->toBe('/about');
+
+    get('/unknown/de')->assertRedirect($url);
+    get($url)->assertOk()->assertExactJson(['locale' => 'en', 'page' => 'de']);
+    get('/en/about')->assertRedirect('/about');
+
+    URL::formatPathUsing(static fn (string $path): string => '/mount' . $path);
+
+    expect(localizedRoute('pages.show', ['page' => 'about'], absolute: false))->toBe('/mount/about')
+        ->and(localizedRoute('pages.show', ['page' => 'de'], absolute: false))->toBe('/mount/en/de');
+});
+
+test('a nested localized route reserves aliases and keeps its page constraint', function (): void {
+    setCustomLocale();
+
+    Route::name('shop.')->prefix('shop')->group(function (): void {
+        LocalizationRoute::group(function (): void {
+            Route::get('/{page?}', fn (?string $page = null): array => [
+                'locale' => app()->getLocale(),
+                'page'   => $page,
+            ])->where('page', '[a-z][a-z0-9_-]*')->name('pages.show');
+        });
+    });
+    Route::getRoutes()->refreshNameLookups();
+
+    $url = localizedRoute('shop.pages.show', ['locale' => FakeLocale::DefaultAlias], absolute: false);
+
+    expect($url)->toBe('/shop/fr_alias');
+
+    get('/shop/fr_alias-offers')->assertOk()->assertExactJson(['locale' => 'en', 'page' => 'fr_alias-offers']);
+    get($url)->assertOk()->assertExactJson(['locale' => 'fr', 'page' => null]);
+    get('/shop/de/fr_alias')->assertOk()->assertExactJson(['locale' => 'de', 'page' => 'fr_alias']);
+    get('/shop/fr_alias/123')->assertNotFound();
 });
 
 test('routes without groups', function (): void {

@@ -20,6 +20,8 @@ php artisan migrate
 
 The generator adds the `LaravelLang\Models\HasTranslations` trait to the base model and creates the companion `ArticleTranslation` model, a migration, and an IDE helper. Run `php artisan make:model-translation` without arguments to choose a model interactively and enter columns one at a time. The generator uses `title` and `description` when you leave the column list empty.
 
+The generator checks column names case-insensitively and rejects duplicates and the reserved names `id`, `item_id`, and `locale` before writing any files.
+
 The generated migration creates a foreign key back to the article with cascading deletes, a unique `(item_id, locale)` pair, and nullable string columns for the translated values. Review the migration and adjust column types and model casts to suit your data. If you already store these values in the base table, backfill the translation rows under the appropriate canonical locale codes and update callers before dropping the original columns.
 
 If the model is outside `app/Models`, add its directory to [`localization_models.directories`](./configure.md) before running the generator. To add a translated field later, add the column in a new migration and include it in the companion model's fillable fields and casts.
@@ -39,7 +41,7 @@ $article->title;                         // current locale, then fallback for a 
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-An explicit locale reads that locale's value. Without a locale argument, writes use the current locale and reads fall back to the configured Laravel fallback locale when the current value is `null`. Aliases resolve to canonical codes for lookup and storage. An explicit unknown or uninstalled locale raises `LaravelLang\Exceptions\UnknownLocaleException`.
+An explicit locale reads that locale's value. With the locale argument omitted or set to `null`, writes use the current locale and reads fall back to the configured Laravel fallback locale when the current value is `null`. Aliases resolve to canonical codes for lookup and storage. An explicit unknown or uninstalled locale, including `''` and `'0'`, raises `LaravelLang\Exceptions\UnknownLocaleException`.
 
 Use `setTranslations()` for several values of one field. You can also pass a locale-keyed map to `create()` or `fill()` for each translated field. For writes from HTTP requests, validate the translated field values and locale keys before passing them to the model. The example assumes English and French are installed.
 
@@ -50,9 +52,13 @@ $article->setTranslations('title', [
 ])->save();
 ```
 
-Use `translatable()` to list the configured fields, `isTranslatable('title')` to check one field, and `hasTranslated('title', 'fr')` to check for a filled value. `forgetTranslation('fr')` deletes the French row, and `forgetAllTranslations()` deletes all rows for the model. Both deletion methods take effect immediately.
+Use `translatable()` to list the configured fields, `isTranslatable('title')` to check one field, and `hasTranslated('title', 'fr')` to check for a filled value. `forgetTranslation('fr')` deletes the French row, and `forgetAllTranslations()` deletes all rows for the model. Both methods attempt deletion immediately.
+
+Reading a missing translation or checking it with `hasTranslated()` does not create a translation row, even if you save the model afterward.
 
 Eloquent saves the model and its translations in one database transaction. If an observer cancels a save, the operation returns `false` and the database changes roll back. An exception also rolls back the changes and is propagated.
+
+`replicate()` and `replicateQuietly()` create a copy without translations. The original model keeps its translations. To add translations to the copy, call `setTranslation()` or `setTranslations()` on it, then call `save()`.
 
 ## Query translations
 
@@ -75,6 +81,8 @@ $articles = Article::query()
 
 ## Observe changes and refresh IDE helpers
 
-The `LaravelLang\Models\Events` namespace contains `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent`, and `AllTranslationsHasBeenForgetEvent`. The set event contains the model, column, optional locale alias, old value, and new value. It fires during attribute assignment before the subsequent save. The forget events fire after deletion and carry the model, plus the locale alias for a single-locale deletion.
+The `LaravelLang\Models\Events` namespace contains `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent`, and `AllTranslationsHasBeenForgetEvent`. The set event contains the model, column, optional locale alias, old value, and new value. It fires during attribute assignment before the subsequent save. `TranslationHasBeenForgetEvent` fires only after a successful deletion and carries the model and locale alias. If an Eloquent `deleting` listener returns `false`, the row remains and the event is skipped. `AllTranslationsHasBeenForgetEvent` fires after bulk deletion and carries the model.
 
-Run `php artisan lang:models-helper` to rebuild helpers for all discovered models, or `php artisan lang:models-helper 'App\Models\Article'` to refresh one. The full rebuild clears the configured helper directory first. Its default is `vendor/_laravel_lang`, controlled by `localization_models.helpers`.
+Run `php artisan lang:models-helper` to rebuild helpers for all discovered models, or `php artisan lang:models-helper 'App\Models\Article'` to refresh one. The default helper directory is `vendor/_laravel_lang`, controlled by `localization_models.helpers`.
+
+A full rebuild starts by deleting only regular files matching `_ide_helper_models_*.php` directly inside the configured directory. The command stops with an error if that directory is a symbolic link.

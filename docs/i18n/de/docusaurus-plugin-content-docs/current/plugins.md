@@ -5,7 +5,7 @@ description: "Installiere Übersetzungspakete oder veröffentliche ein eigenes C
 
 Der Publisher erkennt mit Composer installierte Übersetzungspakete. Ein Paket stellt ein Manifest `laravel_lang.json`, PHP- oder JSON-Quelldateien und optional eigene Locale-Wörterbücher bereit.
 
-Bevor der Publisher ein Manifest lädt, das dem Muster `vendor/*/*/laravel_lang.json` entspricht, gleicht er das Paketverzeichnis und dessen aufgelösten Pfad mit den Composer-Installationsdaten ab. Das Manifest muss eine reguläre Datei sein, deren aufgelöster Pfad innerhalb des Paketverzeichnisses liegt.
+Das Manifest muss eine reguläre Datei sein, deren aufgelöster Pfad innerhalb des Paketverzeichnisses liegt.
 
 ## Ein Paket installieren {#install-a-pack}
 
@@ -35,7 +35,7 @@ Jedes Paket bindet den Publisher und die gemeinsame Library ein. Sein Manifest l
 
 ## Ein Paket erstellen {#create-a-pack}
 
-Beginne mit der Übersetzungsvorlage. Füge in `composer.json` deines Pakets `laravel-lang/publisher` als Abhängigkeit hinzu und gib die unterstützten Versionen an. Falls dein Paket die gemeinsamen Übersetzungen verwendet, füge auch `laravel-lang/library` hinzu. Der Publisher sucht in der Anwendung unter `vendor/*/*/laravel_lang.json` nach Manifesten. [Übersetzungsvorlage](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+Beginne mit der Übersetzungsvorlage. Füge in `composer.json` deines Pakets `laravel-lang/publisher` als Abhängigkeit hinzu und gib die unterstützten Versionen an. Falls dein Paket die gemeinsamen Übersetzungen verwendet, füge auch `laravel-lang/library` hinzu. Der Publisher sucht an den von Composer gemeldeten Installationspfaden nach Manifesten. Das gilt auch für ein über `vendor-dir` oder `COMPOSER_VENDOR_DIR` konfiguriertes Verzeichnis. [Übersetzungsvorlage](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 Lege das Manifest im Stammverzeichnis deines Pakets ab. Dieses Beispiel veröffentlicht eine JSON-Datei und eine PHP-Übersetzungsgruppe für jede installierte Locale.
 

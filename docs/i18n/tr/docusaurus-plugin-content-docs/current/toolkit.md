@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Çeviri durumunu kontrol etme {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Komut varsayılan olarak proje içinde `locales/<locale>/_status.json` dosyasını yazar. Kaydedilen çevirisi kaynak ifadeyle aynı olan girdileri listeler ve stile göre gruplar. `locales/_settings.json` ile `locales/<locale>/_settings.json` dosyalarındaki hariç tutma listelerini birleştirir ve boş raporları siler. Sözlükte hiç bulunmayan ifadeleri bulmak için sözlüğü paketin kaynak dosyalarıyla karşılaştırın.
@@ -75,6 +75,8 @@ Toolkit, kaynak ifadeleri zaten anahtar olarak kullanan JSON girdilerini doğrud
 Toolkit `source/` dizinindeki dosyaları korur. Girdi aktardığı eski sözlük dosyalarını ve `_excludes.json` dosyalarını, ayrı bir hedef seçildiğinde de siler. Uygulamanız veya eklenti manifestiniz için gereken değişikliklere [yükseltme kılavuzundan](./upgrade.md) bakın.
 
 `migrate-locales` sözlükleri değiştirmeden önce girdileri doğrular ve hazırlar. Özgün sözlükleri, yenileri yayımlandıktan sonra siler.
+
+PHP kaynak dosyalarında aynı anahtara farklı ifadeler atanırsa `migrate-locales` anahtarı ve her iki dosyanın yolunu bildirir, ardından dosyaları yazmadan veya silmeden önce durur. Aynı anahtar, aynı ifadeyle birden fazla kaynak dosyada yer alabilir.
 
 ## ZIP arşivinden kaynak içe aktarma {#import-sources-from-a-zip-archive}
 

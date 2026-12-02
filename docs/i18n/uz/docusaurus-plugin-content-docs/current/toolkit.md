@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## Tarjima holatini tekshirish {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 Standart holatda buyruq loyiha ichiga `locales/<locale>/_status.json` faylini yozadi. Unda saqlangan tarjimasi manba iboraga mos keladigan yozuvlar uslub bo‘yicha guruhlanadi. Buyruq `locales/_settings.json` va `locales/<locale>/_settings.json` dagi istisnolarni birlashtiradi hamda bo‘sh hisobotlarni o‘chiradi. Lug‘atda umuman yo‘q iboralarni topish uchun lug‘atni paket manba fayllari bilan taqqoslang.
@@ -75,6 +75,8 @@ Toolkit yozuvlarni maqsad lug‘atlari bilan birlashtiradi. Kalitlar to‘qnashs
 Buyruq `source/` katalogidagi fayllarni saqlaydi. Maqsad sifatida alohida katalog tanlanganida ham, buyruq muvaffaqiyatli ko‘chirilgan eski lug‘at va istisno fayllarini o‘chiradi. Ilova yoki plagin manifestidagi o‘zgarishlar haqida [yangilash qo‘llanmasiga](./upgrade.md) qarang.
 
 `migrate-locales` lug‘atlarni almashtirishdan oldin kirish ma’lumotlarini tekshiradi va tayyorlaydi. Asl lug‘atlar yangi fayllar nashr etilgach o‘chiriladi.
+
+Agar PHP manba fayllarida bir xil kalitga turli iboralar mos kelsa, `migrate-locales` kalit va ikkala faylning yo‘lini ko‘rsatib, fayllarni yozish yoki o‘chirishdan oldin to‘xtaydi. Bir xil ibora bilan bitta kalit bir nechta manba faylida takrorlanishi mumkin.
 
 ## ZIP arxividan manbalarni import qilish {#import-sources-from-a-zip-archive}
 

@@ -24,6 +24,8 @@ Liegt das Modell außerhalb von `app/Models`, ergänze sein Verzeichnis in [`loc
 
 Starte `php artisan make:model-translation`, um Modell und Spalten interaktiv auszuwählen. Ohne Spalteneingabe verwendet der Generator `title` und `description`. Lege für ein späteres Feld eine neue Migration an und ergänze die zuweisbaren Attribute und Casts im Übersetzungsmodell.
 
+Der Generator prüft Spaltennamen ohne Beachtung der Groß- und Kleinschreibung. Er lehnt doppelte und reservierte Namen (`id`, `item_id` und `locale`) ab, bevor er Dateien schreibt.
+
 ## Übersetzte Attribute schreiben und lesen {#write-and-read-translated-attributes}
 
 Wenn [Französisch installiert ist](./translations.md), kannst du eine Übersetzung speichern, indem du den kanonischen Code, den Alias, einen Fall des Enums `Locale` oder `LocaleData` übergibst. Speichere die Änderungen mit `save()` am Basismodell.
@@ -39,7 +41,7 @@ $article->title;                         // Aktuelle Locale, bei einem null-Wert
 $article->getTranslation('title', 'fr');  // 'Premier article'
 ```
 
-Wenn du eine Locale ausdrücklich angibst, liest das Modell deren Wert. Ohne Locale-Argument wird beim Schreiben die aktuelle Locale verwendet. Beim Lesen greift das Modell auf die in Laravel konfigurierte Fallback-Locale zurück, wenn der aktuelle Wert `null` ist. Für Abfrage und Speicherung löst das Modell Aliasse zu kanonischen Codes auf. Eine ausdrücklich angegebene unbekannte oder nicht installierte Locale löst `LaravelLang\Exceptions\UnknownLocaleException` aus.
+Wenn du eine Locale ausdrücklich angibst, liest das Modell deren Wert. Wenn du das Locale-Argument weglässt oder `null` übergibst, wird beim Schreiben die aktuelle Locale verwendet. Beim Lesen greift das Modell in diesem Fall auf die in Laravel konfigurierte Fallback-Locale zurück, wenn der aktuelle Wert `null` ist. Für Abfrage und Speicherung löst das Modell Aliasse zu kanonischen Codes auf. Eine ausdrücklich angegebene unbekannte oder nicht installierte Locale, darunter `''` und `'0'`, löst `LaravelLang\Exceptions\UnknownLocaleException` aus.
 
 Verwende `setTranslations()` für mehrere Werte desselben Felds. Für jedes übersetzte Feld kannst du auch eine Zuordnung mit Locale-Codes als Schlüsseln an `create()` oder `fill()` übergeben. Im Beispiel sind Englisch und Französisch installiert.
 
@@ -52,7 +54,11 @@ $article->setTranslations('title', [
 
 Prüfe die konfigurierten Felder des Modells mit `isTranslatable('title')` und mit `hasTranslated('title', 'fr')`, ob ein Wert vorhanden ist. `forgetTranslation('fr')` löscht den französischen Datensatz und `forgetAllTranslations()` alle Übersetzungsdatensätze des Modells.
 
+Das Lesen einer fehlenden Übersetzung oder deren Prüfung mit `hasTranslated()` legt keinen Übersetzungsdatensatz an, auch wenn du das Modell später speicherst.
+
 Eloquent speichert das Modell und seine Übersetzungen in einer Datenbanktransaktion. Bricht ein Observer das Speichern ab, gibt der Vorgang `false` zurück und die Änderungen werden zurückgerollt. Bei einer Exception werden die Änderungen ebenfalls zurückgerollt und die Exception wird weitergegeben.
+
+`replicate()` und `replicateQuietly()` erstellen eine Kopie ohne Übersetzungen. Das ursprüngliche Modell behält seine Übersetzungen. Um der Kopie Übersetzungen hinzuzufügen, rufe an ihr `setTranslation()` oder `setTranslations()` und anschließend `save()` auf.
 
 ## Übersetzungen abfragen {#query-translations}
 
@@ -73,6 +79,8 @@ Modelle laden die Relation `translations()` vorab. `orWhereTranslation()` und `o
 
 ## Änderungen beobachten und IDE-Helper aktualisieren {#observe-changes-and-refresh-ide-helpers}
 
-Der Namespace `LaravelLang\Models\Events` enthält `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` und `AllTranslationsHasBeenForgetEvent`. Das Set-Ereignis enthält das Modell, die Spalte, einen optionalen Locale-Alias, den alten Wert und den neuen Wert. Es wird beim Zuweisen des Attributs vor dem anschließenden Speichern ausgelöst.
+Der Namespace `LaravelLang\Models\Events` enthält `TranslationHasBeenSetEvent`, `TranslationHasBeenForgetEvent` und `AllTranslationsHasBeenForgetEvent`. Das Set-Ereignis enthält das Modell, die Spalte, einen optionalen Locale-Alias, den alten Wert und den neuen Wert. Es wird beim Zuweisen des Attributs vor dem anschließenden Speichern ausgelöst. `TranslationHasBeenForgetEvent` wird nur ausgelöst, wenn die Übersetzung erfolgreich gelöscht wurde. Gibt ein Eloquent-Listener für `deleting` den Wert `false` zurück, bleibt der Datensatz erhalten und das Ereignis wird übersprungen.
 
 Führe `php artisan lang:models-helper` aus, um die Helper für alle erkannten Modelle neu zu generieren. Ihr Standardverzeichnis ist `vendor/_laravel_lang`. Es wird von `localization_models.helpers` gesteuert.
+
+Bei einer vollständigen Neugenerierung löscht der Befehl zuerst nur reguläre Dateien, deren Namen dem Muster `_ide_helper_models_*.php` entsprechen und die direkt im konfigurierten Verzeichnis liegen. Ist dieses Verzeichnis ein symbolischer Link, bricht der Befehl mit einem Fehler ab.

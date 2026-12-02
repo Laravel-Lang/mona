@@ -14,7 +14,7 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 ## 检查翻译状态 {#check-translation-status}
 
 ```bash
-php src/Toolkit/bin/toolkit status src/Lang
+php src/Toolkit/bin/toolkit status src/Library
 ```
 
 默认情况下，该命令在项目内写入 `locales/<locale>/_status.json`。报告会列出译文与源短语相同的条目，并按风格分组。命令会合并 `locales/_settings.json` 和 `locales/<locale>/_settings.json` 中的排除项，并删除空报告。要找出词典完全没有收录的短语，请将词典与翻译包的源文件对照。
@@ -75,6 +75,8 @@ Toolkit 将迁移内容合并到目标词典。如果键冲突，以迁移的译
 Toolkit 会保留 `source/` 中的源文件，并删除已成功迁移的旧版词典和排除列表文件，即使指定了单独的目标目录。应用或插件清单的修改请参阅[升级指南](./upgrade.md)。
 
 `migrate-locales` 会在替换词典前检查输入并准备结果，发布新词典后才删除原文件。
+
+如果 PHP 源文件为同一个键指定了不同的源短语，`migrate-locales` 会报告该键和两个文件的路径，并在写入或删除任何文件前停止。多个源文件可以为同一个键指定相同的短语。
 
 ## 从 ZIP 压缩包导入源文件 {#import-sources-from-a-zip-archive}
 

@@ -5,7 +5,7 @@ description: "ثبّت حزم الترجمة أو انشر إضافتك الخا
 
 تكتشف Publisher حزم الترجمة المثبّتة عبر Composer. توفّر الحزمة ملف تعريف `laravel_lang.json` وملفات مصدر PHP أو JSON، ويمكن أن تتضمن قواميسها الخاصة أيضًا.
 
-قبل تحميل أي ملف تعريف يطابق `vendor/*/*/laravel_lang.json`، تتحقق Publisher من مجلد الحزمة ومساره الفعلي وفق سجل تثبيت Composer. يجب أن يكون ملف التعريف ملفًا عاديًا يقع مساره الفعلي داخل مجلد الحزمة.
+يجب أن يكون ملف التعريف ملفًا عاديًا يقع مساره الفعلي داخل مجلد الحزمة.
 
 ## تثبيت حزمة {#install-a-pack}
 
@@ -35,7 +35,7 @@ php artisan lang:update
 
 ## إنشاء حزمة {#create-a-pack}
 
-ابدأ بقالب الترجمة. أضف `laravel-lang/publisher` إلى متطلبات ملف `composer.json` لحزمتك وحدّد الإصدارات المدعومة. أضف `laravel-lang/library` إذا كانت الحزمة تعتمد على الترجمات المشتركة. تبحث Publisher عن ملفات التعريف في المسار `vendor/*/*/laravel_lang.json` داخل التطبيق. [قالب الترجمة](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
+ابدأ بقالب الترجمة. أضف `laravel-lang/publisher` إلى متطلبات ملف `composer.json` لحزمتك وحدّد الإصدارات المدعومة. أضف `laravel-lang/library` إذا كانت الحزمة تعتمد على الترجمات المشتركة. تبحث Publisher عن ملفات التعريف في مسارات تثبيت الحزم التي يحددها Composer، بما في ذلك عند تخصيص مجلد التبعيات عبر `vendor-dir` أو `COMPOSER_VENDOR_DIR`. [قالب الترجمة](https://github.com/Laravel-Lang/mona/tree/main/src/TranslationsTemplate)
 
 ضع ملف التعريف في جذر الحزمة. ينشر هذا المثال ملف JSON ومجموعة ترجمة PHP لكل إعداد محلي مثبّت.
 

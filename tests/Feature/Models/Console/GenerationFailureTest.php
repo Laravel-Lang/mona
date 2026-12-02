@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use LaravelLang\Models\Eloquent\Translation;
 
+use function Pest\Laravel\artisan;
+
 class ModelGenerationTestStorage
 {
     public $context;
@@ -93,6 +95,41 @@ function withFailingGenerationFixture(string $name, Closure $scenario, string $b
         $files->deleteDirectory($path);
     }
 }
+
+test('generation rejects reserved or repeated column options before changing any files', function (string $name, array $columns, string $message): void {
+    withFailingGenerationFixture($name, function (Filesystem $files, string $path, string $source, string $model, string $original) use ($columns, $message): void {
+        expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => $columns]))->toBe(1)
+            ->and(Artisan::output())->toContain($message)
+            ->and($files->get($source))->toBe($original)
+            ->and($files->files($path . '/models', hidden: true))->toHaveCount(1)
+            ->and($files->files($path . '/database/migrations', hidden: true))->toBeEmpty()
+            ->and($path . '/helpers')->not->toBeDirectory();
+    });
+})->with([
+    'locale'                  => ['ReservedLocale', ['locale'], 'Column [locale] is reserved'],
+    'primary key'             => ['ReservedId', ['id'], 'Column [id] is reserved'],
+    'foreign key'             => ['ReservedItemId', ['item_id'], 'Column [item_id] is reserved'],
+    'uppercase reserved name' => ['ReservedUppercase', ['LOCALE'], 'Column [LOCALE] is reserved'],
+    'duplicate'               => ['RepeatedColumn', ['title', 'title'], 'Column [title] is listed more than once'],
+    'mixed-case duplicate'    => ['RepeatedColumnMixedCase', ['title', 'Title'], 'Column [Title] is listed more than once'],
+]);
+
+test('generation validates columns collected through prompts before changing any files', function (): void {
+    withFailingGenerationFixture('RepeatedPromptColumn', function (Filesystem $files, string $path, string $source, string $model, string $original): void {
+        artisan('make:model-translation', ['model' => $model])
+            ->expectsQuestion('Enter a column name or press Enter for continue', 'summary')
+            ->expectsQuestion('Enter a column name or press Enter for continue', 'summary')
+            ->expectsQuestion('Enter a column name or press Enter for continue', null)
+            ->expectsOutputToContain('Column [summary] is listed more than once')
+            ->assertFailed()
+            ->run();
+
+        expect($files->get($source))->toBe($original)
+            ->and($files->files($path . '/models', hidden: true))->toHaveCount(1)
+            ->and($files->files($path . '/database/migrations', hidden: true))->toBeEmpty()
+            ->and($path . '/helpers')->not->toBeDirectory();
+    });
+});
 
 test('generation protects a companion name claimed by another model or source file', function (bool $validTranslation): void {
     $name = $validTranslation ? 'CompanionOutsideModelDirectory' : 'UnrelatedCompanionModel';
