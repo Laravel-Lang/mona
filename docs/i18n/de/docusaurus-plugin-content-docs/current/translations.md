@@ -41,7 +41,7 @@ Beim Veröffentlichen oder Aktualisieren der `validation.php`-Dateien der Anwend
 
 Führe `lang:update` nach Änderungen an Composer-Abhängigkeiten oder [Veröffentlichungseinstellungen](./configure.md) aus. Prüfe die generierten Änderungen.
 
-Führe in einem frischen Checkout vor dem Veröffentlichen `composer install` aus. Liefere die generierten Dateien mit der Anwendung aus oder erstelle sie bei der Bereitstellung, sofern das Sprachverzeichnis, `storage/app/framework` und dessen Unterverzeichnis `laravel-lang` (falls vorhanden) beschreibbar sind. Wenn die Dateien fehlen, führe `php artisan lang:add fr de_CH --no-interaction` mit den benötigten Codes aus. Aktualisiere vorhandene Dateien mit `php artisan lang:update --no-interaction`.
+Führe in einem frischen Checkout vor dem Veröffentlichen `composer install` aus. Liefere die generierten Dateien mit der Anwendung aus oder erstelle sie bei der Bereitstellung, sofern das Sprachverzeichnis beschreibbar ist. Wenn die Dateien fehlen, führe `php artisan lang:add fr de_CH --no-interaction` mit den benötigten Codes aus. Aktualisiere vorhandene Dateien mit `php artisan lang:update --no-interaction`.
 
 Publisher prüft die Pfade aus dem Manifest vor dem Lesen und Schreiben. Verwende Pfade im Paketverzeichnis `source/` und im Sprachverzeichnis der Anwendung. Bei einem Fehler meldet die Veröffentlichung das Problem und behält die bisherigen Übersetzungsdateien bei.
 
