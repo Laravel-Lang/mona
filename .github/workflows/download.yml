@@ -101,12 +101,12 @@ jobs:
             -   name: Download Laravel Nova sources
                 if: matrix.repository == 'laravel/nova'
                 env:
-                    LARAVEL_REPOSITORY: ${{ secrets.LARAVEL_REPOSITORY }}
+                    LARAVEL_NOVA_REPOSITORY: ${{ secrets.LARAVEL_NOVA_REPOSITORY }}
                     NOVA_VERSION: ${{ matrix.version }}
                 run: |
-                    : "${LARAVEL_REPOSITORY:?Configure the LARAVEL_REPOSITORY secret for Nova downloads}"
+                    : "${LARAVEL_NOVA_REPOSITORY:?Configure the LARAVEL_NOVA_REPOSITORY secret for Nova downloads}"
                     composer create-project --no-interaction --no-progress --no-install --no-plugins --no-scripts \
-                        --repository="$LARAVEL_REPOSITORY" laravel/nova "$RUNNER_TEMP/nova" "$NOVA_VERSION"
+                        --repository="$LARAVEL_NOVA_REPOSITORY" laravel/nova "$RUNNER_TEMP/nova" "$NOVA_VERSION"
                     cp "$RUNNER_TEMP/nova/resources/lang/en.json" "$TARGET/nova.json"
                     cp "$RUNNER_TEMP/nova/resources/lang/en/validation.php" "$TARGET/validation.php"
 
