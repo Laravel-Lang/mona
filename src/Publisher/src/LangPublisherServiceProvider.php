@@ -20,7 +20,7 @@ class LangPublisherServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(TranslationDirectoryLock::class);
+        $this->app->singleton(PublicationLock::class);
 
         $this->app->bind(
             Decorator::class,

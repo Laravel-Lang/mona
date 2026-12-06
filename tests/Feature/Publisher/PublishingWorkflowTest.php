@@ -102,7 +102,7 @@ test('fails safely on an unusable translation lock and can retry', function (str
     $original = File::get($path);
     File::ensureDirectoryExists($lock);
 
-    artisan($command, $options)->expectsOutputToContain('Unable to lock the translation directory')->assertFailed()->run();
+    artisan($command, $options)->expectsOutputToContain('Unable to lock the directory')->assertFailed()->run();
 
     expect(File::get($path))->toBe($original)
         ->and(lang_path('sv'))->not->toBeDirectory()
@@ -142,6 +142,22 @@ test('stores the publisher lock in storage and removes its directory when the ca
     artisan('lang:add', ['locales' => ['it']])->assertSuccessful()->run();
 
     expect($lock)->toBeFile();
+});
+
+test('uses the current Laravel storage path for publication and cache clearing', function (): void {
+    $previousLock = storage_path('app/framework/laravel-lang/.mona-publisher.lock');
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    app()->useStoragePath($this->publisherRoot . '/other-storage');
+    $directory = storage_path('app/framework/laravel-lang');
+    artisan('lang:add', ['locales' => ['it']])->assertSuccessful()->run();
+
+    expect("$directory/.mona-publisher.lock")->toBeFile();
+
+    artisan('cache:clear')->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory()
+        ->and($previousLock)->toBeFile();
 });
 
 test('rolls back locale directory creation only for directories it created', function (bool $createdByAnotherProcess): void {

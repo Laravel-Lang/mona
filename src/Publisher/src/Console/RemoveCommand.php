@@ -7,14 +7,14 @@ namespace LaravelLang\Publisher\Console;
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Laravel\Prompts\Concerns\Colors;
-use LaravelLang\Exceptions\FileWriteException;
+use LaravelLang\Exceptions\DirectoryOperationException;
 use LaravelLang\Exceptions\InvalidLocalesArgumentException;
 use LaravelLang\Exceptions\InvalidTranslationPathException;
 use LaravelLang\Exceptions\PathSearchException;
+use LaravelLang\Filesystem\DirectoryRemoval;
 use LaravelLang\LocaleList\Locale;
 use LaravelLang\Locales\Facades\Locales;
-use LaravelLang\Publisher\DirectoryRemoval;
-use LaravelLang\Publisher\TranslationDirectoryLock;
+use LaravelLang\Publisher\PublicationLock;
 use LaravelLang\Publisher\TranslationPath;
 
 use function app;
@@ -32,7 +32,7 @@ final class RemoveCommand extends Command
 
     protected $description = 'Deleting localizations';
 
-    public function __invoke(Filesystem $filesystem, TranslationDirectoryLock $lock, DirectoryRemoval $removal): int
+    public function __invoke(Filesystem $filesystem, PublicationLock $lock, DirectoryRemoval $removal): int
     {
         if (! $locales = $this->locales()) {
             return self::SUCCESS;
@@ -44,7 +44,7 @@ final class RemoveCommand extends Command
             return is_dir(lang_path())
                 ? $lock->run(fn (): int => $this->perform($filesystem, $removal, $locales))
                 : $this->perform($filesystem, $removal, $locales, hasRoot: false);
-        } catch (FileWriteException|InvalidTranslationPathException $exception) {
+        } catch (DirectoryOperationException|InvalidTranslationPathException $exception) {
             $this->components->twoColumnDetail(lang_path(), $this->red('FAILED'));
             $this->components->error($exception->getMessage());
 

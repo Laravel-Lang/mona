@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LaravelLang\Publisher;
+namespace LaravelLang\Filesystem;
 
 use FilesystemIterator;
-use Illuminate\Filesystem\Filesystem;
+use Illuminate\Filesystem\Filesystem as BaseFilesystem;
 use UnexpectedValueException;
 
 use function clearstatcache;
@@ -15,7 +15,7 @@ use function rmdir;
 /** @internal */
 readonly class DirectoryRemoval
 {
-    public function __construct(protected Filesystem $filesystem) {}
+    public function __construct(protected BaseFilesystem $filesystem) {}
 
     /** @phpstan-impure */
     public static function exists(string $path): bool
@@ -27,7 +27,7 @@ readonly class DirectoryRemoval
 
     public function remove(string $path, bool $removeFile): void
     {
-        if (TranslationPath::isLink($path)) {
+        if (Filesystem::isLink($path)) {
             $this->removeLink($path);
 
             return;
@@ -57,7 +57,7 @@ readonly class DirectoryRemoval
 
     public function removeLink(string $path): void
     {
-        if (! $this->filesystem->delete($path) && TranslationPath::isLink($path)) {
+        if (! $this->filesystem->delete($path) && Filesystem::isLink($path)) {
             // Windows removes directory symlinks and junctions with rmdir().
             @rmdir($path);
         }
