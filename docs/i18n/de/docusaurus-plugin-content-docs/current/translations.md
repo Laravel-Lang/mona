@@ -7,8 +7,6 @@ Die offiziellen Übersetzungspakete enthalten den Publisher. Seine Artisan-Befeh
 
 Führe die Artisan-Befehle im Stammverzeichnis der Anwendung aus. `lang_path()` bestimmt das Sprachverzeichnis.
 
-Standardmäßig speichert der Publisher `.mona-publisher.lock` in `storage/app/framework/laravel-lang` und verwendet `.mona-publisher-cleanup.lock` in `storage/app/framework`, um die Cache-Leerung mit der Veröffentlichung abzustimmen. Der Artisan-Prozess benötigt Schreibzugriff auf beide Verzeichnisse. Wenn `php artisan cache:clear` den Cache erfolgreich leert, löscht der Publisher das gesamte Verzeichnis `laravel-lang`.
-
 ## Locales hinzufügen {#add-locales}
 
 Gib einen oder mehrere [Locale-Codes](./available-locales.md) an und trenne sie durch Leerzeichen. Du kannst konfigurierte Aliasse eingeben. Die generierten Dateien verwenden kanonische Codes.

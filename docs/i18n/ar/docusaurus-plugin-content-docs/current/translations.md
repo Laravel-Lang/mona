@@ -7,8 +7,6 @@ description: "أضف ترجمات التطبيق والحزم التابعة و�
 
 نفّذ أوامر Artisan من المجلد الجذري للتطبيق. يحدّد `lang_path()` مجلد الترجمات.
 
-يحفظ Publisher افتراضيًا ملف القفل `.mona-publisher.lock` في `storage/app/framework/laravel-lang` ويستخدم `.mona-publisher-cleanup.lock` في `storage/app/framework` لتنسيق مسح ذاكرة التخزين المؤقت مع نشر الترجمات. تحتاج عملية Artisan إلى إذن الكتابة في كلا المجلدين. بعد نجاح `php artisan cache:clear` في مسح ذاكرة التخزين المؤقت، يحذف Publisher مجلد `laravel-lang` بالكامل.
-
 ## إضافة الإعدادات المحلية {#add-locales}
 
 مرّر [رمز إعداد محلي](./available-locales.md) واحدًا أو أكثر، وافصل بينها بمسافات. تُقبل الأسماء البديلة المضبوطة كمدخلات، بينما تستخدم الملفات الناتجة الرموز المعتمدة.
