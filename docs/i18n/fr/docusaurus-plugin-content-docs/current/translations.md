@@ -41,7 +41,7 @@ Lors de la publication ou de la mise à jour des fichiers `validation.php` de l�
 
 Exécutez `lang:update` après avoir modifié les dépendances Composer ou les [paramètres de publication](./configure.md). Examinez les différences générées.
 
-Sur une copie fraîche du projet, exécutez `composer install` avant de publier les traductions. Déployez les fichiers générés avec l’application ou générez-les au déploiement si le répertoire des traductions est accessible en écriture. En l’absence de fichiers, exécutez `php artisan lang:add fr de_CH --no-interaction` avec les codes nécessaires. Si les fichiers sont déjà présents, actualisez-les avec `php artisan lang:update --no-interaction`.
+Sur une copie fraîche du projet, exécutez `composer install` avant de publier les traductions. Déployez les fichiers générés avec l’application ou générez-les au déploiement si le répertoire des traductions, `storage/app/framework` et son sous-répertoire `laravel-lang` (s’il existe) sont accessibles en écriture. En l’absence de fichiers, exécutez `php artisan lang:add fr de_CH --no-interaction` avec les codes nécessaires. Si les fichiers sont déjà présents, actualisez-les avec `php artisan lang:update --no-interaction`.
 
 Publisher vérifie les chemins du manifeste avant de lire les sources ou d’écrire les traductions. Utilisez des chemins situés dans le dossier `source/` du paquet et dans le dossier de langue de l’application. Un échec de publication est signalé et les fichiers de traduction précédents sont conservés.
 

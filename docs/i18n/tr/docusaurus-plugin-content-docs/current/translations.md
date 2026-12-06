@@ -41,7 +41,7 @@ Publisher, uygulamanın ve paketlerin `validation.php` dosyalarını yayımlarke
 
 Composer bağımlılıklarını veya [yayım ayarlarını](./configure.md) değiştirdikten sonra `lang:update` komutunu çalıştırın. Oluşan değişiklikleri inceleyin.
 
-Projenin yeni bir kopyasında çevirileri yayımlamadan önce `composer install` çalıştırın. Oluşturulan dosyaları uygulamayla birlikte dağıtın veya çeviri dizini yazılabilirken dağıtım sırasında oluşturun. Dosyalar yoksa gereken kodlarla `php artisan lang:add fr de_CH --no-interaction` çalıştırın. Var olan dosyaları `php artisan lang:update --no-interaction` ile güncelleyin.
+Projenin yeni bir kopyasında çevirileri yayımlamadan önce `composer install` çalıştırın. Oluşturulan dosyaları uygulamayla birlikte dağıtın veya çeviri dizini, `storage/app/framework` ve varsa bunun altındaki `laravel-lang` dizini yazılabilirken dağıtım sırasında oluşturun. Dosyalar yoksa gereken kodlarla `php artisan lang:add fr de_CH --no-interaction` çalıştırın. Var olan dosyaları `php artisan lang:update --no-interaction` ile güncelleyin.
 
 Publisher kaynakları okumadan veya çevirileri yazmadan önce bildirim dosyasındaki yolları denetler. Paketin `source/` dizini ve uygulamanın dil dizini içindeki yolları kullanın. Yayımlama başarısız olursa hata bildirilir ve önceki çeviri dosyaları korunur.
 
