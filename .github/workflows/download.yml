@@ -1,0 +1,127 @@
+name: Download Sources
+
+on:
+    schedule:
+        -   cron: '34 0 * * *'
+    workflow_dispatch:
+
+permissions:
+    contents: write
+    pull-requests: write
+
+concurrency: download-sources-${{ github.ref }}
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    download:
+        name: ${{ matrix.repository }} (${{ matrix.ref }})
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - { repository: laravel/breeze, ref: '2.x', path: Lang/source/breeze }
+                    - { repository: laravel/cashier-stripe, ref: '15.x', path: Lang/source/cashier/stripe }
+                    - { repository: laravel/cashier-stripe, ref: '16.x', path: Lang/source/cashier/stripe }
+                    - { repository: laravel/fortify, ref: '1.x', path: Lang/source/fortify }
+                    - { repository: laravel/fortify, ref: master, path: Lang/source/fortify }
+                    - { repository: laravel/framework, ref: '12.x', path: Lang/source/framework, php_path: src/Illuminate/Translation/lang/en }
+                    - { repository: laravel/framework, ref: '13.x', path: Lang/source/framework, php_path: src/Illuminate/Translation/lang/en }
+                    - { repository: laravel/framework, ref: master, path: Lang/source/framework, php_path: src/Illuminate/Translation/lang/en }
+                    - { repository: laravel/jetstream, ref: '5.x', path: Lang/source/jetstream }
+                    - { repository: laravel/nova, ref: '4.x', path: Lang/source/nova, version: '^4.0' }
+                    - { repository: laravel/nova, ref: '5.x', path: Lang/source/nova, version: '^5.0' }
+                    - { repository: laravel/passkeys-server, ref: main, path: Lang/source/passkeys }
+                    - { repository: laravel/ui, ref: '4.x', path: Lang/source/ui }
+                    - { repository: moonshine-software/moonshine, ref: '3.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
+                    - { repository: moonshine-software/moonshine, ref: '4.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
+                    - { repository: moonshine-software/moonshine, ref: '5.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
+                    - { repository: laravel/livewire-starter-kit, ref: main, path: StarterKits/source/livewire }
+                    - { repository: laravel/livewire-starter-kit, ref: components, path: StarterKits/source/livewire }
+                    - { repository: laravel/livewire-starter-kit, ref: teams, path: StarterKits/source/livewire }
+                    - { repository: laravel/livewire-starter-kit, ref: workos, path: StarterKits/source/livewire }
+                    - { repository: laravel/livewire-starter-kit, ref: workos-teams, path: StarterKits/source/livewire }
+                    - { repository: laravel/react-starter-kit, ref: main, path: StarterKits/source/react }
+                    - { repository: laravel/react-starter-kit, ref: teams, path: StarterKits/source/react }
+                    - { repository: laravel/react-starter-kit, ref: workos-teams, path: StarterKits/source/react }
+                    - { repository: laravel/svelte-starter-kit, ref: main, path: StarterKits/source/svelte }
+                    - { repository: laravel/svelte-starter-kit, ref: teams, path: StarterKits/source/svelte }
+                    - { repository: laravel/svelte-starter-kit, ref: workos-teams, path: StarterKits/source/svelte }
+                    - { repository: laravel/vue-starter-kit, ref: main, path: StarterKits/source/vue }
+                    - { repository: laravel/vue-starter-kit, ref: teams, path: StarterKits/source/vue }
+                    - { repository: laravel/vue-starter-kit, ref: workos-teams, path: StarterKits/source/vue }
+
+        env:
+            TARGET: src/${{ matrix.path }}/${{ matrix.ref }}
+
+        steps:
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+                with:
+                    persist-credentials: false
+            -   uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+                with:
+                    php-version: '8.5'
+                    tools: composer:2.11.3
+                    extensions: intl, zip
+            -   uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+                with:
+                    node-version: '26.14.0'
+
+            -   name: Install dependencies
+                run: |
+                    cp .github/code-style/composer.lock composer.lock
+                    cp .github/code-style/package-lock.json package-lock.json
+                    composer install --no-interaction --no-progress --no-scripts
+                    npm ci --ignore-scripts
+
+            -   name: Download public sources
+                if: matrix.repository != 'laravel/nova'
+                env:
+                    UPSTREAM: ${{ matrix.repository }}
+                    UPSTREAM_REF: ${{ matrix.ref }}
+                    PHP_SOURCE: ${{ matrix.php_path }}
+                run: |
+                    commit=$(git ls-remote --exit-code "https://github.com/$UPSTREAM.git" "refs/heads/$UPSTREAM_REF" | cut -f1)
+
+                    if [[ "$UPSTREAM" != moonshine-software/moonshine ]]; then
+                        php src/Toolkit/bin/toolkit download \
+                            --url="https://github.com/$UPSTREAM/archive/$commit.zip" --directory="$TARGET"
+                    fi
+
+                    if [[ -n "$PHP_SOURCE" ]]; then
+                        # Keep PHP dictionaries and discovered keys on the same upstream revision.
+                        for file in "$TARGET"/*.php; do
+                            curl -fsSL "https://raw.githubusercontent.com/$UPSTREAM/$commit/$PHP_SOURCE/${file##*/}" -o "$file"
+                        done
+                    fi
+
+            -   name: Download Laravel Nova sources
+                if: matrix.repository == 'laravel/nova'
+                env:
+                    LARAVEL_REPOSITORY: ${{ secrets.LARAVEL_REPOSITORY }}
+                    NOVA_VERSION: ${{ matrix.version }}
+                run: |
+                    : "${LARAVEL_REPOSITORY:?Configure the LARAVEL_REPOSITORY secret for Nova downloads}"
+                    composer create-project --no-interaction --no-progress --no-install --no-plugins --no-scripts \
+                        --repository="$LARAVEL_REPOSITORY" laravel/nova "$RUNNER_TEMP/nova" "$NOVA_VERSION"
+                    cp "$RUNNER_TEMP/nova/resources/lang/en.json" "$TARGET/nova.json"
+                    cp "$RUNNER_TEMP/nova/resources/lang/en/validation.php" "$TARGET/validation.php"
+
+            -   name: Format sources
+                run: |
+                    php vendor/bin/pint "$TARGET"
+                    ./node_modules/.bin/biome check --write --no-errors-on-unmatched "$TARGET"
+
+            -   name: Create a pull request
+                uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+                with:
+                    branch: projects/download/${{ matrix.path }}/${{ matrix.ref }}
+                    delete-branch: true
+                    add-paths: ${{ env.TARGET }}
+                    title: '[source]: Updated ${{ matrix.repository }} ${{ matrix.ref }} keys'
+                    commit-message: '[source]: Updated ${{ matrix.repository }} ${{ matrix.ref }} keys'
+                    labels: source
