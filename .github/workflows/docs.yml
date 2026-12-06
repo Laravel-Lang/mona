@@ -104,6 +104,8 @@ jobs:
                         printf '%s\n' "${body}"
                     elif [[ "${status}" == "400" && "${body}" == *"user-has-active-task"* ]]; then
                         printf '%s\n' "Context7 refresh is already in progress."
+                    elif [[ "${status}" == 4* && "${body}" =~ \"error\"[[:space:]]*:[[:space:]]*\"too-early\" ]]; then
+                        printf '%s\n' "Context7 refresh skipped because the minimum interval has not elapsed."
                     else
                         printf '%s\n' "${body}" >&2
                         exit 1
