@@ -28,6 +28,7 @@ beforeEach(function (): void {
     $this->publisherComposerData = $this->originalComposerData;
 
     app()->setBasePath($this->publisherRoot);
+    app()->useStoragePath($this->publisherRoot . '/storage');
     app()->bind(PluginCollector::class);
 
     config()->set([
@@ -94,14 +95,14 @@ test('fails safely on an unusable translation lock and can retry', function (str
         'source/messages.json' => ['Hello' => 'Hej'],
     ]);
 
-    $lock    = lang_path('.mona-publisher.lock');
+    $lock    = storage_path('app/framework/laravel-lang/.mona-publisher.lock');
     $path    = lang_path('sv.json');
     $options = $command === 'lang:update' ? [] : ['locales' => ['sv']];
     writePublisherFiles([$path => ['Original' => 'Retained']]);
     $original = File::get($path);
     File::ensureDirectoryExists($lock);
 
-    artisan($command, $options)->expectsOutputToContain('Unable to lock the translation directory')->assertFailed()->run();
+    artisan($command, $options)->expectsOutputToContain('Unable to lock the directory')->assertFailed()->run();
 
     expect(File::get($path))->toBe($original)
         ->and(lang_path('sv'))->not->toBeDirectory()
@@ -116,6 +117,48 @@ test('fails safely on an unusable translation lock and can retry', function (str
         expect(File::json($path))->toBe(['Hello' => 'Hej', 'Original' => 'Retained']);
     }
 })->with(['lang:add', 'lang:update', 'lang:rm']);
+
+test('stores the publisher lock in storage and removes its directory when the cache is cleared', function (): void {
+    $directory = storage_path('app/framework/laravel-lang');
+    $lock      = "$directory/.mona-publisher.lock";
+    $locale    = lang_path('sv');
+    $sibling   = storage_path('app/framework/keep.php');
+
+    artisan('cache:clear')->assertSuccessful()->run();
+    expect($directory)->not->toBeDirectory();
+
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect($lock)->toBeFile()
+        ->and(lang_path('.mona-publisher.lock'))->not->toBeFile();
+
+    writePublisherFiles(["$directory/nested/file.php" => [], $sibling => []]);
+    artisan('cache:clear')->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory()
+        ->and($locale)->toBeDirectory()
+        ->and($sibling)->toBeFile();
+
+    artisan('lang:add', ['locales' => ['it']])->assertSuccessful()->run();
+
+    expect($lock)->toBeFile();
+});
+
+test('uses the current Laravel storage path for publication and cache clearing', function (): void {
+    $previousLock = storage_path('app/framework/laravel-lang/.mona-publisher.lock');
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    app()->useStoragePath($this->publisherRoot . '/other-storage');
+    $directory = storage_path('app/framework/laravel-lang');
+    artisan('lang:add', ['locales' => ['it']])->assertSuccessful()->run();
+
+    expect("$directory/.mona-publisher.lock")->toBeFile();
+
+    artisan('cache:clear')->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory()
+        ->and($previousLock)->toBeFile();
+});
 
 test('rolls back locale directory creation only for directories it created', function (bool $createdByAnotherProcess): void {
     $first  = lang_path('sv');
