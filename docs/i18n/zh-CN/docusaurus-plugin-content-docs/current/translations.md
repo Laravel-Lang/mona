@@ -7,6 +7,8 @@ description: 使用 Mona Publisher 添加、更新和删除应用及第三方包
 
 请在应用根目录执行 Artisan 命令。翻译目录由 `lang_path()` 确定。
 
+默认情况下，Publisher 将锁文件 `.mona-publisher.lock` 保存在 `storage/app/framework/laravel-lang`，并使用 `storage/app/framework` 中的 `.mona-publisher-cleanup.lock` 协调缓存清理与译文发布。Artisan 进程需要对这两个目录都有写入权限。`php artisan cache:clear` 成功清除缓存后，Publisher 会删除整个 `laravel-lang` 目录。
+
 ## 添加语言区域 {#add-locales}
 
 传入一个或多个[语言区域代码](./available-locales.md)，以空格分隔。命令接受已配置的别名，但生成的文件使用规范代码。

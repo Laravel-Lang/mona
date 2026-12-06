@@ -7,6 +7,8 @@ Publisher는 공식 번역 팩에 포함됩니다. Publisher의 Artisan 명령�
 
 Artisan 명령은 애플리케이션의 루트에서 실행하세요. 번역 디렉터리는 `lang_path()`로 확인할 수 있습니다.
 
+Publisher는 기본적으로 `storage/app/framework/laravel-lang`에 `.mona-publisher.lock`을 저장하고, 번역 게시와 캐시 삭제를 조율하기 위해 `storage/app/framework`의 `.mona-publisher-cleanup.lock`을 사용합니다. Artisan 프로세스에는 두 디렉터리 모두에 대한 쓰기 권한이 필요합니다. `php artisan cache:clear`가 캐시를 성공적으로 비우면 Publisher는 `laravel-lang` 디렉터리 전체를 삭제합니다.
+
 ## 로캘 추가하기 {#add-locales}
 
 하나 이상의 [로캘 코드](./available-locales.md)를 공백으로 구분해 전달합니다. 입력으로 설정된 별칭을 사용할 수 있으며, 생성 파일에는 표준 코드를 사용합니다.

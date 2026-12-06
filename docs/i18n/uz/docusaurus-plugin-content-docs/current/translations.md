@@ -7,6 +7,8 @@ Publisher rasmiy tarjima paketlari tarkibiga kiradi. Uning Artisan buyruqlari PH
 
 Artisan buyruqlarini ilovaning asosiy katalogidan ishga tushiring. `lang_path()` tarjimalar katalogini belgilaydi.
 
+Publisher odatda `.mona-publisher.lock` faylini `storage/app/framework/laravel-lang` katalogida saqlaydi va keshni tozalashni tarjimalarni nashr qilish bilan muvofiqlashtirish uchun `storage/app/framework` katalogidagi `.mona-publisher-cleanup.lock` faylidan foydalanadi. Artisan jarayoniga ikkala katalogga ham yozish ruxsati kerak. `php artisan cache:clear` keshni muvaffaqiyatli tozalasa, Publisher `laravel-lang` katalogini butunlay o‘chiradi.
+
 ## Lokallar qo‘shish {#add-locales}
 
 Bitta yoki bir nechta [lokal kodini](./available-locales.md) bo‘sh joy bilan ajratib uzating. Sozlangan muqobil nomlar kirishda qabul qilinadi, hosil bo‘lgan fayllarda esa kanonik kodlar ishlatiladi.

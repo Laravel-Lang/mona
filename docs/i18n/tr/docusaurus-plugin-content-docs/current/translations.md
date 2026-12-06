@@ -7,6 +7,8 @@ Publisher, resmî çeviri paketlerine dahildir. Artisan komutları, PHP ve JSON 
 
 Artisan komutlarını uygulamanın kök dizininde çalıştırın. `lang_path()` çeviri dizinini belirler.
 
+Publisher varsayılan olarak `.mona-publisher.lock` dosyasını `storage/app/framework/laravel-lang` dizininde tutar ve önbellek temizliğini çeviri yayımıyla eşgüdümlemek için `storage/app/framework` dizinindeki `.mona-publisher-cleanup.lock` dosyasını kullanır. Artisan işleminin her iki dizine de yazma izni olmalıdır. `php artisan cache:clear` önbelleği başarıyla temizlediğinde Publisher `laravel-lang` dizininin tamamını siler.
+
 ## Yerel ayar ekleme {#add-locales}
 
 Bir veya daha çok [yerel ayar kodunu](./available-locales.md) boşlukla ayırarak verin. Yapılandırılmış takma adlar girdi olarak kabul edilir. Oluşturulan dosyalarda standart kodlar kullanılır.

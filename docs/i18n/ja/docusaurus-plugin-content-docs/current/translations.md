@@ -7,6 +7,8 @@ Publisher は公式翻訳パックに含まれています。Artisan コマン�
 
 Artisan コマンドはアプリケーションのルートで実行してください。翻訳ディレクトリは `lang_path()` で確認できます。
 
+Publisher はデフォルトで `storage/app/framework/laravel-lang` に `.mona-publisher.lock` を保存し、翻訳の公開とキャッシュのクリアを同期するために `storage/app/framework` の `.mona-publisher-cleanup.lock` を使用します。Artisan プロセスには両方のディレクトリへの書き込み権限が必要です。`php artisan cache:clear` でキャッシュが正常にクリアされると、Publisher は `laravel-lang` ディレクトリ全体を削除します。
+
 ## ロケールを追加する {#add-locales}
 
 1 つ以上の[ロケールコード](./available-locales.md)をスペースで区切って指定します。入力には設定済みのエイリアスも使用でき、生成されるファイルには正規コードが使われます。

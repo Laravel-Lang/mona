@@ -7,6 +7,8 @@ O Publisher acompanha os pacotes oficiais de tradução. Seus comandos Artisan g
 
 Execute os comandos Artisan na raiz da aplicação. `lang_path()` indica o diretório de traduções.
 
+Por padrão, o Publisher guarda `.mona-publisher.lock` em `storage/app/framework/laravel-lang` e usa `.mona-publisher-cleanup.lock` em `storage/app/framework` para coordenar a limpeza do cache com a publicação das traduções. O processo do Artisan precisa de permissão de escrita nos dois diretórios. Quando `php artisan cache:clear` limpa o cache com sucesso, o Publisher remove todo o diretório `laravel-lang`.
+
 ## Adicionar localidades {#add-locales}
 
 Informe um ou mais [códigos de localidade](./available-locales.md) separados por espaços. O comando aceita aliases configurados, e os arquivos gerados usam os códigos canônicos.

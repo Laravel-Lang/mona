@@ -5,6 +5,8 @@ description: Add, update, and remove application and vendor translations with th
 
 The Publisher is included with the official translation packs. Run its Artisan commands from the Laravel application root. They write PHP and JSON translations to the directory returned by `lang_path()`, normally `lang/`. Package-specific files may also be written under `lang/vendor/`.
 
+By default, the Publisher keeps `.mona-publisher.lock` in `storage/app/framework/laravel-lang` and uses `.mona-publisher-cleanup.lock` in `storage/app/framework` to coordinate cache clearing with publication. The Artisan process needs write access to both directories. After `php artisan cache:clear` successfully clears the cache, the Publisher removes the entire `laravel-lang` directory.
+
 ## Add locales
 
 Pass one or more [locale codes](./available-locales.md), separated by spaces. Configured aliases are accepted as input, and the resulting files use canonical codes.

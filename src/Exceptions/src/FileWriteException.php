@@ -19,6 +19,11 @@ final class FileWriteException extends RuntimeException
         return new self("Unable to create directory [$path].");
     }
 
+    public static function forDirectoryRemoval(string $path): self
+    {
+        return new self("Unable to remove directory [$path].");
+    }
+
     public static function forLock(string $path): self
     {
         return new self("Unable to lock the translation directory using [$path].");
