@@ -4,8 +4,8 @@
     <a href="https://laravel-lang.com" target="_blank"><img src="https://raw.githubusercontent.com/Laravel-Lang/art/main/socials/hero.png"></a>
 </p>
 
-[![Stable Version](https://img.shields.io/github/v/release/laravel-lang/mona?label=stable&style=flat-square)](https://packagist.org/packages/laravel-lang/lang)
-![Packagist Downloads](https://img.shields.io/packagist/dm/laravel-lang/lang?style=flat-square)
+[![Stable Version](https://img.shields.io/github/v/release/laravel-lang/mona?label=stable&style=flat-square)](https://packagist.org/packages/laravel-lang/common)
+[![Packagist Downloads](https://img.shields.io/packagist/dm/laravel-lang/lang?style=flat-square)](https://packagist.org/packages/laravel-lang/common)
 [![Github Workflow Status](https://img.shields.io/github/actions/workflow/status/laravel-lang/mona/tests.yml?style=flat-square)](https://github.com/laravel-lang/mona/actions)
 [![License](https://img.shields.io/packagist/l/laravel-lang/lang.svg?style=flat-square)](https://laravel-lang.com/license)
 
