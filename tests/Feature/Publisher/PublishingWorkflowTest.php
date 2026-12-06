@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 use Composer\InstalledVersions;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use LaravelLang\Exceptions\DirectoryOperationException;
 use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidLocalesArgumentException;
 use LaravelLang\Exceptions\InvalidTranslationFileContentException;
@@ -18,7 +21,9 @@ use LaravelLang\Exceptions\PathSearchException;
 use LaravelLang\Exceptions\TranslationRollbackException;
 use LaravelLang\Locales\Facades\Locales;
 use LaravelLang\Publisher\Collectors\PluginCollector;
+use LaravelLang\Publisher\Contracts\Decorator;
 use Symfony\Component\Process\Process;
+use Tests\Fixtures\PublisherLockStorage;
 
 use function Pest\Laravel\artisan;
 
@@ -118,6 +123,68 @@ test('fails safely on an unusable translation lock and can retry', function (str
     }
 })->with(['lang:add', 'lang:update', 'lang:rm']);
 
+test('preserves translations when a publisher lock fails and can retry', function (string $failure): void {
+    writePublisherPackage('tests/lock', [], ['messages.json' => '{locale}.json'], [
+        'source/messages.json' => ['Hello' => 'Hej'],
+    ]);
+
+    $translation = lang_path('sv.json');
+    writePublisherFiles([$translation => ['Original' => 'Retained']]);
+
+    $storage = storage_path();
+    expect(stream_wrapper_register('monalock', PublisherLockStorage::class))->toBeTrue();
+    app()->useStoragePath('monalock://storage');
+
+    try {
+        PublisherLockStorage::$failure = $failure;
+        $lock                          = storage_path('app/framework') . '/laravel-lang/.mona-publisher.lock';
+
+        artisan('lang:add', ['locales' => ['sv']])
+            ->expectsOutputToContain("Unable to lock the directory using [$lock].")
+            ->assertFailed()
+            ->run();
+
+        expect(File::json($translation))->toBe(['Original' => 'Retained']);
+
+        PublisherLockStorage::$failure = null;
+        artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+        expect(File::json($translation))->toBe(['Hello' => 'Hej', 'Original' => 'Retained']);
+    } finally {
+        PublisherLockStorage::$failure = null;
+        app()->useStoragePath($storage);
+        stream_wrapper_unregister('monalock');
+    }
+})->with([
+    'cannot open the file'         => 'open',
+    'cannot lock the opened file'  => 'lock',
+    'the opened file was replaced' => 'replacement',
+]);
+
+test('preserves a file occupying a publisher lock directory and can retry', function (string $relativePath): void {
+    app()->setBasePath($this->publisherRoot . '/application');
+
+    $path = storage_path($relativePath);
+    File::ensureDirectoryExists(dirname($path));
+    File::put($path, 'Keep the existing file');
+
+    artisan('lang:add', ['locales' => ['sv']])
+        ->expectsOutputToContain("Unable to create directory [$path].")
+        ->assertFailed()
+        ->run();
+
+    expect(File::get($path))->toBe('Keep the existing file')
+        ->and(lang_path('sv'))->not->toBeDirectory();
+
+    File::delete($path);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+})->with([
+    'cleanup lock directory'     => 'app/framework',
+    'publication lock directory' => 'app/framework/laravel-lang',
+]);
+
 test('stores the publisher lock in storage and removes its directory when the cache is cleared', function (): void {
     $directory = storage_path('app/framework/laravel-lang');
     $lock      = "$directory/.mona-publisher.lock";
@@ -142,6 +209,44 @@ test('stores the publisher lock in storage and removes its directory when the ca
     artisan('lang:add', ['locales' => ['it']])->assertSuccessful()->run();
 
     expect($lock)->toBeFile();
+});
+
+test('defers clearing publisher storage until the active publication finishes', function (): void {
+    writePublisherPackage('tests/lock', [], ['messages.json' => '{locale}.json'], [
+        'source/messages.json' => ['Hello' => 'Hello'],
+    ]);
+
+    $directory = storage_path('app/framework/laravel-lang');
+    $lock      = "$directory/.mona-publisher.lock";
+    $decorator = $this->mock(Decorator::class);
+    $decorator->shouldReceive('convert')->andReturnArg(1)->byDefault();
+    $decorator->shouldReceive('convert')->once()->with('sv', 'Hello')->andReturnUsing(function () use ($lock): string {
+        expect(Artisan::call('cache:clear'))->toBe(0)
+            ->and($lock)->toBeFile();
+
+        return 'Hej';
+    });
+
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory()
+        ->and(File::json(lang_path('sv.json')))->toBe(['Hello' => 'Hej']);
+});
+
+test('reports when a file prevents clearing publisher storage and can retry', function (): void {
+    $directory = storage_path('app/framework/laravel-lang');
+    File::ensureDirectoryExists(dirname($directory));
+    File::put($directory, 'Keep the existing file');
+
+    expect(fn () => artisan('cache:clear')->run())
+        ->toThrow(DirectoryOperationException::class, "Unable to remove directory [$directory].");
+    expect(File::get($directory))->toBe('Keep the existing file');
+
+    File::delete($directory);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+    artisan('cache:clear')->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory();
 });
 
 test('uses the current Laravel storage path for publication and cache clearing', function (): void {
@@ -444,6 +549,39 @@ describe('removing locales', function (): void {
 
         File::delete(lang_path());
         artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('SKIP')->assertSuccessful()->run();
+    });
+
+    test('preserves translations when the language root is replaced during removal', function (): void {
+        $root     = lang_path();
+        $backup   = $this->publisherRoot . '/original-lang';
+        $messages = ['Hello' => 'Hej'];
+        writePublisherFiles([lang_path('sv.json') => $messages]);
+
+        $localeService = Locales::getFacadeRoot();
+        $locales       = Mockery::mock($localeService);
+        $locales->shouldReceive('protects')->once()->with(false)
+            ->andReturnUsing(static function () use ($root, $backup, $localeService): Collection {
+                expect(File::moveDirectory($root, $backup))->toBeTrue();
+                File::put($root, 'Replacement file');
+
+                return $localeService->protects(false);
+            });
+        Locales::swap($locales);
+
+        artisan('lang:rm', ['locales' => ['sv']])
+            ->expectsOutputToContain('Unable to remove translation path')
+            ->assertFailed()
+            ->run();
+
+        expect(File::get($root))->toBe('Replacement file')
+            ->and(File::json("$backup/sv.json"))->toBe($messages);
+
+        Locales::swap($localeService);
+        File::delete($root);
+        expect(File::moveDirectory($backup, $root))->toBeTrue();
+        artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('DONE')->assertSuccessful()->run();
+
+        expect(lang_path('sv.json'))->not->toBeFile();
     });
 
     test('does not traverse linked parents while removing a locale', function (string $parent, string $remainder): void {
