@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 use Composer\InstalledVersions;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use LaravelLang\Exceptions\DirectoryOperationException;
 use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidLocalesArgumentException;
 use LaravelLang\Exceptions\InvalidTranslationFileContentException;
@@ -18,6 +20,7 @@ use LaravelLang\Exceptions\PathSearchException;
 use LaravelLang\Exceptions\TranslationRollbackException;
 use LaravelLang\Locales\Facades\Locales;
 use LaravelLang\Publisher\Collectors\PluginCollector;
+use LaravelLang\Publisher\Contracts\Decorator;
 use Symfony\Component\Process\Process;
 
 use function Pest\Laravel\artisan;
@@ -118,6 +121,30 @@ test('fails safely on an unusable translation lock and can retry', function (str
     }
 })->with(['lang:add', 'lang:update', 'lang:rm']);
 
+test('preserves a file occupying a publisher lock directory and can retry', function (string $relativePath): void {
+    app()->setBasePath($this->publisherRoot . '/application');
+
+    $path = storage_path($relativePath);
+    File::ensureDirectoryExists(dirname($path));
+    File::put($path, 'Keep the existing file');
+
+    artisan('lang:add', ['locales' => ['sv']])
+        ->expectsOutputToContain("Unable to create directory [$path].")
+        ->assertFailed()
+        ->run();
+
+    expect(File::get($path))->toBe('Keep the existing file')
+        ->and(lang_path('sv'))->not->toBeDirectory();
+
+    File::delete($path);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+})->with([
+    'cleanup lock directory'     => 'app/framework',
+    'publication lock directory' => 'app/framework/laravel-lang',
+]);
+
 test('stores the publisher lock in storage and removes its directory when the cache is cleared', function (): void {
     $directory = storage_path('app/framework/laravel-lang');
     $lock      = "$directory/.mona-publisher.lock";
@@ -142,6 +169,44 @@ test('stores the publisher lock in storage and removes its directory when the ca
     artisan('lang:add', ['locales' => ['it']])->assertSuccessful()->run();
 
     expect($lock)->toBeFile();
+});
+
+test('defers clearing publisher storage until the active publication finishes', function (): void {
+    writePublisherPackage('tests/lock', [], ['messages.json' => '{locale}.json'], [
+        'source/messages.json' => ['Hello' => 'Hello'],
+    ]);
+
+    $directory = storage_path('app/framework/laravel-lang');
+    $lock      = "$directory/.mona-publisher.lock";
+    $decorator = $this->mock(Decorator::class);
+    $decorator->shouldReceive('convert')->andReturnArg(1)->byDefault();
+    $decorator->shouldReceive('convert')->once()->with('sv', 'Hello')->andReturnUsing(function () use ($lock): string {
+        expect(Artisan::call('cache:clear'))->toBe(0)
+            ->and($lock)->toBeFile();
+
+        return 'Hej';
+    });
+
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory()
+        ->and(File::json(lang_path('sv.json')))->toBe(['Hello' => 'Hej']);
+});
+
+test('reports when a file prevents clearing publisher storage and can retry', function (): void {
+    $directory = storage_path('app/framework/laravel-lang');
+    File::ensureDirectoryExists(dirname($directory));
+    File::put($directory, 'Keep the existing file');
+
+    expect(fn () => artisan('cache:clear')->run())
+        ->toThrow(DirectoryOperationException::class, "Unable to remove directory [$directory].");
+    expect(File::get($directory))->toBe('Keep the existing file');
+
+    File::delete($directory);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+    artisan('cache:clear')->assertSuccessful()->run();
+
+    expect($directory)->not->toBeDirectory();
 });
 
 test('uses the current Laravel storage path for publication and cache clearing', function (): void {
