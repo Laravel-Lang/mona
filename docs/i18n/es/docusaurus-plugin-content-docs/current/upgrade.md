@@ -70,6 +70,8 @@ La versión actual es compatible con Laravel 12 y 13 y requiere PHP `^8.3`. En `
 
 Antes de instalar `20.x` o actualizar a esa versión, comprueba que la versión del paquete de Composer que necesitas esté disponible en Packagist. La versión de Mona y sus paquetes de Composer pueden publicarse en momentos distintos.
 
+Mona 20.x deja de ofrecer soporte para las traducciones de MoonShine 3.x.
+
 | Uso | Paquetes de Composer |
 | --- | --- |
 | Paquete conjunto | `laravel-lang/common` |
