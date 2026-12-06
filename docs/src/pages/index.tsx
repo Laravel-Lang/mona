@@ -54,7 +54,7 @@ export default function Home() {
                                 </Link>
                             </div>
                             <CodeBlock className={styles.installCommand} language="bash">
-                                {"composer require laravel-lang/common\nphp artisan lang:update"}
+                                {"composer require laravel-lang/common --dev\nphp artisan lang:update"}
                             </CodeBlock>
                         </div>
                         <div className={styles.codePreview}>
