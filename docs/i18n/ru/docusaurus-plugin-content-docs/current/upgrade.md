@@ -70,6 +70,8 @@ https://laravel-lang.com/upgrade/llms.txt
 
 Перед установкой `20.x` или обновлением проверьте, что нужная версия пакета Composer доступна на Packagist. Релиз Mona и соответствующие пакеты Composer могут появиться в разное время.
 
+В Mona 20.x прекращена поддержка переводов для MoonShine 3.x.
+
 | Назначение | Пакеты Composer |
 | --- | --- |
 | Комплект | `laravel-lang/common` |

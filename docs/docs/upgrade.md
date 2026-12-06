@@ -68,6 +68,8 @@ https://laravel-lang.com/upgrade/llms.txt
 
 Mona 20.x requires PHP `^8.3`. Its Composer requirements allow installation with Laravel 12 and 13. Check that the stable 20.x versions you need have been published before upgrading. A Mona release and its Composer package releases can become available at different times. [Release notes](./release-notes.md)
 
+Mona 20.x drops support for MoonShine 3.x translations.
+
 In your application's `composer.json`, set the constraint to `^20.0` for each package below that appears in `require` or `require-dev`. If you installed only `laravel-lang/common`, it is the only requirement you need to change.
 
 | Use | Composer packages |

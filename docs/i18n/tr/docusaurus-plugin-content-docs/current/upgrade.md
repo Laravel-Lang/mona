@@ -70,6 +70,8 @@ Mona 20.x PHP `^8.3` gerektirir. Composer gereksinimleri Laravel 12 veya 13 ile 
 
 `20.x` sürümünü kurmadan veya bu sürüme yükseltmeden önce gereken Composer paketi sürümünün Packagist’te bulunduğunu doğrulayın. Mona sürümü ve karşılık gelen Composer paketleri farklı zamanlarda yayımlanabilir.
 
+Mona 20.x ile MoonShine 3.x çevirilerine verilen destek sona erer.
+
 | Kullanım | Composer paketleri |
 | --- | --- |
 | Paket grubu | `laravel-lang/common` |

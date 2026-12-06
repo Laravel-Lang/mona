@@ -70,6 +70,8 @@ Mona 20.x benötigt PHP `^8.3`. Die Composer-Anforderungen erlauben die Installa
 
 Prüfe vor der Installation von `20.x` oder dem Upgrade, ob die benötigte Composer-Paketversion auf Packagist verfügbar ist. Das Mona-Release und die passenden Composer-Pakete können zu unterschiedlichen Zeiten erscheinen.
 
+Mona 20.x stellt die Unterstützung für Übersetzungen von MoonShine 3.x ein.
+
 | Verwendung | Composer-Pakete |
 | --- | --- |
 | Komplettpaket | `laravel-lang/common` |

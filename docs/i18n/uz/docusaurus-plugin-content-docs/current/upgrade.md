@@ -68,6 +68,8 @@ Mona 20.x PHP `^8.3` ni talab qiladi. Composer’dagi versiya cheklovlari paketl
 
 `20.x` ni o‘rnatish yoki unga yangilashdan oldin kerakli Composer paketi versiyasi Packagist’da mavjudligini tekshiring. Mona relizi va unga mos Composer paketlari turli vaqtda e’lon qilinishi mumkin.
 
+Mona 20.x da MoonShine 3.x tarjimalarini qo‘llab-quvvatlash to‘xtatildi.
+
 | Vazifasi | Composer paketlari |
 | --- | --- |
 | To‘plam | `laravel-lang/common` |

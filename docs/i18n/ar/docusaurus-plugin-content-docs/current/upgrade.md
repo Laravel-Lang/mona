@@ -68,6 +68,8 @@ https://laravel-lang.com/upgrade/llms.txt
 
 قبل تثبيت الإصدار `20.x` أو الترقية إليه، تحقّق من توفر إصدار حزمة Composer التي تحتاج إليها على Packagist. قد يتوفر إصدار Mona قبل حزم Composer المطابقة له.
 
+توقّف دعم ترجمات MoonShine 3.x في Mona 20.x.
+
 | الاستخدام | حزم Composer |
 | --- | --- |
 | الحزمة الجامعة | `laravel-lang/common` |

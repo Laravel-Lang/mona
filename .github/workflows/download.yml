@@ -33,27 +33,26 @@ jobs:
                     - { repository: laravel/framework, ref: '13.x', path: Lang/source/framework, php_path: src/Illuminate/Translation/lang/en }
                     - { repository: laravel/framework, ref: master, path: Lang/source/framework, php_path: src/Illuminate/Translation/lang/en }
                     - { repository: laravel/jetstream, ref: '5.x', path: Lang/source/jetstream }
-                    - { repository: laravel/nova, ref: '4.x', path: Lang/source/nova, version: '^4.0' }
-                    - { repository: laravel/nova, ref: '5.x', path: Lang/source/nova, version: '^5.0' }
-                    - { repository: laravel/passkeys-server, ref: main, path: Lang/source/passkeys }
-                    - { repository: laravel/ui, ref: '4.x', path: Lang/source/ui }
-                    - { repository: moonshine-software/moonshine, ref: '3.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
-                    - { repository: moonshine-software/moonshine, ref: '4.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
-                    - { repository: moonshine-software/moonshine, ref: '5.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
-                    - { repository: laravel/livewire-starter-kit, ref: main, path: StarterKits/source/livewire }
                     - { repository: laravel/livewire-starter-kit, ref: components, path: StarterKits/source/livewire }
+                    - { repository: laravel/livewire-starter-kit, ref: main, path: StarterKits/source/livewire }
                     - { repository: laravel/livewire-starter-kit, ref: teams, path: StarterKits/source/livewire }
                     - { repository: laravel/livewire-starter-kit, ref: workos, path: StarterKits/source/livewire }
                     - { repository: laravel/livewire-starter-kit, ref: workos-teams, path: StarterKits/source/livewire }
+                    - { repository: laravel/nova, ref: '4.x', path: Lang/source/nova, version: '^4.0' }
+                    - { repository: laravel/nova, ref: '5.x', path: Lang/source/nova, version: '^5.0' }
+                    - { repository: laravel/passkeys-server, ref: main, path: Lang/source/passkeys }
                     - { repository: laravel/react-starter-kit, ref: main, path: StarterKits/source/react }
                     - { repository: laravel/react-starter-kit, ref: teams, path: StarterKits/source/react }
                     - { repository: laravel/react-starter-kit, ref: workos-teams, path: StarterKits/source/react }
                     - { repository: laravel/svelte-starter-kit, ref: main, path: StarterKits/source/svelte }
                     - { repository: laravel/svelte-starter-kit, ref: teams, path: StarterKits/source/svelte }
                     - { repository: laravel/svelte-starter-kit, ref: workos-teams, path: StarterKits/source/svelte }
+                    - { repository: laravel/ui, ref: '4.x', path: Lang/source/ui }
                     - { repository: laravel/vue-starter-kit, ref: main, path: StarterKits/source/vue }
                     - { repository: laravel/vue-starter-kit, ref: teams, path: StarterKits/source/vue }
                     - { repository: laravel/vue-starter-kit, ref: workos-teams, path: StarterKits/source/vue }
+                    - { repository: moonshine-software/moonshine, ref: '4.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
+                    - { repository: moonshine-software/moonshine, ref: '5.x', path: MoonShine/source/moonshine, php_path: src/Laravel/lang/en }
 
         env:
             TARGET: src/${{ matrix.path }}/${{ matrix.ref }}

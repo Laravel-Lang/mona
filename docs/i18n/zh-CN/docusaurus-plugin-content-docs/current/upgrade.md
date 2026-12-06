@@ -68,6 +68,8 @@ Mona 20.x 要求 PHP `^8.3`，按 Composer 的依赖要求可与 Laravel 12 或 
 
 安装 `20.x` 或升级至该版本前，请确认 Packagist 已提供所需的 Composer 软件包版本。Mona 发行版和对应的 Composer 软件包可能在不同时间发布。
 
+Mona 20.x 已停止支持 MoonShine 3.x 的翻译。
+
 | 用途 | Composer 包 |
 | --- | --- |
 | 套装 | `laravel-lang/common` |
