@@ -58,7 +58,7 @@ Bei Aliasen wird Groß- und Kleinschreibung unterschieden. Verwende für jede Lo
 
 `skip` hat Vorrang vor `force`.
 
-Das Muster `*/de/*` erfasst auch die deutschen Wörterbücher der Pakete unter `locales/de/`. Setze `skip` auf `['*/lang/de/*']`, um die Anwendungsdateien unter `lang/de/` auszuschließen und die Wörterbücher für `lang/de.json` zu laden. Wenn du auch diese JSON-Datei ausschließen willst, füge `*/lang/de.json` hinzu.
+Ersetze in den folgenden Mustern `{locale}` durch den Locale-Code, der in den Pfaden der veröffentlichten Dateien verwendet wird. Das Muster `*/{locale}/*` erfasst auch die Wörterbücher der Pakete für diese Locale unter `locales/{locale}/`. Setze `skip` auf `['*/lang/{locale}/*']`, um die Anwendungsdateien unter `lang/{locale}/` auszuschließen und die Wörterbücher für `lang/{locale}.json` zu laden. Wenn du auch diese JSON-Datei ausschließen willst, füge `*/lang/{locale}.json` hinzu.
 
 ## Intelligente Zeichensetzung {#smart-punctuation}
 

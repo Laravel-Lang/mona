@@ -56,7 +56,7 @@ Artisan can accept `de-CH`, while Laravel and published files use `de_CH`. Alias
 
 `skip` takes precedence over `force`.
 
-The pattern `*/de/*` also matches German package dictionaries under `locales/de/`. Set `skip` to `['*/lang/de/*']` to exclude files in your application's `lang/de/` directory while still loading dictionaries for `lang/de.json`. To exclude that JSON file too, add `*/lang/de.json`.
+Replace `{locale}` with the locale code used in the published paths before adding a pattern to `skip`. The pattern `*/{locale}/*` also matches package dictionaries under `locales/{locale}/`. Set `skip` to `['*/lang/{locale}/*']` to exclude files in your application's `lang/{locale}/` directory while still loading dictionaries for `lang/{locale}.json`. To exclude that JSON file too, add `*/lang/{locale}.json`.
 
 ## Smart punctuation
 

@@ -58,7 +58,7 @@ Artisan は `de-CH` を受け付けますが、Laravel と公開されるファ�
 
 `skip` は `force` より優先されます。
 
-パターン `*/de/*` は、パッケージの `locales/de/` にあるドイツ語辞書にも一致します。アプリケーションの `lang/de/` 内のファイルを除外しつつ、`lang/de.json` の翻訳に辞書を使うには、`skip` に `['*/lang/de/*']` を指定してください。この JSON ファイルも除外するには、`*/lang/de.json` を追加してください。
+以下の例では、`{locale}` を公開される翻訳ファイルのパスで使われるロケールコードに置き換えてください。パターン `*/{locale}/*` は、パッケージの `locales/{locale}/` にある該当ロケールの辞書にも一致します。アプリケーションの `lang/{locale}/` 内のファイルを除外しつつ、`lang/{locale}.json` の翻訳に辞書を使うには、`skip` に `['*/lang/{locale}/*']` を指定してください。この JSON ファイルも除外するには、`*/lang/{locale}.json` を追加してください。
 
 ## スマート句読法 {#smart-punctuation}
 

@@ -58,7 +58,7 @@ Muqobil nomlarni solishtirishda katta va kichik harflar farqlanadi. Har bir loka
 
 `skip` sozlamasi `force` sozlamasidan ustun.
 
-`*/de/*` andozasi `locales/de/` ichidagi paketlarning nemischa lug‘atlari yo‘llariga ham mos keladi. Ilovaning `lang/de/` katalogidagi fayllarni chiqarib tashlash uchun `skip` qiymatini `['*/lang/de/*']` qilib belgilang. Shunda Publisher `lang/de.json` faylini nashr etishda shu lug‘atlardan foydalanadi. `lang/de.json` faylini ham chiqarib tashlash uchun `*/lang/de.json` andozasini qo‘shing.
+Bu misollarda `{locale}` o‘rniga nashr etishda ishlatiladigan lokal kodini qo‘ying. `*/{locale}/*` andozasi paketlarning `locales/{locale}/` kataloglaridagi shu lokal lug‘atlariga olib boruvchi yo‘llarga ham mos keladi. Ilovaning `lang/{locale}/` katalogidagi fayllarni chiqarib tashlash uchun `skip` qiymatini `['*/lang/{locale}/*']` qilib belgilang. Shunda Publisher `lang/{locale}.json` faylini nashr etishda shu lug‘atlardan foydalanadi. Shu JSON faylini ham chiqarib tashlash uchun `*/lang/{locale}.json` andozasini qo‘shing.
 
 ## Aqlli punktuatsiya {#smart-punctuation}
 

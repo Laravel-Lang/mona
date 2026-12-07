@@ -58,7 +58,7 @@ Takma adların eşleştirilmesinde büyük ve küçük harfler ayırt edilir. He
 
 `skip`, `force` ayarından önceliklidir.
 
-`*/de/*` deseni, paketlerin `locales/de/` altındaki Almanca sözlükleriyle de eşleşir. Uygulamanın `lang/de/` altındaki dosyalarını atlayıp `lang/de.json` için sözlükleri yüklemek üzere `skip` ayarını `['*/lang/de/*']` olarak belirleyin. Bu JSON dosyasını da atlamak için `*/lang/de.json` desenini ekleyin.
+Aşağıdaki desenlerde `{locale}` yerine yayımlanan dosyaların yollarında kullanılan yerel ayar kodunu yazın. `*/{locale}/*` deseni, paketlerin bu yerel ayar için `locales/{locale}/` altında bulunan sözlükleriyle de eşleşir. Uygulamanın `lang/{locale}/` altındaki dosyalarını atlayıp `lang/{locale}.json` için sözlükleri yüklemek üzere `skip` ayarını `['*/lang/{locale}/*']` olarak belirleyin. Bu JSON dosyasını da atlamak için `*/lang/{locale}.json` desenini ekleyin.
 
 ## Akıllı noktalama {#smart-punctuation}
 

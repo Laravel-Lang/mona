@@ -58,7 +58,7 @@ La comparaison des alias est sensible à la casse. Attribuez à chaque langue un
 
 `skip` a la priorité sur `force`.
 
-Le motif `*/de/*` correspond aussi aux dictionnaires allemands des paquets dans `locales/de/`. Définissez `skip` sur `['*/lang/de/*']` pour exclure les fichiers de l’application dans `lang/de/` tout en chargeant les dictionnaires pour `lang/de.json`. Pour exclure aussi ce fichier JSON, ajoutez `*/lang/de.json`.
+Dans les motifs suivants, remplacez `{locale}` par le code de langue employé dans les chemins des fichiers publiés. Le motif `*/{locale}/*` correspond aussi aux dictionnaires des paquets pour cette langue dans `locales/{locale}/`. Définissez `skip` sur `['*/lang/{locale}/*']` pour exclure les fichiers de l’application dans `lang/{locale}/` tout en chargeant les dictionnaires pour `lang/{locale}.json`. Pour exclure aussi ce fichier JSON, ajoutez `*/lang/{locale}.json`.
 
 ## Ponctuation intelligente {#smart-punctuation}
 

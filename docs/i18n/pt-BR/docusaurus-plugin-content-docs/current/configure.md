@@ -58,7 +58,7 @@ Os aliases distinguem maiúsculas de minúsculas. Use um alias exclusivo para ca
 
 `skip` tem prioridade sobre `force`.
 
-O padrão `*/de/*` também corresponde aos dicionários de alemão dos pacotes em `locales/de/`. Defina `skip` como `['*/lang/de/*']` para excluir os arquivos da aplicação em `lang/de/` e carregar os dicionários para `lang/de.json`. Para excluir também esse arquivo JSON, adicione `*/lang/de.json`.
+Nos padrões a seguir, substitua `{locale}` pelo código de localidade usado nos caminhos dos arquivos publicados. O padrão `*/{locale}/*` também corresponde aos dicionários dos pacotes para essa localidade em `locales/{locale}/`. Defina `skip` como `['*/lang/{locale}/*']` para excluir os arquivos da aplicação em `lang/{locale}/` e carregar os dicionários para `lang/{locale}.json`. Para excluir também esse arquivo JSON, adicione `*/lang/{locale}.json`.
 
 ## Pontuação tipográfica {#smart-punctuation}
 

@@ -58,7 +58,7 @@ La comparación distingue mayúsculas y minúsculas. Usa un alias distinto para 
 
 `skip` tiene prioridad sobre `force`.
 
-El patrón `*/de/*` también coincide con los diccionarios de alemán que los paquetes guardan en `locales/de/`. Configura `skip` como `['*/lang/de/*']` para excluir los archivos de la aplicación en `lang/de/` y cargar los diccionarios para `lang/de.json`. Si también quieres excluir ese archivo JSON, añade `*/lang/de.json`.
+En los siguientes patrones, sustituye `{locale}` por el código de configuración regional que aparece en las rutas de los archivos publicados. El patrón `*/{locale}/*` también coincide con los diccionarios que los paquetes guardan para esa configuración regional en `locales/{locale}/`. Configura `skip` como `['*/lang/{locale}/*']` para excluir los archivos de la aplicación en `lang/{locale}/` y cargar los diccionarios para `lang/{locale}.json`. Si también quieres excluir ese archivo JSON, añade `*/lang/{locale}.json`.
 
 ## Puntuación tipográfica {#smart-punctuation}
 

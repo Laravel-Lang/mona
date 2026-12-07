@@ -58,7 +58,7 @@ Artisan은 `de-CH`를 받아들일 수 있지만 Laravel과 게시된 파일은 
 
 `skip`이 `force`보다 우선합니다.
 
-`*/de/*` 패턴은 패키지의 `locales/de/`에 있는 독일어 사전과도 일치합니다. 애플리케이션의 `lang/de/` 아래 파일을 제외하면서 `lang/de.json` 번역에 사전을 사용하려면 `skip`을 `['*/lang/de/*']`로 설정하세요. 이 JSON 파일도 제외하려면 `*/lang/de.json`을 추가하세요.
+아래 예시의 `{locale}`을 게시되는 번역 파일 경로에 쓰이는 로캘 코드로 바꾸세요. `*/{locale}/*` 패턴은 패키지의 `locales/{locale}/`에 있는 해당 로캘의 사전과도 일치합니다. 애플리케이션의 `lang/{locale}/` 아래 파일을 제외하면서 `lang/{locale}.json` 번역에 사전을 사용하려면 `skip`을 `['*/lang/{locale}/*']`로 설정하세요. 이 JSON 파일도 제외하려면 `*/lang/{locale}.json`을 추가하세요.
 
 ## 스마트 문장 부호 {#smart-punctuation}
 
