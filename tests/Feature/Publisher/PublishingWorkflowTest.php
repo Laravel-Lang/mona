@@ -765,6 +765,28 @@ describe('updating locales from installed manifests', function (): void {
             ->and(File::get($skippedTarget))->toBe($originalTarget);
     });
 
+    test('skips publishing German PHP and JSON translations', function (string $command, array $options): void {
+        config()->set('localization_main.skip', ['*/de/*', '*/de.json']);
+
+        $json = lang_path('de.json');
+
+        artisan($command, $options)->assertSuccessful()->run();
+
+        expect($json)->not->toBeFile()
+            ->and(lang_path('de/messages.php'))->not->toBeFile()
+            ->and(File::json(lang_path('fr.json')))->toHaveKey('Hello', 'From the package');
+
+        writePublisherFiles([$json => ['Hello' => 'Benutzerdefiniert']]);
+        $original = File::get($json);
+
+        artisan($command, $options)->assertSuccessful()->run();
+
+        expect(File::get($json))->toBe($original);
+    })->with([
+        'update' => ['lang:update', []],
+        'add'    => ['lang:add', ['locales' => ['de']]],
+    ]);
+
     test('rejects a stream resource as a skip pattern', function (): void {
         $pattern = fopen('php://memory', 'r+');
 
