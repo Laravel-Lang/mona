@@ -56,6 +56,8 @@ Artisan can accept `de-CH`, while Laravel and published files use `de_CH`. Alias
 
 `skip` takes precedence over `force`.
 
+The pattern `*/de/*` also matches German package dictionaries under `locales/de/`. Set `skip` to `['*/lang/de/*']` to exclude files in your application's `lang/de/` directory while still loading dictionaries for `lang/de.json`. To exclude that JSON file too, add `*/lang/de.json`.
+
 ## Smart punctuation
 
 Set `LOCALIZATION_PUNCTUATION_ENABLED=true` to enable typographic quotes, dashes, and ellipses in published translations. The setting defaults to disabled. Edit `localization_punctuation.common` for general quote settings and `localization_punctuation.locales` for overrides keyed by canonical locale code. Published strings take on these rules the next time the Publisher writes them.

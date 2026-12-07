@@ -58,6 +58,8 @@ Bei Aliasen wird Groß- und Kleinschreibung unterschieden. Verwende für jede Lo
 
 `skip` hat Vorrang vor `force`.
 
+Das Muster `*/de/*` erfasst auch die deutschen Wörterbücher der Pakete unter `locales/de/`. Setze `skip` auf `['*/lang/de/*']`, um die Anwendungsdateien unter `lang/de/` auszuschließen und die Wörterbücher für `lang/de.json` zu laden. Wenn du auch diese JSON-Datei ausschließen willst, füge `*/lang/de.json` hinzu.
+
 ## Intelligente Zeichensetzung {#smart-punctuation}
 
 Setze `LOCALIZATION_PUNCTUATION_ENABLED=true`, um typografische Anführungszeichen, Gedankenstriche und Auslassungspunkte in veröffentlichten Übersetzungen zu aktivieren. Die allgemeinen Regeln bearbeitest du in `localization_punctuation.common`, die Ausnahmen nach kanonischem Locale-Code in `localization_punctuation.locales`. Der Publisher übernimmt die Regeln, wenn er die Übersetzungen das nächste Mal schreibt.

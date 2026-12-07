@@ -58,6 +58,8 @@ Artisan は `de-CH` を受け付けますが、Laravel と公開されるファ�
 
 `skip` は `force` より優先されます。
 
+パターン `*/de/*` は、パッケージの `locales/de/` にあるドイツ語辞書にも一致します。アプリケーションの `lang/de/` 内のファイルを除外しつつ、`lang/de.json` の翻訳に辞書を使うには、`skip` に `['*/lang/de/*']` を指定してください。この JSON ファイルも除外するには、`*/lang/de.json` を追加してください。
+
 ## スマート句読法 {#smart-punctuation}
 
 `LOCALIZATION_PUNCTUATION_ENABLED=true` を設定すると、公開される翻訳で組版用の引用符、ダッシュ、省略記号を使用できます。共通ルールは `localization_punctuation.common` で編集し、ロケールごとの上書きは正規コードをキーとして `localization_punctuation.locales` に設定します。Publisher が次に翻訳を書き込むときに、これらのルールが適用されます。

@@ -58,6 +58,8 @@ Takma adların eşleştirilmesinde büyük ve küçük harfler ayırt edilir. He
 
 `skip`, `force` ayarından önceliklidir.
 
+`*/de/*` deseni, paketlerin `locales/de/` altındaki Almanca sözlükleriyle de eşleşir. Uygulamanın `lang/de/` altındaki dosyalarını atlayıp `lang/de.json` için sözlükleri yüklemek üzere `skip` ayarını `['*/lang/de/*']` olarak belirleyin. Bu JSON dosyasını da atlamak için `*/lang/de.json` desenini ekleyin.
+
 ## Akıllı noktalama {#smart-punctuation}
 
 Yayımlanan çevirilerde tipografik tırnak işaretlerini, tireleri ve üç noktaları etkinleştirmek için `LOCALIZATION_PUNCTUATION_ENABLED=true` ayarını kullanın. Genel kurallar için `localization_punctuation.common`, standart yerel ayar koduna göre özel kurallar için `localization_punctuation.locales` ayarını düzenleyin. Yeni kurallar, Publisher metinleri bir sonraki kez yazdığında uygulanır.
