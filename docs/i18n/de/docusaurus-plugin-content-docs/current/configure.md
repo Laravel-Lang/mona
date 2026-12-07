@@ -58,8 +58,6 @@ Bei Aliasen wird Groß- und Kleinschreibung unterschieden. Verwende für jede Lo
 
 `skip` hat Vorrang vor `force`.
 
-Das Muster `*/ru/*` erfasst auch die russischen Wörterbücher der Pakete unter `locales/ru/`. Setze `skip` auf `['*/lang/ru/*']`, um die Anwendungsdateien unter `lang/ru/` auszuschließen und die Wörterbücher für `lang/ru.json` zu laden. Wenn du auch diese JSON-Datei ausschließen willst, füge `*/lang/ru.json` hinzu.
-
 ## Intelligente Zeichensetzung {#smart-punctuation}
 
 Setze `LOCALIZATION_PUNCTUATION_ENABLED=true`, um typografische Anführungszeichen, Gedankenstriche und Auslassungspunkte in veröffentlichten Übersetzungen zu aktivieren. Die allgemeinen Regeln bearbeitest du in `localization_punctuation.common`, die Ausnahmen nach kanonischem Locale-Code in `localization_punctuation.locales`. Der Publisher übernimmt die Regeln, wenn er die Übersetzungen das nächste Mal schreibt.
