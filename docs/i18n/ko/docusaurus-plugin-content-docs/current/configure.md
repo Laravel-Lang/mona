@@ -58,6 +58,8 @@ Artisan은 `de-CH`를 받아들일 수 있지만 Laravel과 게시된 파일은 
 
 `skip`이 `force`보다 우선합니다.
 
+`*/ru/*` 패턴은 패키지의 `locales/ru/`에 있는 러시아어 사전과도 일치합니다. 애플리케이션의 `lang/ru/` 아래 파일을 제외하면서 `lang/ru.json` 번역에 사전을 사용하려면 `skip`을 `['*/lang/ru/*']`로 설정하세요. 이 JSON 파일도 제외하려면 `*/lang/ru.json`을 추가하세요.
+
 ## 스마트 문장 부호 {#smart-punctuation}
 
 게시된 번역에서 조판용 따옴표, 대시, 줄임표를 사용하려면 `LOCALIZATION_PUNCTUATION_ENABLED=true`를 설정합니다. 일반 규칙은 `localization_punctuation.common`에서, 표준 로캘 코드별 재정의는 `localization_punctuation.locales`에서 수정하세요. Publisher가 다음에 문자열을 게시할 때 이 규칙이 적용됩니다.

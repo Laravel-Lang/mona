@@ -58,6 +58,8 @@ Takma adların eşleştirilmesinde büyük ve küçük harfler ayırt edilir. He
 
 `skip`, `force` ayarından önceliklidir.
 
+`*/ru/*` deseni, paketlerin `locales/ru/` altındaki Rusça sözlükleriyle de eşleşir. Uygulamanın `lang/ru/` altındaki dosyalarını atlayıp `lang/ru.json` için sözlükleri yüklemek üzere `skip` ayarını `['*/lang/ru/*']` olarak belirleyin. Bu JSON dosyasını da atlamak için `*/lang/ru.json` desenini ekleyin.
+
 ## Akıllı noktalama {#smart-punctuation}
 
 Yayımlanan çevirilerde tipografik tırnak işaretlerini, tireleri ve üç noktaları etkinleştirmek için `LOCALIZATION_PUNCTUATION_ENABLED=true` ayarını kullanın. Genel kurallar için `localization_punctuation.common`, standart yerel ayar koduna göre özel kurallar için `localization_punctuation.locales` ayarını düzenleyin. Yeni kurallar, Publisher metinleri bir sonraki kez yazdığında uygulanır.

@@ -58,6 +58,8 @@ La comparaison des alias est sensible à la casse. Attribuez à chaque langue un
 
 `skip` a la priorité sur `force`.
 
+Le motif `*/ru/*` correspond aussi aux dictionnaires russes des paquets dans `locales/ru/`. Définissez `skip` sur `['*/lang/ru/*']` pour exclure les fichiers de l’application dans `lang/ru/` tout en chargeant les dictionnaires pour `lang/ru.json`. Pour exclure aussi ce fichier JSON, ajoutez `*/lang/ru.json`.
+
 ## Ponctuation intelligente {#smart-punctuation}
 
 Définissez `LOCALIZATION_PUNCTUATION_ENABLED=true` pour activer les guillemets et tirets typographiques ainsi que les points de suspension dans les traductions publiées. Modifiez `localization_punctuation.common` pour les règles générales et `localization_punctuation.locales` pour les règles particulières définies par code de langue canonique. Le Publisher applique ces règles la prochaine fois qu’il écrit les chaînes publiées.

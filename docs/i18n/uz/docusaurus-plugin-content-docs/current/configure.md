@@ -58,6 +58,8 @@ Muqobil nomlarni solishtirishda katta va kichik harflar farqlanadi. Har bir loka
 
 `skip` sozlamasi `force` sozlamasidan ustun.
 
+`*/ru/*` andozasi `locales/ru/` ichidagi paketlarning ruscha lug‘atlari yo‘llariga ham mos keladi. Ilovaning `lang/ru/` katalogidagi fayllarni chiqarib tashlash uchun `skip` qiymatini `['*/lang/ru/*']` qilib belgilang. Shunda Publisher `lang/ru.json` faylini nashr etishda shu lug‘atlardan foydalanadi. `lang/ru.json` faylini ham chiqarib tashlash uchun `*/lang/ru.json` andozasini qo‘shing.
+
 ## Aqlli punktuatsiya {#smart-punctuation}
 
 Nashr qilingan tarjimalarda tipografik qo‘shtirnoq, tire va ko‘p nuqtalarni yoqish uchun `LOCALIZATION_PUNCTUATION_ENABLED=true` ni belgilang. Umumiy qoidalar uchun `localization_punctuation.common` ni, ularni kanonik lokal kodi bo‘yicha almashtiradigan qoidalar uchun `localization_punctuation.locales` ni tahrirlang. Nashr qilingan satrlarga qoidalar Publisher ularni keyingi safar yozganda tatbiq etiladi.

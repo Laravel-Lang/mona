@@ -58,6 +58,8 @@ La comparación distingue mayúsculas y minúsculas. Usa un alias distinto para 
 
 `skip` tiene prioridad sobre `force`.
 
+El patrón `*/ru/*` también coincide con los diccionarios de ruso que los paquetes guardan en `locales/ru/`. Configura `skip` como `['*/lang/ru/*']` para excluir los archivos de la aplicación en `lang/ru/` y cargar los diccionarios para `lang/ru.json`. Si también quieres excluir ese archivo JSON, añade `*/lang/ru.json`.
+
 ## Puntuación tipográfica {#smart-punctuation}
 
 Establece `LOCALIZATION_PUNCTUATION_ENABLED=true` para habilitar las comillas, las rayas y los puntos suspensivos tipográficos en las traducciones publicadas. Edita `localization_punctuation.common` para las reglas generales y `localization_punctuation.locales` para las excepciones por código canónico de configuración regional. Las reglas se aplicarán a los textos publicados la próxima vez que Publisher los escriba.
