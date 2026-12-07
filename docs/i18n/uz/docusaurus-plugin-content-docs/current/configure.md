@@ -58,6 +58,8 @@ Muqobil nomlarni solishtirishda katta va kichik harflar farqlanadi. Har bir loka
 
 `skip` sozlamasi `force` sozlamasidan ustun.
 
+Bu misollarda `{locale}` o‘rniga nashr etishda ishlatiladigan lokal kodini qo‘ying. `*/{locale}/*` andozasi paketlarning `locales/{locale}/` kataloglaridagi shu lokal lug‘atlariga olib boruvchi yo‘llarga ham mos keladi. Ilovaning `lang/{locale}/` katalogidagi fayllarni chiqarib tashlash uchun `skip` qiymatini `['*/lang/{locale}/*']` qilib belgilang. Shunda Publisher `lang/{locale}.json` faylini nashr etishda shu lug‘atlardan foydalanadi. Shu JSON faylini ham chiqarib tashlash uchun `*/lang/{locale}.json` andozasini qo‘shing.
+
 ## Aqlli punktuatsiya {#smart-punctuation}
 
 Nashr qilingan tarjimalarda tipografik qo‘shtirnoq, tire va ko‘p nuqtalarni yoqish uchun `LOCALIZATION_PUNCTUATION_ENABLED=true` ni belgilang. Umumiy qoidalar uchun `localization_punctuation.common` ni, ularni kanonik lokal kodi bo‘yicha almashtiradigan qoidalar uchun `localization_punctuation.locales` ni tahrirlang. Nashr qilingan satrlarga qoidalar Publisher ularni keyingi safar yozganda tatbiq etiladi.

@@ -58,6 +58,8 @@ La comparaison des alias est sensible à la casse. Attribuez à chaque langue un
 
 `skip` a la priorité sur `force`.
 
+Dans les motifs suivants, remplacez `{locale}` par le code de langue employé dans les chemins des fichiers publiés. Le motif `*/{locale}/*` correspond aussi aux dictionnaires des paquets pour cette langue dans `locales/{locale}/`. Définissez `skip` sur `['*/lang/{locale}/*']` pour exclure les fichiers de l’application dans `lang/{locale}/` tout en chargeant les dictionnaires pour `lang/{locale}.json`. Pour exclure aussi ce fichier JSON, ajoutez `*/lang/{locale}.json`.
+
 ## Ponctuation intelligente {#smart-punctuation}
 
 Définissez `LOCALIZATION_PUNCTUATION_ENABLED=true` pour activer les guillemets et tirets typographiques ainsi que les points de suspension dans les traductions publiées. Modifiez `localization_punctuation.common` pour les règles générales et `localization_punctuation.locales` pour les règles particulières définies par code de langue canonique. Le Publisher applique ces règles la prochaine fois qu’il écrit les chaînes publiées.

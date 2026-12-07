@@ -58,6 +58,8 @@ php artisan vendor:publish --tag=localization_main
 
 تكون الأولوية لـ `skip` قبل `force`.
 
+استبدل `{locale}` في هذه الأمثلة برمز الإعداد المحلي المستخدم في مسارات ملفات الترجمة المنشورة. يطابق النمط `*/{locale}/*` أيضًا قواميس الترجمة لهذا الإعداد المحلي في الحزم ضمن `locales/{locale}/`. لاستثناء ملفات التطبيق في `lang/{locale}/` مع الاستمرار في تحميل القواميس لترجمة `lang/{locale}.json`، اضبط `skip` على `['*/lang/{locale}/*']`. لاستثناء ملف JSON أيضًا، أضف النمط `*/lang/{locale}.json`.
+
 ## علامات الترقيم الذكية {#smart-punctuation}
 
 اضبط `LOCALIZATION_PUNCTUATION_ENABLED=true` لتفعيل علامات الاقتباس والشرطات وعلامة الحذف الطباعية في الترجمات المنشورة. حرّر `localization_punctuation.common` للقواعد العامة و`localization_punctuation.locales` للاستثناءات الخاصة بالرموز المحلية المعتمدة. تُطبَّق هذه القواعد على النصوص في المرة التالية التي تكتبها فيها Publisher.

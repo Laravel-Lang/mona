@@ -58,6 +58,8 @@ Takma adların eşleştirilmesinde büyük ve küçük harfler ayırt edilir. He
 
 `skip`, `force` ayarından önceliklidir.
 
+Aşağıdaki desenlerde `{locale}` yerine yayımlanan dosyaların yollarında kullanılan yerel ayar kodunu yazın. `*/{locale}/*` deseni, paketlerin bu yerel ayar için `locales/{locale}/` altında bulunan sözlükleriyle de eşleşir. Uygulamanın `lang/{locale}/` altındaki dosyalarını atlayıp `lang/{locale}.json` için sözlükleri yüklemek üzere `skip` ayarını `['*/lang/{locale}/*']` olarak belirleyin. Bu JSON dosyasını da atlamak için `*/lang/{locale}.json` desenini ekleyin.
+
 ## Akıllı noktalama {#smart-punctuation}
 
 Yayımlanan çevirilerde tipografik tırnak işaretlerini, tireleri ve üç noktaları etkinleştirmek için `LOCALIZATION_PUNCTUATION_ENABLED=true` ayarını kullanın. Genel kurallar için `localization_punctuation.common`, standart yerel ayar koduna göre özel kurallar için `localization_punctuation.locales` ayarını düzenleyin. Yeni kurallar, Publisher metinleri bir sonraki kez yazdığında uygulanır.

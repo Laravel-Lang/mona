@@ -58,6 +58,8 @@ Os aliases distinguem maiúsculas de minúsculas. Use um alias exclusivo para ca
 
 `skip` tem prioridade sobre `force`.
 
+Nos padrões a seguir, substitua `{locale}` pelo código de localidade usado nos caminhos dos arquivos publicados. O padrão `*/{locale}/*` também corresponde aos dicionários dos pacotes para essa localidade em `locales/{locale}/`. Defina `skip` como `['*/lang/{locale}/*']` para excluir os arquivos da aplicação em `lang/{locale}/` e carregar os dicionários para `lang/{locale}.json`. Para excluir também esse arquivo JSON, adicione `*/lang/{locale}.json`.
+
 ## Pontuação tipográfica {#smart-punctuation}
 
 Defina `LOCALIZATION_PUNCTUATION_ENABLED=true` para ativar aspas tipográficas, travessões e reticências nas traduções publicadas. Edite `localization_punctuation.common` para regras gerais e `localization_punctuation.locales` para substituições indexadas por código canônico da localidade. As strings publicadas passam a seguir essas regras na próxima vez que o Publisher as gravar.

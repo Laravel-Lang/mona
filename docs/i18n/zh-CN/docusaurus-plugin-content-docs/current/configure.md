@@ -58,6 +58,8 @@ Artisan 可以接受 `de-CH`，而 Laravel 和已发布的文件使用 `de_CH`�
 
 `skip` 优先于 `force`。
 
+请将这些示例中的 `{locale}` 替换为已发布的翻译文件路径所用的语言区域代码。模式 `*/{locale}/*` 也会匹配包中 `locales/{locale}/` 下该语言区域的词典。若要跳过应用中 `lang/{locale}/` 下的文件，同时加载词典来翻译 `lang/{locale}.json`，请将 `skip` 设为 `['*/lang/{locale}/*']`。若还要跳过这个 JSON 文件，请添加 `*/lang/{locale}.json`。
+
 ## 智能标点 {#smart-punctuation}
 
 设置 `LOCALIZATION_PUNCTUATION_ENABLED=true`，即可在发布的译文中启用排版用引号、破折号和省略号。在 `localization_punctuation.common` 中编辑通用规则，在 `localization_punctuation.locales` 中按规范语言区域代码设置覆盖规则。Publisher 下次写入译文时会应用这些规则。

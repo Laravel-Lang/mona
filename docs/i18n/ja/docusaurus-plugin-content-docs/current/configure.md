@@ -58,6 +58,8 @@ Artisan は `de-CH` を受け付けますが、Laravel と公開されるファ�
 
 `skip` は `force` より優先されます。
 
+以下の例では、`{locale}` を公開される翻訳ファイルのパスで使われるロケールコードに置き換えてください。パターン `*/{locale}/*` は、パッケージの `locales/{locale}/` にある該当ロケールの辞書にも一致します。アプリケーションの `lang/{locale}/` 内のファイルを除外しつつ、`lang/{locale}.json` の翻訳に辞書を使うには、`skip` に `['*/lang/{locale}/*']` を指定してください。この JSON ファイルも除外するには、`*/lang/{locale}.json` を追加してください。
+
 ## スマート句読法 {#smart-punctuation}
 
 `LOCALIZATION_PUNCTUATION_ENABLED=true` を設定すると、公開される翻訳で組版用の引用符、ダッシュ、省略記号を使用できます。共通ルールは `localization_punctuation.common` で編集し、ロケールごとの上書きは正規コードをキーとして `localization_punctuation.locales` に設定します。Publisher が次に翻訳を書き込むときに、これらのルールが適用されます。
