@@ -7,9 +7,17 @@ The Publisher is included with the official translation packs. Run its Artisan c
 
 To publish into a module’s own translation directory inside the project, select it with `useLangPath()` in the Laravel application that runs Artisan. Register the module’s namespace to read translations from that directory.
 
-Mona confines its Laravel file operations to the directory resolved by `base_path()`. Keep the application and registered module translation directories and Composer sources physically inside the project. The default Laravel loader checks paths for PHP and JSON translations, including symbolic links and Windows junctions. The Publisher keeps its locks in `storage_path('app/framework')`.
+Mona confines its Laravel file operations to the directory resolved by `base_path()`. Keep the application and registered module translation directories and Composer sources physically inside the project. The Publisher keeps its locks in `storage_path('app/framework')`.
 
-If you register service providers manually, add `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` to `bootstrap/providers.php` before any provider resolves the translator.
+In the existing `bootstrap/app.php`, assign the result of `create()` to `$app`. Before returning it, enable path checks for PHP and JSON translations loaded by Laravel’s default file loader. The checks resolve symbolic links and Windows junctions.
+
+```php
+\LaravelLang\Filesystem\TranslationLoader::protect($app);
+
+return $app;
+```
+
+Use this setup with either Laravel’s translator or Mona’s JSON fallback. With the default file loader, the checks cover `__()`, `Lang` and direct use of `translation.loader`.
 
 PHP runs translation files with the application's process permissions. Use trusted PHP translation files and configure process isolation in your deployment. Custom translation loaders enforce their own file-access policy.
 

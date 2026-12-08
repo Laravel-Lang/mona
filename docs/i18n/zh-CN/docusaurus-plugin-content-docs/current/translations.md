@@ -9,9 +9,17 @@ description: 使用 Mona Publisher 添加、更新和删除应用及第三方包
 
 如需将译文发布到项目内模块自己的翻译目录，请在运行 Artisan 的 Laravel 应用中通过 `useLangPath()` 选定该目录。注册模块命名空间后，即可从该目录读取翻译。
 
-Mona 将其在 Laravel 中的文件操作限制在 `base_path()` 解析出的实际目录内。应用及已注册模块的翻译目录和 Composer 源文件都应实际位于项目内。Laravel 的默认加载器会检查 PHP 和 JSON 翻译路径，包括符号链接和 Windows 目录联接。Publisher 将锁保存在 `storage_path('app/framework')` 中。
+Mona 将其在 Laravel 中的文件操作限制在 `base_path()` 解析出的实际目录内。应用及已注册模块的翻译目录和 Composer 源文件都应实际位于项目内。Publisher 将锁保存在 `storage_path('app/framework')` 中。
 
-如需手动注册服务提供者，请在任何提供者解析翻译器之前，将 `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` 添加到 `bootstrap/providers.php`。
+在现有的 `bootstrap/app.php` 中，将 `create()` 的返回值赋给 `$app`。在返回该变量之前，为 Laravel 默认文件加载器读取的 PHP 和 JSON 翻译启用路径检查。检查会解析符号链接和 Windows 目录联接。
+
+```php
+\LaravelLang\Filesystem\TranslationLoader::protect($app);
+
+return $app;
+```
+
+无论使用 Laravel 翻译器还是 Mona 的 JSON 回退功能，都要添加此配置。使用默认文件加载器时，检查覆盖 `__()`、`Lang` 以及对 `translation.loader` 的直接调用。
 
 PHP 以应用进程的权限执行翻译文件。请使用可信的 PHP 翻译文件，并在部署环境中配置进程隔离。自定义翻译加载器需自行实施其文件访问策略。
 

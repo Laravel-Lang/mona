@@ -9,9 +9,17 @@ Artisan コマンドはアプリケーションのルートで実行してくだ
 
 プロジェクト内にあるモジュール独自の翻訳ディレクトリに公開するには、Artisan を実行する Laravel アプリケーションで `useLangPath()` を使ってそのディレクトリを指定します。そのディレクトリから翻訳を読み込むには、モジュールの名前空間を登録します。
 
-Mona が Laravel で行うファイル操作は、`base_path()` が示す実際のディレクトリ内に限られます。アプリケーションと登録済みモジュールの翻訳ディレクトリ、および Composer のソースは、実体をプロジェクト内に配置してください。Laravel の既定のローダーは、シンボリックリンクや Windows のジャンクションを含め、PHP と JSON の翻訳パスを検査します。Publisher のロックは `storage_path('app/framework')` にあります。
+Mona が Laravel で行うファイル操作は、`base_path()` が示す実際のディレクトリ内に限られます。アプリケーションと登録済みモジュールの翻訳ディレクトリ、および Composer のソースは、実体をプロジェクト内に配置してください。Publisher のロックは `storage_path('app/framework')` にあります。
 
-サービスプロバイダーを手動で登録する場合は、いずれかのプロバイダーが翻訳サービスを解決する前に `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` を `bootstrap/providers.php` に追加します。
+既存の `bootstrap/app.php` で、`create()` の戻り値を `$app` に代入します。その値を返す前に、Laravel の既定のファイルローダーが読み込む PHP と JSON の翻訳パスの検査を有効にします。検査では、シンボリックリンクと Windows のジャンクションも解決します。
+
+```php
+\LaravelLang\Filesystem\TranslationLoader::protect($app);
+
+return $app;
+```
+
+Laravel の翻訳サービスと Mona の JSON フォールバックのどちらを使う場合も、この設定を行います。既定のファイルローダーでは、`__()`、`Lang`、および `translation.loader` の直接使用が検査の対象になります。
 
 PHP はアプリケーションプロセスの権限で翻訳ファイルを実行します。信頼できる PHP 翻訳ファイルを使い、デプロイ環境でプロセスを分離してください。独自の翻訳ローダーでは、ファイルへのアクセスを個別に制御してください。
 

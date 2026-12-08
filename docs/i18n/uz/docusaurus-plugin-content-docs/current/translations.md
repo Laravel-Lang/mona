@@ -9,9 +9,17 @@ Artisan buyruqlarini ilovaning asosiy katalogidan ishga tushiring. `lang_path()`
 
 Tarjimalarni loyiha ichidagi modulning o‘z tarjima katalogiga nashr qilish uchun Artisan’ni ishga tushiradigan Laravel ilovasida shu katalogni `useLangPath()` bilan tanlang. Tarjimalarni shu katalogdan o‘qish uchun modulning nomlar makonini ro‘yxatdan o‘tkazing.
 
-Mona Laravel ichidagi fayl amallarini `base_path()` ko‘rsatgan haqiqiy katalog bilan chegaralaydi. Ilova va ro‘yxatga olingan modullarning tarjima kataloglari hamda Composer manbalari jismonan loyiha ichida joylashgan bo‘lishi kerak. Laravel’ning standart yuklagichi PHP va JSON tarjima yo‘llarini, jumladan ramziy havolalar va Windows katalog bog‘lanishlarini tekshiradi. Publisher qulf fayllarini `storage_path('app/framework')` ichida saqlaydi.
+Mona Laravel ichidagi fayl amallarini `base_path()` ko‘rsatgan haqiqiy katalog bilan chegaralaydi. Ilova va ro‘yxatga olingan modullarning tarjima kataloglari hamda Composer manbalari jismonan loyiha ichida joylashgan bo‘lishi kerak. Publisher qulf fayllarini `storage_path('app/framework')` ichida saqlaydi.
 
-Xizmat provayderlarini qo‘lda ro‘yxatdan o‘tkazsangiz, biror provayder tarjima xizmatini konteynerdan olishidan oldin `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` ni `bootstrap/providers.php` fayliga qo‘shing.
+Mavjud `bootstrap/app.php` faylida `create()` natijasini `$app` o‘zgaruvchisiga biriktiring. Uni qaytarishdan oldin Laravel’ning standart fayl yuklagichi o‘qiydigan PHP va JSON tarjimalari yo‘llarini tekshirishni yoqing. Tekshiruv ramziy havolalar va Windows katalog bog‘lanishlarining manzilini aniqlaydi.
+
+```php
+\LaravelLang\Filesystem\TranslationLoader::protect($app);
+
+return $app;
+```
+
+Bu sozlamani Laravel tarjimoni bilan ham, Mona’ning zaxira JSON tarjimalari bilan ham ishlating. Standart fayl yuklagichida tekshiruvlar `__()`, `Lang` va `translation.loader` xizmatidan bevosita foydalanishni qamrab oladi.
 
 PHP tarjima fayllarini ilova jarayonining ruxsatlari bilan bajaradi. Ishonchli PHP tarjima fayllaridan foydalaning va joylashtirishda jarayon izolyatsiyasini sozlang. Maxsus tarjima yuklagichlari fayllarga kirish qoidalarini mustaqil ravishda qo‘llaydi.
 

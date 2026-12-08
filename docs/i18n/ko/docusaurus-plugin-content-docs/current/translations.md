@@ -9,9 +9,17 @@ Artisan 명령은 애플리케이션의 루트에서 실행하세요. 번역 디
 
 프로젝트 내 모듈의 자체 번역 디렉터리에 게시하려면 Artisan을 실행하는 Laravel 애플리케이션에서 `useLangPath()`로 해당 디렉터리를 선택하세요. 그 디렉터리에서 번역을 읽으려면 모듈의 네임스페이스를 등록하세요.
 
-Mona의 Laravel 파일 작업은 `base_path()`가 가리키는 실제 디렉터리 안에서만 이루어집니다. 애플리케이션과 등록된 모듈의 번역 디렉터리 및 Composer 소스는 실제로 프로젝트 안에 있어야 합니다. Laravel의 기본 로더는 심볼릭 링크와 Windows 정션을 포함하여 PHP 및 JSON 번역 경로를 검사합니다. Publisher는 잠금 파일을 `storage_path('app/framework')`에 보관합니다.
+Mona의 Laravel 파일 작업은 `base_path()`가 가리키는 실제 디렉터리 안에서만 이루어집니다. 애플리케이션과 등록된 모듈의 번역 디렉터리 및 Composer 소스는 실제로 프로젝트 안에 있어야 합니다. Publisher는 잠금 파일을 `storage_path('app/framework')`에 보관합니다.
 
-서비스 프로바이더를 수동으로 등록하는 경우, 프로바이더가 번역 서비스를 해석하기 전에 `LaravelLang\Filesystem\LangFilesystemServiceProvider::class`를 `bootstrap/providers.php`에 추가하세요.
+기존 `bootstrap/app.php`에서 `create()`의 반환값을 `$app`에 할당하세요. 이 값을 반환하기 전에 Laravel의 기본 파일 로더가 읽는 PHP 및 JSON 번역 경로에 대한 검사를 활성화하세요. 검사 시 심볼릭 링크와 Windows 정션의 실제 경로를 확인합니다.
+
+```php
+\LaravelLang\Filesystem\TranslationLoader::protect($app);
+
+return $app;
+```
+
+Laravel 번역 서비스를 사용하든 Mona의 JSON 대체 번역을 사용하든 이 설정을 적용하세요. 기본 파일 로더에서는 `__()`, `Lang`, `translation.loader`의 직접 사용에 검사가 적용됩니다.
 
 PHP는 애플리케이션 프로세스의 권한으로 번역 파일을 실행합니다. 신뢰할 수 있는 PHP 번역 파일을 사용하고 배포 환경에서 프로세스 격리를 설정하세요. 사용자 정의 번역 로더는 자체 파일 접근 정책을 적용해야 합니다.
 
