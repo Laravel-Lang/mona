@@ -63,6 +63,19 @@ it('registers the locale and synchronization commands in the Toolkit executable'
     expect($commands[0])->toContain('create-locale', 'delete-locale', 'migrate-locales', 'status', 'sync:library', 'sync:package');
 });
 
+it('synchronizes an explicitly selected directory outside the project through the executable', function (): void {
+    $package = $this->toolkitDirectory;
+    $target  = $package . '/locales/fr/messages.json';
+
+    toolkitFile($package . '/source/messages.json', '{"Hello":"Hello"}');
+    toolkitFile($target, '{"Hello":"Bonjour","Old":"Ancien"}');
+
+    $process = new Process([PHP_BINARY, dirname(__DIR__, 3) . '/src/Toolkit/bin/toolkit', 'sync:package', $package]);
+    $process->mustRun();
+
+    expect($this->toolkitFilesystem->json($target))->toBe(['Hello' => 'Bonjour']);
+});
+
 it('prunes obsolete translations and preserves active translations and metadata', function (string $command): void {
     $root      = $this->toolkitDirectory;
     $package   = $root . '/Package';

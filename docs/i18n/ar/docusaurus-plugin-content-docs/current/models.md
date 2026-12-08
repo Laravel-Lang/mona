@@ -22,6 +22,8 @@ php artisan migrate
 
 إذا كان النموذج خارج `app/Models`، فأضف مجلده إلى [`localization_models.directories`](./configure.md) قبل تشغيل المولّد.
 
+يجب أن تشير `localization_models.directories` و`localization_models.helpers` ومجلد ترحيلات Laravel إلى مواقع فعلية داخل المشروع.
+
 شغّل `php artisan make:model-translation` لاختيار النموذج والأعمدة تفاعليًا. إذا تركت القائمة فارغة، يستخدم المولّد `title` و`description`. لإضافة حقل لاحقًا، أنشئ ترحيلًا جديدًا وأضف الحقل إلى السمات القابلة للتعبئة والتحويلات في نموذج الترجمة.
 
 يقارن المولّد أسماء الأعمدة دون تمييز بين الأحرف الكبيرة والصغيرة، ويرفض الأسماء المكررة والأسماء المحجوزة `id` و`item_id` و`locale` قبل كتابة أي ملف.

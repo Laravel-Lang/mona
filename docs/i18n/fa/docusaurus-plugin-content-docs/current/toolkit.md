@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+Toolkit مستقل مسیرهای خارج از نسخهٔ کاری Mona را در صورت تعیین صریح می‌پذیرد.
+
 ## بررسی وضعیت ترجمه {#check-translation-status}
 
 ```bash

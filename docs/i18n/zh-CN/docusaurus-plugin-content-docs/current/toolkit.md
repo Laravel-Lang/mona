@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+独立的 Toolkit 接受显式指定的 Mona 工作副本之外的路径。
+
 ## 检查翻译状态 {#check-translation-status}
 
 ```bash

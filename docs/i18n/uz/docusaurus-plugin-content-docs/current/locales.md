@@ -30,6 +30,8 @@ Locale::collection(false);   // Collection of enum cases
 
 Aniqlash jarayoni `lang_path()` katalogining bevosita tarkibini va shu yo‘lga nisbatan `vendor/*/*.json` andozasiga mos JSON fayllarini o‘qiydi. Fayl yoki katalog nomi qo‘llab-quvvatlanadigan kodga mos kelishi kerak. `lang/vendor/<package>/` ostidagi faqat PHP tarjimalari bor kataloglar bu andozalarga kirmaydi. Lokalni qanday nashr qilishni [tarjimalarni boshqarish](./translations.md) bo‘limidan bilib oling.
 
+Aniqlash jarayoni `base_path()` ko‘rsatgan haqiqiy katalogdan tashqariga chiqadigan yo‘llarni, jumladan tashqi kataloglarga havolalarni rad etadi.
+
 ## Ilova lokalini o‘qish yoki belgilash {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 Birinchi parametr — ko‘rsatish tili. Asl tildagi nomlar uchun `null` dan foydalaning. `one()` metodining ikkinchi parametri satrga tegishli lokal, masalan, yuqoridagi misollarda `fr`. Mamlakat va valyuta nomlarini izlashda ISO kodi qaytarilgan obyektda bo‘ladi. Har ikki parametr kanonik kodlar, sozlangan muqobil nomlar va `Locale` enum variantlarini qabul qiladi.
 
 `all($forLocale)` kanonik lokal kodlari bilan indekslangan kolleksiyani qaytaradi. `localized` xususiyati bo‘yicha tartiblash uchun `SortDirection::Ascending` yoki `SortDirection::Descending` ni uzating. Har bir qiymat faqat o‘qiladigan obyektdir. Mamlakat va valyuta qiymatlarida satrning `locale` xususiyati ham bo‘ladi.
+
+Ko‘rsatish tili sifatida `_native` qiymati ham qabul qilinadi. Noma’lum ko‘rsatish tili kodi lug‘at fayli ochilishidan oldin `LaravelLang\Exceptions\UnknownLocaleException` xatosini chiqaradi.

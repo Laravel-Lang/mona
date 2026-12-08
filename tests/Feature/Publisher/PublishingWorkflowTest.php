@@ -7,6 +7,7 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use LaravelLang\Exceptions\DirectoryOperationException;
@@ -28,11 +29,11 @@ use Tests\Fixtures\PublisherLockStorage;
 use function Pest\Laravel\artisan;
 
 beforeEach(function (): void {
-    $this->publisherRoot         = sys_get_temp_dir() . '/mona-publisher-' . bin2hex(random_bytes(8));
+    $this->publisherRoot         = base_path('.temp/mona-publisher-' . bin2hex(random_bytes(8)));
     $this->originalComposerData  = InstalledVersions::getAllRawData()[0];
     $this->publisherComposerData = $this->originalComposerData;
 
-    app()->setBasePath($this->publisherRoot);
+    app()->useLangPath($this->publisherRoot . '/lang');
     app()->useStoragePath($this->publisherRoot . '/storage');
     app()->bind(PluginCollector::class);
 
@@ -47,6 +48,104 @@ beforeEach(function (): void {
 afterEach(function (): void {
     InstalledVersions::reload($this->originalComposerData);
     File::deleteDirectory($this->publisherRoot);
+});
+
+test('publishes, reads and removes translations in a registered project module', function (): void {
+    $module = publisherPath('modules/audit[module]/lang');
+    app()->useLangPath($module);
+    Lang::addNamespace('audit', $module);
+
+    writePublisherPackage('tests/audit', [], [
+        'messages.php' => '{locale}/messages.php',
+        'override.php' => 'vendor/audit/{locale}/override.php',
+    ], [
+        'source/messages.php'     => ['greeting' => 'Hello'],
+        'source/override.php'     => ['greeting' => 'Hello'],
+        'locales/sv/default.json' => ['Hello' => 'Hej'],
+    ]);
+
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(Lang::get('audit::messages.greeting', [], 'sv'))->toBe('Hej')
+        ->and("$module/sv/messages.php")->toBeFile()
+        ->and("$module/vendor/audit/sv/override.php")->toBeFile()
+        ->and(publisherPath('lang/sv/messages.php'))->not->toBeFile();
+
+    artisan('lang:rm', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect("$module/sv/messages.php")->not->toBeFile()
+        ->and("$module/vendor/audit/sv/override.php")->not->toBeFile();
+});
+
+test('refuses publication to a sibling of the application with the same path prefix', function (bool $relative): void {
+    $base    = publisherPath('app');
+    $sibling = publisherPath('application/lang');
+
+    File::ensureDirectoryExists($base);
+    writePublisherFiles(["$sibling/keep.json" => ['Original' => 'Retained']]);
+    app()->setBasePath($base);
+    app()->useStoragePath("$base/storage");
+    app()->useLangPath($relative ? "$base/../application/lang" : $sibling);
+
+    expect(fn () => artisan('lang:add', ['locales' => ['sv']])->run())
+        ->toThrow(InvalidTranslationPathException::class)
+        ->and(File::json("$sibling/keep.json"))->toBe(['Original' => 'Retained'])
+        ->and("$sibling/sv")->not->toBeDirectory();
+})->with(['relative parent path' => true, 'absolute sibling path' => false]);
+
+test('validates every requested locale subtree before removing translations', function (): void {
+    $base    = publisherPath('app');
+    $sibling = publisherPath('application/translations');
+    $first   = "$base/lang/sv.json";
+    $linked  = "$base/lang/it/linked";
+
+    writePublisherFiles([
+        $first            => ['Hello' => 'Hej'],
+        "$sibling/it.php" => ['greeting' => 'Ciao'],
+    ]);
+    linkPublisherDirectory($linked, $sibling);
+
+    app()->setBasePath($base);
+    app()->useStoragePath("$base/storage");
+    app()->useLangPath("$base/lang");
+
+    try {
+        artisan('lang:rm', ['locales' => ['sv', 'it']])->assertFailed()->run();
+
+        expect(File::json($first))->toBe(['Hello' => 'Hej'])
+            ->and(File::getRequire("$sibling/it.php"))->toBe(['greeting' => 'Ciao'])
+            ->and($linked)->toBeDirectory();
+    } finally {
+        unlinkPublisherDirectory($linked);
+    }
+});
+
+test('ignores a Composer package root that resolves outside the application', function (): void {
+    $base    = publisherPath('app');
+    $sibling = publisherPath('application/translations');
+
+    app()->setBasePath($base);
+    app()->useStoragePath("$base/storage");
+    app()->useLangPath("$base/lang");
+
+    writePublisherFiles([
+        "$sibling/laravel_lang.json" => ['plugins' => [['files' => [
+            ['source' => 'messages.php', 'target' => '{locale}/external.php'],
+        ]]]],
+        "$sibling/source/messages.php" => ['message' => 'Outside'],
+    ]);
+    $linked = "$base/vendor/tests/linked-publisher-package";
+    linkPublisherDirectory($linked, $sibling);
+    registerPublisherPackage('tests/linked-publisher-package', $linked);
+
+    try {
+        artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+        expect(lang_path('sv'))->toBeDirectory()
+            ->and(lang_path('sv/external.php'))->not->toBeFile();
+    } finally {
+        unlinkPublisherDirectory($linked);
+    }
 });
 
 test('publishes the Russian validation summary', function (): void {
@@ -77,7 +176,7 @@ test('rejects malformed locale arguments passed through Artisan', function (stri
 ]);
 
 test('reports when the language directory cannot be created and can retry', function (): void {
-    $parent = base_path('blocked');
+    $parent = publisherPath('blocked');
     File::ensureDirectoryExists(dirname($parent));
     File::put($parent, 'Keep the parent file');
     app()->useLangPath("$parent/lang");
@@ -90,6 +189,21 @@ test('reports when the language directory cannot be created and can retry', func
     expect(File::get($parent))->toBe('Keep the parent file');
 
     File::delete($parent);
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+});
+
+test('preserves a file occupying the language root before acquiring publication locks', function (): void {
+    File::ensureDirectoryExists(dirname(lang_path()));
+    File::put(lang_path(), 'Keep the existing file');
+
+    expect(fn () => artisan('lang:add', ['locales' => ['sv']])->run())
+        ->toThrow(InvalidTranslationPathException::class)
+        ->and(File::get(lang_path()))->toBe('Keep the existing file')
+        ->and(storage_path('app/framework'))->not->toBeDirectory();
+
+    File::delete(lang_path());
     artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
 
     expect(lang_path('sv'))->toBeDirectory();
@@ -123,7 +237,7 @@ test('fails safely on an unusable translation lock and can retry', function (str
     }
 })->with(['lang:add', 'lang:update', 'lang:rm']);
 
-test('preserves translations when a publisher lock fails and can retry', function (string $failure): void {
+test('preserves translations when lock storage cannot be resolved and can retry', function (): void {
     writePublisherPackage('tests/lock', [], ['messages.json' => '{locale}.json'], [
         'source/messages.json' => ['Hello' => 'Hej'],
     ]);
@@ -136,40 +250,30 @@ test('preserves translations when a publisher lock fails and can retry', functio
     app()->useStoragePath('monalock://storage');
 
     try {
-        PublisherLockStorage::$failure = $failure;
-        $lock                          = storage_path('app/framework') . '/laravel-lang/.mona-publisher.lock';
-
         artisan('lang:add', ['locales' => ['sv']])
-            ->expectsOutputToContain("Unable to lock the directory using [$lock].")
+            ->expectsOutputToContain('Unsafe relative path')
             ->assertFailed()
             ->run();
 
         expect(File::json($translation))->toBe(['Original' => 'Retained']);
 
-        PublisherLockStorage::$failure = null;
+        app()->useStoragePath($storage);
         artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
 
         expect(File::json($translation))->toBe(['Hello' => 'Hej', 'Original' => 'Retained']);
     } finally {
-        PublisherLockStorage::$failure = null;
         app()->useStoragePath($storage);
         stream_wrapper_unregister('monalock');
     }
-})->with([
-    'cannot open the file'         => 'open',
-    'cannot lock the opened file'  => 'lock',
-    'the opened file was replaced' => 'replacement',
-]);
+});
 
 test('preserves a file occupying a publisher lock directory and can retry', function (string $relativePath): void {
-    app()->setBasePath($this->publisherRoot . '/application');
-
     $path = storage_path($relativePath);
     File::ensureDirectoryExists(dirname($path));
     File::put($path, 'Keep the existing file');
 
     artisan('lang:add', ['locales' => ['sv']])
-        ->expectsOutputToContain("Unable to create directory [$path].")
+        ->expectsOutputToContain('Unable to create directory')
         ->assertFailed()
         ->run();
 
@@ -184,6 +288,33 @@ test('preserves a file occupying a publisher lock directory and can retry', func
     'cleanup lock directory'     => 'app/framework',
     'publication lock directory' => 'app/framework/laravel-lang',
 ]);
+
+test('cannot publish while the publication lock file is read-only and can retry', function (): void {
+    $lock = storage_path('app/framework/laravel-lang/.mona-publisher.lock');
+    File::ensureDirectoryExists(dirname($lock));
+    File::put($lock, 'Existing lock file');
+    expect(chmod($lock, 0o444))->toBeTrue();
+
+    try {
+        if (is_writable($lock)) {
+            test()->markTestSkipped('This environment can write to the read-only lock fixture.');
+        }
+
+        artisan('lang:add', ['locales' => ['sv']])
+            ->expectsOutputToContain('Unable to lock the directory')
+            ->assertFailed()
+            ->run();
+
+        expect(File::get($lock))->toBe('Existing lock file')
+            ->and(lang_path('sv'))->not->toBeDirectory();
+    } finally {
+        chmod($lock, 0o666);
+    }
+
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+});
 
 test('stores the publisher lock in storage and removes its directory when the cache is cleared', function (): void {
     $directory = storage_path('app/framework/laravel-lang');
@@ -569,7 +700,7 @@ describe('removing locales', function (): void {
         Locales::swap($locales);
 
         artisan('lang:rm', ['locales' => ['sv']])
-            ->expectsOutputToContain('Unable to remove translation path')
+            ->expectsOutputToContain('Unable to remove directory')
             ->assertFailed()
             ->run();
 
@@ -582,6 +713,34 @@ describe('removing locales', function (): void {
         artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('DONE')->assertSuccessful()->run();
 
         expect(lang_path('sv.json'))->not->toBeFile();
+    });
+
+    test('preserves a vendor namespace that changes after removal starts', function (): void {
+        $application = lang_path('sv.json');
+        $vendor      = lang_path('vendor/demo');
+        $original    = publisherPath('original-vendor-translations');
+        $messages    = ['Hello' => 'Hej'];
+        writePublisherFiles([$application => $messages, "$vendor/sv.json" => $messages]);
+
+        $this->partialMock(Filesystem::class)
+            ->shouldReceive('delete')
+            ->once()
+            ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $application)))
+            ->andReturnUsing(static function (string $path) use ($vendor, $original): bool {
+                expect(File::moveDirectory($vendor, $original))->toBeTrue();
+                File::put($vendor, 'Replacement file');
+
+                return (new Filesystem)->delete($path);
+            });
+
+        artisan('lang:rm', ['locales' => ['sv']])
+            ->expectsOutputToContain('Unable to remove translation path')
+            ->assertFailed()
+            ->run();
+
+        expect(File::get($vendor))->toBe('Replacement file')
+            ->and(File::json("$original/sv.json"))->toBe($messages)
+            ->and($application)->not->toBeFile();
     });
 
     test('does not traverse linked parents while removing a locale', function (string $parent, string $remainder): void {
@@ -614,7 +773,10 @@ describe('removing locales', function (): void {
         $contents = array_map(File::get(...), $paths);
 
         $this->partialMock(Filesystem::class)
-            ->shouldReceive('glob')->once()->with(lang_path('vendor/*'), GLOB_ONLYDIR)->andReturnFalse();
+            ->shouldReceive('glob')
+            ->once()
+            ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', lang_path('vendor/*'))), 0)
+            ->andReturnFalse();
 
         expect(fn () => artisan('lang:rm', ['locales' => ['sv']])->run())
             ->toThrow(PathSearchException::class, 'Unable to find vendor translation directories.');
@@ -662,8 +824,8 @@ describe('removing locales', function (): void {
 });
 
 test('adds translations and the shared dictionary from Composer install paths', function (): void {
-    $package   = base_path('dependencies/translations');
-    $library   = base_path('packages/shared-translations');
+    $package   = publisherPath('dependencies/translations');
+    $library   = publisherPath('packages/shared-translations');
     $installed = $this->publisherComposerData;
 
     $installed['versions']['tests/translations']   = ['install_path' => $package];
@@ -1094,11 +1256,11 @@ test('publishes valid entries alongside a non-object plugin entry', function ():
 });
 
 test('discovers only manifests in their registered Composer package directories', function (): void {
-    $custom       = base_path('vendor/custom/language-pack');
-    $registered   = base_path('vendor/tests/registered');
-    $unregistered = base_path('vendor/tests/unregistered');
-    $different    = base_path('vendor/tests/different');
-    $installed    = base_path('installed/different');
+    $custom       = publisherPath('vendor/custom/language-pack');
+    $registered   = publisherPath('vendor/tests/registered');
+    $unregistered = publisherPath('vendor/tests/unregistered');
+    $different    = publisherPath('vendor/tests/different');
+    $installed    = publisherPath('installed/different');
     $nonFile      = installPublisherPackage('tests/non-file-manifest');
 
     File::ensureDirectoryExists("$nonFile/laravel_lang.json");
@@ -1110,11 +1272,11 @@ test('discovers only manifests in their registered Composer package directories'
         "$different/laravel_lang.json"    => ['plugins' => []],
         "$installed/laravel_lang.json"    => ['plugins' => []],
     ]);
-    $customName = PHP_OS_FAMILY === 'Windows' && is_dir(base_path('vendor/custom/LANGUAGE-PACK'))
+    $customName = PHP_OS_FAMILY === 'Windows' && is_dir(publisherPath('vendor/custom/LANGUAGE-PACK'))
         ? 'LANGUAGE-PACK'
         : 'language-pack';
 
-    registerPublisherPackage('tests/custom', base_path("vendor/custom/./$customName"));
+    registerPublisherPackage('tests/custom', publisherPath("vendor/custom/./$customName"));
     registerPublisherPackage('tests/registered', $registered);
     registerPublisherPackage('tests/different', $installed);
 
@@ -1124,8 +1286,8 @@ test('discovers only manifests in their registered Composer package directories'
 });
 
 test('discovers a registered package only through its recorded directory', function (): void {
-    $package = base_path('vendor/tests/registered');
-    $alias   = base_path('vendor/tests/alias');
+    $package = publisherPath('vendor/tests/registered');
+    $alias   = publisherPath('vendor/tests/alias');
 
     writePublisherFiles(["$package/laravel_lang.json" => ['plugins' => []]]);
     registerPublisherPackage('tests/registered', $package);
@@ -1141,7 +1303,7 @@ test('discovers a registered package only through its recorded directory', funct
 });
 
 test('ignores manifests from packages Composer does not list as installed', function (): void {
-    $directory = base_path('vendor/tests/uninstalled');
+    $directory = publisherPath('vendor/tests/uninstalled');
 
     writePublisherFiles([
         "$directory/laravel_lang.json" => ['plugins' => [['files' => [
@@ -1158,7 +1320,7 @@ test('ignores manifests from packages Composer does not list as installed', func
 test('rejects linked manifests in installed packages', function (bool $dangling): void {
     $package  = installPublisherPackage('tests/linked-manifest');
     $manifest = "$package/laravel_lang.json";
-    $target   = base_path('external-manifest.json');
+    $target   = publisherPath('external-manifest.json');
 
     File::ensureDirectoryExists($package);
 
@@ -1282,7 +1444,7 @@ test('rejects nonportable paths and mismatched formats in installed manifests', 
 ]);
 
 test('rejects linked directories in installed mapping paths', function (bool $source, bool $root): void {
-    $package   = base_path('vendor/tests/linked');
+    $package   = publisherPath('vendor/tests/linked');
     $shared    = $this->publisherRoot . '/shared';
     $directory = $source ? ($root ? "$package/source" : "$package/source/nested") : lang_path('de');
     $file      = "$shared/messages.json";
@@ -1309,7 +1471,7 @@ test('rejects linked directories in installed mapping paths', function (bool $so
 ]);
 
 test('rejects linked dictionary directories without reading their content', function (bool $library): void {
-    $package   = base_path('vendor/tests/dictionaries');
+    $package   = publisherPath('vendor/tests/dictionaries');
     $directory = $library ? installPublisherPackage('laravel-lang/library') . '/locales' : "$package/locales";
     $shared    = $this->publisherRoot . '/shared';
     $file      = "$shared/de/default.json";
@@ -1536,6 +1698,50 @@ test('preserves newly linked destinations when publication and rollback fail', f
     }
 });
 
+test('preserves a replacement link when publication cannot roll back a created directory', function (): void {
+    writePublisherPackage('tests/linked-rollback', [], [
+        'new.php'      => '{locale}/nested/new.php',
+        'failure.json' => '{locale}.json',
+    ], [
+        'source/new.php'      => ['message' => 'New translation'],
+        'source/failure.json' => ['Failure probe' => 'Probe'],
+    ]);
+
+    $nested   = lang_path('de/nested');
+    $detached = publisherPath('previous-translations');
+    $outside  = sys_get_temp_dir() . '/mona-publisher-' . bin2hex(random_bytes(8));
+    $messages = ['message' => 'Keep the unrelated file'];
+    $linked   = false;
+
+    try {
+        writePublisherFiles(["$outside/keep.php" => $messages]);
+        $this->partialMock(Filesystem::class)
+            ->shouldReceive('put')
+            ->once()
+            ->with(Mockery::type('string'), Mockery::on(static fn (string $content): bool => str_contains($content, 'Failure probe')))
+            ->andReturnUsing(static function () use ($nested, $detached, $outside, &$linked): bool {
+                expect(File::moveDirectory($nested, $detached))->toBeTrue();
+                linkPublisherDirectory($nested, $outside);
+                $linked = true;
+
+                return false;
+            });
+
+        expect(fn () => artisan('lang:update')->run())
+            ->toThrow(TranslationRollbackException::class, '/de/nested')
+            ->and(File::getRequire("$outside/keep.php"))->toBe($messages)
+            ->and("$detached/new.php")->toBeFile()
+            ->and($nested)->toBeDirectory()
+            ->and(lang_path('de.json'))->not->toBeFile();
+    } finally {
+        if ($linked) {
+            unlinkPublisherDirectory($nested);
+        }
+
+        File::deleteDirectory($outside);
+    }
+});
+
 test('preserves translations when a backup fails and succeeds on retry', function (bool $partial): void {
     writePublisherPackage('tests/backup', [], [
         'messages.php' => '{locale}/messages.php',
@@ -1659,6 +1865,11 @@ function publisherTranslationPaths(string $locale): array
     ];
 }
 
+function publisherPath(string $relative): string
+{
+    return test()->publisherRoot . '/' . $relative;
+}
+
 function writePublisherPackage(string $package, array $requirements, array $targets, array $files): void
 {
     $directory = installPublisherPackage($package);
@@ -1695,7 +1906,7 @@ function registerPublisherPackage(string $package, string $path): void
 
 function installPublisherPackage(string $package): string
 {
-    $directory = base_path("vendor/$package");
+    $directory = publisherPath("vendor/$package");
 
     registerPublisherPackage($package, $directory);
 

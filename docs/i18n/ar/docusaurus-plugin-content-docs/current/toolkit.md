@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+تقبل أداة Toolkit المستقلة المسارات المحددة صراحةً خارج النسخة المحلية من Mona.
+
 ## التحقّق من حالة الترجمة {#check-translation-status}
 
 ```bash

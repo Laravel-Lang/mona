@@ -30,6 +30,8 @@ Locale::collection(false);   // Collection of enum cases
 
 Discovery reads the immediate entries in `lang_path()` and JSON files matching `vendor/*/*.json` relative to that path. The filename or directory name must resolve to a supported code. PHP-only translation directories below `lang/vendor/<package>/` are outside these discovery patterns. See [managing translations](./translations.md) for how to publish a locale.
 
+Discovery rejects paths that leave the actual `base_path()` directory, including linked directories that point outside it.
+
 ## Read or set the application locale
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 The first parameter is the display language. Use `null` for native names. The second parameter of `one()` is the locale for the row, such as `fr` in the examples above. For country and currency lookups, the ISO code is on the returned object. Both parameters accept canonical codes, configured aliases, and `Locale` enum cases.
 
 `all($forLocale)` returns a collection keyed by canonical locale code. Pass `SortDirection::Ascending` or `SortDirection::Descending` to sort by the `localized` property. Each value is a readonly object. Country and currency values also include the row's `locale`.
+
+The display language also accepts `_native`. An unknown display-language code raises `LaravelLang\Exceptions\UnknownLocaleException` before a dictionary file is opened.

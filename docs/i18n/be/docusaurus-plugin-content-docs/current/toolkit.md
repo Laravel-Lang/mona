@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+Аўтаномны Toolkit прымае яўна зададзеныя шляхі па-за лакальнай копіяй Mona.
+
 ## Праверка стану перакладаў {#check-translation-status}
 
 ```bash

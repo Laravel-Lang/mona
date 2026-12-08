@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+El Toolkit independiente acepta rutas fuera de la copia local de Mona cuando se indican explícitamente.
+
 ## Comprobar el estado de las traducciones {#check-translation-status}
 
 ```bash

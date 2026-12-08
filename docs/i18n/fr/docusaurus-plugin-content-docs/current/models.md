@@ -22,6 +22,8 @@ Le générateur ajoute le trait `LaravelLang\Models\HasTranslations` au modèle 
 
 Si le modèle se trouve en dehors de `app/Models`, ajoutez son répertoire à [`localization_models.directories`](./configure.md) avant de lancer le générateur.
 
+`localization_models.directories`, `localization_models.helpers` et le répertoire des migrations Laravel doivent pointer vers des emplacements situés dans le projet.
+
 Lancez `php artisan make:model-translation` pour choisir le modèle et ses colonnes de manière interactive. Sans saisie, le générateur utilise `title` et `description`. Pour ajouter un champ plus tard, créez une migration et ajoutez le champ aux attributs assignables et aux conversions du modèle de traduction.
 
 Le générateur compare les noms des colonnes sans tenir compte de la casse et rejette les doublons ainsi que les noms réservés `id`, `item_id` et `locale` avant d’écrire le moindre fichier.

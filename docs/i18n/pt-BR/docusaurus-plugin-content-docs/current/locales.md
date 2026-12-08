@@ -30,6 +30,8 @@ Locale::collection(false);   // Coleção de casos do enum
 
 A descoberta lê as entradas imediatas em `lang_path()` e os arquivos JSON que correspondem a `vendor/*/*.json` nesse caminho. O nome do arquivo ou diretório precisa corresponder a um código compatível. Diretórios de tradução que contêm apenas PHP em `lang/vendor/<package>/` não são abrangidos por esses padrões. Consulte [gerenciar traduções](./translations.md) para publicar uma localidade.
 
+A descoberta rejeita caminhos que saem do diretório real de `base_path()`, incluindo links que apontam para diretórios externos.
+
 ## Ler ou definir a localidade da aplicação {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 O primeiro parâmetro é o idioma de exibição. Use `null` para nomes nativos. O segundo parâmetro de `one()` é a localidade da linha, como `fr` nos exemplos acima. Nas consultas de países e moedas, o código ISO consta no objeto retornado. Os dois parâmetros aceitam códigos canônicos, aliases configurados e casos do enum `Locale`.
 
 `all($forLocale)` retorna uma coleção indexada pelo código canônico da localidade. Passe `SortDirection::Ascending` ou `SortDirection::Descending` para ordenar pela propriedade `localized`. Cada valor é um objeto somente leitura. Valores de países e moedas também incluem a propriedade `locale` da linha.
+
+O idioma de exibição também aceita `_native`. Um código de idioma de exibição desconhecido gera `LaravelLang\Exceptions\UnknownLocaleException` antes da abertura de qualquer arquivo de dicionário.

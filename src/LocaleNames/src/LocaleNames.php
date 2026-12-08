@@ -7,10 +7,13 @@ namespace LaravelLang\LocaleNames;
 use Illuminate\Support\Collection;
 use LaravelLang\Config\Services\AliasLangConfig;
 use LaravelLang\Exceptions\InvalidNativeNameDataException;
+use LaravelLang\Exceptions\UnknownLocaleException;
 use LaravelLang\Filesystem\Filesystem;
+use LaravelLang\Filesystem\ProjectPath;
 use LaravelLang\LocaleList\Locale;
 use SortDirection;
 
+use function dirname;
 use function is_array;
 use function is_string;
 
@@ -45,7 +48,7 @@ class LocaleNames
 
     public function one(Locale|string|null $forLocale, Locale|string $locale): LocaleData
     {
-        $normalized = $this->normalize($locale);
+        $normalized = $this->normalize($locale) ?? $this->default;
 
         $items = $this->read($forLocale);
 
@@ -68,14 +71,21 @@ class LocaleNames
     {
         $normalized = $this->normalize($locale);
 
-        return $this->filesystem->fromJson(__DIR__ . "/../data/$normalized.json");
+        if ($normalized === null || ($normalized !== $this->default && Locale::tryFrom($normalized) === null)) {
+            throw new UnknownLocaleException($locale);
+        }
+
+        $package = dirname(__DIR__);
+        $data    = (new ProjectPath)->resolve($package . '/data', $package);
+
+        return $this->filesystem->fromJson("$data/$normalized.json", within: $data);
     }
 
-    protected function normalize(Locale|string|null $locale): string
+    protected function normalize(Locale|string|null $locale): ?string
     {
-        return $locale === $this->default
-            ? $locale
-            : $this->config->from($locale) ?? $this->default;
+        return $locale === null || $locale === $this->default
+            ? $this->default
+            : $this->config->from($locale);
     }
 
     protected function mapRow(string $locale, mixed $item): LocaleData

@@ -5,6 +5,12 @@ description: Add, update, and remove application and vendor translations with th
 
 The Publisher is included with the official translation packs. Run its Artisan commands from the Laravel application root. They write PHP and JSON translations to the directory returned by `lang_path()`, normally `lang/`. Package-specific files may also be written under `lang/vendor/`.
 
+To publish into a module’s own translation directory inside the project, select it with `useLangPath()` in the Laravel application that runs Artisan. Register the module’s namespace to read translations from that directory.
+
+Mona confines its own Laravel file operations to the directory resolved by `base_path()`. Keep the language directories that Mona uses and its Composer sources physically inside the project, including targets of symbolic links and Windows junctions. The Publisher keeps its locks in `storage_path('app/framework')`.
+
+PHP runs translation files with the application's process permissions. Use trusted PHP translation files and configure process isolation in your deployment.
+
 ## Add locales
 
 Pass one or more [locale codes](./available-locales.md), separated by spaces. Configured aliases are accepted as input, and the resulting files use canonical codes.
@@ -45,7 +51,7 @@ Publisher checks manifest paths before it reads sources or writes translations. 
 php artisan lang:rm de_CH
 ```
 
-Pass canonical locale codes or configured aliases. This deletes the canonical locale directory and JSON file from the language root and each immediate `lang/vendor/<package>/` directory, including any custom files they contain. For a linked locale directory, the command removes the link itself. The current and fallback locales are protected. Without arguments, the command asks whether to remove all unprotected locales and defaults to no.
+Pass canonical locale codes or configured aliases. This deletes the canonical locale directory and JSON file from the language root and each immediate `lang/vendor/<package>/` directory, including any custom files they contain. The command removes a locale directory link that points inside the project. If a link points outside the project, the command fails before removing any files. The current and fallback locales are protected. Without arguments, the command asks whether to remove all unprotected locales and defaults to no.
 
 The command reports `DONE`, `PROTECTED`, `INVALID`, `SKIP`, or `FAILED` for each locale. If a file or directory remains after attempted removal, the command reports its path and returns a failure exit code. Check the per-locale status to confirm removal, since `PROTECTED`, `INVALID`, and `SKIP` can accompany a successful exit.
 

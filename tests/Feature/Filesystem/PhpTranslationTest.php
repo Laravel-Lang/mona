@@ -9,6 +9,7 @@ use LaravelLang\Exceptions\InvalidJsonEncodeException;
 use LaravelLang\Exceptions\InvalidTranslationFileContentException;
 use LaravelLang\Filesystem\Filesystem;
 use LaravelLang\Filesystem\Processors\JsonProcessor;
+use LaravelLang\Filesystem\ProjectPath;
 
 test('replaces an existing PHP translation when merging is disabled', function (): void {
     $path       = lang_path('fr/replaced.php');
@@ -94,7 +95,7 @@ test('rejects invalid PHP translation arrays', function (string $contents, ?stri
     file_put_contents($path, $contents);
 
     expect(fn () => app(Filesystem::class)->fromPhp($path, $key))
-        ->toThrow(InvalidTranslationFileContentException::class, sprintf($message, $path));
+        ->toThrow(InvalidTranslationFileContentException::class, sprintf($message, (new ProjectPath)->resolve($path)));
 })->with([
     'validates the file'          => ['<?php return "invalid";', null, 'The file [%s] must return an array.'],
     'validates the requested key' => [

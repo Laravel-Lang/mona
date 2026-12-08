@@ -30,6 +30,8 @@ Locale::collection(false);   // colección de casos de enumeración
 
 La detección lee las entradas inmediatas de `lang_path()` y los archivos JSON que coinciden con `vendor/*/*.json` respecto de esa ruta. El nombre del archivo o del directorio debe corresponder a un código compatible. Los directorios de traducciones que contienen solo PHP en `lang/vendor/<package>/` quedan fuera de estos patrones de detección. Consulta [Gestionar traducciones](./translations.md) para saber cómo publicar una configuración regional.
 
+La detección rechaza las rutas que salen del directorio real de `base_path()`, incluidos los enlaces que apuntan a directorios externos.
+
 ## Leer o establecer la configuración regional de la aplicación {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 El primer parámetro es el idioma de presentación. Usa `null` para los nombres en su idioma original. El segundo parámetro de `one()` es la configuración regional de la entrada, como `fr` en los ejemplos anteriores. En las consultas de países y monedas, el objeto devuelto incluye el código ISO. Ambos parámetros aceptan códigos canónicos, alias configurados y casos de la enumeración `Locale`.
 
 `all($forLocale)` devuelve una colección indexada por código canónico de configuración regional. Pasa `SortDirection::Ascending` o `SortDirection::Descending` para ordenar por la propiedad `localized`. Cada valor es un objeto de solo lectura. Los valores de países y monedas también incluyen la propiedad `locale` de la entrada.
+
+El idioma de visualización también acepta `_native`. Un código de idioma de visualización desconocido provoca `LaravelLang\Exceptions\UnknownLocaleException` antes de abrir un archivo de diccionario.

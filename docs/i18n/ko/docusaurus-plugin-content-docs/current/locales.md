@@ -30,6 +30,8 @@ Locale::collection(false);   // 열거형 케이스의 컬렉션
 
 로캘을 찾을 때는 `lang_path()` 바로 아래의 항목과 그 경로를 기준으로 `vendor/*/*.json`에 일치하는 JSON 파일을 읽습니다. 파일이나 디렉터리 이름은 지원되는 코드로 해석할 수 있어야 합니다. `lang/vendor/<package>/` 아래에 PHP 번역만 있는 디렉터리는 검색 대상에 포함되지 않습니다. 로캘을 게시하는 방법은 [번역 관리](./translations.md)를 참조하세요.
 
+로캘 검색은 외부를 가리키는 디렉터리 링크를 포함하여 `base_path()`의 실제 디렉터리 밖으로 나가는 경로를 거부합니다.
+
 ## 애플리케이션 로캘 읽기 및 설정 {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 첫 번째 매개변수는 표시 언어입니다. 고유 이름을 가져오려면 `null`을 사용하세요. `one()`의 두 번째 매개변수는 위 예제의 `fr`처럼 행을 식별하는 로캘입니다. 국가와 통화를 조회하면 반환 객체에 ISO 코드가 포함됩니다. 두 매개변수 모두 표준 코드, 설정된 별칭, `Locale` 열거형 케이스를 받을 수 있습니다.
 
 `all($forLocale)`은 표준 로캘 코드를 키로 하는 컬렉션을 반환합니다. `localized` 속성으로 정렬하려면 `SortDirection::Ascending` 또는 `SortDirection::Descending`을 전달하세요. 각 값은 읽기 전용 객체입니다. 국가와 통화 값에는 해당 행의 `locale`도 포함됩니다.
+
+표시 언어로 `_native`도 사용할 수 있습니다. 알 수 없는 표시 언어 코드는 사전 파일을 열기 전에 `LaravelLang\Exceptions\UnknownLocaleException`을 발생시킵니다.

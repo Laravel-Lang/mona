@@ -22,6 +22,8 @@ Der Generator ergänzt das Basismodell um den Trait `LaravelLang\Models\HasTrans
 
 Liegt das Modell außerhalb von `app/Models`, ergänze sein Verzeichnis in [`localization_models.directories`](./configure.md), bevor du den Generator ausführst.
 
+`localization_models.directories`, `localization_models.helpers` und das Laravel-Migrationsverzeichnis müssen auf tatsächliche Pfade innerhalb des Projekts zeigen.
+
 Starte `php artisan make:model-translation`, um Modell und Spalten interaktiv auszuwählen. Ohne Spalteneingabe verwendet der Generator `title` und `description`. Lege für ein späteres Feld eine neue Migration an und ergänze die zuweisbaren Attribute und Casts im Übersetzungsmodell.
 
 Der Generator prüft Spaltennamen ohne Beachtung der Groß- und Kleinschreibung. Er lehnt doppelte und reservierte Namen (`id`, `item_id` und `locale`) ab, bevor er Dateien schreibt.

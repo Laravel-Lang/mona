@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+독립 실행형 Toolkit은 Mona 작업 사본 외부의 경로도 명시적으로 지정하면 처리합니다.
+
 ## 번역 상태 확인하기 {#check-translation-status}
 
 ```bash

@@ -30,6 +30,8 @@ Locale::collection(false);   // Enum değerleri koleksiyonu
 
 Keşif sırasında `lang_path()` yolundaki doğrudan girdiler ve bu yola göre `vendor/*/*.json` desenine uyan dosyalar okunur. Dosya veya dizin adı desteklenen bir koda çözümlenebilmelidir. `lang/vendor/<package>/` altında yalnızca PHP çevirilerinin bulunduğu dizinler bu keşif desenlerinin dışında kalır. Yerel ayar yayımlamak için [çeviri yönetimine](./translations.md) bakın.
 
+Keşif, dış dizinlere işaret eden bağlantılar da dahil olmak üzere `base_path()` gerçek dizininin dışına çıkan yolları reddeder.
+
 ## Uygulamanın yerel ayarını okuma veya belirleme {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 İlk parametre görüntüleme dilidir. Adları kendi dillerinde almak için `null` kullanın. `one()` metodunun ikinci parametresi, yukarıdaki örneklerde `fr` gibi, satırın yerel ayarıdır. Ülke ve para birimi sorgularında ISO kodu döndürülen nesnededir. Her iki parametre de standart kodları, yapılandırılmış takma adları ve `Locale` enum değerlerini kabul eder.
 
 `all($forLocale)`, standart yerel ayar koduyla anahtarlanan bir koleksiyon döndürür. `localized` özelliğine göre sıralamak için `SortDirection::Ascending` veya `SortDirection::Descending` verin. Her değer salt okunur bir nesnedir. Ülke ve para birimi değerlerinde satırın `locale` özelliği de bulunur.
+
+Görüntüleme dili `_native` değerini de kabul eder. Bilinmeyen görüntüleme dili kodu, sözlük dosyası açılmadan önce `LaravelLang\Exceptions\UnknownLocaleException` hatasına yol açar.

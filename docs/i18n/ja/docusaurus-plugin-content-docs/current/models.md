@@ -22,6 +22,8 @@ php artisan migrate
 
 モデルが `app/Models` の外にある場合は、ジェネレーターを実行する前にモデルのディレクトリを [`localization_models.directories`](./configure.md) に追加します。
 
+`localization_models.directories`、`localization_models.helpers`、Laravel のマイグレーションディレクトリは、実際のパスがプロジェクト内にある必要があります。
+
 `php artisan make:model-translation` を実行すると、モデルとカラムを対話的に選べます。カラムを省略すると `title` と `description` が使われます。後でフィールドを追加するには、マイグレーションを作成し、翻訳モデルの一括代入可能な属性とキャストに追加します。
 
 ジェネレーターはカラム名の大文字と小文字を区別せず、重複する名前や予約名 `id`、`item_id`、`locale` を指定すると、ファイルを書き込む前にエラーを返します。

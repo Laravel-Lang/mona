@@ -30,6 +30,8 @@ Locale::collection(false);   // Collection von Enum-Fällen
 
 Die Erkennung liest die Einträge direkt unter `lang_path()` sowie JSON-Dateien, die relativ zu diesem Pfad dem Muster `vendor/*/*.json` entsprechen. Der Datei- oder Verzeichnisname muss sich zu einem unterstützten Code auflösen lassen. Tiefer verschachtelte Übersetzungsverzeichnisse unter `lang/vendor/<package>/`, die ausschließlich PHP-Dateien enthalten, fallen aus diesem Suchmuster heraus. Unter [Übersetzungen verwalten](./translations.md) erfährst du, wie du eine Locale veröffentlichst.
 
+Die Erkennung lehnt Pfade ab, die aus dem tatsächlichen Verzeichnis von `base_path()` hinausführen, einschließlich Links zu externen Verzeichnissen.
+
 ## Locale der Anwendung abfragen oder setzen {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 Der erste Parameter ist die Anzeigesprache. Verwende `null` für Namen in der jeweiligen Landessprache. Der zweite Parameter von `one()` ist die Locale des Datensatzes, in den obigen Beispielen etwa `fr`. Bei Länder- und Währungsabfragen steht der ISO-Code am zurückgegebenen Objekt. Beide Parameter akzeptieren kanonische Codes, konfigurierte Aliasse und Fälle des Enums `Locale`.
 
 `all($forLocale)` gibt eine Collection mit den kanonischen Locale-Codes als Schlüsseln zurück. Übergib `SortDirection::Ascending` oder `SortDirection::Descending`, um nach der Eigenschaft `localized` zu sortieren. Jeder Wert ist ein schreibgeschütztes Objekt. Länder- und Währungswerte enthalten zusätzlich `locale` des Eintrags.
+
+Als Anzeigesprache ist auch `_native` zulässig. Ein unbekannter Anzeigesprachcode löst `LaravelLang\Exceptions\UnknownLocaleException` aus, bevor eine Wörterbuchdatei geöffnet wird.

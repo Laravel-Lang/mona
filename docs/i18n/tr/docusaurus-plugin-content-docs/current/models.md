@@ -22,6 +22,8 @@ Oluşturucu, temel modele `LaravelLang\Models\HasTranslations` trait’ini ekler
 
 Model `app/Models` dışındaysa oluşturucuyu çalıştırmadan önce modelin dizinini [`localization_models.directories`](./configure.md) ayarına ekleyin.
 
+`localization_models.directories`, `localization_models.helpers` ve Laravel veritabanı geçişleri dizini, proje içindeki gerçek konumlara çözümlenmelidir.
+
 Modeli ve sütunları etkileşimli olarak seçmek için `php artisan make:model-translation` çalıştırın. Listeyi boş bırakırsanız üreteç `title` ve `description` kullanır. Sonradan alan eklemek için yeni bir migration oluşturun ve alanı çeviri modelinin doldurulabilir özniteliklerine ve dönüşümlerine ekleyin.
 
 Üreteç, sütun adlarını büyük ve küçük harf ayrımı yapmadan karşılaştırır ve dosyalara yazmadan önce yinelenen adları ve ayrılmış `id`, `item_id` ve `locale` adlarını reddeder.
