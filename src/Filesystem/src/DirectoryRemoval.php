@@ -19,7 +19,7 @@ readonly class DirectoryRemoval
 {
     public function __construct(
         protected BaseFilesystem $filesystem,
-        protected ProjectPath $paths = new ProjectPath,
+        protected ProjectPath $paths,
     ) {}
 
     /** @phpstan-impure */

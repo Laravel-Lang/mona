@@ -33,7 +33,7 @@ final class DirectoryLock
         protected DirectoryRemoval $removal,
         protected string $lockPath,
         protected string $cleanupPath,
-        protected ProjectPath $paths = new ProjectPath,
+        protected ProjectPath $paths,
     ) {}
 
     /**

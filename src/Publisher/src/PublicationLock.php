@@ -9,6 +9,7 @@ use LaravelLang\Exceptions\DirectoryOperationException;
 use LaravelLang\Exceptions\InvalidTranslationPathException;
 use LaravelLang\Filesystem\DirectoryLock;
 use LaravelLang\Filesystem\DirectoryRemoval;
+use LaravelLang\Filesystem\ProjectPath;
 
 use function dirname;
 use function is_dir;
@@ -21,7 +22,10 @@ final class PublicationLock
     /** @var array<string, DirectoryLock> */
     protected array $locks = [];
 
-    public function __construct(protected readonly DirectoryRemoval $removal) {}
+    public function __construct(
+        protected readonly DirectoryRemoval $removal,
+        protected readonly ProjectPath $paths,
+    ) {}
 
     /** @param Closure(): int $command */
     public function run(Closure $command): int
@@ -57,6 +61,7 @@ final class PublicationLock
             $this->removal,
             "$storage/laravel-lang/.mona-publisher.lock",
             "$storage/.mona-publisher-cleanup.lock",
+            $this->paths,
         );
     }
 }
