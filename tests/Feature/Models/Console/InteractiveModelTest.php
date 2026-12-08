@@ -11,7 +11,7 @@ use function Pest\Laravel\artisan;
 
 test('generates a translation model from prompts and preserves the parent', function (string $name, array $answers, array $columns): void {
     $filesystem       = app(Filesystem::class);
-    $path             = sys_get_temp_dir() . '/mona-model-prompt-' . Str::uuid();
+    $path             = base_path() . '/mona-model-prompt-' . Str::uuid();
     $models           = $path . '/Models';
     $source           = $models . '/' . $name . '.php';
     $class            = 'App\\Models\\' . $name;
@@ -34,6 +34,13 @@ test('generates a translation model from prompts and preserves the parent', func
     try {
         $filesystem->ensureDirectoryExists($models);
         $filesystem->put($source, $original);
+        $filesystem->put($models . '/UnregisteredCandidate.php', <<<'PHP'
+            <?php
+
+            namespace App\Models;
+
+            class UnregisteredCandidate extends \Illuminate\Database\Eloquent\Model {}
+            PHP);
         require $source;
 
         app()->useDatabasePath($path . '/database');

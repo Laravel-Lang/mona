@@ -19,8 +19,9 @@ function parallelTestingFix(): void
     $files->ensureDirectoryExists($directory);
 
     // Laravel reads the manifest paths before registering the Workbench provider.
-    $_SERVER['APP_PACKAGES_CACHE'] = $cachePath . '/packages.php';
-    $_SERVER['APP_SERVICES_CACHE'] = $cachePath . '/services.php';
+    $cache                         = PHP_OS_FAMILY === 'Windows' ? substr($directory, 2) : $directory;
+    $_SERVER['APP_PACKAGES_CACHE'] = $cache . '/packages.php';
+    $_SERVER['APP_SERVICES_CACHE'] = $cache . '/services.php';
 
     register_shutdown_function(static function () use ($files, $directory): void {
         $files->deleteDirectory($directory);

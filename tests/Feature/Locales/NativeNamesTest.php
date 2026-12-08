@@ -7,6 +7,7 @@ use LaravelLang\CountryNames\CountryNames;
 use LaravelLang\CurrencyNames\CurrencyData;
 use LaravelLang\CurrencyNames\CurrencyNames;
 use LaravelLang\Exceptions\InvalidNativeNameDataException;
+use LaravelLang\Exceptions\UnknownLocaleException;
 use LaravelLang\Filesystem\Processors\JsonProcessor;
 use LaravelLang\LocaleList\Locale;
 use LaravelLang\LocaleNames\LocaleData;
@@ -63,6 +64,16 @@ test('looks up native names without translating them to a display locale', funct
         ->localized->toBe($french->native)
         ->and($names->one(null, 'fr_FR'))->toEqual($names->one('_native', 'fr_FR'));
 })->with('native name services');
+
+test('rejects unknown dictionary locales before opening any data file', function (string $service): void {
+    $this->mock(JsonProcessor::class)->shouldNotReceive('read');
+
+    $names = app($service);
+
+    foreach (['invalid', '', '../data/de'] as $locale) {
+        expect(fn () => $names->all($locale))->toThrow(UnknownLocaleException::class);
+    }
+})->with([[CountryNames::class], [CurrencyNames::class], [LocaleNames::class]]);
 
 test('sorts localized names for codes, aliases and enums', function (string $service, object $french): void {
     $names = app($service);

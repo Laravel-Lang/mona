@@ -14,64 +14,27 @@ class ModelGenerationTestStorage
 {
     public $context;
 
-    public static string $failure = '';
+    public static bool $accessed = false;
 
-    public static array $temporaryFiles = [];
-
-    public static ?Closure $editPublishedMigration = null;
-
-    public function url_stat(string $path, int $flags): array|false
+    public function url_stat(string $path, int $flags): false
     {
-        return match (true) {
-            $path === 'monagen://helpers' => stat(__DIR__),
-            isset(self::$temporaryFiles[$path]),
-            self::$failure === 'read' && str_ends_with($path, '.php') => stat(__FILE__),
-            default                                                   => false,
-        };
-    }
-
-    public function stream_open(string $path, string $mode, int $options, ?string &$openedPath): bool
-    {
-        if ($mode !== 'xb' || self::$failure === 'open') {
-            return false;
-        }
-
-        self::$temporaryFiles[$path] = true;
-
-        return true;
-    }
-
-    public function stream_write(string $contents): int
-    {
-        return self::$failure === 'write' ? 0 : strlen($contents);
-    }
-
-    public function stream_close(): void {}
-
-    public function stream_metadata(string $path, int $option, mixed $value): bool
-    {
-        return self::$failure !== 'chmod';
-    }
-
-    public function rename(string $from, string $to): bool
-    {
-        (self::$editPublishedMigration)();
+        self::$accessed = true;
 
         return false;
     }
 
-    public function unlink(string $path): bool
+    public function stream_open(string $path, string $mode, int $options, ?string &$openedPath): bool
     {
-        unset(self::$temporaryFiles[$path]);
+        self::$accessed = true;
 
-        return true;
+        return false;
     }
 }
 
 function withFailingGenerationFixture(string $name, Closure $scenario, string $body = ''): void
 {
     $files    = new Filesystem;
-    $path     = sys_get_temp_dir() . '/mona-model-failure-' . Str::uuid();
+    $path     = base_path() . '/mona-model-failure-' . Str::uuid();
     $database = app()->databasePath();
     $source   = "$path/models/$name.php";
     $model    = 'App\\Models\\' . $name;
@@ -196,42 +159,61 @@ test('generation preserves edits made to the model while preparing the migration
     }, $body);
 });
 
-test('generation reports unavailable artifact storage and preserves existing files', function (string $mode, string $diagnostic): void {
-    withFailingGenerationFixture('Storage' . ucfirst($mode) . 'Failure', function (Filesystem $files, string $path, string $source, string $model, string $original) use ($mode, $diagnostic): void {
+test('generation refuses stream storage before touching the stream or staging files', function (): void {
+    withFailingGenerationFixture('StreamStorage', function (Filesystem $files, string $path, string $source, string $model, string $original): void {
         expect(stream_wrapper_register('monagen', ModelGenerationTestStorage::class))->toBeTrue();
-        ModelGenerationTestStorage::$failure = $mode;
+        ModelGenerationTestStorage::$accessed = false;
         config(['localization_models.helpers' => 'monagen://helpers']);
 
         try {
-            ModelGenerationTestStorage::$editPublishedMigration = static function () use ($files, $path): void {
-                $migration = $files->files($path . '/database/migrations')[0];
-                $files->put($migration->getPathname(), '<?php // Saved by another process during generation');
-            };
-
             expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => ['title']]))->toBe(1)
-                ->and(Artisan::output())->toContain($diagnostic)
+                ->and(Artisan::output())->toContain('Unsafe relative path')
+                ->and(ModelGenerationTestStorage::$accessed)->toBeFalse()
                 ->and($files->get($source))->toBe($original)
                 ->and($files->files($path . '/models', hidden: true))->toHaveCount(1)
-                ->and(ModelGenerationTestStorage::$temporaryFiles)->toBeEmpty();
-
-            $migrations = $files->files($path . '/database/migrations', hidden: true);
-
-            if ($mode === 'rollback') {
-                expect($migrations)->toHaveCount(1)
-                    ->and($files->get($migrations[0]->getPathname()))->toBe('<?php // Saved by another process during generation');
-            } else {
-                expect($migrations)->toBeEmpty();
-            }
+                ->and($files->files($path . '/database/migrations', hidden: true))->toBeEmpty();
         } finally {
             stream_wrapper_unregister('monagen');
-            ModelGenerationTestStorage::$temporaryFiles         = [];
-            ModelGenerationTestStorage::$editPublishedMigration = null;
         }
     });
-})->with([
-    'existing file cannot be read'        => ['read', 'Unable to read'],
-    'exclusive creation fails'            => ['open', 'Unable to stage generated file'],
-    'staged write is incomplete'          => ['write', 'Unable to stage generated file'],
-    'staged permissions cannot be set'    => ['chmod', 'Unable to stage generated file'],
-    'rollback protects a concurrent edit' => ['rollback', 'Unable to roll back generated files'],
-]);
+});
+
+test('generation keeps column names literal in generated PHP', function (): void {
+    withFailingGenerationFixture('LiteralColumnNames', function (Filesystem $files, string $path, string $source, string $model): void {
+        $columns     = ["owner's name", '{{model}}', 'windows\title'];
+        $translation = $model . 'Translation';
+
+        expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => $columns]))->toBe(0, Artisan::output())
+            ->and((new $translation)->getFillable())->toBe(['locale', ...$columns])
+            ->and($files->files($path . '/database/migrations'))->toHaveCount(1);
+    });
+});
+
+test('generation leaves all files intact when an artifact directory is outside the project', function (string $area): void {
+    withFailingGenerationFixture('Outside' . ucfirst($area), function (Filesystem $files, string $path, string $source, string $model, string $original) use ($area): void {
+        $outside = sys_get_temp_dir() . '/mona-model-outside-' . Str::uuid();
+
+        try {
+            $files->ensureDirectoryExists($outside . '/migrations');
+            $files->put($outside . '/sentinel.txt', 'Existing content');
+
+            if ($area === 'database') {
+                app()->useDatabasePath($outside);
+            } else {
+                config(['localization_models.helpers' => $outside]);
+            }
+
+            expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => ['title']]))->toBe(1)
+                ->and(Artisan::output())->toContain('escapes the project root')
+                ->and($files->get($source))->toBe($original)
+                ->and($files->files($outside, hidden: true))->toHaveCount(1)
+                ->and($files->get($outside . '/sentinel.txt'))->toBe('Existing content')
+                ->and($files->files($outside . '/migrations', hidden: true))->toBeEmpty()
+                ->and($files->files($path . '/models', hidden: true))->toHaveCount(1)
+                ->and($files->files($path . '/database/migrations', hidden: true))->toBeEmpty()
+                ->and($path . '/helpers')->not->toBeDirectory();
+        } finally {
+            $files->deleteDirectory($outside);
+        }
+    });
+})->with(['database', 'helpers']);

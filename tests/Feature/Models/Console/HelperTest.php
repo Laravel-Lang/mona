@@ -16,7 +16,7 @@ use Workbench\App\Models\User;
 use function Pest\Laravel\artisan;
 
 test('generate many models', function (): void {
-    $directory = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $directory = base_path() . '/mona-helpers-' . Str::uuid();
     $path      = "$directory/_ide_helper_models_" . hash('xxh128', TestModel::class) . '.php';
 
     config(['localization_models.helpers' => $directory]);
@@ -48,7 +48,7 @@ test('generate one model', function (): void {
 });
 
 test('full regeneration only removes generated files directly in the helper directory', function (): void {
-    $path    = sys_get_temp_dir() . '/mona-helpers-[' . Str::uuid() . ']';
+    $path    = base_path() . '/mona-helpers-[' . Str::uuid() . ']';
     $stale   = "$path/_ide_helper_models_stale.php";
     $current = "$path/_ide_helper_models_" . hash('xxh128', TestModel::class) . '.php';
     $kept    = [
@@ -79,7 +79,7 @@ test('full regeneration only removes generated files directly in the helper dire
 });
 
 test('full regeneration rejects a file at the helper directory path', function (): void {
-    $path = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $path = base_path() . '/mona-helpers-' . Str::uuid();
     File::put($path, 'Existing content');
 
     try {
@@ -94,7 +94,7 @@ test('full regeneration rejects a file at the helper directory path', function (
 });
 
 test('full regeneration reports a stale helper file that cannot be removed', function (): void {
-    $path    = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $path    = base_path() . '/mona-helpers-' . Str::uuid();
     $stale   = "$path/_ide_helper_models_stale.php";
     $windows = PHP_OS_FAMILY === 'Windows';
     $blocked = $windows ? $stale : $path;
@@ -124,7 +124,7 @@ test('full regeneration reports a stale helper file that cannot be removed', fun
 });
 
 test('full regeneration rejects a linked helper directory', function (string $suffix): void {
-    $path   = sys_get_temp_dir() . '/mona-helpers-' . Str::uuid();
+    $path   = base_path() . '/mona-helpers-' . Str::uuid();
     $target = "$path/target";
     $link   = "$path/helpers";
     $stale  = "$target/_ide_helper_models_stale.php";
@@ -162,6 +162,73 @@ test('full regeneration rejects a linked helper directory', function (string $su
         }
     }
 })->with(['', '/', '/./']);
+
+test('full regeneration refuses to clean a helper directory outside the project', function (): void {
+    $outside = sys_get_temp_dir() . '/mona-helpers-outside-' . Str::uuid();
+    $stale   = "$outside/_ide_helper_models_stale.php";
+
+    try {
+        File::ensureDirectoryExists($outside);
+        File::put($stale, 'Existing content');
+        config(['localization_models.helpers' => $outside]);
+
+        artisan(ModelsHelperCommand::class)->expectsOutputToContain('escapes the project root')->assertFailed()->run();
+
+        expect(File::get($stale))->toBe('Existing content')
+            ->and(File::files($outside))->toHaveCount(1);
+    } finally {
+        File::deleteDirectory($outside);
+    }
+});
+
+test('model discovery refuses a linked directory before cleaning or generating helpers', function (): void {
+    $path    = base_path('mona-model-discovery-' . Str::uuid());
+    $outside = sys_get_temp_dir() . '/mona-model-discovery-' . Str::uuid();
+    $link    = "$path/models/linked";
+    $stale   = "$path/helpers/_ide_helper_models_stale.php";
+
+    try {
+        File::ensureDirectoryExists($path . '/models');
+        File::ensureDirectoryExists(dirname($stale));
+        File::ensureDirectoryExists($outside);
+        File::put($stale, 'Existing helper');
+        File::put($outside . '/sentinel.php', '<?php // Outside the project');
+
+        if (PHP_OS_FAMILY === 'Windows') {
+            (new Process([
+                'powershell.exe',
+                '-NoProfile',
+                '-NonInteractive',
+                '-Command',
+                'New-Item -ItemType Junction -Path $env:MONA_MODELS_LINK -Target $env:MONA_MODELS_TARGET -ErrorAction Stop',
+            ], env: ['MONA_MODELS_LINK' => $link, 'MONA_MODELS_TARGET' => $outside]))->mustRun();
+        } elseif (! @symlink($outside, $link)) {
+            test()->markTestSkipped('Creating directory symlinks is unavailable on this system.');
+        }
+
+        config([
+            'localization_models.directories' => [$path . '/models'],
+            'localization_models.helpers'     => $path . '/helpers',
+        ]);
+
+        artisan(ModelsHelperCommand::class)->expectsOutputToContain('escapes the project root')->assertFailed()->run();
+
+        expect(File::get($stale))->toBe('Existing helper')
+            ->and(File::get($outside . '/sentinel.php'))->toBe('<?php // Outside the project');
+    } finally {
+        if (PHP_OS_FAMILY === 'Windows') {
+            @rmdir($link);
+        } else {
+            File::delete($link);
+        }
+
+        if (realpath($link) === false && ! is_link($link)) {
+            File::deleteDirectory($path);
+        }
+
+        File::deleteDirectory($outside);
+    }
+});
 
 test('rejects a non-string model argument when generating helpers', function (): void {
     artisan(ModelsHelperCommand::class, ['model' => 123])->run();

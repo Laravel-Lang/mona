@@ -75,7 +75,7 @@ test('from scratch', function (): void {
 
 test('a failed migration write leaves no generated changes and the command can be repeated', function (): void {
     $filesystem = new Filesystem;
-    $path       = sys_get_temp_dir() . '/mona-model-retry-' . Str::uuid();
+    $path       = base_path() . '/mona-model-retry-' . Str::uuid();
     $models     = $path . '/models';
     $source     = $models . '/RetryTranslationModel.php';
     $original   = '<?php namespace App\\Models; class RetryTranslationModel extends \\Illuminate\\Database\\Eloquent\\Model {}';
@@ -174,7 +174,7 @@ test('reports when the selected model is outside the configured directories', fu
 
 test('preserves a model source when it no longer matches the loaded declaration', function (string $model, bool $moved): void {
     $files    = new Filesystem;
-    $path     = sys_get_temp_dir() . '/mona-model-source-' . Str::uuid();
+    $path     = base_path() . '/mona-model-source-' . Str::uuid();
     $source   = $path . '/original/' . $model . '.php';
     $target   = $moved ? $path . '/other/' . $model . '.php' : $source;
     $original = "<?php\nnamespace App\\Models;\nclass $model extends \\Illuminate\\Database\\Eloquent\\Model {}";
