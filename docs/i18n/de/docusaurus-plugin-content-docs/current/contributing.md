@@ -11,7 +11,7 @@ Erstelle einen Fork des [Mona-Repositorys](https://github.com/Laravel-Lang/mona)
 2. Öffne `src/Library/locales/<locale>/default.json`. Bearbeite den Wert für den englischen Text oder füge einen fehlenden Eintrag hinzu. Verwende den genauen Quellwert als JSON-Schlüssel, auch bei Texten aus PHP-Dateien.
 3. Behalte in der Übersetzung Platzhalter wie `:count`, `:other` und `:attribute` bei. Die Tests vergleichen Namen und Häufigkeit der Platzhalter unabhängig von ihrer Reihenfolge und von der Groß- und Kleinschreibung. Verwende für eine Inline-Validierungsmeldung denselben Quellschlüssel in `inline.json` und ersetze `:attribute` durch eine Formulierung ohne Feldnamen. Behalte alle anderen Platzhalter und Pluralformen bei.
 4. Wenn eine Übersetzung absichtlich dem englischen Text entspricht, ergänze ihn in `_settings.json` der Locale unter `excludes`. Toolkit verwendet diese Liste, um den Übersetzungsstatus zu ermitteln.
-5. Erstelle einen Pull Request mit dem Locale-Code im Titel, etwa `[fr]: Updated validation messages`.
+5. Erstelle einen Pull Request.
 
 Wenn du einen Tippfehler im Quelltext eines vorgelagerten Projekts entdeckst, melde ihn dort, damit der Quelltext und der zugehörige Suchschlüssel gemeinsam aktualisiert werden können.
 

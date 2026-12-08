@@ -33,13 +33,7 @@ description: "帮助开发者为 Laravel Lang 项目贡献代码和译文"
 1. 打开翻译文件。
 1. 修改对应键的值。
 1. 创建提交并推送。
-1. 创建拉取请求，注明本次修改对应的语言区域代码。例如：
-
-   :::tip
-
-   \[fr\]: Added new localization
-
-   :::
+1. 创建拉取请求。
 
 :::tip
 
@@ -92,26 +86,6 @@ Laravel-Lang 团队遵循 [PER](<https://www.php-fig.org/per/coding-style/>) 代
 
 ```bash
 composer style
-```
-
-## 拉取请求标题 {/* #pr_title */}
-
-拉取请求标题必须遵循以下格式。
-
-```bash
-[locale]: Description
-```
-
-例如：
-
-```bash
-[fr]: Added new localization
-```
-
-我们使用正则表达式检查标题是否符合格式。
-
-```bash
-/^(Draft:\s)?\[[a-zA-Z,_\s]+\]:\s.+$/
 ```
 
 ## 行为准则 {/* #code_of_conduct */}
