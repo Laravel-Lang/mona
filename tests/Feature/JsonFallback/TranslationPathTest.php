@@ -68,7 +68,7 @@ test('rejects a translation directory registered outside the project', function 
 
         $key = $json ? 'Module label' : 'test-module::messages.label';
 
-        expect(fn () => __($key, locale: 'fr'))->toThrow(SourcePathException::class);
+        expect(fn (): array|string|null => __($key, locale: 'fr'))->toThrow(SourcePathException::class);
     } finally {
         File::deleteDirectory($outside);
     }

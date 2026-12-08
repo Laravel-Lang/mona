@@ -167,7 +167,7 @@ test('checks linked directories before listing and before any recursive deletion
         if (PHP_OS_FAMILY === 'Windows') {
             @rmdir($link);
         } elseif (is_link($link)) {
-            unlink($link);
+            $disk->delete($link);
         }
 
         $disk->deleteDirectory($fixture);
