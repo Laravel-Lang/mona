@@ -146,6 +146,7 @@ test('rejects invalid models before generating translations', function (string $
         ->run();
 })->with([
     'unknown model'              => ['App\\Models\\Missing', 'was not found.'],
+    'invalid class name'         => ['App\\Models\\Invalid name', 'was not found.'],
     'non-model class'            => [stdClass::class, 'was not found.'],
     'abstract model'             => [Model::class, 'cannot be instantiated.'],
     'existing translation model' => [TestModel::class, 'already has a translation repository.'],

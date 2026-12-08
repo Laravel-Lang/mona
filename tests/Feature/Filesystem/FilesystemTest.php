@@ -9,6 +9,9 @@ use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\PathSearchException;
 use LaravelLang\Exceptions\SourcePathException;
 use LaravelLang\Filesystem\Filesystem;
+use LaravelLang\Filesystem\Processors\JsonProcessor;
+use LaravelLang\Filesystem\Processors\PhpProcessor;
+use Symfony\Component\Finder\SplFileInfo;
 use Symfony\Component\Process\Process;
 
 test('resolves paths relative to the application and its vendor directory', function (): void {
@@ -30,6 +33,27 @@ test('distinguishes no path matches from a failed path search', function (): voi
 
     expect(fn () => app(Filesystem::class)->glob($pattern, GLOB_ERR))
         ->toThrow(PathSearchException::class, "Unable to find paths matching [$matched].");
+});
+
+test('supports explicit filesystem paths in standalone mode', function (): void {
+    $disk       = new BaseFilesystem;
+    $filesystem = new Filesystem($disk, new JsonProcessor($disk), new PhpProcessor($disk), paths: null);
+    $directory  = sys_get_temp_dir() . '/mona-filesystem-' . bin2hex(random_bytes(8));
+    $file       = "$directory/messages.txt";
+
+    try {
+        $filesystem->store($file, 'Fixture');
+
+        expect(array_map(basename(...), $filesystem->glob("$directory/*.txt")))->toBe(['messages.txt']);
+
+        $filesystem->ensureDelete($file);
+        expect($disk->exists($file))->toBeFalse();
+
+        $filesystem->ensureDelete($directory);
+        expect($disk->exists($directory))->toBeFalse();
+    } finally {
+        $disk->deleteDirectory($directory);
+    }
 });
 
 test('preserves the original file if the staged write disappears', function (): void {
@@ -90,6 +114,35 @@ test('reports a write failure when the destination directory is read-only', func
     }
 });
 
+test('rejects listing and creating files when the parent cannot be inspected', function (): void {
+    if (PHP_OS_FAMILY === 'Windows') {
+        $this->markTestSkipped('This test requires POSIX directory permissions.');
+    }
+
+    $disk       = new BaseFilesystem;
+    $identifier = bin2hex(random_bytes(8));
+    $root       = storage_path("mona-filesystem-[$identifier]");
+    $path       = "$root/messages.txt";
+    $disk->makeDirectory($root);
+
+    try {
+        expect(chmod($root, 0o111))->toBeTrue();
+
+        if (is_readable($root)) {
+            $this->markTestSkipped('This environment can inspect the restricted fixture.');
+        }
+
+        $filesystem = app(Filesystem::class);
+
+        expect(fn () => $filesystem->globIn($root, '*.txt'))->toThrow(PathSearchException::class)
+            ->and(fn () => $filesystem->store($path, 'Fixture'))->toThrow(SourcePathException::class)
+            ->and($disk->exists($path))->toBeFalse();
+    } finally {
+        chmod($root, 0o755);
+        $disk->deleteDirectory($root);
+    }
+});
+
 test('bounds filesystem reads writes and deletion to the physical project', function (): void {
     $disk     = new BaseFilesystem;
     $fixture  = storage_path('mona-filesystem-' . bin2hex(random_bytes(8)));
@@ -98,6 +151,7 @@ test('bounds filesystem reads writes and deletion to the physical project', func
     $outside  = "$neighbor/keep.txt";
     $inside   = "$project/locale/new/messages.json";
     $original = app();
+    $cwd      = getcwd();
 
     $disk->ensureDirectoryExists($project);
     $disk->ensureDirectoryExists($neighbor);
@@ -113,6 +167,9 @@ test('bounds filesystem reads writes and deletion to the physical project', func
             ->and(array_map(basename(...), $filesystem->globIn("$project/locale", '*/*.json')))
             ->toBe(['messages.json']);
 
+        expect(chdir($project))->toBeTrue();
+        expect($filesystem->read('locale/new/messages.json'))->toBe(['name' => 'Fixture']);
+
         expect(fn () => $filesystem->fromString($outside))->toThrow(SourcePathException::class)
             ->and(fn () => $filesystem->globIn($neighbor, '*'))->toThrow(SourcePathException::class)
             ->and(fn () => $filesystem->store("$project/../project[fixture]-neighbor/new/file.txt", 'Denied'))->toThrow(SourcePathException::class)
@@ -122,7 +179,14 @@ test('bounds filesystem reads writes and deletion to the physical project', func
 
         $filesystem->ensureDelete("$project/locale");
         expect($disk->exists($inside))->toBeFalse();
+
+        $application->setBasePath("$fixture/missing");
+        expect(fn () => $filesystem->fromString($inside))->toThrow(SourcePathException::class);
     } finally {
+        if ($cwd !== false) {
+            chdir($cwd);
+        }
+
         Container::setInstance($original);
         $disk->deleteDirectory($fixture);
     }
@@ -143,14 +207,7 @@ test('checks linked directories before listing and before any recursive deletion
     $disk->put("$neighbor/outside.json", '{}');
 
     try {
-        if (PHP_OS_FAMILY === 'Windows') {
-            (new Process(['powershell', '-NoProfile', '-Command', 'New-Item -ItemType Junction -Path $env:MONA_LINK -Target $env:MONA_TARGET'], env: [
-                'MONA_LINK'   => $link,
-                'MONA_TARGET' => $neighbor,
-            ]))->mustRun();
-        } elseif (! @symlink($neighbor, $link)) {
-            $this->markTestSkipped('Creating directory symlinks is unavailable on this system.');
-        }
+        linkFilesystemTestDirectory($link, $neighbor);
 
         $application = new Application($project);
         $application->instance('files', $disk);
@@ -164,12 +221,55 @@ test('checks linked directories before listing and before any recursive deletion
     } finally {
         Container::setInstance($original);
 
-        if (PHP_OS_FAMILY === 'Windows') {
-            @rmdir($link);
-        } elseif (is_link($link)) {
-            $disk->delete($link);
-        }
+        unlinkFilesystemTestDirectory($disk, $link);
 
         $disk->deleteDirectory($fixture);
     }
 });
+
+test('reads an alias of an in-project dictionary and skips linked directory cycles', function (): void {
+    $disk    = new BaseFilesystem;
+    $fixture = storage_path('mona-filesystem-' . bin2hex(random_bytes(8)));
+    $tree    = "$fixture/tree";
+    $alias   = "$fixture/alias";
+    $cycle   = "$tree/loop";
+
+    $disk->ensureDirectoryExists($tree);
+    $disk->put("$tree/messages.json", '{"message":"Fixture"}');
+
+    try {
+        linkFilesystemTestDirectory($alias, $tree);
+        linkFilesystemTestDirectory($cycle, $tree);
+
+        $filesystem = app(Filesystem::class);
+
+        expect($filesystem->fromJson("$alias/messages.json", within: $tree))->toBe(['message' => 'Fixture'])
+            ->and(array_map(static fn (SplFileInfo $file): string => $file->getRelativePathname(), $filesystem->files($tree)))
+            ->toBe(['messages.json']);
+    } finally {
+        unlinkFilesystemTestDirectory($disk, $cycle);
+        unlinkFilesystemTestDirectory($disk, $alias);
+        $disk->deleteDirectory($fixture);
+    }
+});
+
+function linkFilesystemTestDirectory(string $path, string $target): void
+{
+    if (PHP_OS_FAMILY === 'Windows') {
+        (new Process(['powershell', '-NoProfile', '-Command', 'New-Item -ItemType Junction -Path $env:MONA_LINK -Target $env:MONA_TARGET -ErrorAction Stop'], env: [
+            'MONA_LINK'   => $path,
+            'MONA_TARGET' => $target,
+        ]))->mustRun();
+    } elseif (! @symlink($target, $path)) {
+        test()->markTestSkipped('Creating directory symlinks is unavailable on this system.');
+    }
+}
+
+function unlinkFilesystemTestDirectory(BaseFilesystem $disk, string $path): void
+{
+    if (PHP_OS_FAMILY === 'Windows') {
+        @rmdir($path);
+    } elseif (is_link($path)) {
+        $disk->delete($path);
+    }
+}

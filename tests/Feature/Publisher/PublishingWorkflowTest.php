@@ -194,6 +194,21 @@ test('reports when the language directory cannot be created and can retry', func
     expect(lang_path('sv'))->toBeDirectory();
 });
 
+test('preserves a file occupying the language root before acquiring publication locks', function (): void {
+    File::ensureDirectoryExists(dirname(lang_path()));
+    File::put(lang_path(), 'Keep the existing file');
+
+    expect(fn () => artisan('lang:add', ['locales' => ['sv']])->run())
+        ->toThrow(InvalidTranslationPathException::class)
+        ->and(File::get(lang_path()))->toBe('Keep the existing file')
+        ->and(storage_path('app/framework'))->not->toBeDirectory();
+
+    File::delete(lang_path());
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+});
+
 test('fails safely on an unusable translation lock and can retry', function (string $command): void {
     writePublisherPackage('tests/lock', [], ['messages.json' => '{locale}.json'], [
         'source/messages.json' => ['Hello' => 'Hej'],
@@ -273,6 +288,33 @@ test('preserves a file occupying a publisher lock directory and can retry', func
     'cleanup lock directory'     => 'app/framework',
     'publication lock directory' => 'app/framework/laravel-lang',
 ]);
+
+test('cannot publish while the publication lock file is read-only and can retry', function (): void {
+    $lock = storage_path('app/framework/laravel-lang/.mona-publisher.lock');
+    File::ensureDirectoryExists(dirname($lock));
+    File::put($lock, 'Existing lock file');
+    expect(chmod($lock, 0o444))->toBeTrue();
+
+    try {
+        if (is_writable($lock)) {
+            test()->markTestSkipped('This environment can write to the read-only lock fixture.');
+        }
+
+        artisan('lang:add', ['locales' => ['sv']])
+            ->expectsOutputToContain('Unable to lock the directory')
+            ->assertFailed()
+            ->run();
+
+        expect(File::get($lock))->toBe('Existing lock file')
+            ->and(lang_path('sv'))->not->toBeDirectory();
+    } finally {
+        chmod($lock, 0o666);
+    }
+
+    artisan('lang:add', ['locales' => ['sv']])->assertSuccessful()->run();
+
+    expect(lang_path('sv'))->toBeDirectory();
+});
 
 test('stores the publisher lock in storage and removes its directory when the cache is cleared', function (): void {
     $directory = storage_path('app/framework/laravel-lang');
@@ -671,6 +713,34 @@ describe('removing locales', function (): void {
         artisan('lang:rm', ['locales' => ['sv']])->expectsOutputToContain('DONE')->assertSuccessful()->run();
 
         expect(lang_path('sv.json'))->not->toBeFile();
+    });
+
+    test('preserves a vendor namespace that changes after removal starts', function (): void {
+        $application = lang_path('sv.json');
+        $vendor      = lang_path('vendor/demo');
+        $original    = publisherPath('original-vendor-translations');
+        $messages    = ['Hello' => 'Hej'];
+        writePublisherFiles([$application => $messages, "$vendor/sv.json" => $messages]);
+
+        $this->partialMock(Filesystem::class)
+            ->shouldReceive('delete')
+            ->once()
+            ->with(Mockery::on(static fn (string $path): bool => str_replace('\\', '/', $path) === str_replace('\\', '/', $application)))
+            ->andReturnUsing(static function (string $path) use ($vendor, $original): bool {
+                expect(File::moveDirectory($vendor, $original))->toBeTrue();
+                File::put($vendor, 'Replacement file');
+
+                return (new Filesystem)->delete($path);
+            });
+
+        artisan('lang:rm', ['locales' => ['sv']])
+            ->expectsOutputToContain('Unable to remove translation path')
+            ->assertFailed()
+            ->run();
+
+        expect(File::get($vendor))->toBe('Replacement file')
+            ->and(File::json("$original/sv.json"))->toBe($messages)
+            ->and($application)->not->toBeFile();
     });
 
     test('does not traverse linked parents while removing a locale', function (string $parent, string $remainder): void {
@@ -1625,6 +1695,50 @@ test('preserves newly linked destinations when publication and rollback fail', f
                 unlinkPublisherDirectory($path);
             }
         }
+    }
+});
+
+test('preserves a replacement link when publication cannot roll back a created directory', function (): void {
+    writePublisherPackage('tests/linked-rollback', [], [
+        'new.php'      => '{locale}/nested/new.php',
+        'failure.json' => '{locale}.json',
+    ], [
+        'source/new.php'      => ['message' => 'New translation'],
+        'source/failure.json' => ['Failure probe' => 'Probe'],
+    ]);
+
+    $nested   = lang_path('de/nested');
+    $detached = publisherPath('previous-translations');
+    $outside  = sys_get_temp_dir() . '/mona-publisher-' . bin2hex(random_bytes(8));
+    $messages = ['message' => 'Keep the unrelated file'];
+    $linked   = false;
+
+    try {
+        writePublisherFiles(["$outside/keep.php" => $messages]);
+        $this->partialMock(Filesystem::class)
+            ->shouldReceive('put')
+            ->once()
+            ->with(Mockery::type('string'), Mockery::on(static fn (string $content): bool => str_contains($content, 'Failure probe')))
+            ->andReturnUsing(static function () use ($nested, $detached, $outside, &$linked): bool {
+                expect(File::moveDirectory($nested, $detached))->toBeTrue();
+                linkPublisherDirectory($nested, $outside);
+                $linked = true;
+
+                return false;
+            });
+
+        expect(fn () => artisan('lang:update')->run())
+            ->toThrow(TranslationRollbackException::class, '/de/nested')
+            ->and(File::getRequire("$outside/keep.php"))->toBe($messages)
+            ->and("$detached/new.php")->toBeFile()
+            ->and($nested)->toBeDirectory()
+            ->and(lang_path('de.json'))->not->toBeFile();
+    } finally {
+        if ($linked) {
+            unlinkPublisherDirectory($nested);
+        }
+
+        File::deleteDirectory($outside);
     }
 });
 

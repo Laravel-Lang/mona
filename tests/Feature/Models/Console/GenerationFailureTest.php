@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
+use LaravelLang\Exceptions\SourcePathException;
+use LaravelLang\Filesystem\ProjectPath;
 use LaravelLang\Models\Eloquent\Translation;
+use Symfony\Component\Process\Process;
 
 use function Pest\Laravel\artisan;
 
@@ -28,6 +31,26 @@ class ModelGenerationTestStorage
         self::$accessed = true;
 
         return false;
+    }
+}
+
+class ModelGenerationTestInspection extends ProjectPath
+{
+    public function __construct(private readonly string $directory, private readonly bool $temporary) {}
+
+    public function resolve(string $path, ?string $within = null): string
+    {
+        $resolved = parent::resolve($path, $within);
+
+        if (dirname($resolved)                                === $this->directory
+            && str_starts_with(basename($resolved), '.mona-') === $this->temporary
+            && is_file($resolved)
+            && filesize($resolved) > 0
+        ) {
+            throw SourcePathException::inspectionFailed($resolved);
+        }
+
+        return $resolved;
     }
 }
 
@@ -182,6 +205,7 @@ test('generation keeps column names literal in generated PHP', function (): void
     withFailingGenerationFixture('LiteralColumnNames', function (Filesystem $files, string $path, string $source, string $model): void {
         $columns     = ["owner's name", '{{model}}', 'windows\title'];
         $translation = $model . 'Translation';
+        config(['localization_models.directories' => [$source]]);
 
         expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => $columns]))->toBe(0, Artisan::output())
             ->and((new $translation)->getFillable())->toBe(['locale', ...$columns])
@@ -217,3 +241,140 @@ test('generation leaves all files intact when an artifact directory is outside t
         }
     });
 })->with(['database', 'helpers']);
+
+test('generation refuses a linked helper artifact before staging any outputs', function (): void {
+    withFailingGenerationFixture('LinkedHelperArtifact', function (Filesystem $files, string $path, string $source, string $model, string $original): void {
+        $target = "$path/helpers/target";
+        $link   = "$path/helpers/_ide_helper_models_" . hash('xxh128', $model) . '.php';
+
+        try {
+            $files->ensureDirectoryExists($target);
+            $files->ensureDirectoryExists(dirname($link));
+            $files->put("$target/keep.txt", 'Existing contents');
+
+            if (PHP_OS_FAMILY === 'Windows') {
+                (new Process([
+                    'powershell.exe',
+                    '-NoProfile',
+                    '-NonInteractive',
+                    '-Command',
+                    'New-Item -ItemType Junction -Path $env:MONA_MODELS_LINK -Target $env:MONA_MODELS_TARGET -ErrorAction Stop',
+                ], env: ['MONA_MODELS_LINK' => $link, 'MONA_MODELS_TARGET' => $target]))->mustRun();
+            } elseif (! @symlink($target, $link)) {
+                test()->markTestSkipped('Creating directory symlinks is unavailable on this system.');
+            }
+
+            expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => ['title']]))->toBe(1)
+                ->and(Artisan::output())->toContain('cannot be a symbolic link')
+                ->and($files->get("$target/keep.txt"))->toBe('Existing contents')
+                ->and($files->get($source))->toBe($original)
+                ->and($files->files("$path/models", hidden: true))->toHaveCount(1)
+                ->and($files->files("$path/database/migrations", hidden: true))->toBeEmpty()
+                ->and($files->glob("$path/helpers/.mona-*"))->toBe([]);
+        } finally {
+            if (PHP_OS_FAMILY === 'Windows') {
+                @rmdir($link);
+            } else {
+                $files->delete($link);
+            }
+        }
+    });
+});
+
+test('generation preserves files it can no longer inspect during cleanup', function (bool $temporary): void {
+    $name = $temporary ? 'UninspectableStage' : 'UninspectablePublication';
+
+    withFailingGenerationFixture($name, function (Filesystem $files, string $path, string $source, string $model, string $original) use ($temporary): void {
+        $migrations = "$path/database/migrations";
+        $helpers    = "$path/helpers";
+        $directory  = (new ProjectPath)->resolve($temporary ? $helpers : $migrations);
+        $helper     = "$helpers/_ide_helper_models_" . hash('xxh128', $model) . '.php';
+
+        if (! $temporary) {
+            // Publishing fails here after the migration has already been published.
+            $files->ensureDirectoryExists($helper);
+        }
+
+        app()->instance(ProjectPath::class, new ModelGenerationTestInspection($directory, $temporary));
+
+        try {
+            expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => ['title']]))->toBe(1)
+                ->and(Artisan::output())->toContain($temporary ? 'Unable to inspect source files' : 'Unable to roll back generated files')
+                ->and($files->get($source))->toBe($original)
+                ->and($files->files("$path/models", hidden: true))->toHaveCount(1)
+                ->and(is_file($helper))->toBeFalse()
+                ->and($files->files($temporary ? $migrations : $helpers, hidden: true))->toBeEmpty();
+
+            $remaining = $files->files($directory, hidden: true);
+
+            expect($remaining)->toHaveCount(1);
+
+            if ($temporary) {
+                expect($remaining[0]->getFilename())->toStartWith('.mona-');
+            } else {
+                expect($remaining[0]->getFilename())->toEndWith('_create_uninspectable_publication_translations_table.php');
+            }
+        } finally {
+            app()->forgetInstance(ProjectPath::class);
+        }
+    });
+})->with([
+    'temporary file can no longer be inspected'      => [true],
+    'published migration can no longer be inspected' => [false],
+]);
+
+test('generation reports unavailable local files and cleans up earlier staging', function (string $area, string $diagnostic): void {
+    if (PHP_OS_FAMILY === 'Windows') {
+        test()->markTestSkipped('This test requires POSIX file permissions.');
+    }
+
+    $name = 'Unavailable' . ucfirst($area);
+
+    withFailingGenerationFixture($name, function (Filesystem $files, string $path, string $source, string $model, string $original) use ($area, $diagnostic): void {
+        $migration = "$path/database/migrations/2020_01_01_000000_create_unavailable_migration_translations_table.php";
+        $blocked   = match ($area) {
+            'migration' => $migration,
+            'directory' => "$path/blocked",
+            'stage'     => "$path/helpers",
+        };
+
+        if ($area === 'migration') {
+            $files->put($blocked, '<?php // Existing migration');
+        } else {
+            $files->ensureDirectoryExists($blocked);
+        }
+
+        if ($area === 'directory') {
+            config(['localization_models.helpers' => "$blocked/helpers"]);
+        }
+
+        try {
+            expect(chmod($blocked, $area === 'migration' ? 0o000 : 0o555))->toBeTrue();
+            clearstatcache(true, $blocked);
+
+            if ($area === 'migration' ? is_readable($blocked) : is_writable($blocked)) {
+                test()->markTestSkipped('This process can access the restricted fixture.');
+            }
+
+            expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => ['title']]))->toBe(1)
+                ->and(Artisan::output())->toContain($diagnostic)
+                ->and($files->get($source))->toBe($original)
+                ->and($files->files("$path/models", hidden: true))->toHaveCount(1)
+                ->and($files->files("$path/database/migrations", hidden: true))->toHaveCount($area === 'migration' ? 1 : 0);
+
+            if ($area !== 'migration') {
+                expect($files->files($blocked, hidden: true))->toBeEmpty();
+            }
+        } finally {
+            chmod($blocked, $area === 'migration' ? 0o644 : 0o755);
+        }
+
+        if ($area === 'migration') {
+            expect($files->get($migration))->toBe('<?php // Existing migration');
+        }
+    });
+})->with([
+    'unreadable existing migration'       => ['migration', 'Unable to read'],
+    'unable to create a helper directory' => ['directory', 'Unable to create generation directory'],
+    'unable to create a temporary file'   => ['stage', 'Unable to stage generated file'],
+]);
