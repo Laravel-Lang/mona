@@ -47,8 +47,8 @@ class MainService
     {
         $protects = $this->protects($aliased);
 
-        $items  = $this->filesystem->glob(lang_path('*'));
-        $vendor = $this->filesystem->glob(lang_path('vendor/*/*.json'));
+        $items  = $this->filesystem->globIn(lang_path(), '*');
+        $vendor = $this->filesystem->globIn(lang_path('vendor'), '*/*.json');
 
         return (new Collection($items))
             ->merge($vendor)

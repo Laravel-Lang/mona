@@ -30,6 +30,7 @@
         "illuminate/container": "^12.0 || ^13.0 || dev-master",
         "illuminate/filesystem": "^12.0 || ^13.0 || dev-master",
         "illuminate/support": "^12.0 || ^13.0 || dev-master",
+        "illuminate/translation": "^12.0 || ^13.0 || dev-master",
         "laravel-lang/exceptions": "self.version"
     },
     "minimum-stability": "stable",
@@ -42,5 +43,12 @@
     "config": {
         "preferred-install": "dist",
         "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LaravelLang\\Filesystem\\LangFilesystemServiceProvider"
+            ]
+        }
     }
 }

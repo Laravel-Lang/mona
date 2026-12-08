@@ -8,6 +8,8 @@ use RuntimeException;
 
 final class SourcePathException extends RuntimeException
 {
+    protected const int UnsafeRelativePath = 1;
+
     public static function workingDirectoryUnavailable(): self
     {
         return new self('Unable to resolve the current working directory.');
@@ -20,7 +22,12 @@ final class SourcePathException extends RuntimeException
 
     public static function unsafeRelativePath(string $path): self
     {
-        return new self("Unsafe relative path: $path.");
+        return new self("Unsafe relative path: $path.", self::UnsafeRelativePath);
+    }
+
+    public function isUnsafeRelativePath(): bool
+    {
+        return $this->getCode() === self::UnsafeRelativePath;
     }
 
     public static function unexpectedDirectory(string $path): self

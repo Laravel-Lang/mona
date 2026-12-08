@@ -7,10 +7,13 @@ namespace LaravelLang\CountryNames;
 use Illuminate\Support\Collection;
 use LaravelLang\Config\Services\AliasLangConfig;
 use LaravelLang\Exceptions\InvalidNativeNameDataException;
+use LaravelLang\Exceptions\UnknownLocaleException;
 use LaravelLang\Filesystem\Filesystem;
+use LaravelLang\Filesystem\ProjectPath;
 use LaravelLang\LocaleList\Locale;
 use SortDirection;
 
+use function dirname;
 use function is_array;
 use function is_string;
 
@@ -66,9 +69,18 @@ class CountryNames
     /** @return array<array-key, mixed> */
     protected function read(Locale|string|null $locale): array
     {
-        $normalized = $this->normalize($locale);
+        $normalized = $locale === null || $locale === $this->default
+            ? $this->default
+            : $this->config->from($locale);
 
-        return $this->filesystem->fromJson(__DIR__ . "/../data/$normalized.json");
+        if ($normalized === null || ($normalized !== $this->default && Locale::tryFrom($normalized) === null)) {
+            throw new UnknownLocaleException($locale);
+        }
+
+        $package = dirname(__DIR__);
+        $data    = (new ProjectPath)->resolve($package . '/data', $package);
+
+        return $this->filesystem->fromJson("$data/$normalized.json", within: $data);
     }
 
     protected function normalize(Locale|string|null $locale): string

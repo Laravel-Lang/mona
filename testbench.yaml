@@ -2,6 +2,7 @@ laravel: '@testbench'
 
 providers:
     - LaravelLang\Config\LangConfigServiceProvider
+    - LaravelLang\Filesystem\LangFilesystemServiceProvider
     - LaravelLang\Models\LangModelsServiceProvider
     - LaravelLang\Publisher\LangPublisherServiceProvider
     - LaravelLang\Routes\LangRoutesServiceProvider

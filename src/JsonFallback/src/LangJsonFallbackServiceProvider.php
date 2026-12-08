@@ -8,11 +8,14 @@ use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Foundation\Application;
 use Illuminate\Translation\TranslationServiceProvider as BaseServiceProvider;
 use LaravelLang\Exceptions\InvalidTranslationLoaderException;
+use LaravelLang\Filesystem\LangFilesystemServiceProvider;
 
 final class LangJsonFallbackServiceProvider extends BaseServiceProvider
 {
     public function register(): void
     {
+        $this->app->register(LangFilesystemServiceProvider::class);
+
         $this->registerLoader();
 
         $this->app->singleton('translator', function (Application $app): OverridedTranslator {
