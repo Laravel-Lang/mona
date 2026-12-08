@@ -11,7 +11,7 @@ description: "Mona’ning mahalliy nusxasidan tarjimalar, PHP paketlari va hujja
 2. `src/Library/locales/<locale>/default.json` faylini oching. Inglizcha iborani JSON kaliti sifatida topib, qiymatini tahrirlang. Manba ibora paketda bor-u, lug‘atda bo‘lmasa, yozuv qo‘shing.
 3. Manba iborani o‘zgartirmang va `:count`, `:other` hamda `:attribute` kabi o‘rinbosarlarni saqlang. Testlar har bir o‘rinbosarning nomi va necha marta uchrashini harflarning katta-kichikligi va tartibidan qat’i nazar taqqoslaydi. Maydon yonida ko‘rsatiladigan tekshiruv xabari uchun `inline.json` faylida o‘sha manba kalitidan foydalaning va tarjimadagi `:attribute`ni maydon nomini tilga olmaydigan ibora bilan almashtiring. Boshqa o‘rinbosarlar va ko‘plik shakllarini ham saqlang.
 4. Agar tarjima ataylab inglizcha ibora bilan bir xil bo‘lsa, uni lokalning `_settings.json` faylidagi `excludes` ro‘yxatiga kiriting. Toolkit tarjima holatini shakllantirganda bu ro‘yxatdan foydalanadi.
-5. Sarlavhasida lokal kodi bo‘lgan pull request oching, masalan, `[fr]: Updated validation messages`.
+5. Pull request oching.
 
 Yuqori oqim loyihasining manba iborasida imlo xatosini topsangiz, manba ibora va unga mos qidiruv kaliti birga yangilanishi uchun o‘sha loyihaga xabar bering.
 

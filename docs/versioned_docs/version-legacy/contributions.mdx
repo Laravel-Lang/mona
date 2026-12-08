@@ -33,13 +33,7 @@ After this, our products will automatically update the keys. This happens automa
 1. Open the localization file
 1. Change key values.
 1. Create a commit and push it
-1. Create a Pull Request specifying the locale code for which you are making changes. For example:
-
-   :::tip
-
-   \[fr\]: Added new localization
-
-   :::
+1. Create a Pull Request.
 
 :::tip
 
@@ -92,26 +86,6 @@ To apply the formatting of the code style, follow the console command:
 
 ```bash
 composer style
-```
-
-## PR Title {/* #pr_title */}
-
-The PR title must correspond to the following format:
-
-```bash
-[locale]: Description
-```
-
-For example:
-
-```bash
-[fr]: Added new localization
-```
-
-The compliance of the title with the established format is checked by a regular expression:
-
-```bash
-/^(Draft:\s)?\[[a-zA-Z,_\s]+\]:\s.+$/
 ```
 
 ## Code of Conduct {/* #code_of_conduct */}

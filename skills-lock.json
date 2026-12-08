@@ -1,221 +1,215 @@
 {
-  "version": 2,
   "skills": {
     "aif": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "5c0502278e33b8d16955709de22291ac6b9f149085dbe5ede02203299769514b",
       "skillPath": "skills/aif/SKILL.md",
-      "computedHash": "5c0502278e33b8d16955709de22291ac6b9f149085dbe5ede02203299769514b"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-architecture": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "2ba0ac2f5528b05de75acf9a9a156075028370aa102dbeac2859a352f0e4e9fc",
       "skillPath": "skills/aif-architecture/SKILL.md",
-      "computedHash": "2ba0ac2f5528b05de75acf9a9a156075028370aa102dbeac2859a352f0e4e9fc"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-archive": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "1ca741967c330d00c5749734e37967b7d605859d93bbce80f298c555c556981d",
       "skillPath": "skills/aif-archive/SKILL.md",
-      "computedHash": "1ca741967c330d00c5749734e37967b7d605859d93bbce80f298c555c556981d"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-best-practices": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "d9299670c4563ef2e96c9fdae2edfc625538867b13b6e6eb4a094ce065ce79f0",
       "skillPath": "skills/aif-best-practices/SKILL.md",
-      "computedHash": "d9299670c4563ef2e96c9fdae2edfc625538867b13b6e6eb4a094ce065ce79f0"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-build-automation": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "9bc8d2a479ebda040708b3ff75e66543d50068585fcfcfeb2f775a9bab67787d",
       "skillPath": "skills/aif-build-automation/SKILL.md",
-      "computedHash": "9bc8d2a479ebda040708b3ff75e66543d50068585fcfcfeb2f775a9bab67787d"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-ci": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "c4f63b9b434f6599ff7e709c3f474c40f3b4aa4bf8c5392b9fa476c93e56489b",
       "skillPath": "skills/aif-ci/SKILL.md",
-      "computedHash": "c4f63b9b434f6599ff7e709c3f474c40f3b4aa4bf8c5392b9fa476c93e56489b"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-commit": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "c12b1929c7fe827eb393777f524d1f3f2a0c849702750c24b59e4a372172732a",
       "skillPath": "skills/aif-commit/SKILL.md",
-      "computedHash": "c12b1929c7fe827eb393777f524d1f3f2a0c849702750c24b59e4a372172732a"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-distillation": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "72bd0877beb6c80a6570cb3c17fb55dc5b94e1c3f44a4a9ce858582375ba1ad9",
       "skillPath": "skills/aif-distillation/SKILL.md",
-      "computedHash": "72bd0877beb6c80a6570cb3c17fb55dc5b94e1c3f44a4a9ce858582375ba1ad9"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-dockerize": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "288098f4cc49d965fcd99e7f28f148e136cc9d1420d7af30e222c3b5d57271d5",
       "skillPath": "skills/aif-dockerize/SKILL.md",
-      "computedHash": "288098f4cc49d965fcd99e7f28f148e136cc9d1420d7af30e222c3b5d57271d5"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-docs": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "891f06ef37ae93c3a74719b11bd4d34903c2fbceb874bb1722ee77098201940e",
       "skillPath": "skills/aif-docs/SKILL.md",
-      "computedHash": "891f06ef37ae93c3a74719b11bd4d34903c2fbceb874bb1722ee77098201940e"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-evolve": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "55f6789f0d4679c3d14bcc64a247eef0d2cb40f281577fdfdec864bdd86f84c4",
       "skillPath": "skills/aif-evolve/SKILL.md",
-      "computedHash": "55f6789f0d4679c3d14bcc64a247eef0d2cb40f281577fdfdec864bdd86f84c4"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-explore": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "8199bf8814fb539278282044767559755fa42b8f38011e122b6d81685cd3a5ac",
       "skillPath": "skills/aif-explore/SKILL.md",
-      "computedHash": "8199bf8814fb539278282044767559755fa42b8f38011e122b6d81685cd3a5ac"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-fix": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "23e376b6f0246b32e8fa383a26958b0598ba30a2e949768245ce649e1cf72570",
       "skillPath": "skills/aif-fix/SKILL.md",
-      "computedHash": "23e376b6f0246b32e8fa383a26958b0598ba30a2e949768245ce649e1cf72570"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-grounded": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "752a35ba6a4a4836c7218e1b6e8c328ed9dbf30bb534d983e2e0369b0a4dbd8d",
       "skillPath": "skills/aif-grounded/SKILL.md",
-      "computedHash": "752a35ba6a4a4836c7218e1b6e8c328ed9dbf30bb534d983e2e0369b0a4dbd8d"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-implement": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "0fec0fc9d47e8d1f026b552ad95ee33fa56242b47b68b6726bb3469c82b96025",
       "skillPath": "skills/aif-implement/SKILL.md",
-      "computedHash": "0fec0fc9d47e8d1f026b552ad95ee33fa56242b47b68b6726bb3469c82b96025"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-improve": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "021c5758f7a7dcc6bd29d6ebd79844dd7f5c7398e9d659b003a899c648ca790f",
       "skillPath": "skills/aif-improve/SKILL.md",
-      "computedHash": "021c5758f7a7dcc6bd29d6ebd79844dd7f5c7398e9d659b003a899c648ca790f"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-loop": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "d1ee8016c17eb74be34001bfeba5439458ebe238d1cb12055ae35aea3f25fa0c",
       "skillPath": "skills/aif-loop/SKILL.md",
-      "computedHash": "d1ee8016c17eb74be34001bfeba5439458ebe238d1cb12055ae35aea3f25fa0c"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-plan": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "ae46f84693ce0ea659947aa81f2071421651beadf4dd0f164282d2c06b873c94",
       "skillPath": "skills/aif-plan/SKILL.md",
-      "computedHash": "ae46f84693ce0ea659947aa81f2071421651beadf4dd0f164282d2c06b873c94"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-plan-overview": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "2fd563878bbb5ce9cddac69dbc12856aece3006895d737e697bb53491320dc99",
       "skillPath": "skills/aif-plan-overview/SKILL.md",
-      "computedHash": "2fd563878bbb5ce9cddac69dbc12856aece3006895d737e697bb53491320dc99"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-qa": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "b5689458a252d668c64361602d3d9d4864388467f70024e15cd81761e333f814",
       "skillPath": "skills/aif-qa/SKILL.md",
-      "computedHash": "b5689458a252d668c64361602d3d9d4864388467f70024e15cd81761e333f814"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-qa-check": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "b6f8cc2107ea3115f2c8ed8c8185479b79b862539e284c58c4ad416a2d5da6d7",
       "skillPath": "skills/aif-qa-check/SKILL.md",
-      "computedHash": "b6f8cc2107ea3115f2c8ed8c8185479b79b862539e284c58c4ad416a2d5da6d7"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-quality-setup": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "b9de5074bef49891204ec1a33ef078d06d4d82c584681b199e267bd5af8ced34",
       "skillPath": "skills/aif-quality-setup/SKILL.md",
-      "computedHash": "b9de5074bef49891204ec1a33ef078d06d4d82c584681b199e267bd5af8ced34"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-reference": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "8e9e24ecbb25dfb9da74ca170455a763accbdefc0887f636167c0880feb813ee",
       "skillPath": "skills/aif-reference/SKILL.md",
-      "computedHash": "8e9e24ecbb25dfb9da74ca170455a763accbdefc0887f636167c0880feb813ee"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-review": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "b78efb520799cd368e52ed5e09699236653802d8a879d91970cc9a86d286eaca",
       "skillPath": "skills/aif-review/SKILL.md",
-      "computedHash": "b78efb520799cd368e52ed5e09699236653802d8a879d91970cc9a86d286eaca"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-roadmap": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "c7a218da21e4cf91154e58301b478d314d46576c6484ed4026dc6ed6f84f0a02",
       "skillPath": "skills/aif-roadmap/SKILL.md",
-      "computedHash": "c7a218da21e4cf91154e58301b478d314d46576c6484ed4026dc6ed6f84f0a02"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-roadmap-next": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "867b9b8e4a44db86b2c89aac33fca96a39468fdc63092470295afb273a2465e2",
       "skillPath": "skills/aif-roadmap-next/SKILL.md",
-      "computedHash": "867b9b8e4a44db86b2c89aac33fca96a39468fdc63092470295afb273a2465e2"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-rules": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "0ffe0f7ec32137b784919fb4bf3cdbf2a894f34ab80aaa4b21b474a369e2abb5",
       "skillPath": "skills/aif-rules/SKILL.md",
-      "computedHash": "0ffe0f7ec32137b784919fb4bf3cdbf2a894f34ab80aaa4b21b474a369e2abb5"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-rules-check": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "69621834d3537a5cc301dd4089824e2b7ce3d581c4b3f8774ad2bd898b35a1ed",
       "skillPath": "skills/aif-rules-check/SKILL.md",
-      "computedHash": "69621834d3537a5cc301dd4089824e2b7ce3d581c4b3f8774ad2bd898b35a1ed"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-security-checklist": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "cd5813e2e82dd46e724cc9f022cf5531cc87ab1cdcb7347069448c060cbeb91f",
       "skillPath": "skills/aif-security-checklist/SKILL.md",
-      "computedHash": "cd5813e2e82dd46e724cc9f022cf5531cc87ab1cdcb7347069448c060cbeb91f"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-skill-generator": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "6b4be13f3a9b86c323c7f39e188d853fc083bc4679985bc429f320a14d9d67cd",
       "skillPath": "skills/aif-skill-generator/SKILL.md",
-      "computedHash": "6b4be13f3a9b86c323c7f39e188d853fc083bc4679985bc429f320a14d9d67cd"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-skills-audit": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "24c7f3acbeee10cdf9756e342743c9247945d902e53cff4f5cebe5670fc05eaf",
       "skillPath": "skills/aif-skills-audit/SKILL.md",
-      "computedHash": "24c7f3acbeee10cdf9756e342743c9247945d902e53cff4f5cebe5670fc05eaf"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-transfer": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "75fa736592dc3ce09231d87e3226fcb7f3d8c4d0f6ed03758f371da7810d74af",
       "skillPath": "skills/aif-transfer/SKILL.md",
-      "computedHash": "75fa736592dc3ce09231d87e3226fcb7f3d8c4d0f6ed03758f371da7810d74af"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-verify": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "8ce60b2e3f1be2cf107229190f29feef3771d735b93e04420baf9bc9e134ef15",
       "skillPath": "skills/aif-verify/SKILL.md",
-      "computedHash": "8ce60b2e3f1be2cf107229190f29feef3771d735b93e04420baf9bc9e134ef15"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "aif-warmup": {
-      "source": "lee-to/ai-factory",
-      "sourceType": "github",
+      "computedHash": "738a3de1579708f382bb624596c1ef7e363c7f85d557dd2573c39b5705616355",
       "skillPath": "skills/aif-warmup/SKILL.md",
-      "computedHash": "738a3de1579708f382bb624596c1ef7e363c7f85d557dd2573c39b5705616355"
+      "source": "lee-to/ai-factory",
+      "sourceType": "github"
     },
     "brainstorming": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
+      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
       "skillPath": "skills/brainstorming/SKILL.md",
-      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef"
-    },
-    "update-skills-description": {
-      "source": "TheDragonSkills/update-skills-description",
-      "sourceType": "github",
-      "skillPath": ".agents/update-skills-description/SKILL.md",
-      "computedHash": "5f35f325839c93e5754fc8440acb9aa88da1d3e64ec646340157b497f1941e86"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
