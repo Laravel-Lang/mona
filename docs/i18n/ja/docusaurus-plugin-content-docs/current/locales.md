@@ -30,6 +30,8 @@ Locale::collection(false);   // 列挙型のケースのコレクション
 
 ロケールの検出では、`lang_path()` 直下の項目と、そこからの相対パスが `vendor/*/*.json` に一致する JSON ファイルを読み込みます。ファイル名またはディレクトリ名は、対応するコードに解決できる必要があります。`lang/vendor/<package>/` 以下に PHP の翻訳だけを含むディレクトリは検出の対象外です。ロケールの公開方法は[翻訳の管理](./translations.md)を参照してください。
 
+検出時には、外部ディレクトリを指すリンクなど、`base_path()` の実際のディレクトリ外に出るパスが拒否されます。
+
 ## アプリケーションのロケールを取得または設定する {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 第 1 引数は表示言語です。現地語表記には `null` を指定します。`one()` の第 2 引数は対象の行のロケールで、上記の例では `fr` です。国名や通貨名の検索では、戻り値のオブジェクトに ISO コードが含まれます。どちらの引数にも、正規コード、設定済みのエイリアス、列挙型 `Locale` のケースを指定できます。
 
 `all($forLocale)` は正規ロケールコードをキーとするコレクションを返します。`localized` プロパティで並べ替えるには `SortDirection::Ascending` または `SortDirection::Descending` を指定します。各値は読み取り専用オブジェクトです。国名と通貨名の値には、その行の `locale` も含まれます。
+
+表示言語には `_native` も指定できます。表示言語のコードが不明な場合は、辞書ファイルを開く前に `LaravelLang\Exceptions\UnknownLocaleException` が発生します。

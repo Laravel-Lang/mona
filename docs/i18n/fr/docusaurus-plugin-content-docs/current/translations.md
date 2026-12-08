@@ -7,6 +7,14 @@ Le Publisher est inclus dans les packs de traduction officiels. Ses commandes Ar
 
 Exécutez les commandes Artisan à la racine de l’application. `lang_path()` indique le répertoire des traductions.
 
+Pour publier dans le répertoire de traduction d’un module situé dans le projet, sélectionnez-le avec `useLangPath()` dans l’application Laravel qui exécute Artisan. Enregistrez l’espace de noms du module pour lire les traductions dans ce répertoire.
+
+Mona limite ses opérations sur les fichiers dans Laravel au répertoire réel de `base_path()`. Les répertoires de traduction de l’application et des modules enregistrés, ainsi que les sources Composer, doivent se trouver physiquement dans le projet. Le chargeur Laravel par défaut vérifie les chemins des traductions PHP et JSON, y compris les liens symboliques et les jonctions Windows. Le Publisher conserve ses verrous dans `storage_path('app/framework')`.
+
+Si vous enregistrez les fournisseurs de services manuellement, ajoutez `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` à `bootstrap/providers.php` avant qu’un fournisseur ne résolve le service de traduction.
+
+PHP exécute les fichiers de traduction avec les droits du processus de l’application. Utilisez des fichiers de traduction PHP de confiance et configurez l’isolation du processus lors du déploiement. Les chargeurs de traduction personnalisés appliquent leur propre politique d’accès aux fichiers.
+
 ## Ajouter des langues {#add-locales}
 
 Indiquez un ou plusieurs [codes de langue](./available-locales.md), séparés par des espaces. La commande accepte les alias configurés et utilise les codes canoniques pour les fichiers générés.
@@ -53,7 +61,7 @@ php artisan lang:rm de_CH
 
 Vous pouvez passer les codes canoniques ou les alias configurés.
 
-La commande supprime le répertoire et le fichier JSON du code de langue canonique à la racine du répertoire de langues et dans chaque sous-répertoire direct `lang/vendor/<package>/`, y compris les fichiers personnalisés qu’ils contiennent. La langue active et la langue de repli sont protégées. Sans argument, la commande propose de supprimer toutes les langues non protégées et sélectionne « non » par défaut. Si le répertoire d’une langue est un lien, la commande supprime le lien lui-même.
+La commande supprime le répertoire et le fichier JSON du code de langue canonique à la racine du répertoire de langues et dans chaque sous-répertoire direct `lang/vendor/<package>/`, y compris les fichiers personnalisés qu’ils contiennent. La langue active et la langue de repli sont protégées. Sans argument, la commande propose de supprimer toutes les langues non protégées et sélectionne « non » par défaut. La commande supprime un lien de répertoire de langue qui pointe à l’intérieur du projet. Si un lien pointe en dehors du projet, la commande échoue avant de supprimer des fichiers.
 
 La commande indique `DONE`, `PROTECTED`, `INVALID`, `SKIP` ou `FAILED` pour chaque langue. Si un fichier ou un répertoire subsiste après la tentative de suppression, la commande affiche son chemin et renvoie un code d’échec. Vérifiez le statut de chaque langue, car `PROTECTED`, `INVALID` et `SKIP` peuvent accompagner un code de sortie indiquant un succès.
 

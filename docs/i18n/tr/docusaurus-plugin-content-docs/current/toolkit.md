@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+Bağımsız Toolkit, Mona çalışma kopyasının dışındaki açıkça belirtilmiş yolları kabul eder.
+
 ## Çeviri durumunu kontrol etme {#check-translation-status}
 
 ```bash

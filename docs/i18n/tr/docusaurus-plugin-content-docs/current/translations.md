@@ -7,6 +7,14 @@ Publisher, resmî çeviri paketlerine dahildir. Artisan komutları, PHP ve JSON 
 
 Artisan komutlarını uygulamanın kök dizininde çalıştırın. `lang_path()` çeviri dizinini belirler.
 
+Proje içindeki bir modülün kendi çeviri dizinine yayımlamak için Artisan’ı çalıştıran Laravel uygulamasında bu dizini `useLangPath()` ile seçin. Çevirileri bu dizinden okumak için modülün ad alanını kaydedin.
+
+Mona, Laravel içindeki dosya işlemlerini `base_path()` tarafından çözümlenen gerçek dizinle sınırlar. Uygulamanın ve kayıtlı modüllerin çeviri dizinleri ile Composer kaynakları fiziksel olarak proje içinde bulunmalıdır. Varsayılan Laravel yükleyicisi, sembolik bağlantılar ve Windows dizin bağlantıları da dahil olmak üzere PHP ve JSON çeviri yollarını denetler. Publisher kilitlerini `storage_path('app/framework')` altında tutar.
+
+Hizmet sağlayıcılarını elle kaydediyorsanız herhangi bir sağlayıcı çeviri hizmetini çözümlemeden önce `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` sınıfını `bootstrap/providers.php` dosyasına ekleyin.
+
+PHP, çeviri dosyalarını uygulama sürecinin izinleriyle çalıştırır. Güvenilir PHP çeviri dosyaları kullanın ve dağıtım sırasında süreç yalıtımını yapılandırın. Özel çeviri yükleyicileri kendi dosya erişim ilkelerini uygular.
+
 ## Yerel ayar ekleme {#add-locales}
 
 Bir veya daha çok [yerel ayar kodunu](./available-locales.md) boşlukla ayırarak verin. Yapılandırılmış takma adlar girdi olarak kabul edilir. Oluşturulan dosyalarda standart kodlar kullanılır.
@@ -53,7 +61,7 @@ php artisan lang:rm de_CH
 
 Standart kodları veya yapılandırılmış takma adları kullanabilirsiniz.
 
-Bu işlem, dil dizininin kökünden ve `lang/vendor/<package>/` biçimindeki her doğrudan paket dizininden standart koda ait yerel ayar dizinini ve JSON dosyasını siler. Silinen yerel ayar dizinlerindeki özel dosyalar da silinir. Geçerli ve yedek yerel ayarlar korunur. Komut argümansız çalıştırıldığında korumasız yerel ayarların tümünün kaldırılıp kaldırılmayacağını sorar. Varsayılan yanıt hayırdır. Yerel ayar dizini bir bağlantıysa komut bağlantının kendisini kaldırır.
+Bu işlem, dil dizininin kökünden ve `lang/vendor/<package>/` biçimindeki her doğrudan paket dizininden standart koda ait yerel ayar dizinini ve JSON dosyasını siler. Silinen yerel ayar dizinlerindeki özel dosyalar da silinir. Geçerli ve yedek yerel ayarlar korunur. Komut argümansız çalıştırıldığında korumasız yerel ayarların tümünün kaldırılıp kaldırılmayacağını sorar. Varsayılan yanıt hayırdır. Komut, proje içine işaret eden yerel ayar dizini bağlantısını kaldırır. Bir bağlantı proje dışına işaret ediyorsa komut dosyaları silmeden önce hata verir.
 
 Komut her yerel ayar için `DONE`, `PROTECTED`, `INVALID`, `SKIP` veya `FAILED` bildirir. Kaldırma denemesinden sonra bir dosya veya dizin kalırsa komut yolunu gösterir ve hata çıkış kodu döndürür. `PROTECTED`, `INVALID` ve `SKIP` başarılı çıkış koduyla dönebildiği için her yerel ayarın durumunu kontrol edin.
 

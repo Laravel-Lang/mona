@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+Mustaqil Toolkit Mona ishchi nusxasidan tashqaridagi aniq ko‘rsatilgan yo‘llarni ham qabul qiladi.
+
 ## Tarjima holatini tekshirish {#check-translation-status}
 
 ```bash

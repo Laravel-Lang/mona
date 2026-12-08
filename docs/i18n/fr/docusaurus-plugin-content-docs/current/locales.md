@@ -30,6 +30,8 @@ Locale::collection(false);   // collection de cas d’énumération
 
 La détection examine les entrées au premier niveau de `lang_path()` et les fichiers JSON qui correspondent au motif `vendor/*/*.json` à partir de ce chemin. Le nom du fichier ou du répertoire doit correspondre à un code pris en charge. Les répertoires qui ne contiennent que des traductions PHP sous `lang/vendor/<package>/` ne correspondent pas à ces motifs. Consultez [Gérer les traductions](./translations.md) pour savoir comment publier les fichiers d’une langue.
 
+La détection refuse les chemins qui sortent du répertoire réel de `base_path()`, y compris les liens qui pointent vers des répertoires extérieurs.
+
 ## Lire ou définir la langue de l’application {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 Le premier paramètre est la langue d’affichage. Passez `null` pour obtenir les noms dans leur langue d’origine. Le second paramètre de `one()` est le code de langue de l’entrée, par exemple `fr` ci-dessus. Pour les pays et les devises, le code ISO figure dans l’objet renvoyé. Les deux paramètres acceptent les codes canoniques, les alias configurés et les cas de l’énumération `Locale`.
 
 `all($forLocale)` renvoie une collection indexée par code de langue canonique. Passez `SortDirection::Ascending` ou `SortDirection::Descending` pour trier selon la propriété `localized`. Chaque valeur est un objet en lecture seule. Pour les pays et les devises, elle contient aussi la propriété `locale` de l’entrée.
+
+La langue d’affichage accepte aussi `_native`. Un code de langue d’affichage inconnu déclenche `LaravelLang\Exceptions\UnknownLocaleException` avant l’ouverture d’un fichier de dictionnaire.

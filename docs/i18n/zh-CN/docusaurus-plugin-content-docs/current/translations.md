@@ -7,6 +7,14 @@ description: 使用 Mona Publisher 添加、更新和删除应用及第三方包
 
 请在应用根目录执行 Artisan 命令。翻译目录由 `lang_path()` 确定。
 
+如需将译文发布到项目内模块自己的翻译目录，请在运行 Artisan 的 Laravel 应用中通过 `useLangPath()` 选定该目录。注册模块命名空间后，即可从该目录读取翻译。
+
+Mona 将其在 Laravel 中的文件操作限制在 `base_path()` 解析出的实际目录内。应用及已注册模块的翻译目录和 Composer 源文件都应实际位于项目内。Laravel 的默认加载器会检查 PHP 和 JSON 翻译路径，包括符号链接和 Windows 目录联接。Publisher 将锁保存在 `storage_path('app/framework')` 中。
+
+如需手动注册服务提供者，请在任何提供者解析翻译器之前，将 `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` 添加到 `bootstrap/providers.php`。
+
+PHP 以应用进程的权限执行翻译文件。请使用可信的 PHP 翻译文件，并在部署环境中配置进程隔离。自定义翻译加载器需自行实施其文件访问策略。
+
 ## 添加语言区域 {#add-locales}
 
 传入一个或多个[语言区域代码](./available-locales.md)，以空格分隔。命令接受已配置的别名，但生成的文件使用规范代码。
@@ -53,7 +61,7 @@ php artisan lang:rm de_CH
 
 可以传入规范代码或已配置的别名。
 
-此命令会从翻译目录根及各直接的 `lang/vendor/<package>/` 目录中删除对应规范代码的目录和 JSON 文件，包括其中的自定义文件。当前和回退语言区域受保护。不传参数时，命令会询问是否删除所有未受保护的语言区域，默认选择否。如果语言区域目录为链接，命令会删除链接本身。
+此命令会从翻译目录根及各直接的 `lang/vendor/<package>/` 目录中删除对应规范代码的目录和 JSON 文件，包括其中的自定义文件。当前和回退语言区域受保护。不传参数时，命令会询问是否删除所有未受保护的语言区域，默认选择否。如果语言区域目录的链接指向项目内，命令会删除该链接。如果链接指向项目外，命令会在删除任何文件前报错。
 
 命令针对每个语言区域报告 `DONE`、`PROTECTED`、`INVALID`、`SKIP` 或 `FAILED`。如果尝试删除后仍有文件或目录保留，命令会显示其路径并返回失败退出码。请逐项查看状态，因为 `PROTECTED`、`INVALID` 和 `SKIP` 也可能伴随成功退出码。
 

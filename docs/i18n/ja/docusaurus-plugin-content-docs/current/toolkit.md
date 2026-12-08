@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+スタンドアロンの Toolkit には、Mona の作業コピー外のパスも明示的に指定できます。
+
 ## 翻訳状況を確認する {#check-translation-status}
 
 ```bash

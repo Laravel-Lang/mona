@@ -11,6 +11,8 @@ php src/Toolkit/bin/toolkit list
 php src/Toolkit/bin/toolkit migrate-locales --help
 ```
 
+Самостални Toolkit прихвата изричито задате путање изван локалне копије Mona.
+
 ## Провера статуса превода {#check-translation-status}
 
 ```bash

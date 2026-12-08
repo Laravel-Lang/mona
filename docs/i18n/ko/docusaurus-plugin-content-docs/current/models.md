@@ -22,6 +22,8 @@ php artisan migrate
 
 모델이 `app/Models` 밖에 있다면 생성기를 실행하기 전에 그 디렉터리를 [`localization_models.directories`](./configure.md)에 추가합니다.
 
+`localization_models.directories`, `localization_models.helpers` 및 Laravel 마이그레이션 디렉터리의 실제 경로는 모두 프로젝트 안에 있어야 합니다.
+
 `php artisan make:model-translation`을 실행해 모델과 열을 대화형으로 지정하세요. 열 목록을 비우면 `title`과 `description`을 사용합니다. 나중에 필드를 추가하려면 마이그레이션을 만들고 번역 모델의 할당 가능 속성과 캐스트에 필드를 추가하세요.
 
 생성기는 열 이름을 대소문자 구분 없이 비교하며, 중복된 이름이나 예약된 이름인 `id`, `item_id`, `locale`이 있으면 파일을 쓰기 전에 오류를 반환합니다.

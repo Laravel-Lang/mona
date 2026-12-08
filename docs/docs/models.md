@@ -26,6 +26,8 @@ The generated migration creates a foreign key back to the article with cascading
 
 If the model is outside `app/Models`, add its directory to [`localization_models.directories`](./configure.md) before running the generator. To add a translated field later, add the column in a new migration and include it in the companion model's fillable fields and casts.
 
+`localization_models.directories`, `localization_models.helpers`, and the Laravel migration directory must resolve to locations inside the project.
+
 ## Write and read translated attributes
 
 With [French installed](./translations.md), you can store a translation by passing its canonical code, alias, `Locale` enum case, or `LocaleData`. Use the base model's `save()` to persist changes.

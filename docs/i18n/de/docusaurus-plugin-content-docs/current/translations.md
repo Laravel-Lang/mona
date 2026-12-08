@@ -7,6 +7,14 @@ Die offiziellen Übersetzungspakete enthalten den Publisher. Seine Artisan-Befeh
 
 Führe die Artisan-Befehle im Stammverzeichnis der Anwendung aus. `lang_path()` bestimmt das Sprachverzeichnis.
 
+Wähle mit `useLangPath()` in der Laravel-Anwendung, die Artisan ausführt, das eigene Übersetzungsverzeichnis des Moduls innerhalb des Projekts als Veröffentlichungsziel aus. Registriere den Namespace des Moduls, um Übersetzungen aus diesem Verzeichnis zu laden.
+
+Mona beschränkt seine Dateivorgänge in Laravel auf das tatsächliche Verzeichnis von `base_path()`. Die Übersetzungsverzeichnisse der Anwendung und registrierter Module sowie Composer-Quellen müssen sich physisch im Projekt befinden. Der standardmäßige Laravel-Loader prüft Pfade zu PHP- und JSON-Übersetzungen einschließlich symbolischer Links und Windows-Verzeichnisverknüpfungen. Der Publisher verwaltet seine Sperren in `storage_path('app/framework')`.
+
+Wenn du Service-Provider manuell registrierst, füge `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` zu `bootstrap/providers.php` hinzu, bevor ein Provider den Übersetzungsdienst aus dem Container abruft.
+
+PHP führt Übersetzungsdateien mit den Rechten des Anwendungsprozesses aus. Verwende vertrauenswürdige PHP-Übersetzungsdateien und konfiguriere die Prozessisolierung bei der Bereitstellung. Eigene Übersetzungs-Loader setzen ihre Dateizugriffsregeln selbst durch.
+
 ## Locales hinzufügen {#add-locales}
 
 Gib einen oder mehrere [Locale-Codes](./available-locales.md) an und trenne sie durch Leerzeichen. Du kannst konfigurierte Aliasse eingeben. Die generierten Dateien verwenden kanonische Codes.
@@ -53,7 +61,7 @@ php artisan lang:rm de_CH
 
 Übergib die kanonischen Codes oder die konfigurierten Aliasse.
 
-Der Befehl löscht das Verzeichnis mit dem kanonischen Locale-Code und die zugehörige JSON-Datei im Stamm des Sprachverzeichnisses und in jedem direkten Paketverzeichnis `lang/vendor/<package>/`. Eigene Dateien in den gelöschten Locale-Verzeichnissen werden dabei ebenfalls entfernt. Die aktuelle Locale und die Fallback-Locale sind geschützt. Ohne Argumente fragt der Befehl, ob er alle ungeschützten Locales entfernen soll, und schlägt „Nein“ als Standard vor. Bei einem verknüpften Locale-Verzeichnis entfernt der Befehl die Verknüpfung selbst.
+Der Befehl löscht das Verzeichnis mit dem kanonischen Locale-Code und die zugehörige JSON-Datei im Stamm des Sprachverzeichnisses und in jedem direkten Paketverzeichnis `lang/vendor/<package>/`. Eigene Dateien in den gelöschten Locale-Verzeichnissen werden dabei ebenfalls entfernt. Die aktuelle Locale und die Fallback-Locale sind geschützt. Ohne Argumente fragt der Befehl, ob er alle ungeschützten Locales entfernen soll, und schlägt „Nein“ als Standard vor. Der Befehl entfernt die Verknüpfung eines Locale-Verzeichnisses, wenn sie in das Projekt zeigt. Zeigt eine Verknüpfung aus dem Projekt hinaus, bricht der Befehl ab, bevor er Dateien löscht.
 
 Der Befehl meldet für jede Locale `DONE`, `PROTECTED`, `INVALID`, `SKIP` oder `FAILED`. Bleibt eine Datei oder ein Verzeichnis nach dem Löschversuch bestehen, gibt der Befehl den Pfad und einen Fehlercode aus. Prüfe den Status jeder Locale, da bei `PROTECTED`, `INVALID` oder `SKIP` der Exit-Code weiterhin Erfolg anzeigen kann.
 

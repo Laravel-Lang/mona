@@ -7,6 +7,14 @@ Publisher rasmiy tarjima paketlari tarkibiga kiradi. Uning Artisan buyruqlari PH
 
 Artisan buyruqlarini ilovaning asosiy katalogidan ishga tushiring. `lang_path()` tarjimalar katalogini belgilaydi.
 
+Tarjimalarni loyiha ichidagi modulning o‘z tarjima katalogiga nashr qilish uchun Artisan’ni ishga tushiradigan Laravel ilovasida shu katalogni `useLangPath()` bilan tanlang. Tarjimalarni shu katalogdan o‘qish uchun modulning nomlar makonini ro‘yxatdan o‘tkazing.
+
+Mona Laravel ichidagi fayl amallarini `base_path()` ko‘rsatgan haqiqiy katalog bilan chegaralaydi. Ilova va ro‘yxatga olingan modullarning tarjima kataloglari hamda Composer manbalari jismonan loyiha ichida joylashgan bo‘lishi kerak. Laravel’ning standart yuklagichi PHP va JSON tarjima yo‘llarini, jumladan ramziy havolalar va Windows katalog bog‘lanishlarini tekshiradi. Publisher qulf fayllarini `storage_path('app/framework')` ichida saqlaydi.
+
+Xizmat provayderlarini qo‘lda ro‘yxatdan o‘tkazsangiz, biror provayder tarjima xizmatini konteynerdan olishidan oldin `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` ni `bootstrap/providers.php` fayliga qo‘shing.
+
+PHP tarjima fayllarini ilova jarayonining ruxsatlari bilan bajaradi. Ishonchli PHP tarjima fayllaridan foydalaning va joylashtirishda jarayon izolyatsiyasini sozlang. Maxsus tarjima yuklagichlari fayllarga kirish qoidalarini mustaqil ravishda qo‘llaydi.
+
 ## Lokallar qo‘shish {#add-locales}
 
 Bitta yoki bir nechta [lokal kodini](./available-locales.md) bo‘sh joy bilan ajratib uzating. Sozlangan muqobil nomlar kirishda qabul qilinadi, hosil bo‘lgan fayllarda esa kanonik kodlar ishlatiladi.
@@ -53,7 +61,7 @@ php artisan lang:rm de_CH
 
 Kanonik kodlarni yoki sozlangan muqobil nomlarni kiriting.
 
-Buyruq kanonik lokal katalogi va JSON faylini til katalogi ildizidan hamda har bir bevosita `lang/vendor/<package>/` katalogidan o‘chiradi. O‘chiriladigan lokal kataloglari ichidagi maxsus fayllar ham o‘chadi. Joriy va zaxira lokallar himoyalangan. Argumentlarsiz buyruq barcha himoyalanmagan lokallarni olib tashlash kerakligini so‘raydi. Standart javob — yo‘q. Lokal katalogi havola bo‘lsa, buyruq havolaning o‘zini o‘chiradi.
+Buyruq kanonik lokal katalogi va JSON faylini til katalogi ildizidan hamda har bir bevosita `lang/vendor/<package>/` katalogidan o‘chiradi. O‘chiriladigan lokal kataloglari ichidagi maxsus fayllar ham o‘chadi. Joriy va zaxira lokallar himoyalangan. Argumentlarsiz buyruq barcha himoyalanmagan lokallarni olib tashlash kerakligini so‘raydi. Standart javob — yo‘q. Buyruq loyiha ichiga yo‘naltirilgan lokal katalogi havolasini o‘chiradi. Havola loyiha tashqarisiga yo‘naltirilgan bo‘lsa, buyruq biror faylni o‘chirishdan oldin xato bilan to‘xtaydi.
 
 Buyruq har bir lokal uchun `DONE`, `PROTECTED`, `INVALID`, `SKIP` yoki `FAILED` holatini bildiradi. O‘chirishga urinishdan keyin fayl yoki katalog qolsa, buyruq uning yo‘lini ko‘rsatadi va xato chiqish kodini qaytaradi. Har bir lokal holatini tekshiring, chunki `PROTECTED`, `INVALID` va `SKIP` muvaffaqiyatli chiqish kodi bilan ham qaytishi mumkin.
 

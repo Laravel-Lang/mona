@@ -22,6 +22,8 @@ Generator asosiy modelga `LaravelLang\Models\HasTranslations` treytini qo‘shad
 
 Model `app/Models` dan tashqarida bo‘lsa, generatorni ishga tushirishdan oldin uning katalogini [`localization_models.directories`](./configure.md) sozlamasiga qo‘shing.
 
+`localization_models.directories`, `localization_models.helpers` va Laravel migratsiyalari katalogi loyiha ichidagi haqiqiy manzillarga olib borishi kerak.
+
 Model va ustunlarni interaktiv tanlash uchun `php artisan make:model-translation` ni bajaring. Ro‘yxat bo‘sh bo‘lsa, generator `title` va `description` ni ishlatadi. Keyinroq maydon qo‘shish uchun yangi migratsiya yarating va maydonni tarjima modelining to‘ldiriladigan atributlari va o‘girish qoidalariga kiriting.
 
 Generator ustun nomlarini katta va kichik harflarni farqlamasdan tekshiradi hamda fayllarga yozishdan oldin takroriy nomlarni va band qilingan `id`, `item_id` hamda `locale` nomlarini rad etadi.

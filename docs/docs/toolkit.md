@@ -13,6 +13,8 @@ php src/Toolkit/bin/toolkit migrate-locales --help
 
 Pass paths relative to the directory where you run the command, or use absolute paths. Run `php src/Toolkit/bin/toolkit <command> --help` to see the arguments and options for any command.
 
+The standalone Toolkit accepts explicitly provided paths outside the Mona checkout.
+
 ## Check translation status
 
 ```bash

@@ -30,6 +30,8 @@ Locale::collection(false);   // 枚举项集合
 
 自动发现过程会读取 `lang_path()` 的直接子项，以及相对于该路径匹配 `vendor/*/*.json` 的 JSON 文件。文件名或目录名必须能解析为受支持的代码。`lang/vendor/<package>/` 下仅包含 PHP 文件的翻译目录不在这些匹配范围内。如何发布语言区域的译文，请参阅[管理译文](./translations.md)。
 
+检测时会拒绝超出 `base_path()` 实际目录的路径，包括指向目录外的链接。
+
 ## 读取或设置应用的语言区域 {#read-or-set-the-application-locale}
 
 ```php
@@ -81,3 +83,5 @@ $nativeLocaleNames = app(LocaleNames::class)->all(null, \SortDirection::Ascendin
 第一个参数表示显示语言。传入 `null` 可使用本地名称。`one()` 的第二个参数表示该条目的语言区域，例如上例的 `fr`。查询国家或地区及货币时，返回对象包含 ISO 代码。这两个参数都接受规范代码、已配置的别名和 `Locale` 枚举项。
 
 `all($forLocale)` 返回以规范语言区域代码为键的集合。传入 `SortDirection::Ascending` 或 `SortDirection::Descending` 可按 `localized` 属性排序。各值均为只读对象。国家或地区及货币的对象还包含条目的 `locale`。
+
+显示语言还接受 `_native`。如果无法识别显示语言代码，将在打开词典文件之前抛出 `LaravelLang\Exceptions\UnknownLocaleException`。

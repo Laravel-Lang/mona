@@ -22,6 +22,8 @@ O gerador adiciona a trait `LaravelLang\Models\HasTranslations` ao modelo base e
 
 Se o modelo estiver fora de `app/Models`, adicione seu diretório a [`localization_models.directories`](./configure.md) antes de executar o gerador.
 
+`localization_models.directories`, `localization_models.helpers` e o diretório de migrações do Laravel devem apontar para locais efetivamente dentro do projeto.
+
 Execute `php artisan make:model-translation` para escolher o modelo e as colunas de forma interativa. Se a lista ficar vazia, serão usadas `title` e `description`. Para adicionar um campo depois, crie uma migração e inclua o campo nos atributos preenchíveis e nos casts do modelo de tradução.
 
 O gerador verifica os nomes das colunas sem distinguir maiúsculas de minúsculas e rejeita nomes duplicados e os nomes reservados `id`, `item_id` e `locale` antes de gravar qualquer arquivo.

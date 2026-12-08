@@ -7,6 +7,14 @@ Publisher se incluye en los paquetes de traducción oficiales. Sus comandos de A
 
 Ejecuta los comandos de Artisan desde la raíz de la aplicación. `lang_path()` determina el directorio de traducciones.
 
+Para publicar en el directorio de traducciones propio de un módulo dentro del proyecto, selecciónalo con `useLangPath()` en la aplicación Laravel que ejecuta Artisan. Registra el espacio de nombres del módulo para leer las traducciones de ese directorio.
+
+Mona limita sus operaciones con archivos en Laravel al directorio real de `base_path()`. Mantén los directorios de traducción de la aplicación y de los módulos registrados, así como las fuentes de Composer, físicamente dentro del proyecto. El cargador predeterminado de Laravel comprueba las rutas de las traducciones PHP y JSON, incluidos los enlaces simbólicos y las uniones de directorios de Windows. Publisher conserva los bloqueos en `storage_path('app/framework')`.
+
+Si registras los proveedores de servicios manualmente, agrega `LaravelLang\Filesystem\LangFilesystemServiceProvider::class` a `bootstrap/providers.php` antes de que algún proveedor resuelva el servicio de traducción.
+
+PHP ejecuta los archivos de traducción con los permisos del proceso de la aplicación. Usa archivos de traducción PHP de confianza y configura el aislamiento del proceso durante el despliegue. Los cargadores de traducción personalizados aplican su propia política de acceso a archivos.
+
 ## Agregar configuraciones regionales {#add-locales}
 
 Pasa uno o más [códigos de configuración regional](./available-locales.md) separados por espacios. El comando acepta los alias configurados y genera archivos con los códigos canónicos.
@@ -53,7 +61,7 @@ php artisan lang:rm de_CH
 
 Puedes indicar códigos canónicos o alias configurados.
 
-El comando elimina el directorio con el código canónico y el archivo JSON de la configuración regional de la raíz de idiomas y de cada directorio inmediato `lang/vendor/<package>/`, incluidos los archivos personalizados que contengan. La configuración regional actual y la de reserva están protegidas. Si no pasas argumentos, el comando pregunta si debe eliminar todas las configuraciones regionales no protegidas. La respuesta predeterminada es negativa. Si un directorio de la configuración regional es un enlace, el comando elimina el enlace en sí.
+El comando elimina el directorio con el código canónico y el archivo JSON de la configuración regional de la raíz de idiomas y de cada directorio inmediato `lang/vendor/<package>/`, incluidos los archivos personalizados que contengan. La configuración regional actual y la de reserva están protegidas. Si no pasas argumentos, el comando pregunta si debe eliminar todas las configuraciones regionales no protegidas. La respuesta predeterminada es negativa. El comando elimina el enlace de un directorio de configuración regional si apunta al interior del proyecto. Si un enlace apunta fuera del proyecto, el comando falla antes de eliminar archivos.
 
 El comando indica `DONE`, `PROTECTED`, `INVALID`, `SKIP` o `FAILED` para cada configuración regional. Si queda un archivo o directorio después del intento de eliminación, muestra su ruta y devuelve un código de error. Comprueba el estado de cada configuración regional, porque `PROTECTED`, `INVALID` y `SKIP` pueden aparecer con un código de salida de éxito.
 
