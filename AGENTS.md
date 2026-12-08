@@ -28,9 +28,13 @@
 - Send defects, inconsistencies, and deviations back to the assigned subagent for correction.
 - Accept the work only after verifying that all identified issues have been resolved and the requirements are met.
 
-## Code Review and Analysis
+## Critic and Advocate
 
-This workflow takes precedence over the general delegation thresholds in [Subagents](#subagents).
+Use the critic and advocate together only for brainstorming, design, code review, or in-depth analysis of a feature. Their independent assessments help test assumptions, weigh trade-offs, and choose a suitable approach or reach a review conclusion.
+
+Answer direct questions about existing code yourself, including where code lives or how it works, even when the answer requires tracing behavior across files.
+
+When this workflow applies, it takes precedence over the general delegation thresholds in [Subagents](#subagents).
 
 1. Gather the relevant information and give the same material to two subagents. Ask them to assess it independently in these roles.
    - **Skeptic and critic.** Scrutinize the material rigorously for weaknesses, unsupported assumptions, and debatable conclusions.
