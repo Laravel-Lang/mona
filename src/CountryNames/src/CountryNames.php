@@ -48,7 +48,7 @@ class CountryNames
 
     public function one(Locale|string|null $forLocale, Locale|string $locale): CountryData
     {
-        $normalized = $this->normalize($locale);
+        $normalized = $this->normalize($locale) ?? $this->default;
 
         $items = $this->read($forLocale);
 
@@ -69,9 +69,7 @@ class CountryNames
     /** @return array<array-key, mixed> */
     protected function read(Locale|string|null $locale): array
     {
-        $normalized = $locale === null || $locale === $this->default
-            ? $this->default
-            : $this->config->from($locale);
+        $normalized = $this->normalize($locale);
 
         if ($normalized === null || ($normalized !== $this->default && Locale::tryFrom($normalized) === null)) {
             throw new UnknownLocaleException($locale);
@@ -83,11 +81,11 @@ class CountryNames
         return $this->filesystem->fromJson("$data/$normalized.json", within: $data);
     }
 
-    protected function normalize(Locale|string|null $locale): string
+    protected function normalize(Locale|string|null $locale): ?string
     {
-        return $locale === $this->default
-            ? $locale
-            : $this->config->from($locale) ?? $this->default;
+        return $locale === null || $locale === $this->default
+            ? $this->default
+            : $this->config->from($locale);
     }
 
     protected function mapRow(string $locale, mixed $item): CountryData
