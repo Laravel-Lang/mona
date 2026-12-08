@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace LaravelLang\Config;
 
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
-use LaravelLang\Filesystem\ProjectPath;
 
 final class LangConfigServiceProvider extends BaseServiceProvider
 {
@@ -35,11 +34,9 @@ final class LangConfigServiceProvider extends BaseServiceProvider
             return;
         }
 
-        $paths = new ProjectPath;
-
         foreach ($this->publishable as $filename) {
             $this->publishes([
-                $paths->resolve(__DIR__ . "/../config/$filename.php") => $paths->resolve($this->app->configPath("$filename.php")),
+                __DIR__ . "/../config/$filename.php" => $this->app->configPath("$filename.php"),
             ], ['config', 'localization', $filename]);
         }
     }
@@ -47,11 +44,9 @@ final class LangConfigServiceProvider extends BaseServiceProvider
     /** @param list<string> $files */
     protected function registerConfig(array $files): void
     {
-        $paths = new ProjectPath;
-
         foreach ($files as $filename) {
             $this->mergeConfigFrom(
-                path: $paths->resolve(__DIR__ . "/../config/$filename.php"),
+                path: __DIR__ . "/../config/$filename.php",
                 key : $filename
             );
         }
