@@ -3,6 +3,12 @@
 - Do not praise the user.
 - Be meticulous in your work.
 
+## Project
+
+- Package code lives in `src/<Package>/src/`. Declare dependencies for each published package in its own `src/<Package>/composer.json`.
+- Keep package code compatible with PHP 8.3, the minimum version declared in `composer.json`.
+- For shared translation dictionaries, find the phrase in `src/<Package>/source/` and edit `default.json` or `inline.json` under `src/Library/locales/<locale>/`. Use the exact source phrase as the JSON key.
+
 ## Git Commits
 
 - Use the `aif-commit` skill when creating commits.
@@ -19,6 +25,13 @@
 
 - When writing tests, verify the feature's observable behavior through its normal entry points.
 - Unit tests are optional.
+- From the repository root, run feature tests serially with `php vendor/bin/pest --exclude-group=arch`. Model generation tests share the Testbench application directory. `composer test` enables `--parallel`.
+- Run architecture tests with `php vendor/bin/pest --group=arch --parallel` and static analysis with `composer test:types`.
+- See [Run local checks](docs/docs/contributing.md#run-local-checks) for style, coverage, and other checks.
+
+## Performance
+
+- For performance changes, measure before and after on the same representative workload and verify that the operation produces the same result.
 
 ## Task Coordination and Acceptance
 
