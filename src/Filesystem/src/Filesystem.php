@@ -19,6 +19,7 @@ use function basename;
 use function clearstatcache;
 use function dirname;
 use function is_link;
+use function lang_path;
 use function mb_strtolower;
 use function pathinfo;
 use function realpath;
@@ -39,6 +40,11 @@ readonly class Filesystem
     public function basePath(string $path = ''): string
     {
         return base_path($path);
+    }
+
+    public function langPath(string $path = ''): string
+    {
+        return lang_path($path);
     }
 
     public function vendorPath(string $path = ''): string

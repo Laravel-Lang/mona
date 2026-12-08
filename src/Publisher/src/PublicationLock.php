@@ -9,10 +9,10 @@ use LaravelLang\Exceptions\DirectoryOperationException;
 use LaravelLang\Exceptions\InvalidTranslationPathException;
 use LaravelLang\Filesystem\DirectoryLock;
 use LaravelLang\Filesystem\DirectoryRemoval;
+use LaravelLang\Filesystem\Filesystem;
 
 use function dirname;
 use function is_dir;
-use function lang_path;
 use function storage_path;
 
 /** @internal */
@@ -21,12 +21,15 @@ final class PublicationLock
     /** @var array<string, DirectoryLock> */
     protected array $locks = [];
 
-    public function __construct(protected readonly DirectoryRemoval $removal) {}
+    public function __construct(
+        protected readonly DirectoryRemoval $removal,
+        protected readonly Filesystem $filesystem,
+    ) {}
 
     /** @param Closure(): int $command */
     public function run(Closure $command): int
     {
-        $root = lang_path();
+        $root = $this->filesystem->langPath();
 
         try {
             TranslationPath::validateRoot($root);

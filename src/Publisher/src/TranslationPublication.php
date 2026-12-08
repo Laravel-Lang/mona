@@ -10,6 +10,7 @@ use LaravelLang\Exceptions\DirectoryOperationException;
 use LaravelLang\Exceptions\FileWriteException;
 use LaravelLang\Exceptions\InvalidTranslationPathException;
 use LaravelLang\Exceptions\TranslationRollbackException;
+use LaravelLang\Filesystem\Filesystem as ProjectFilesystem;
 use LaravelLang\Filesystem\FileWriter;
 use LaravelLang\Filesystem\ProjectPath;
 use Throwable;
@@ -24,7 +25,6 @@ use function fileperms;
 use function filesize;
 use function is_dir;
 use function is_file;
-use function lang_path;
 use function lstat;
 use function realpath;
 use function rename;
@@ -44,23 +44,27 @@ class TranslationPublication
     /** @var array<string, string> */
     protected array $directories = [];
 
-    public function __construct(protected Filesystem $filesystem, protected ProjectPath $paths = new ProjectPath) {}
+    public function __construct(
+        protected Filesystem $filesystem,
+        protected ProjectFilesystem $projectFilesystem,
+        protected ProjectPath $paths = new ProjectPath,
+    ) {}
 
     public function validateLocale(string $locale): void
     {
-        TranslationPath::within(lang_path(), $locale);
+        TranslationPath::within($this->projectFilesystem->langPath(), $locale);
     }
 
     public function createLocale(string $locale): void
     {
-        $root = lang_path();
+        $root = $this->projectFilesystem->langPath();
         $this->ensureDirectory(TranslationPath::within($root, $locale), $root);
     }
 
     /** @param Closure(string): void $write */
     public function write(string $relative, Closure $write): void
     {
-        $root = lang_path();
+        $root = $this->projectFilesystem->langPath();
         $path = TranslationPath::within($root, $relative);
 
         $this->ensureDirectory(dirname($path), $root);
@@ -105,7 +109,7 @@ class TranslationPublication
                     continue;
                 }
 
-                $path     = TranslationPath::within(lang_path(), $relative);
+                $path     = TranslationPath::within($this->projectFilesystem->langPath(), $relative);
                 $resolved = realpath($path);
                 $expected = $this->published[$key];
                 $actual   = @stat($path);
@@ -149,7 +153,7 @@ class TranslationPublication
 
     protected function restore(string $relative, string $target, ?string $backup): bool
     {
-        TranslationPath::validateProject($target, lang_path());
+        TranslationPath::validateProject($target, $this->projectFilesystem->langPath());
 
         return $backup === null
             ? $this->filesystem->delete($target)
@@ -184,7 +188,7 @@ class TranslationPublication
 
     protected function backup(string $relative): ?string
     {
-        $path = TranslationPath::within(lang_path(), $relative);
+        $path = TranslationPath::within($this->projectFilesystem->langPath(), $relative);
 
         if (@lstat($path) === false) {
             return null;
@@ -226,9 +230,9 @@ class TranslationPublication
     protected function validateBackup(string $relative, string $backup): string
     {
         $parent = dirname($relative);
-        $path   = TranslationPath::within(lang_path(), ($parent === '.' ? '' : "$parent/") . basename($backup));
+        $path   = TranslationPath::within($this->projectFilesystem->langPath(), ($parent === '.' ? '' : "$parent/") . basename($backup));
 
-        TranslationPath::validateProject($backup, lang_path());
+        TranslationPath::validateProject($backup, $this->projectFilesystem->langPath());
 
         if (realpath($path) !== realpath($backup)) {
             throw InvalidTranslationPathException::invalid($backup);

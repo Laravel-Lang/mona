@@ -23,7 +23,6 @@ use function app;
 use function is_array;
 use function is_dir;
 use function is_string;
-use function lang_path;
 use function Laravel\Prompts\confirm;
 
 final class RemoveCommand extends Command
@@ -45,13 +44,13 @@ final class RemoveCommand extends Command
         }
 
         try {
-            TranslationPath::validateRoot(lang_path());
+            TranslationPath::validateRoot($projectFilesystem->langPath());
 
-            return is_dir(lang_path())
+            return is_dir($projectFilesystem->langPath())
                 ? $lock->run(fn (): int => $this->perform($filesystem, $projectFilesystem, $removal, $locales))
                 : $this->perform($filesystem, $projectFilesystem, $removal, $locales, hasRoot: false);
         } catch (DirectoryOperationException|InvalidTranslationPathException|SourcePathException $exception) {
-            $this->components->twoColumnDetail(lang_path(), $this->red('FAILED'));
+            $this->components->twoColumnDetail($projectFilesystem->langPath(), $this->red('FAILED'));
             $this->components->error($exception->getMessage());
 
             return self::FAILURE;
@@ -105,7 +104,7 @@ final class RemoveCommand extends Command
 
         $result = self::SUCCESS;
         foreach ($pending as [$locale, $code]) {
-            $remaining = $this->remove($filesystem, $removal, $roots, $code);
+            $remaining = $this->remove($filesystem, $projectFilesystem, $removal, $roots, $code);
 
             if ($remaining === null) {
                 $this->components->twoColumnDetail($locale, $this->gray('SKIP'));
@@ -134,8 +133,8 @@ final class RemoveCommand extends Command
     /** @return list<string> */
     protected function roots(ProjectFilesystem $filesystem): array
     {
-        $application = lang_path();
-        $vendor      = lang_path('vendor');
+        $application = $filesystem->langPath();
+        $vendor      = $filesystem->langPath('vendor');
 
         try {
             TranslationPath::validateRoot($application);
@@ -169,10 +168,15 @@ final class RemoveCommand extends Command
      * @param  list<string>  $roots
      * @return list<string>|null
      */
-    protected function remove(Filesystem $filesystem, DirectoryRemoval $removal, array $roots, string $code): ?array
-    {
-        $application = lang_path();
-        $vendor      = lang_path('vendor');
+    protected function remove(
+        Filesystem $filesystem,
+        ProjectFilesystem $projectFilesystem,
+        DirectoryRemoval $removal,
+        array $roots,
+        string $code,
+    ): ?array {
+        $application = $projectFilesystem->langPath();
+        $vendor      = $projectFilesystem->langPath('vendor');
         $remaining   = [];
         $found       = false;
 

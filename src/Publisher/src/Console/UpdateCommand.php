@@ -30,7 +30,6 @@ use function basename;
 use function config;
 use function is_array;
 use function ksort;
-use function lang_path;
 use function Laravel\Prompts\task;
 use function str_replace;
 
@@ -96,11 +95,11 @@ final class UpdateCommand extends Command
             foreach ($source as $filename => $translatable) {
                 $target = str_replace('{locale}', $locale, $filename);
 
-                if ($this->needSkip(lang_path($target))) {
+                if ($this->needSkip($filesystem->langPath($target))) {
                     continue;
                 }
 
-                TranslationPath::within(lang_path(), $target);
+                TranslationPath::within($filesystem->langPath(), $target);
                 $targets[$locale][$filename] = $target;
 
                 foreach ($translatable as $data) {
