@@ -1,3 +1,8 @@
+## Important
+
+- Do not praise the user.
+- Be meticulous in your work.
+
 ## Git Commits
 
 - Always write Git commit messages in English, regardless of the conversation language.
@@ -40,6 +45,18 @@
 - Review each delegated result against the specification and plan.
 - Send defects, inconsistencies, and deviations back to the assigned subagent for correction.
 - Accept the work only after verifying that all identified issues have been resolved and the requirements are met.
+
+## Code Review and Analysis
+
+This workflow takes precedence over the general delegation thresholds in [Subagents](#subagents).
+
+1. Gather the relevant information and give the same material to two subagents. Ask them to assess it independently in these roles.
+   - **Skeptic and critic.** Scrutinize the material rigorously for weaknesses, unsupported assumptions, and debatable conclusions.
+   - **Practical advocate.** Make the strongest case for the material. Identify its strengths and how the task can be carried out effectively.
+2. Act as the mediator and evaluate the issue as a whole. Wait for both responses before assessing their reasoning and evidence.
+3. If their conclusions differ substantially or contradict each other, send each subagent the other's response and ask them to address the disagreement. Repeat until they reach agreement.
+4. If the discussion reaches an impasse or becomes repetitive, end the exchange and work with the findings you have.
+5. Present a balanced conclusion based on the evidence and explain any material disagreements that remain.
 
 ## Subagents
 
