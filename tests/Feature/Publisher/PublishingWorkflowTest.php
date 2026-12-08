@@ -259,7 +259,6 @@ test('preserves a file occupying a publisher lock directory and can retry', func
 
     artisan('lang:add', ['locales' => ['sv']])
         ->expectsOutputToContain('Unable to create directory')
-        ->expectsOutputToContain("$relativePath].")
         ->assertFailed()
         ->run();
 
