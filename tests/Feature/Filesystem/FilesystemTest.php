@@ -11,6 +11,7 @@ use LaravelLang\Exceptions\SourcePathException;
 use LaravelLang\Filesystem\Filesystem;
 use LaravelLang\Filesystem\Processors\JsonProcessor;
 use LaravelLang\Filesystem\Processors\PhpProcessor;
+use LaravelLang\Filesystem\ProjectPath;
 use Symfony\Component\Finder\SplFileInfo;
 use Symfony\Component\Process\Process;
 
@@ -114,6 +115,41 @@ test('reports a write failure when the destination directory is read-only', func
     }
 });
 
+test('preserves the original if a temporary file disappears during preparation', function (): void {
+    if (PHP_OS_FAMILY === 'Windows') {
+        $this->markTestSkipped('This test requires POSIX file permissions.');
+    }
+
+    $disk = new BaseFilesystem;
+    $root = storage_path('mona-filesystem-' . bin2hex(random_bytes(8)));
+    $file = "$root/messages.txt";
+    $disk->makeDirectory($root);
+    $disk->put($file, 'Original');
+
+    app()->instance(ProjectPath::class, new class ($disk) extends ProjectPath {
+        public function __construct(protected BaseFilesystem $disk) {}
+
+        public function resolve(string $path, ?string $within = null): string
+        {
+            $resolved = parent::resolve($path, $within);
+
+            if ($within !== null && str_starts_with(basename($resolved), '.mona-') && is_file($resolved)) {
+                $this->disk->delete($resolved);
+            }
+
+            return $resolved;
+        }
+    });
+
+    try {
+        expect(fn () => app(Filesystem::class)->store($file, 'New'))->toThrow(FileWriteException::class)
+            ->and($disk->get($file))->toBe('Original')
+            ->and($disk->glob("$root/.mona-*.tmp"))->toBe([]);
+    } finally {
+        $disk->deleteDirectory($root);
+    }
+});
+
 test('rejects listing and creating files when the parent cannot be inspected', function (): void {
     if (PHP_OS_FAMILY === 'Windows') {
         $this->markTestSkipped('This test requires POSIX directory permissions.');
@@ -137,9 +173,42 @@ test('rejects listing and creating files when the parent cannot be inspected', f
         expect(fn () => $filesystem->globIn($root, '*.txt'))->toThrow(PathSearchException::class)
             ->and(fn () => $filesystem->store($path, 'Fixture'))->toThrow(SourcePathException::class)
             ->and($disk->exists($path))->toBeFalse();
+
+        expect(chmod($root, 0o755))->toBeTrue();
+        $disk->put($path, 'Original');
+        expect(chmod($root, 0o444))->toBeTrue();
+
+        expect(fn () => $filesystem->store($path, 'New'))->toThrow(SourcePathException::class);
+        expect(chmod($root, 0o755))->toBeTrue();
+        expect($disk->get($path))->toBe('Original');
     } finally {
         chmod($root, 0o755);
         $disk->deleteDirectory($root);
+    }
+});
+
+test('rejects relative paths when the current directory no longer exists', function (): void {
+    if (PHP_OS_FAMILY === 'Windows') {
+        $this->markTestSkipped('Windows keeps the current directory open.');
+    }
+
+    $cwd       = getcwd();
+    $directory = storage_path('mona-filesystem-' . bin2hex(random_bytes(8)));
+    $disk      = new BaseFilesystem;
+    $disk->makeDirectory($directory);
+
+    try {
+        expect(chdir($directory))->toBeTrue();
+        expect(rmdir($directory))->toBeTrue();
+
+        expect(fn () => app(Filesystem::class)->fromString('messages.txt'))
+            ->toThrow(SourcePathException::class, 'Unable to resolve the current working directory.');
+    } finally {
+        if ($cwd !== false) {
+            chdir($cwd);
+        }
+
+        $disk->deleteDirectory($directory);
     }
 });
 
@@ -245,7 +314,16 @@ test('reads an alias of an in-project dictionary and skips linked directory cycl
 
         expect($filesystem->fromJson("$alias/messages.json", within: $tree))->toBe(['message' => 'Fixture'])
             ->and(array_map(static fn (SplFileInfo $file): string => $file->getRelativePathname(), $filesystem->files($tree)))
-            ->toBe(['messages.json']);
+            ->toBe(['messages.json'])
+            ->and(Filesystem::isLink("$alias/"))->toBeTrue()
+            ->and(Filesystem::isLink("$tree/"))->toBeFalse()
+            ->and(Filesystem::isLink("$tree/./"))->toBeFalse()
+            ->and(Filesystem::isLink("$tree/missing/"))->toBeFalse();
+
+        $filesystem->ensureDelete("$alias/");
+
+        expect($disk->exists($alias))->toBeFalse()
+            ->and($disk->exists("$tree/messages.json"))->toBeTrue();
     } finally {
         unlinkFilesystemTestDirectory($disk, $cycle);
         unlinkFilesystemTestDirectory($disk, $alias);

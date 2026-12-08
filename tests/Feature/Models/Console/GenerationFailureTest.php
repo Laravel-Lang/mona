@@ -6,9 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
+use LaravelLang\Exceptions\ModelGenerationException;
 use LaravelLang\Exceptions\SourcePathException;
+use LaravelLang\Filesystem\Filesystem as MonaFilesystem;
 use LaravelLang\Filesystem\ProjectPath;
 use LaravelLang\Models\Eloquent\Translation;
+use LaravelLang\Models\Generators\MigrationGenerator;
 use Symfony\Component\Process\Process;
 
 use function Pest\Laravel\artisan;
@@ -210,6 +213,32 @@ test('generation keeps column names literal in generated PHP', function (): void
         expect(Artisan::call('make:model-translation', ['model' => $model, '--columns' => $columns]))->toBe(0, Artisan::output())
             ->and((new $translation)->getFillable())->toBe(['locale', ...$columns])
             ->and($files->files($path . '/database/migrations'))->toHaveCount(1);
+    });
+});
+
+test('generation rejects a suffix that is not a PHP class name before writing artifacts', function (): void {
+    withFailingGenerationFixture('InvalidModelSuffix', function (Filesystem $files, string $path, string $source, string $model, string $original): void {
+        config(['localization_models.suffix' => 'Draft!']);
+
+        artisan('make:model-translation', ['model' => $model, '--columns' => ['title']])
+            ->expectsOutputToContain('Invalid translation model name [InvalidModelSuffixDraft!]')
+            ->assertFailed()
+            ->run();
+
+        expect($files->get($source))->toBe($original)
+            ->and($files->files("$path/models", hidden: true))->toHaveCount(1)
+            ->and($files->files("$path/database/migrations", hidden: true))->toBeEmpty()
+            ->and("$path/helpers")->not->toBeDirectory();
+    });
+});
+
+test('direct migration generation rejects unsupported table names before writing', function (): void {
+    withFailingGenerationFixture('InvalidMigrationSuffix', function (Filesystem $files, string $path, string $source, string $model): void {
+        config(['localization_models.suffix' => 'Draft!']);
+        $generator = new MigrationGenerator($model, ['title'], app(MonaFilesystem::class));
+
+        expect($generator->generate(...))->toThrow(ModelGenerationException::class, 'Invalid translation table name')
+            ->and($files->files("$path/database/migrations", hidden: true))->toBeEmpty();
     });
 });
 
