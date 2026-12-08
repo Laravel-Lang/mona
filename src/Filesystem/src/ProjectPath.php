@@ -132,25 +132,9 @@ class ProjectPath
 
         $path = $this->normalize($path);
 
-        if (PHP_OS_FAMILY === 'Windows') {
-            $segments = preg_replace('~^[a-z]:/~i', '', $path);
+        $absolute = PHP_OS_FAMILY === 'Windows' ? WindowsPath::isAbsolute($path) : str_starts_with($path, '/');
 
-            foreach (explode('/', (string) $segments) as $segment) {
-                if ($segment !== '.' && $segment !== '..'
-                                     && (preg_match('~[<>:"|?*\x00-\x1f]|[. ]$~', $segment)
-                        || preg_match('~^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³]) *(?:\.|$)~iu', $segment))) {
-                    throw SourcePathException::unsafeRelativePath($path);
-                }
-            }
-
-            if (preg_match('~^[a-z]:/|^//[^/]+/[^/]+~i', $path)) {
-                return $path;
-            }
-
-            if (str_starts_with($path, '/')) {
-                throw SourcePathException::unsafeRelativePath($path);
-            }
-        } elseif (str_starts_with($path, '/')) {
+        if ($absolute) {
             return $path;
         }
 

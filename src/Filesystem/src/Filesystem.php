@@ -23,6 +23,7 @@ use function mb_strtolower;
 use function pathinfo;
 use function realpath;
 use function rtrim;
+use function str_ends_with;
 use function str_replace;
 use function strcasecmp;
 
@@ -204,7 +205,7 @@ readonly class Filesystem
 
         $link = is_link($path);
 
-        if ($link || PHP_OS_FAMILY !== 'Windows') {
+        if ($link || (PHP_OS_FAMILY !== 'Windows' && ! str_ends_with($path, '/'))) {
             return $link;
         }
 
@@ -215,7 +216,7 @@ readonly class Filesystem
             return false;
         }
 
-        // NTFS junctions can resolve to a different path even when is_link() is false.
+        // A junction or a directory symlink with a trailing slash can hide from is_link().
         $parent = realpath($parentPath);
         $target = realpath($path);
 
@@ -223,10 +224,9 @@ readonly class Filesystem
             return false;
         }
 
-        $expected = rtrim(str_replace('\\', '/', $parent), '/') . '/' . $name;
-        $actual   = str_replace('\\', '/', $target);
+        $expected = rtrim($parent, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $name;
 
-        return strcasecmp($actual, $expected) !== 0;
+        return PHP_OS_FAMILY === 'Windows' ? strcasecmp($target, $expected) !== 0 : $target !== $expected;
     }
 
     /**
@@ -322,6 +322,10 @@ readonly class Filesystem
     public function ensureDelete(string $path): void
     {
         if ($this->paths !== null) {
+            if (basename($path) !== '') {
+                $path = rtrim($path, PHP_OS_FAMILY === 'Windows' ? '/\\' : '/');
+            }
+
             (new DirectoryRemoval($this->filesystem, $this->paths))->remove($path, removeFile: true);
 
             return;
