@@ -11,7 +11,7 @@ Fork the [Mona repository](https://github.com/Laravel-Lang/mona) and open your p
 2. Open `src/Library/locales/<locale>/default.json`. Edit the value of the English phrase or add the entry if it is missing. Use the exact source value as the JSON key, including for phrases from a PHP file.
 3. Keep placeholders such as `:count`, `:other`, and `:attribute` in the translated value. Tests compare each placeholder's name and number of occurrences, ignoring case and order. For an inline validation message, use the same source key in `inline.json` and replace the `:attribute` placeholder with wording that avoids naming the field. Preserve any other placeholders and plural forms.
 4. If a translation intentionally matches the English phrase, add the phrase to the locale's `_settings.json` under `excludes`. Toolkit uses this list when generating translation status.
-5. Open a pull request with the locale code in the title, such as `[fr]: Updated validation messages`.
+5. Open a pull request.
 
 If you find a typo in a source phrase from an upstream project, report it there so the source and its lookup key can be updated together.
 

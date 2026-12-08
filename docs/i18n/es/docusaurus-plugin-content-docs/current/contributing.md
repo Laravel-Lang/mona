@@ -11,7 +11,7 @@ Crea un fork del [repositorio Mona](https://github.com/Laravel-Lang/mona) y abre
 2. Abre `src/Library/locales/<locale>/default.json`. Edita el valor de la frase en inglés o añade una entrada si no existe. Usa el valor exacto de origen como clave JSON, incluso para las frases en archivos PHP.
 3. Conserva marcadores de posición como `:count`, `:other` y `:attribute` en la traducción. Las pruebas comparan el nombre y el número de apariciones de cada marcador sin tener en cuenta el orden ni la distinción entre mayúsculas y minúsculas. Para un mensaje de validación en línea, usa la misma clave de origen en `inline.json` y sustituye `:attribute` por una redacción que prescinda del nombre del campo. Conserva los demás marcadores y las formas plurales.
 4. Si una traducción coincide intencionalmente con la frase en inglés, agrega la frase a `excludes` en el archivo `_settings.json` de la configuración regional. Toolkit usa esta lista al generar el estado de las traducciones.
-5. Abre una solicitud de cambios con el código de configuración regional en el título, por ejemplo `[fr]: Updated validation messages`.
+5. Abre una solicitud de cambios.
 
 Si encuentras un error de escritura en una frase de un proyecto del que provienen las traducciones, infórmalo allí para que la frase original y su clave de búsqueda se puedan actualizar juntas.
 
