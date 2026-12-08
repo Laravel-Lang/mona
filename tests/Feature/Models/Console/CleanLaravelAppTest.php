@@ -20,7 +20,6 @@ function withCleanModelApplication(Closure $scenario): void
         $files->ensureDirectoryExists($path . '/database');
         $files->ensureDirectoryExists($path . '/vendor/composer');
         $files->copyDirectory($project . '/src/Models', $path . '/vendor/laravel-lang/models');
-        $files->copyDirectory($project . '/src/Config', $path . '/vendor/laravel-lang/config');
 
         // Discover providers from the split package manifests using the installed test dependencies.
         $packages = array_map(
@@ -34,7 +33,6 @@ function withCleanModelApplication(Closure $scenario): void
             $loader = require getenv('MONA_TEST_AUTOLOAD');
             $loader->addPsr4('App\\', dirname(__DIR__) . '/app');
             $loader->setPsr4('LaravelLang\\Models\\', __DIR__ . '/laravel-lang/models/src');
-            $loader->setPsr4('LaravelLang\\Config\\', __DIR__ . '/laravel-lang/config/src');
             PHP);
 
         $database = $path . '/database/database.sqlite';

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
+use LaravelLang\Filesystem\TranslationLoader;
 
 use function LaravelLang\Routes\localizedRoute;
 
@@ -31,6 +32,12 @@ try {
 
     if ($app['translator']->get('Mona package smoke test') !== 'Fallback translation') {
         throw new RuntimeException('The registered JSON fallback provider did not return the fallback translation.');
+    }
+
+    $loader = $app['translation.loader'];
+
+    if (! $loader instanceof TranslationLoader || $app['translator']->getLoader() !== $loader) {
+        throw new RuntimeException('The translator did not use the protected Laravel loader binding.');
     }
 
     $kernel->terminate($request, $response);

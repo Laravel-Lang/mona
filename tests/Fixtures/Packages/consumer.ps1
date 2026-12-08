@@ -43,12 +43,17 @@ try {
 <?php
 
 use Illuminate\Foundation\Application;
+use LaravelLang\Filesystem\TranslationLoader;
 
-return Application::configure(dirname(__DIR__))
+$app = Application::configure(dirname(__DIR__))
     ->withRouting(web: __DIR__ . '/../routes/web.php')
     ->withMiddleware()
     ->withExceptions()
     ->create();
+
+TranslationLoader::protect($app);
+
+return $app;
 '@ | Set-Content -Encoding utf8 bootstrap/app.php
 
     @'

@@ -26,7 +26,7 @@ class WorkbenchServiceProvider extends ServiceProvider
     protected function setDatabasePath(): void
     {
         $path = $this->app->joinPaths(
-            $this->app->databasePath(),
+            $this->app->basePath('database'),
             $this->parallelToken()
         );
 
@@ -36,7 +36,7 @@ class WorkbenchServiceProvider extends ServiceProvider
     protected function setLangPath(): void
     {
         $path = $this->app->joinPaths(
-            $this->app->langPath(),
+            $this->app->basePath('lang'),
             $this->parallelToken()
         );
 

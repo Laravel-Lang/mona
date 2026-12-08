@@ -16,12 +16,10 @@ test('cached localized routes reserve locale slugs and preserve the query, metho
         $files->ensureDirectoryExists($path . '/lang/de');
         $files->copy($project . '/tests/Fixtures/Models/LaravelApp/artisan', $path . '/artisan');
         $files->ensureDirectoryExists($path . '/vendor');
-        $files->copyDirectory($project . '/src/Config', $path . '/vendor/mona-config');
         $files->copyDirectory($project . '/src/LocaleNames', $path . '/vendor/mona-locale-names');
         $files->put($path . '/vendor/autoload.php', <<<'PHP'
             <?php
             $loader = require getenv('MONA_TEST_AUTOLOAD');
-            $loader->setPsr4('LaravelLang\\Config\\', __DIR__ . '/mona-config/src');
             $loader->setPsr4('LaravelLang\\LocaleNames\\', __DIR__ . '/mona-locale-names/src');
             return $loader;
             PHP);

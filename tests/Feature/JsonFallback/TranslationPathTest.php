@@ -6,7 +6,13 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Translation\TranslationServiceProvider;
 use LaravelLang\Exceptions\SourcePathException;
+use LaravelLang\Filesystem\TranslationLoader;
+use LaravelLang\Locales\Facades\Locales;
 use Symfony\Component\Process\Process;
+
+beforeEach(function (): void {
+    TranslationLoader::protect(app());
+});
 
 test('reads registered module PHP and JSON translations inside the project', function (bool $useDefaultProvider): void {
     if ($useDefaultProvider) {
@@ -22,13 +28,20 @@ test('reads registered module PHP and JSON translations inside the project', fun
         File::put("$module/fr/nested/messages.php", '<?php return ["label" => "Nested PHP"];');
         File::put("$module/fr.json", '{"Module label":"Module JSON"}');
 
-        Lang::addNamespace('test-module', $module);
+        app('translation.loader')->addNamespace('test-module', $module);
         Lang::addPath($module);
 
-        expect(__('test-module::messages.label', locale: 'fr'))->toBe('Module PHP')
+        expect(Lang::getLoader())->toBeInstanceOf(TranslationLoader::class)
+            ->toBe(app('translation.loader'))
+            ->and(__('test-module::messages.label', locale: 'fr'))->toBe('Module PHP')
             ->and(Lang::get('nested/messages.label', locale: 'fr'))->toBe('Nested PHP')
             ->and(Lang::get('Module label', locale: 'fr'))->toBe('Module JSON')
             ->and(Lang::get('Welcome: :name', ['name' => 'Mona'], 'fr'))->toBe('Welcome: Mona');
+
+        Locales::reload();
+
+        expect(__('test-module::messages.label', locale: 'fr'))->toBe('Module PHP')
+            ->and(__('Module label', locale: 'fr'))->toBe('Module JSON');
     } finally {
         File::deleteDirectory($module);
     }
