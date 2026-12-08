@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LaravelLang\Models\Services;
 
+use Illuminate\Support\Facades\File;
 use LaravelLang\Exceptions\ModelGenerationException;
 use LaravelLang\Exceptions\SourcePathException;
 use LaravelLang\Filesystem\Filesystem;
@@ -29,7 +30,6 @@ use function rename;
 use function str_replace;
 use function strlen;
 use function umask;
-use function unlink;
 
 class ModelGenerationService
 {
@@ -118,7 +118,7 @@ class ModelGenerationService
     protected static function rollBack(ProjectPath $paths, string $path, string $contents): bool
     {
         try {
-            return static::read($paths, $path) === $contents && @unlink(static::target($paths, $path));
+            return static::read($paths, $path) === $contents && File::delete(static::target($paths, $path));
         } catch (ModelGenerationException|SourcePathException) {
             return false;
         }
@@ -130,7 +130,7 @@ class ModelGenerationService
             $path = static::target($paths, $temporary);
 
             if (is_file($path)) {
-                @unlink($path);
+                File::delete($path);
             }
         } catch (ModelGenerationException|SourcePathException) {
             // The temporary path no longer resolves to a regular project file.
