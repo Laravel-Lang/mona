@@ -9,19 +9,9 @@ Exécutez les commandes Artisan à la racine de l’application. `lang_path()` i
 
 Pour publier dans le répertoire de traduction d’un module situé dans le projet, sélectionnez-le avec `useLangPath()` dans l’application Laravel qui exécute Artisan. Enregistrez l’espace de noms du module pour lire les traductions dans ce répertoire.
 
-Mona limite ses opérations sur les fichiers dans Laravel au répertoire réel de `base_path()`. Les répertoires de traduction de l’application et des modules enregistrés, ainsi que les sources Composer, doivent se trouver physiquement dans le projet. Le Publisher conserve ses verrous dans `storage_path('app/framework')`.
+Mona limite ses propres opérations sur les fichiers dans Laravel au répertoire réel de `base_path()`. Les répertoires de traduction et les sources Composer utilisés par Mona doivent se trouver physiquement dans le projet, y compris les cibles des liens symboliques et des jonctions Windows. Le Publisher conserve ses verrous dans `storage_path('app/framework')`.
 
-Dans le fichier `bootstrap/app.php` existant, affectez le résultat de `create()` à `$app`. Avant de le retourner, activez la vérification des chemins des traductions PHP et JSON lues par le chargeur de fichiers par défaut de Laravel. La vérification résout les liens symboliques et les jonctions Windows.
-
-```php
-\LaravelLang\Filesystem\TranslationLoader::protect($app);
-
-return $app;
-```
-
-Utilisez cette configuration avec le traducteur de Laravel ou le repli JSON de Mona. Avec le chargeur de fichiers par défaut, ces vérifications couvrent `__()`, `Lang` et l’utilisation directe de `translation.loader`.
-
-PHP exécute les fichiers de traduction avec les droits du processus de l’application. Utilisez des fichiers de traduction PHP de confiance et configurez l’isolation du processus lors du déploiement. Les chargeurs de traduction personnalisés appliquent leur propre politique d’accès aux fichiers.
+PHP exécute les fichiers de traduction avec les droits du processus de l’application. Utilisez des fichiers de traduction PHP de confiance et configurez l’isolation du processus lors du déploiement.
 
 ## Ajouter des langues {#add-locales}
 

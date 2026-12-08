@@ -9,19 +9,9 @@ Führe die Artisan-Befehle im Stammverzeichnis der Anwendung aus. `lang_path()` 
 
 Wähle mit `useLangPath()` in der Laravel-Anwendung, die Artisan ausführt, das eigene Übersetzungsverzeichnis des Moduls innerhalb des Projekts als Veröffentlichungsziel aus. Registriere den Namespace des Moduls, um Übersetzungen aus diesem Verzeichnis zu laden.
 
-Mona beschränkt seine Dateivorgänge in Laravel auf das tatsächliche Verzeichnis von `base_path()`. Die Übersetzungsverzeichnisse der Anwendung und registrierter Module sowie Composer-Quellen müssen sich physisch im Projekt befinden. Der Publisher verwaltet seine Sperren in `storage_path('app/framework')`.
+Mona beschränkt seine eigenen Dateivorgänge in Laravel auf das tatsächliche Verzeichnis von `base_path()`. Die von Mona verwendeten Übersetzungsverzeichnisse und Composer-Quellen müssen sich physisch im Projekt befinden. Das gilt auch für die Ziele symbolischer Links und Windows-Verzeichnisverknüpfungen. Der Publisher verwaltet seine Sperren in `storage_path('app/framework')`.
 
-Weise das Ergebnis von `create()` in der vorhandenen Datei `bootstrap/app.php` der Variablen `$app` zu. Aktiviere vor der Rückgabe die Pfadprüfung für PHP- und JSON-Übersetzungen, die der Standard-Dateiloader von Laravel lädt. Die Prüfung löst symbolische Links und Windows-Verzeichnisverknüpfungen auf.
-
-```php
-\LaravelLang\Filesystem\TranslationLoader::protect($app);
-
-return $app;
-```
-
-Verwende diese Einrichtung sowohl mit dem Übersetzungsdienst von Laravel als auch mit dem JSON-Fallback von Mona. Mit dem Standard-Dateiloader gelten die Prüfungen für `__()`, `Lang` und die direkte Verwendung von `translation.loader`.
-
-PHP führt Übersetzungsdateien mit den Rechten des Anwendungsprozesses aus. Verwende vertrauenswürdige PHP-Übersetzungsdateien und konfiguriere die Prozessisolierung bei der Bereitstellung. Eigene Übersetzungs-Loader setzen ihre Dateizugriffsregeln selbst durch.
+PHP führt Übersetzungsdateien mit den Rechten des Anwendungsprozesses aus. Verwende vertrauenswürdige PHP-Übersetzungsdateien und konfiguriere die Prozessisolierung bei der Bereitstellung.
 
 ## Locales hinzufügen {#add-locales}
 

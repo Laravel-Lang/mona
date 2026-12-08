@@ -9,19 +9,9 @@ Execute os comandos Artisan na raiz da aplicação. `lang_path()` indica o diret
 
 Para publicar no diretório de traduções de um módulo dentro do projeto, selecione-o com `useLangPath()` na aplicação Laravel que executa o Artisan. Registre o namespace do módulo para ler as traduções desse diretório.
 
-O Mona limita suas operações de arquivo no Laravel ao diretório real de `base_path()`. Mantenha os diretórios de tradução da aplicação e dos módulos registrados e as fontes do Composer fisicamente dentro do projeto. O Publisher mantém seus bloqueios em `storage_path('app/framework')`.
+O Mona limita suas próprias operações de arquivo no Laravel ao diretório real de `base_path()`. Mantenha os diretórios de tradução e as fontes do Composer usados pelo Mona fisicamente dentro do projeto, incluindo os destinos de links simbólicos e junções do Windows. O Publisher mantém seus bloqueios em `storage_path('app/framework')`.
 
-No arquivo `bootstrap/app.php` existente, atribua o resultado de `create()` a `$app`. Antes de retorná-lo, ative a verificação de caminhos para as traduções PHP e JSON que o carregador de arquivos padrão do Laravel lê. A verificação resolve links simbólicos e junções do Windows.
-
-```php
-\LaravelLang\Filesystem\TranslationLoader::protect($app);
-
-return $app;
-```
-
-Use essa configuração tanto com o tradutor do Laravel quanto com o fallback de JSON do Mona. Com o carregador de arquivos padrão, as verificações abrangem `__()`, `Lang` e o uso direto de `translation.loader`.
-
-O PHP executa os arquivos de tradução com as permissões do processo da aplicação. Use arquivos de tradução PHP confiáveis e configure o isolamento do processo na implantação. Carregadores de tradução personalizados aplicam sua própria política de acesso a arquivos.
+O PHP executa os arquivos de tradução com as permissões do processo da aplicação. Use arquivos de tradução PHP confiáveis e configure o isolamento do processo na implantação.
 
 ## Adicionar localidades {#add-locales}
 

@@ -9,19 +9,9 @@ Artisan komutlarını uygulamanın kök dizininde çalıştırın. `lang_path()`
 
 Proje içindeki bir modülün kendi çeviri dizinine yayımlamak için Artisan’ı çalıştıran Laravel uygulamasında bu dizini `useLangPath()` ile seçin. Çevirileri bu dizinden okumak için modülün ad alanını kaydedin.
 
-Mona, Laravel içindeki dosya işlemlerini `base_path()` tarafından çözümlenen gerçek dizinle sınırlar. Uygulamanın ve kayıtlı modüllerin çeviri dizinleri ile Composer kaynakları fiziksel olarak proje içinde bulunmalıdır. Publisher kilitlerini `storage_path('app/framework')` altında tutar.
+Mona, Laravel içinde kendi gerçekleştirdiği dosya işlemlerini `base_path()` tarafından çözümlenen gerçek dizinle sınırlar. Mona’nın kullandığı çeviri dizinleri ve Composer kaynakları fiziksel olarak proje içinde bulunmalıdır. Bu kural, sembolik bağlantıların ve Windows dizin bağlantılarının hedefleri için de geçerlidir. Publisher kilitlerini `storage_path('app/framework')` altında tutar.
 
-Mevcut `bootstrap/app.php` dosyasında `create()` sonucunu `$app` değişkenine atayın. Bu değeri döndürmeden önce Laravel’in varsayılan dosya yükleyicisinin okuduğu PHP ve JSON çevirileri için yol denetimini etkinleştirin. Denetim, sembolik bağlantıları ve Windows dizin bağlantılarını çözümler.
-
-```php
-\LaravelLang\Filesystem\TranslationLoader::protect($app);
-
-return $app;
-```
-
-Bu kurulumu hem Laravel’in çeviri hizmetiyle hem de Mona’nın JSON yedek çeviri özelliğiyle kullanın. Varsayılan dosya yükleyicisiyle denetimler `__()`, `Lang` ve `translation.loader` hizmetinin doğrudan kullanımını kapsar.
-
-PHP, çeviri dosyalarını uygulama sürecinin izinleriyle çalıştırır. Güvenilir PHP çeviri dosyaları kullanın ve dağıtım sırasında süreç yalıtımını yapılandırın. Özel çeviri yükleyicileri kendi dosya erişim ilkelerini uygular.
+PHP, çeviri dosyalarını uygulama sürecinin izinleriyle çalıştırır. Güvenilir PHP çeviri dosyaları kullanın ve dağıtım sırasında süreç yalıtımını yapılandırın.
 
 ## Yerel ayar ekleme {#add-locales}
 
