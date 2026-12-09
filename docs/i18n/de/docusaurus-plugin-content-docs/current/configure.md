@@ -13,7 +13,7 @@ Der Tag `localization` veröffentlicht alle fünf Dateien. Jeder Dateiname ohne 
 
 | Datei | Einstellungen |
 | --- | --- |
-| `localization_main.php` | Übersetzungsstile, Aliasse und Veröffentlichungsfilter |
+| `localization_main.php` | Übersetzungsstile, Schlüssel für Validierungsattribute, Aliasse und Veröffentlichungsfilter |
 | `localization_punctuation.php` | Intelligente Zeichensetzung und sprachspezifische Anführungszeichen |
 | `localization_routes.php` | [Routennamen, Locale-Quellen und Middleware](./routes.md) |
 | `localization_models.php` | [Suffix für Übersetzungsmodelle, Filter und Generatorpfade](./models.md) |
@@ -36,6 +36,16 @@ Wenn du ein Plugin installiert hast, das `john` bereitstellt, setze den Stil in 
 Wenn du `php artisan lang:update` ausführst, führt der Publisher die Stildateien für jede installierte Locale zusammen. Für jeden Textbaustein gilt zuerst `john`, sofern der Stil den Textbaustein enthält, dann `informal` und schließlich `default`. Ein französisches Paket kann beispielsweise einen Textbaustein in `locales/fr/john.json` überschreiben, während Deutsch für denselben Textbaustein `locales/de/informal.json` oder `locales/de/default.json` verwendet. Der Publisher wendet diese Reihenfolge getrennt auf die gemeinsame Library und das Paket an, aus dem die Datei stammt. Für diese Datei hat ein passender Textbaustein aus dem Paket Vorrang vor dem Eintrag in der Library.
 
 Mit der Standardeinstellung `['default']` verwendet Mona die üblichen Validierungsmeldungen. Der Stil `inline` enthält allgemeine Validierungsmeldungen wie „Dieses Feld muss akzeptiert werden.“ Setze `styles` in `config/localization_main.php` auf `['default', 'inline']`, um diesen Stil zu aktivieren. Wenn `default` in der Liste fehlt, setzt der Publisher den Eintrag an den Anfang.
+
+## Schlüssel für Validierungsattribute {#dotted-validation-attributes}
+
+Standardmäßig (`false`) wandelt der Publisher Schlüssel mit Punkten im `attributes`-Array auf oberster Ebene von `validation.php` in verschachtelte Arrays um. Ergänze den folgenden Eintrag in `config/localization_main.php`, damit `php artisan lang:update` ein flaches Array mit Schlüsseln in Punktnotation speichert.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Der Publisher speichert auch vorhandene verschachtelte Attributbezeichnungen mit Schlüsseln in Punktnotation. So können die Bezeichnungen für `meta_data.hq` und `meta_data.hq.city` nebeneinander bestehen, und der Publisher aktualisiert weiterhin die Übersetzungen der Validierungsregeln.
 
 ## Locale-Aliasse {#locale-aliases}
 

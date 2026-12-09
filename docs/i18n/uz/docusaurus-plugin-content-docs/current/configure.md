@@ -13,7 +13,7 @@ php artisan vendor:publish --tag=localization_main
 
 | Fayl | Sozlamalar |
 | --- | --- |
-| `localization_main.php` | Tarjima uslublari, muqobil nomlar va nashr filtrlari |
+| `localization_main.php` | Tarjima uslublari, tekshiruv atributlari formati, muqobil nomlar va nashr filtrlari |
 | `localization_punctuation.php` | Aqlli punktuatsiya va lokalga xos qo‘shtirnoqlar |
 | `localization_routes.php` | [Marshrut nomlari, lokal manbalari va middleware](./routes.md) |
 | `localization_models.php` | [Tarjima modeli suffiksi, filtrlash va generator yo‘llari](./models.md) |
@@ -36,6 +36,16 @@ Tarjima uslubi tanlangan iboralar ifodasini o‘zgartiradigan nomlangan lug‘at
 `php artisan lang:update` buyrug‘ini bajarganingizda, Publisher har bir o‘rnatilgan lokal uchun uslub fayllarini birlashtiradi. Har bir ibora avval `john` lug‘atidan qidiriladi. U yerda topilmasa, `informal`, unda ham bo‘lmasa, `default` qo‘llanadi. Masalan, fransuz tili paketi `locales/fr/john.json` faylida bir iborani almashtirishi, nemis tili esa ayni ibora uchun `locales/de/informal.json` yoki `locales/de/default.json` faylidan foydalanishi mumkin. Publisher bu tartibni umumiy Library lug‘atiga va faylni taqdim etayotgan paketga alohida qo‘llaydi. Mazkur fayl uchun paketdagi mos ibora Library yozuvidan ustun turadi.
 
 `styles` sozlamasining standart qiymati `['default']` bo‘lib, bunda odatdagi tekshiruv xabarlari ishlatiladi. `inline` uslubi «Bu maydon qabul qilinishi kerak» kabi maydon nomi ko‘rsatilmagan umumiy tekshiruv xabarlarini beradi. Bu uslubni yoqish uchun `config/localization_main.php` faylida `styles` qiymatini `['default', 'inline']` qilib belgilang. Ro‘yxatda `default` bo‘lmasa, Publisher uni boshiga qo‘shadi.
+
+## Tekshiruv atributlari formati {#dotted-validation-attributes}
+
+Standart qiymat `false` bo‘lganda Publisher `validation.php` faylining yuqori darajasidagi `attributes` bo‘limida nuqtali kalitlarni ichma-ich massivlarga aylantiradi. Kalitlarni nuqtali shaklda saqlash uchun `config/localization_main.php` fayliga shu sozlamani qo‘shing.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Sozlama yoqilganda `php artisan lang:update` mavjud ichma-ich atributlarni ham nuqtali kalitlarga aylantirib, `attributes` bo‘limini tekis massiv sifatida saqlaydi. Shu tariqa `meta_data.hq` va `meta_data.hq.city` uchun alohida nomlarni saqlab, tekshiruv qoidalari tarjimalarini yangilashda davom etishingiz mumkin.
 
 ## Lokallarning muqobil nomlari {#locale-aliases}
 

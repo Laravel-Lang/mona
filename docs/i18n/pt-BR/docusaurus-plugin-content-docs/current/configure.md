@@ -13,7 +13,7 @@ A tag `localization` publica os cinco arquivos. Cada nome de arquivo sem `.php` 
 
 | Arquivo | Configurações |
 | --- | --- |
-| `localization_main.php` | Estilos de tradução, aliases e filtros de publicação |
+| `localization_main.php` | Estilos de tradução, formato dos atributos de validação, aliases e filtros de publicação |
 | `localization_punctuation.php` | Pontuação tipográfica e aspas específicas de cada localidade |
 | `localization_routes.php` | [Nomes de rotas, origens da localidade e middleware](./routes.md) |
 | `localization_models.php` | [Sufixo de modelos de tradução, filtros e caminhos do gerador](./models.md) |
@@ -36,6 +36,16 @@ Depois de instalar um plugin que fornece `john`, coloque esse estilo por último
 Ao executar `php artisan lang:update`, o Publisher mescla os arquivos de estilo de cada localidade instalada. Para cada frase, `john` tem prioridade se contiver a frase, seguido de `informal` e depois de `default`. Por exemplo, um pacote de francês pode substituir uma frase em `locales/fr/john.json`, enquanto o alemão usa `locales/de/informal.json` ou `locales/de/default.json` para essa mesma frase. O Publisher aplica a ordem separadamente à Library compartilhada e ao pacote que fornece o arquivo. Para esse arquivo, uma frase correspondente no pacote prevalece sobre a entrada da Library.
 
 Com a configuração padrão `['default']`, o Mona usa as mensagens de validação padrão. O estilo `inline` fornece mensagens genéricas de validação, como “This field must be accepted.” Para ativar esse estilo, defina `styles` como `['default', 'inline']` em `config/localization_main.php`. Se você omitir `default` da lista, o Publisher o acrescentará no início.
+
+## Formato dos atributos de validação {#dotted-validation-attributes}
+
+Com o valor padrão `false`, o Publisher expande as chaves com pontos na seção `attributes` de nível superior de `validation.php` em arrays aninhados. Para salvar essas chaves em notação por pontos, adicione esta opção a `config/localization_main.php`.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Com a opção ativada, `php artisan lang:update` converte também os atributos já aninhados em chaves com pontos e salva a seção como um array plano. Assim, os nomes de `meta_data.hq` e `meta_data.hq.city` podem coexistir, e as traduções das regras de validação continuam sendo atualizadas.
 
 ## Aliases de localidades {#locale-aliases}
 

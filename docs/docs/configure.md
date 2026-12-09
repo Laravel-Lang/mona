@@ -13,7 +13,7 @@ The `localization` tag publishes all five files. Each filename without `.php` is
 
 | File | Settings |
 | --- | --- |
-| `localization_main.php` | Translation styles, aliases, and publication filters |
+| `localization_main.php` | Translation styles, validation attribute keys, aliases, and publication filters |
 | `localization_punctuation.php` | Smart punctuation and locale-specific quote marks |
 | `localization_routes.php` | [Route names, locale sources, and middleware](./routes.md) |
 | `localization_models.php` | [Translation model suffix, filtering, and generator paths](./models.md) |
@@ -36,6 +36,16 @@ After you install a plugin that provides `john`, put it last in `config/localiza
 When you run `php artisan lang:update`, Publisher merges the style files for each installed locale. For each phrase, `john` wins if it supplies the phrase, followed by `informal` and then `default`. For example, a French pack can override one phrase in `locales/fr/john.json`, while German uses `locales/de/informal.json` or `locales/de/default.json` for that same phrase. Publisher applies the order separately to the shared Library and the pack contributing the file. For that file, a matching phrase from the pack takes precedence over the Library's entry.
 
 The default setting is `['default']`, which uses standard validation messages. The `inline` style provides generic messages such as “This field must be accepted.” To enable it, set `styles` to `['default', 'inline']` in `config/localization_main.php`. If you omit `default` from the list, Publisher adds it at the beginning.
+
+## Validation attribute keys {#dotted-validation-attributes}
+
+By default (`false`), Publisher expands dotted keys in the top-level `attributes` array of `validation.php` into nested arrays. Add the following entry to `config/localization_main.php` to save a flat array with dotted keys when you run `php artisan lang:update`.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Publisher also converts existing nested labels to dotted keys. Labels for `meta_data.hq` and `meta_data.hq.city` can then coexist, and Publisher continues to update validation rule translations.
 
 ## Locale aliases
 
