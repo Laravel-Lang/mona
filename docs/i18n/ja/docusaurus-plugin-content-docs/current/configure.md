@@ -13,7 +13,7 @@ php artisan vendor:publish --tag=localization_main
 
 | ファイル | 設定内容 |
 | --- | --- |
-| `localization_main.php` | 翻訳スタイル、エイリアス、公開時のフィルター |
+| `localization_main.php` | 翻訳スタイル、バリデーション属性のキー、エイリアス、公開時のフィルター |
 | `localization_punctuation.php` | スマート句読法とロケール固有の引用符 |
 | `localization_routes.php` | [ルート名、ロケールの取得元、ミドルウェア](./routes.md) |
 | `localization_models.php` | [翻訳モデルの接尾辞、フィルタリング、生成先のパス](./models.md) |
@@ -36,6 +36,16 @@ Laravel は最上位の各設定項目をアプリケーションの値で置き
 `php artisan lang:update` を実行すると、Publisher はインストール済みのロケールごとにスタイルのファイルをマージします。各文言について `john` に翻訳があればそれが使われ、続いて `informal`、`default` の順に検索します。たとえば、フランス語パックが `locales/fr/john.json` で 1 つの文言を上書きする一方で、ドイツ語では同じ文言に `locales/de/informal.json` または `locales/de/default.json` が使われます。Publisher は共有の Library と、そのファイルを提供するパックそれぞれに対してこの順序を適用します。そのファイルに同じ文言があれば、パックの翻訳が Library のエントリより優先されます。
 
 既定値は `['default']` で、標準のバリデーションメッセージが使われます。`inline` スタイルは、たとえば「このフィールドを承認してください」のような汎用のバリデーションメッセージを提供します。このスタイルを有効にするには、`config/localization_main.php` の `styles` を `['default', 'inline']` に設定してください。リストに `default` がなければ、Publisher が先頭に追加します。
+
+## バリデーション属性のキー {#dotted-validation-attributes}
+
+既定値の `false` では、Publisher は `validation.php` の最上位にある `attributes` 配列のドット区切りキーを、入れ子の配列に展開します。`php artisan lang:update` の実行時にドット区切りキーを持つフラットな配列として保存するには、`config/localization_main.php` に次の設定を追加してください。
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+既存の入れ子になった属性名もドット区切りキーに変換されます。これにより、`meta_data.hq` と `meta_data.hq.city` の属性名を両方保持でき、バリデーションルールの翻訳も引き続き更新されます。
 
 ## ロケールのエイリアス {#locale-aliases}
 

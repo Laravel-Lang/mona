@@ -13,7 +13,7 @@ La etiqueta `localization` publica los cinco archivos. El nombre de cada archivo
 
 | Archivo | Configuración |
 | --- | --- |
-| `localization_main.php` | Estilos de traducción, alias y filtros de publicación |
+| `localization_main.php` | Estilos de traducción, claves de atributos de validación, alias y filtros de publicación |
 | `localization_punctuation.php` | Puntuación tipográfica y comillas específicas de cada configuración regional |
 | `localization_routes.php` | [Nombres de rutas, fuentes de configuración regional y middleware](./routes.md) |
 | `localization_models.php` | [Sufijo de modelo de traducción, filtrado y rutas del generador](./models.md) |
@@ -36,6 +36,16 @@ Después de instalar un complemento que proporcione `john`, ponlo al final de `c
 Al ejecutar `php artisan lang:update`, Publisher combina los archivos de estilos de cada configuración regional instalada. Para cada frase, prevalece `john` si la contiene, seguido de `informal` y luego de `default`. Por ejemplo, un paquete en francés puede sustituir una frase en `locales/fr/john.json`, mientras que para esa misma frase el alemán usa `locales/de/informal.json` o `locales/de/default.json`. Publisher aplica el orden por separado a Library, que es compartido, y al paquete que aporta el archivo. Para ese archivo, una frase coincidente del paquete tiene prioridad sobre la entrada de Library.
 
 Con la configuración predeterminada `['default']`, Mona usa los mensajes de validación estándar. El estilo `inline` proporciona mensajes de validación genéricos como «Este campo debe aceptarse». Para activar ese estilo, establece `styles` en `['default', 'inline']` en `config/localization_main.php`. Si omites `default`, Publisher lo agrega al principio.
+
+## Claves de atributos de validación {#dotted-validation-attributes}
+
+De forma predeterminada (`false`), Publisher convierte las claves con puntos del arreglo de nivel superior `attributes` de `validation.php` en arreglos anidados. Agrega la siguiente entrada a `config/localization_main.php` para guardar un arreglo plano con claves en notación de puntos al ejecutar `php artisan lang:update`.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Publisher también convierte las etiquetas anidadas existentes en claves con puntos. Así pueden coexistir las etiquetas de `meta_data.hq` y `meta_data.hq.city`, mientras Publisher sigue actualizando las traducciones de las reglas de validación.
 
 ## Alias de configuración regional {#locale-aliases}
 

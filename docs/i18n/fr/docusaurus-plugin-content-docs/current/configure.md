@@ -13,7 +13,7 @@ Le tag `localization` publie les cinq fichiers. Chaque nom de fichier sans l’e
 
 | Fichier | Paramètres |
 | --- | --- |
-| `localization_main.php` | Styles de traduction, alias et filtres de publication |
+| `localization_main.php` | Styles de traduction, clés des attributs de validation, alias et filtres de publication |
 | `localization_punctuation.php` | Ponctuation intelligente et guillemets propres à chaque langue |
 | `localization_routes.php` | [Noms des routes, sources de langue et middlewares](./routes.md) |
 | `localization_models.php` | [Suffixe des modèles de traduction, filtrage et chemins du générateur](./models.md) |
@@ -36,6 +36,16 @@ Après avoir installé un plugin qui fournit le style `john`, placez ce style en
 Lorsque vous exécutez `php artisan lang:update`, le Publisher fusionne les fichiers de styles de chaque langue installée. Pour chaque expression, `john` a la priorité s’il la définit, puis `informal` et enfin `default`. Par exemple, un pack peut redéfinir une expression française dans `locales/fr/john.json`, tandis que l’allemand utilise `locales/de/informal.json` ou `locales/de/default.json` pour la même expression. Le Publisher applique cet ordre séparément à la bibliothèque partagée Library et au pack qui fournit le fichier. Dans ce fichier, l’expression du pack a priorité sur l’entrée correspondante de Library.
 
 Avec le réglage par défaut `['default']`, Mona utilise les messages de validation standard. Le style `inline` fournit des messages de validation génériques, par exemple « Ce champ doit être accepté. » Pour activer ce style, définissez `styles` sur `['default', 'inline']` dans `config/localization_main.php`. Si la liste ne contient pas `default`, le Publisher l’ajoute au début.
+
+## Clés des attributs de validation {#dotted-validation-attributes}
+
+Par défaut (`false`), le Publisher transforme les clés contenant des points dans le tableau `attributes` de premier niveau de `validation.php` en tableaux imbriqués. Ajoutez l’entrée suivante à `config/localization_main.php` pour que `php artisan lang:update` enregistre un tableau à plat avec des clés en notation pointée.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Le Publisher convertit aussi les libellés imbriqués existants en clés en notation pointée. Les libellés de `meta_data.hq` et `meta_data.hq.city` peuvent ainsi coexister, et le Publisher continue de mettre à jour les traductions des règles de validation.
 
 ## Alias de langue {#locale-aliases}
 

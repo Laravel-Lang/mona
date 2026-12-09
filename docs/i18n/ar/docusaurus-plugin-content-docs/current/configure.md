@@ -13,7 +13,7 @@ php artisan vendor:publish --tag=localization_main
 
 | الملف | الإعدادات |
 | --- | --- |
-| `localization_main.php` | أساليب الترجمة والأسماء البديلة ومرشحات النشر |
+| `localization_main.php` | أساليب الترجمة ومفاتيح سمات التحقق والأسماء البديلة ومرشحات النشر |
 | `localization_punctuation.php` | علامات الترقيم الذكية وعلامات الاقتباس الخاصة بكل إعداد محلي |
 | `localization_routes.php` | [أسماء المسارات ومصادر الإعدادات المحلية والبرمجيات الوسيطة](./routes.md) |
 | `localization_models.php` | [لاحقة نموذج الترجمة والتصفية ومسارات المولّد](./models.md) |
@@ -36,6 +36,16 @@ php artisan vendor:publish --tag=localization_main
 عند تشغيل `php artisan lang:update`، تدمج حزمة Publisher ملفات الأساليب لكل إعداد محلي مثبّت. ولكل عبارة، تكون الأولوية لـ `john` إن وردت فيه، ثم `informal`، ثم `default`. مثلًا، يمكن لحزمة فرنسية أن تستبدل عبارة واحدة في `locales/fr/john.json`، بينما تستخدم الألمانية `locales/de/informal.json` أو `locales/de/default.json` للعبارة نفسها. تطبّق Publisher هذا الترتيب بشكل مستقل في Library المشتركة وفي الحزمة التي توفر الملف. وفي هذا الملف، تتقدم العبارة المطابقة في الحزمة على نظيرتها في Library.
 
 الإعداد الافتراضي هو `['default']`، ويستخدم رسائل التحقّق القياسية. يوفّر الأسلوب `inline` رسائل تحقّق عامة مثل «يجب الموافقة على هذا الحقل». لتفعيل هذا الأسلوب، اضبط `styles` على `['default', 'inline']` في `config/localization_main.php`. إذا حذفت `default` من القائمة، تضيفه Publisher في بدايتها.
+
+## مفاتيح سمات التحقق {#dotted-validation-attributes}
+
+افتراضيًا (`false`)، يحوّل Publisher المفاتيح التي تحتوي على نقاط في مصفوفة `attributes` ذات المستوى الأعلى في `validation.php` إلى مصفوفات متداخلة. أضف السطر التالي إلى `config/localization_main.php` لحفظها في مصفوفة مسطّحة بمفاتيح بصيغة النقاط عند تشغيل `php artisan lang:update`.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+يحوّل Publisher أيضًا تسميات السمات المتداخلة الموجودة إلى مفاتيح بصيغة النقاط. وبذلك يمكن الاحتفاظ بتسميتي `meta_data.hq` و`meta_data.hq.city` معًا، ويستمر Publisher في تحديث ترجمات قواعد التحقق.
 
 ## الأسماء البديلة للإعدادات المحلية {#locale-aliases}
 

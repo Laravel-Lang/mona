@@ -13,7 +13,7 @@ php artisan vendor:publish --tag=localization_main
 
 | 文件 | 设置 |
 | --- | --- |
-| `localization_main.php` | 翻译风格、别名和发布筛选规则 |
+| `localization_main.php` | 翻译风格、验证属性格式、别名和发布筛选规则 |
 | `localization_punctuation.php` | 智能标点和特定语言区域的引号 |
 | `localization_routes.php` | [路由名称、语言区域来源和中间件](./routes.md) |
 | `localization_models.php` | [翻译模型后缀、筛选和生成路径](./models.md) |
@@ -36,6 +36,16 @@ Laravel 会用应用中的值覆盖每个顶层配置项。如果修改 `localiz
 运行 `php artisan lang:update` 时，Publisher 会合并每个已安装语言区域的风格文件。对于同一短语，若 `john` 提供了对应译文，则优先采用，其次是 `informal`，最后是 `default`。例如，法语包可在 `locales/fr/john.json` 中覆盖某个短语，而德语的对应短语仍来自 `locales/de/informal.json` 或 `locales/de/default.json`。Publisher 分别对共享的 Library 词典和提供文件的翻译包词典应用这一顺序。对该文件而言，翻译包中匹配的短语优先于 Library 中的条目。
 
 默认设置为 `['default']`，使用标准验证消息。`inline` 风格提供通用的验证消息，例如「此字段必须被接受」。如需启用此风格，请在 `config/localization_main.php` 中将 `styles` 设为 `['default', 'inline']`。如果列表中省略了 `default`，Publisher 会将它补到开头。
+
+## 验证属性格式 {#dotted-validation-attributes}
+
+默认值为 `false`，Publisher 会将 `validation.php` 顶层 `attributes` 中带点的键展开为嵌套数组。如需以点号表示法保存这些键，请在 `config/localization_main.php` 中添加以下设置。
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+启用此设置后，`php artisan lang:update` 会将已有的嵌套属性也转换为带点的键，并将 `attributes` 保存为扁平数组。这样可以为 `meta_data.hq` 和 `meta_data.hq.city` 分别保留显示名称，同时继续更新验证规则的译文。
 
 ## 语言区域别名 {#locale-aliases}
 

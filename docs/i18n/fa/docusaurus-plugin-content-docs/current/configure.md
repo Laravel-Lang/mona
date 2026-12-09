@@ -13,7 +13,7 @@ php artisan vendor:publish --tag=localization_main
 
 | فایل | تنظیمات |
 | --- | --- |
-| `localization_main.php` | سبک‌های ترجمه، نام‌های مستعار و فیلترهای انتشار |
+| `localization_main.php` | سبک‌های ترجمه، کلیدهای ویژگی‌های اعتبارسنجی، نام‌های مستعار و فیلترهای انتشار |
 | `localization_punctuation.php` | نشانه‌گذاری هوشمند و گیومه‌های ویژهٔ هر زبان منطقه‌ای |
 | `localization_routes.php` | [نام مسیرها، منابع زبان منطقه‌ای و میان‌افزارها](./routes.md) |
 | `localization_models.php` | [پسوند مدل ترجمه، فیلترها و مسیرهای تولید فایل](./models.md) |
@@ -36,6 +36,16 @@ Laravel هر تنظیم سطح بالا را با مقدار برنامه جای
 با اجرای `php artisan lang:update`، Publisher فایل‌های سبک هر زبان منطقه‌ای نصب‌شده را ادغام می‌کند. برای هر عبارت، اگر `john` آن را ارائه کند اولویت دارد، سپس `informal` و پس از آن `default`. برای نمونه، بستهٔ فرانسوی می‌تواند عبارتی را در `locales/fr/john.json` عوض کند و همان عبارت در آلمانی از `locales/de/informal.json` یا `locales/de/default.json` خوانده شود. Publisher ترتیب را جداگانه برای Library مشترک و بسته‌ای که فایل را ارائه می‌کند اعمال می‌کند. برای آن فایل، عبارت منطبق از بسته بر مدخل Library اولویت دارد.
 
 با تنظیم پیش‌فرض `['default']`، پیام‌های استاندارد اعتبارسنجی به کار می‌روند. سبک `inline` پیام‌های عمومی اعتبارسنجی مانند «این فیلد باید پذیرفته شود» را ارائه می‌کند. برای فعال کردن این سبک، در `config/localization_main.php` مقدار `styles` را روی `['default', 'inline']` بگذارید. اگر `default` را از فهرست حذف کنید، Publisher آن را به ابتدای فهرست اضافه می‌کند.
+
+## کلیدهای ویژگی‌های اعتبارسنجی {#dotted-validation-attributes}
+
+به‌طور پیش‌فرض (`false`)، Publisher کلیدهای نقطه‌دار آرایهٔ سطح بالای `attributes` در `validation.php` را به آرایه‌های تودرتو تبدیل می‌کند. مدخل زیر را به `config/localization_main.php` اضافه کنید تا `php artisan lang:update` یک آرایهٔ تخت با کلیدهای نقطه‌دار ذخیره کند.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Publisher برچسب‌های تودرتوی موجود را نیز به کلیدهای نقطه‌دار تبدیل می‌کند. بنابراین برچسب‌های `meta_data.hq` و `meta_data.hq.city` می‌توانند هم‌زمان حفظ شوند و Publisher همچنان ترجمه‌های قواعد اعتبارسنجی را به‌روز می‌کند.
 
 ## نام‌های مستعار زبان منطقه‌ای {#locale-aliases}
 

@@ -1067,6 +1067,79 @@ test('publishes the application validation sections after the sorted rules', fun
         ->and(File::getRequire(lang_path('vendor/demo/fr/validation.php')))->toBe($sorted);
 });
 
+test('publishes validation attributes in the configured format', function (bool $dotted): void {
+    if ($dotted) {
+        config()->set('localization_main.dotted_validation_attributes', true);
+    }
+
+    $application = lang_path('fr/validation.php');
+    $vendor      = lang_path('vendor/demo/fr/validation.php');
+    $source      = [
+        'required' => ':attribute is required.',
+        'custom'   => [
+            'attribute-name'        => ['rule-name' => 'custom-message'],
+            'profile.name.required' => 'Enter a profile name.',
+        ],
+        'attributes' => ['meta_data' => ['hq' => ['city' => 'headquarters city']]],
+    ];
+
+    writePublisherPackage('tests/translations', [], [
+        'validation.php'        => '{locale}/validation.php',
+        'vendor/validation.php' => 'vendor/demo/{locale}/validation.php',
+    ], [
+        'source/validation.php'        => $source,
+        'source/vendor/validation.php' => $source,
+    ]);
+
+    $previous = [
+        'required'   => 'Previous rule',
+        'attributes' => [
+            'profile'           => ['name' => 'profile name'],
+            'meta_data.hq.city' => 'previous city',
+            'meta_data.hq'      => 'headquarters',
+        ],
+    ];
+
+    writePublisherFiles([$application => $previous, $vendor => $previous]);
+
+    artisan('lang:update')->assertSuccessful()->run();
+
+    $attributes = $dotted ? [
+        'meta_data.hq'      => 'headquarters',
+        'meta_data.hq.city' => 'headquarters city',
+        'profile.name'      => 'profile name',
+    ] : [
+        'meta_data' => ['hq' => ['city' => 'headquarters city']],
+        'profile'   => ['name' => 'profile name'],
+    ];
+    $custom = ['profile' => ['name' => ['required' => 'Enter a profile name.']]];
+
+    expect(File::getRequire($application))->toBe([
+        'required'   => ':attribute is required.',
+        'custom'     => $custom,
+        'attributes' => $attributes,
+    ])->and(File::getRequire($vendor))->toBe([
+        'attributes' => $attributes,
+        'custom'     => $custom,
+        'required'   => ':attribute is required.',
+    ]);
+
+    if ($dotted) {
+        $validator = Validator::make([], ['meta_data.hq' => ['required'], 'meta_data.hq.city' => ['required']]);
+
+        expect($validator->errors()->getMessages())->toBe([
+            'meta_data.hq'      => ['headquarters is required.'],
+            'meta_data.hq.city' => ['headquarters city is required.'],
+        ]);
+    }
+
+    $content = File::get($application);
+
+    artisan('lang:update')->assertSuccessful()->run();
+
+    expect(File::get($application))->toBe($content);
+})->with(['default format' => false, 'dotted format' => true]);
+
 test('removes the default custom validation message when publishing translations', function (string $directory): void {
     $rules       = ['required' => 'This field is required.'];
     $placeholder = ['attribute-name' => ['rule-name' => 'custom-message']];

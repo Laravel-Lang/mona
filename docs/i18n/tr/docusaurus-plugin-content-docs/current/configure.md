@@ -13,7 +13,7 @@ php artisan vendor:publish --tag=localization_main
 
 | Dosya | Ayarlar |
 | --- | --- |
-| `localization_main.php` | Çeviri stilleri, takma adlar ve yayım filtreleri |
+| `localization_main.php` | Çeviri stilleri, doğrulama özniteliklerinin biçimi, takma adlar ve yayım filtreleri |
 | `localization_punctuation.php` | Akıllı noktalama ve yerel ayara özel tırnak işaretleri |
 | `localization_routes.php` | [Rota adları, yerel ayar kaynakları ve ara katmanlar](./routes.md) |
 | `localization_models.php` | [Çeviri modeli son eki, filtreleme ve oluşturma yolları](./models.md) |
@@ -36,6 +36,16 @@ Yapılandırmayı değiştirdikten sonra varsa önbelleği `php artisan config:c
 `php artisan lang:update` çalıştırıldığında Publisher, kurulu her yerel ayar için stil dosyalarını birleştirir. Her ifade için `john` sözlüğünde karşılık varsa onu, yoksa `informal` sözlüğündeki karşılığı, o da yoksa `default` sözlüğündeki karşılığı kullanır. Örneğin bir Fransızca paket `locales/fr/john.json` içindeki bir ifadeyi değiştirebilirken Almanca aynı ifade için `locales/de/informal.json` veya `locales/de/default.json` dosyasını kullanabilir. Publisher, bu sıralamayı ortak Library sözlüğüne ve dosyayı sağlayan pakete ayrı ayrı uygular. Söz konusu dosyada, paketteki eşleşen ifade Library girdisinden önceliklidir.
 
 Mona, varsayılan `['default']` ayarıyla standart doğrulama mesajlarını kullanır. `inline` stili, “Bu alan kabul edilmelidir.” gibi genel doğrulama mesajları sunar. Bu stili etkinleştirmek için `config/localization_main.php` dosyasındaki `styles` ayarını `['default', 'inline']` olarak belirleyin. `default` listede yoksa Publisher onu başa ekler.
+
+## Doğrulama özniteliklerinin biçimi {#dotted-validation-attributes}
+
+Varsayılan değer `false` olduğunda Publisher, `validation.php` dosyasının üst düzey `attributes` bölümündeki noktalı anahtarları iç içe dizilere dönüştürür. Bu anahtarları nokta gösterimiyle kaydetmek için `config/localization_main.php` dosyasına şu ayarı ekleyin.
+
+```php
+'dotted_validation_attributes' => true,
+```
+
+Bu ayar etkinleştirildiğinde `php artisan lang:update`, önceden iç içe olan öznitelikleri de noktalı anahtarlara dönüştürür ve `attributes` bölümünü düz bir dizi olarak kaydeder. Böylece `meta_data.hq` ve `meta_data.hq.city` için ayrı görünen adları korurken doğrulama kurallarının çevirilerini güncellemeye devam edebilirsiniz.
 
 ## Yerel ayar takma adları {#locale-aliases}
 
