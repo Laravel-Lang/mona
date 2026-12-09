@@ -1125,7 +1125,7 @@ test('publishes validation attributes in the configured format', function (bool 
     ]);
 
     if ($dotted) {
-        $validator = Validator::make([], ['meta_data.hq' => 'required', 'meta_data.hq.city' => 'required']);
+        $validator = Validator::make([], ['meta_data.hq' => ['required'], 'meta_data.hq.city' => ['required']]);
 
         expect($validator->errors()->getMessages())->toBe([
             'meta_data.hq'      => ['headquarters is required.'],
