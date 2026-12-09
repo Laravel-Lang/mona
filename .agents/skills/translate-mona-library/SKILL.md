@@ -49,8 +49,23 @@ For each group, use its basename as `<filename>` in `src/Library/locales/<locale
 
 Reopen each changed dictionary and verify that it parses, the translated entries retain their exact English keys, and every other entry retains its previous value.
 
-## 5. Remove the processed status report
+## 5. Save translation exclusions
 
-Once every report group is complete and all updated dictionaries have been saved and verified, delete `src/Library/statuses/<locale>.json`. Keep the report if any group is incomplete, a write or verification failed, or the report changed since you read it.
+If the final translation intentionally matches the English value exactly, add that exact value to the locale's `excludes` array. Use the full string with its original case, punctuation, and whitespace.
 
-Report the locale, updated dictionary paths, and whether the status report was removed. If no dictionaries changed, explain why.
+- Read `src/Library/locales/<locale>/_settings.json` as a JSON object when there are exclusions to add. If the file or `excludes` field is absent, start with an empty `excludes` array. If the existing file cannot be read or parsed, or `excludes` has the wrong type, report the error and keep the status report.
+- Append each value once. Preserve all existing exclusions and settings. Save the updated file as UTF-8 JSON, then reopen it and verify that it parses and contains each required exclusion.
+
+```json
+{
+    "excludes": [
+        "CSV (.csv)"
+    ]
+}
+```
+
+## 6. Remove the processed status report
+
+Once every report group is complete and all updated dictionaries and settings have been saved and verified, delete `src/Library/statuses/<locale>.json`. Keep the report if any group is incomplete, a write or verification failed, or the report changed since you read it.
+
+Report the locale, the paths of updated dictionaries and settings, and whether the status report was removed. If neither dictionaries nor settings changed, explain why.
