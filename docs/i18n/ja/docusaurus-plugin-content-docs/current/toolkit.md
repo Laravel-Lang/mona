@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+どちらの出力モードでも、ロケールコードが `en` と完全に一致するロケールは処理対象から外れ、指定された出力先に既存のレポートがあれば削除されます。
+
 意図的に原文と同じ語句は、該当する `_settings.json` の `excludes` に追加します。
 
 ```json

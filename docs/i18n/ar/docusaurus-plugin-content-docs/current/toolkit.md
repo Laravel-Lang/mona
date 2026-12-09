@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+في كلا وضعي الإخراج، يتخطى الأمر رمز اللغة المطابق تمامًا لـ `en` ويحذف تقريره من موقع الإخراج المحدد إن وُجد.
+
 أضف العبارات المترجمة بالنص نفسه عمدًا إلى `excludes` في ملف `_settings.json` المناسب.
 
 ```json

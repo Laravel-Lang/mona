@@ -27,6 +27,8 @@ Hisobotlarni alohida katalogga `<locale>.json` fayllari sifatida yozish uchun `-
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Har ikkala chiqish rejimida buyruq kodi aynan `en` bo‘lgan til uchun hisobot yaratishni o‘tkazib yuboradi va tanlangan chiqish joyida shu kodga tegishli hisobot bo‘lsa, uni o‘chiradi.
+
 Ataylab o‘zgartirilmagan iboralarni tegishli `_settings.json` faylidagi `excludes` ro‘yxatiga qo‘shing.
 
 ```json

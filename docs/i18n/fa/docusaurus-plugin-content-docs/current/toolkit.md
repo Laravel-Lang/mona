@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+در هر دو حالت خروجی، فرمان زبانی را که کد آن دقیقاً `en` است نادیده می‌گیرد و اگر گزارشی برای آن در مسیر خروجی انتخاب‌شده وجود داشته باشد، آن را حذف می‌کند.
+
 عبارت‌هایی را که عمداً یکسان مانده‌اند در `excludes` پروندهٔ `_settings.json` مربوط اضافه کنید.
 
 ```json

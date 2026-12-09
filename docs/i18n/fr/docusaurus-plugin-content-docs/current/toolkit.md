@@ -27,6 +27,8 @@ Utilisez `--output-dir` pour écrire les rapports nommés `<locale>.json` dans u
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Dans les deux modes de sortie, la commande ignore la langue dont le code est exactement `en` et supprime son rapport s’il existe déjà à l’emplacement de sortie choisi.
+
 Ajoutez les expressions volontairement inchangées à `excludes` dans le fichier `_settings.json` concerné.
 
 ```json

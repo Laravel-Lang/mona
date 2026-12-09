@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+两种输出方式都会跳过语言区域代码恰好为 `en` 的报告，并删除所选输出位置已有的对应报告。
+
 对于有意保留原文的短语，将其加入对应 `_settings.json` 文件的 `excludes`。
 
 ```json

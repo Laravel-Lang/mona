@@ -27,6 +27,8 @@ Use `--output-dir` para gravar os relatórios com o nome `<locale>.json` em um d
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Em ambos os modos de saída, o comando pula a geração do relatório para o código de localidade exato `en` e exclui o relatório anterior desse código no destino selecionado, se existir.
+
 Adicione as expressões mantidas iguais de propósito a `excludes` no arquivo `_settings.json` correspondente.
 
 ```json

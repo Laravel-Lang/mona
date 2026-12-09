@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+В обох режимах команда пропускає локаль із точним кодом `en` під час формування звітів і видаляє її попередній звіт у вибраному каталозі, якщо він там є.
+
 Додайте фрази, які навмисно залишилися без змін, у `excludes` відповідного файла `_settings.json`.
 
 ```json
