@@ -47,4 +47,10 @@ For each group, use its basename as `<filename>` in `src/Library/locales/<locale
 - Add missing keys and replace English values with the completed translations, matching keys exactly and case-sensitively. If a listed key already has a translated value in the current dictionary, preserve it. Keep all unlisted entries and the existing file format.
 - Save each changed dictionary as valid UTF-8 JSON. For the report above and locale `fr`, the merged entry in `src/Library/locales/fr/default.json` would be `"Added :time": "Ajouté :time"`.
 
-Reopen each changed dictionary and verify that it parses, the translated entries retain their exact English keys, and every other entry retains its previous value. Report the locale and paths updated, or explain why no dictionaries changed. The status report serves as read-only input.
+Reopen each changed dictionary and verify that it parses, the translated entries retain their exact English keys, and every other entry retains its previous value.
+
+## 5. Remove the processed status report
+
+Once every report group is complete and all updated dictionaries have been saved and verified, delete `src/Library/statuses/<locale>.json`. Keep the report if any group is incomplete, a write or verification failed, or the report changed since you read it.
+
+Report the locale, updated dictionary paths, and whether the status report was removed. If no dictionaries changed, explain why.
