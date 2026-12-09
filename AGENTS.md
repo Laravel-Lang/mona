@@ -14,6 +14,16 @@
 - Use the `aif-commit` skill when creating commits.
 - Review the diff first, then compose the message.
 
+## Pull Requests
+
+- Before opening a pull request, review the full diff against its base branch. Write a single-line title in the format `<type>[(<scope>)][!]: <description>` that summarizes the main change. [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/#specification)
+- Use `feat` for a new feature, `fix` for a bug fix, or another lowercase type that matches the change, such as `docs`, `refactor`, `perf`, or `test`.
+- Include a scope in parentheses when it identifies the affected package or area. Omit it when there is no clear scope.
+- Put `!` immediately before the colon if the PR contains a breaking change. State what breaks in the description.
+- Write a concise English description starting with a lowercase imperative verb. Leave off the final period.
+
+Examples include `feat(publisher): add a dry-run option`, `fix(routes): preserve the locale in generated URLs`, `docs: clarify local checks`, and `refactor(models)!: remove deprecated translation methods`.
+
 ## Documentation
 
 - Update the relevant documentation in every configured documentation locale when a change affects behavior or instructions that readers rely on.
