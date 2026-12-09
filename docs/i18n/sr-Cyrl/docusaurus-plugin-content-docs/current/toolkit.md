@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+У оба режима излаза команда прескаче израду извештаја за локал са тачним кодом `en` и брише постојећи извештај за тај код на изабраном одредишту.
+
 Додајте намерно неизмењене изразе у `excludes` одговарајуће датотеке `_settings.json`.
 
 ```json

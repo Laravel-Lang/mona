@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+두 출력 방식 모두 로캘 코드가 정확히 `en`인 경우에는 보고서 생성을 건너뛰고, 선택한 출력 위치에 기존 보고서가 있으면 삭제합니다.
+
 의도적으로 원문과 같게 번역한 문구는 해당 `_settings.json` 파일의 `excludes`에 추가하세요.
 
 ```json

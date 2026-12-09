@@ -29,6 +29,8 @@ Pass `--output-dir` to write `<locale>.json` reports to a separate directory. Th
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+In both output modes, the command skips the exact locale code `en` and removes any existing report for it from the selected output location.
+
 To exclude a phrase whose translation is intentionally identical to the source, add it to `excludes` in the appropriate `_settings.json`.
 
 ```json

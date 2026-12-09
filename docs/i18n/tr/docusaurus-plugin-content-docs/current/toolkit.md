@@ -27,6 +27,8 @@ Raporları `<locale>.json` dosya adlarıyla ayrı bir dizine yazmak için `--out
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+Komut her iki çıktı modunda da yerel ayar kodu tam olarak `en` olan raporu oluşturmayı atlar ve seçilen çıktı konumunda bu koda ait bir rapor varsa siler.
+
 Bilerek aynı bıraktığınız ifadeleri ilgili `_settings.json` dosyasındaki `excludes` listesine ekleyin.
 
 ```json

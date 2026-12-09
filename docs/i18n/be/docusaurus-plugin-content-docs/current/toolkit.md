@@ -27,6 +27,8 @@ php src/Toolkit/bin/toolkit status src/Library
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+У абодвух рэжымах вываду каманда прапускае лакаль з дакладным кодам `en` і выдаляе яе справаздачу з абранага месца вываду, калі яна там ёсць.
+
 Дадайце наўмысна нязменныя фразы ў `excludes` адпаведнага файла `_settings.json`.
 
 ```json

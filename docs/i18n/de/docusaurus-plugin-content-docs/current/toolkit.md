@@ -27,6 +27,8 @@ Mit `--output-dir` schreibst du die Berichte als `<locale>.json` in ein separate
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+In beiden Ausgabemodi überspringt der Befehl die Locale mit dem exakten Code `en` und löscht ihren Bericht am gewählten Ausgabeort, falls er dort bereits vorliegt.
+
 Trage absichtlich unveränderte Ausdrücke unter `excludes` in der passenden `_settings.json` ein.
 
 ```json

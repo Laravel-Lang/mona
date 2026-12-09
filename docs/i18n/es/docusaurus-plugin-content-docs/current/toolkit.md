@@ -27,6 +27,8 @@ Usa `--output-dir` para guardar los informes con el nombre `<locale>.json` en un
 php src/Toolkit/bin/toolkit status src/Library --output-dir=src/Library/statuses
 ```
 
+En ambos modos de salida, el comando omite la configuración regional cuyo código exacto es `en` y elimina su informe de la ubicación de salida elegida si ya existe allí.
+
 Añade las frases que dejas iguales intencionadamente a `excludes` en el archivo `_settings.json` correspondiente.
 
 ```json

@@ -324,6 +324,29 @@ it('omits the status file when a locale without settings is fully translated', f
         ->and($this->toolkitFilesystem->exists($locale . '/_status.json'))->toBeFalse();
 });
 
+it('skips the exact en locale when generating status reports', function (bool $separateOutput): void {
+    $root      = $this->toolkitDirectory;
+    $locales   = $root . '/locales';
+    $reports   = $root . '/reports';
+    $english   = $separateOutput ? $reports . '/en.json' : $locales . '/en/_status.json';
+    $regional  = $separateOutput ? $reports . '/en_CA.json' : $locales . '/en_CA/_status.json';
+    $arguments = $separateOutput ? ['--output-dir' => $reports] : [];
+
+    toolkitFile($locales . '/en/messages.json', '{"Hello":"Hello"}');
+    toolkitFile($locales . '/en/_settings.json', '{"excludes":"Ignored"}');
+    toolkitFile($locales . '/en_CA/messages.json', '{"Hello":"Hello"}');
+    toolkitFile($english, '{"messages":{"Previous":"Previous"}}');
+
+    $tester = runToolkit('status', ['directory' => $root, ...$arguments]);
+
+    expect($tester->getStatusCode())->toBe(Command::SUCCESS, $tester->getErrorOutput())
+        ->and($this->toolkitFilesystem->exists($english))->toBeFalse()
+        ->and($this->toolkitFilesystem->json($regional))->toBe(['messages' => ['Hello' => 'Hello']]);
+})->with([
+    'default output'  => [false],
+    'separate output' => [true],
+]);
+
 it('creates and removes only the intended locale directories on repeated runs', function (): void {
     $root     = $this->toolkitDirectory . '/target';
     $locales  = $root . '/locales';
