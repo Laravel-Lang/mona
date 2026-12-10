@@ -4,6 +4,11 @@
         "CSV (.csv)",
         "Excel (.xlsx)",
         "ID",
-        "Nova"
+        "Nova",
+        "Avatar",
+        "filter",
+        "portfolio",
+        "region",
+        "status"
     ]
 }
