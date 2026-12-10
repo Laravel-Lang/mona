@@ -145,6 +145,12 @@
         "Vanuatu",
         "Venezuela",
         "Zambia",
-        "Zimbabwe"
+        "Zimbabwe",
+        "filter",
+        "region",
+        "Start",
+        "status",
+        "student",
+        "type"
     ]
 }
