@@ -1,6 +1,14 @@
 {
     "excludes": [
         "CSV (.csv)",
-        "Excel (.xlsx)"
+        "Excel (.xlsx)",
+        "Gabon",
+        "Gambia",
+        "Guyana",
+        "Kenya",
+        "Malawi",
+        "Mali",
+        "Namibia",
+        "Tokelau"
     ]
 }
