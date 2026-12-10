@@ -147,6 +147,13 @@
         "Venezuela",
         "Zambia",
         "Zimbabwe",
-        "System"
+        "System",
+        "filter",
+        "region",
+        "slug",
+        "Start",
+        "status",
+        "student",
+        "type"
     ]
 }
