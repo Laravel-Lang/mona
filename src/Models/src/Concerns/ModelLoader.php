@@ -109,6 +109,14 @@ trait ModelLoader
         }
     }
 
+    /** @param array<array-key, mixed> $options */
+    public function saveWithoutTranslate(array $options = []): bool
+    {
+        $options['auto_translate'] = false;
+
+        return $this->save($options);
+    }
+
     public function initializeModelLoader(): void
     {
         if (isset($this->with['translations'])) {

@@ -48,7 +48,9 @@ test('automatic translation is off by default and can be skipped for one save', 
 
     config(['localization_models.auto_translate' => true]);
 
-    $model->update(['title' => 'Salut'], ['auto_translate' => false]);
+    $model->title = 'Salut';
+
+    expect($model->saveWithoutTranslate())->toBeTrue();
     $model->refresh();
 
     expect($model->title)->toBe('Salut')
@@ -60,11 +62,23 @@ test('automatic translation is off by default and can be skipped for one save', 
     TranslationAgent::assertPromptedTimes(2);
 });
 
+test('a new model can be saved without automatic translation', function (): void {
+    config(['localization_models.auto_translate' => true]);
+    TranslationAgent::fake();
+
+    $model = new TestModel(['key' => 'manual-create', 'title' => 'Bonjour']);
+
+    expect($model->saveWithoutTranslate())->toBeTrue()
+        ->and($model->fresh()->title)->toBe('Bonjour')
+        ->and($model->fresh()->getTranslation('title', 'en'))->toBeNull();
+    TranslationAgent::assertNeverPrompted();
+});
+
 test('a provider failure rolls back the model save and generated translations', function (): void {
     config(['localization_models.auto_translate' => true]);
     TranslationAgent::fake([
         ['translation' => 'Hallo'],
-        static fn () => throw new RuntimeException('Provider unavailable'),
+        static fn (): never => throw new RuntimeException('Provider unavailable'),
     ]);
 
     $model = new TestModel(['key' => 'retry', 'title' => 'Bonjour']);

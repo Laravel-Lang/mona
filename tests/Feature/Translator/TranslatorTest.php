@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Laravel\Ai\Prompts\AgentPrompt;
+use LaravelLang\Exceptions\EmptyTranslationResponseException;
+use LaravelLang\Exceptions\MissingTargetLanguageException;
 use LaravelLang\LocaleList\Locale;
 use LaravelLang\LocaleNames\LocaleData;
 use LaravelLang\Translator\TranslationAgent;
@@ -31,7 +33,7 @@ test('returns blank text unchanged and requires a target language', function ():
     $translator = app(Translator::class);
 
     expect($translator->translate(" \n", 'fr'))->toBe(" \n")
-        ->and(fn () => $translator->translate('Hello', ' '))->toThrow(InvalidArgumentException::class);
+        ->and(fn () => $translator->translate('Hello', ' '))->toThrow(MissingTargetLanguageException::class);
 
     TranslationAgent::assertNeverPrompted();
 });
@@ -39,5 +41,5 @@ test('returns blank text unchanged and requires a target language', function ():
 test('rejects a provider response with an empty translation', function (): void {
     TranslationAgent::fake([['translation' => '']]);
 
-    expect(fn () => app(Translator::class)->translate('Hello', 'fr'))->toThrow(UnexpectedValueException::class);
+    expect(fn () => app(Translator::class)->translate('Hello', 'fr'))->toThrow(EmptyTranslationResponseException::class);
 });

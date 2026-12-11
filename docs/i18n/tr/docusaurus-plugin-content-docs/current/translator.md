@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Laravel AI yapılandırıldıktan sonra `LOCALIZATION_AUTO_TRANSLATE=true` değerini ayarlayın. Model oluşturulduğunda veya güncellendiğinde Models, değişen ve boş olmayan metni sağlayıcıya gönderir ve diğer kurulu yerel ayarlar için çevirileri kaydeder. Aynı kayıt işleminde aynı alan için elle yapılan değişiklikler önceliklidir. Birden fazla yerel ayar değişirse Models önce geçerli ayarı, sonra yedek ayarı, ardından metin içeren ilk değişen ayarı kullanır. Sağlayıcı hatası veritabanındaki kayıt işlemini geri alır.
 
-Bir kayıt işleminde otomatik çeviriyi atlamak için `auto_translate` kayıt seçeneğini iletin.
+Modeli otomatik çeviri yapmadan kaydetmek için `saveWithoutTranslate()` çağrısını kullanın.
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```

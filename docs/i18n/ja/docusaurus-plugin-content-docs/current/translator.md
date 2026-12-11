@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Laravel AI の設定後に `LOCALIZATION_AUTO_TRANSLATE=true` を指定します。モデルの作成・更新時に、Models は変更された空でないテキストをプロバイダーに送信し、インストール済みの他のロケール向けの翻訳を保存します。同じ保存操作で変更したフィールドの値が優先されます。複数のロケールに変更がある場合、現在のロケール、フォールバックロケール、テキストを含む最初の変更ロケールの順で原文を選びます。プロバイダーでエラーが発生した場合、データベースへの保存はロールバックされます。
 
-一度の保存で自動翻訳をスキップするには、保存オプションとして `auto_translate` を渡します。
+モデルを保存するときに自動翻訳をスキップするには、`saveWithoutTranslate()` を呼び出します。
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```

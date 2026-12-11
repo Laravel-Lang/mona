@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Después de configurar Laravel AI, establece `LOCALIZATION_AUTO_TRANSLATE=true`. Al crear o actualizar un modelo, Models envía al proveedor el texto que cambió y que no está vacío, y guarda las traducciones para las demás configuraciones regionales instaladas. Los cambios del mismo campo hechos en ese guardado tienen prioridad. Si cambian varias configuraciones regionales, Models usa primero la actual, luego la de respaldo y, por último, la primera que haya cambiado y contenga texto. Un error del proveedor revierte el guardado en la base de datos.
 
-Para omitir la traducción automática en un guardado, pasa `auto_translate` como opción de guardado.
+Llama a `saveWithoutTranslate()` para guardar un modelo sin ejecutar la traducción automática.
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```

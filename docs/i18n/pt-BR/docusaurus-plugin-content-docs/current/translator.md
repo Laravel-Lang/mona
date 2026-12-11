@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Depois de configurar o Laravel AI, defina `LOCALIZATION_AUTO_TRANSLATE=true`. Ao criar ou atualizar um modelo, Models envia ao provedor o texto alterado e não vazio e salva as traduções para as outras localidades instaladas. As alterações do mesmo campo feitas no mesmo salvamento têm prioridade. Se várias localidades mudarem, Models usa primeiro a atual, em seguida a de fallback e, por fim, a primeira localidade alterada com texto. Um erro do provedor reverte o salvamento no banco de dados.
 
-Para pular a tradução automática em um salvamento, passe `auto_translate` como opção de salvamento.
+Chame `saveWithoutTranslate()` para salvar um modelo sem executar a tradução automática.
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```

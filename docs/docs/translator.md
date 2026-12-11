@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Set `LOCALIZATION_AUTO_TRANSLATE=true` after configuring Laravel AI. Models sends changed, nonempty text to the provider when a model is created or updated, then writes the results to the other installed locales. Changes supplied for the same field in that save take precedence over generated values. When several locales change, Models uses the current locale, then the fallback locale, then the first changed locale with text. A provider failure rolls back the database save.
 
-To skip automatic translation for one save, pass `auto_translate` as a save option.
+Call `saveWithoutTranslate()` to save a model without running automatic translation.
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```

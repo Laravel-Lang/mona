@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Laravel AI sozlangach, `LOCALIZATION_AUTO_TRANSLATE=true` ni belgilang. Model yaratilganda yoki yangilanganda Models o‘zgargan bo‘sh bo‘lmagan matnni provayderga yuboradi va boshqa o‘rnatilgan lokallar uchun tarjimalarni saqlaydi. Shu saqlashda ayni maydonga qo‘lda kiritilgan o‘zgarishlar ustun turadi. Bir nechta lokal o‘zgarsa, Models joriy lokalni, keyin zaxira lokalni, so‘ng matni bor birinchi o‘zgargan lokalni tanlaydi. Provayder xatosi ma’lumotlar bazasidagi saqlashni bekor qiladi.
 
-Bir marta saqlashda avtomatik tarjimani o‘tkazib yuborish uchun `auto_translate` parametrini uzating.
+Modelni avtomatik tarjimasiz saqlash uchun `saveWithoutTranslate()` metodini chaqiring.
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```

@@ -28,8 +28,8 @@ $text = $translator->translate('Good morning', Locale::French);
 
 Après avoir configuré Laravel AI, définissez `LOCALIZATION_AUTO_TRANSLATE=true`. À la création ou à la mise à jour d’un modèle, Models envoie au fournisseur les textes non vides qui ont changé et enregistre les traductions pour les autres locales installées. Les modifications du même champ fournies lors de cet enregistrement sont prioritaires. Si plusieurs locales changent, Models prend la locale courante, puis celle de repli, puis la première locale modifiée contenant du texte. Une erreur du fournisseur annule l’enregistrement en base.
 
-Pour ignorer la traduction automatique lors d’un enregistrement, passez l’option `auto_translate`.
+Appelez `saveWithoutTranslate()` pour enregistrer un modèle sans lancer la traduction automatique.
 
 ```php
-$article->save(['auto_translate' => false]);
+$article->saveWithoutTranslate();
 ```
