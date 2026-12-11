@@ -64,6 +64,7 @@ const config: Config = {
     ],
     plugins: [documentationArtifacts, translationStatus],
     themeConfig: {
+        image: "https://raw.githubusercontent.com/Laravel-Lang/art/main/socials/hero.png",
         colorMode: {respectPrefersColorScheme: true},
         navbar: {
             title: "Laravel Lang",
