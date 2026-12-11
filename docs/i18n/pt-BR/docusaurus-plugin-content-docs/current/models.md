@@ -9,6 +9,8 @@ description: Armazene, leia e consulte atributos localizados do Eloquent com o L
 composer require laravel-lang/models
 ```
 
+Traduza automaticamente atributos de modelos com o [Translator](./translator.md#automatic-model-translations).
+
 ## Adicionar traduções a um modelo {#add-translations-to-a-model}
 
 Para um modelo `App\Models\Article` existente com uma migração para a tabela base, execute os comandos abaixo.

@@ -9,6 +9,8 @@ description: "Захоўвайце, чытайце і шукайце лакал�
 composer require laravel-lang/models
 ```
 
+Для аўтаматычнага перакладу атрыбутаў мадэлі выкарыстоўвайце [Translator](./translator.md#automatic-model-translations).
+
 ## Даданне перакладаў да мадэлі {#add-translations-to-a-model}
 
 Для наяўнай мадэлі `App\Models\Article` з міграцыяй базавай табліцы выканайце:

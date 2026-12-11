@@ -1,6 +1,7 @@
 laravel: '@testbench'
 
 providers:
+    - Laravel\Ai\AiServiceProvider
     - LaravelLang\Config\LangConfigServiceProvider
     - LaravelLang\Models\LangModelsServiceProvider
     - LaravelLang\Publisher\LangPublisherServiceProvider

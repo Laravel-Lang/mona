@@ -9,6 +9,8 @@ description: Almacena, lee y consulta atributos de Eloquent localizados con Lara
 composer require laravel-lang/models
 ```
 
+Traduce automáticamente los atributos del modelo con [Translator](./translator.md#automatic-model-translations).
+
 ## Agregar traducciones a un modelo {#add-translations-to-a-model}
 
 Si ya tienes un modelo `App\Models\Article` con una migración para su tabla base, ejecuta estos comandos.

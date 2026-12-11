@@ -9,6 +9,8 @@ description: با Laravel-Lang Models ویژگی‌های بومی‌شدهٔ El
 composer require laravel-lang/models
 ```
 
+ویژگی‌های مدل را با [Translator](./translator.md#automatic-model-translations) خودکار ترجمه کنید.
+
 ## افزودن ترجمه به مدل {#add-translations-to-a-model}
 
 اگر مدل `App\Models\Article` و مهاجرت جدول پایهٔ آن را دارید، فرمان‌های زیر را اجرا کنید.

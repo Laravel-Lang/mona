@@ -9,6 +9,8 @@ description: Зберігайте, читайте й запитуйте лока
 composer require laravel-lang/models
 ```
 
+Автоматично перекладайте атрибути моделі за допомогою [Translator](./translator.md#automatic-model-translations).
+
 ## Додавання перекладів до моделі {#add-translations-to-a-model}
 
 Для наявної моделі `App\Models\Article` з міграцією базової таблиці виконайте таку команду.

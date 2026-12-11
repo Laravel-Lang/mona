@@ -9,6 +9,8 @@ description: Laravel-Lang Models を使って翻訳された Eloquent 属性を�
 composer require laravel-lang/models
 ```
 
+[Translator](./translator.md#automatic-model-translations) を使ってモデル属性を自動翻訳できます。
+
 ## モデルに翻訳を追加する {#add-translations-to-a-model}
 
 基本テーブルのマイグレーションがある既存の `App\Models\Article` モデルに対し、次を実行します。

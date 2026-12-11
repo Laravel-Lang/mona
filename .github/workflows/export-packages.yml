@@ -52,6 +52,7 @@ jobs:
                     src/Routes routes
                     src/StarterKits starter-kits
                     src/Toolkit toolkit
+                    src/Translator translator
                     src/TranslationsTemplate translations-template
                     PACKAGES
                     )

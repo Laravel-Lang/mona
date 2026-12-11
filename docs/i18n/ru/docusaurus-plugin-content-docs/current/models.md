@@ -9,6 +9,8 @@ description: Сохраняйте, читайте и запрашивайте л
 composer require laravel-lang/models
 ```
 
+Используйте [Translator](./translator.md#automatic-model-translations) для автоперевода атрибутов модели.
+
 ## Добавление переводов в модель {#add-translations-to-a-model}
 
 Если модель `App\Models\Article` и миграция её основной таблицы уже есть, выполните команду:

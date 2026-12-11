@@ -20,5 +20,6 @@ class ProjectNamespace
         'LaravelLang\Publisher',
         'LaravelLang\Routes',
         'LaravelLang\Toolkit',
+        'LaravelLang\Translator',
     ];
 }

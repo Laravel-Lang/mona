@@ -7,7 +7,7 @@ const sidebars: SidebarsConfig = {
         {
             type: "category",
             label: "Localize an application",
-            items: ["translations", "configure", "available-locales", "locales", "routes", "models"],
+            items: ["translations", "configure", "available-locales", "locales", "routes", "models", "translator"],
         },
         {
             type: "category",
