@@ -9,6 +9,8 @@ description: "Laravel-Lang Models bilan mahalliylashtirilgan Eloquent atributlar
 composer require laravel-lang/models
 ```
 
+Model atributlarini [Translator](./translator.md#automatic-model-translations) bilan avtomatik tarjima qiling.
+
 ## Modelga tarjimalar qo‘shish {#add-translations-to-a-model}
 
 Asosiy jadvali uchun migratsiyasi bor mavjud `App\Models\Article` modeli uchun quyidagini bajaring:

@@ -9,6 +9,8 @@ description: "خزّن سمات Eloquent المترجمة واقرأها واس�
 composer require laravel-lang/models
 ```
 
+يمكن ترجمة سمات النماذج تلقائيًا باستخدام [Translator](./translator.md#automatic-model-translations).
+
 ## إضافة الترجمات إلى نموذج {#add-translations-to-a-model}
 
 إذا كان لديك نموذج `App\Models\Article` قائم وترحيل للجدول الأساسي، فشغّل:

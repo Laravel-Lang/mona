@@ -9,6 +9,8 @@ description: "Laravel-Lang Models ile yerelleştirilmiş Eloquent öznitelikleri
 composer require laravel-lang/models
 ```
 
+Model özniteliklerini [Translator](./translator.md#automatic-model-translations) ile otomatik çevirin.
+
 ## Modele çeviri ekleme {#add-translations-to-a-model}
 
 Temel tablosu için bir migration dosyası bulunan mevcut `App\Models\Article` modeliyle aşağıdaki komutu çalıştırın.

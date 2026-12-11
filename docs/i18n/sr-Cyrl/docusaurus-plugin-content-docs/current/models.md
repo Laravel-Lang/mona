@@ -9,6 +9,8 @@ description: Чувајте, читајте и претражујте локал
 composer require laravel-lang/models
 ```
 
+Аутоматски преводите атрибуте модела помоћу пакета [Translator](./translator.md#automatic-model-translations).
+
 ## Додавање превода моделу {#add-translations-to-a-model}
 
 За постојећи модел `App\Models\Article` који има миграцију основне табеле покрените следеће команде.

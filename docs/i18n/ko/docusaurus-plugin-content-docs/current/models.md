@@ -9,6 +9,8 @@ description: Laravel-Lang Models로 현지화된 Eloquent 속성을 저장하고
 composer require laravel-lang/models
 ```
 
+[Translator](./translator.md#automatic-model-translations)로 모델 속성을 자동 번역할 수 있습니다.
+
 ## 모델에 번역 추가하기 {#add-translations-to-a-model}
 
 기본 테이블 마이그레이션이 있는 기존 `App\Models\Article` 모델에는 다음 명령을 실행하세요.

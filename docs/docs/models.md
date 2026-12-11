@@ -9,6 +9,8 @@ description: Store, read, and query localized Eloquent attributes with Laravel-L
 composer require laravel-lang/models
 ```
 
+Translate model attributes automatically with [Translator](./translator.md#automatic-model-translations).
+
 ## Add translations to a model
 
 For an existing `App\Models\Article` model with a base table migration, run:

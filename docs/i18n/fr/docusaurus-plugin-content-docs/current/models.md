@@ -9,6 +9,8 @@ description: "Stockez, lisez et interrogez les attributs Eloquent localisés ave
 composer require laravel-lang/models
 ```
 
+Traduisez automatiquement les attributs des modèles avec [Translator](./translator.md#automatic-model-translations).
+
 ## Ajouter des traductions à un modèle {#add-translations-to-a-model}
 
 Pour un modèle `App\Models\Article` existant qui possède déjà une migration pour sa table principale, exécutez la commande suivante.

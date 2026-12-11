@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
+use LaravelLang\Translator\TranslationAgent;
+use LaravelLang\Translator\Translator;
 
 use function LaravelLang\Routes\localizedRoute;
 
@@ -31,6 +33,12 @@ try {
 
     if ($app['translator']->get('Mona package smoke test') !== 'Fallback translation') {
         throw new RuntimeException('The registered JSON fallback provider did not return the fallback translation.');
+    }
+
+    TranslationAgent::fake([['translation' => 'Guten Morgen']]);
+
+    if ($app->make(Translator::class)->translate('Good morning', 'German') !== 'Guten Morgen') {
+        throw new RuntimeException('The installed Translator package did not return the AI translation.');
     }
 
     $kernel->terminate($request, $response);

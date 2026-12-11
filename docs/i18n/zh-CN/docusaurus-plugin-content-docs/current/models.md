@@ -9,6 +9,8 @@ description: 使用 Laravel-Lang Models 存储、读取和查询 Eloquent 的本
 composer require laravel-lang/models
 ```
 
+使用 [Translator](./translator.md#automatic-model-translations) 自动翻译模型属性。
+
 ## 为模型添加翻译 {#add-translations-to-a-model}
 
 如果已经有 `App\Models\Article` 模型及其主表迁移，请运行以下命令。

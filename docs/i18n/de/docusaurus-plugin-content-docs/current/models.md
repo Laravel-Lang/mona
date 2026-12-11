@@ -9,6 +9,8 @@ description: "Speichere und lies lokalisierte Eloquent-Attribute und frage sie m
 composer require laravel-lang/models
 ```
 
+Übersetze Modellattribute automatisch mit [Translator](./translator.md#automatic-model-translations).
+
 ## Übersetzungen zu einem Modell hinzufügen {#add-translations-to-a-model}
 
 Führe für ein vorhandenes Modell `App\Models\Article` mit einer Migration für die Basistabelle den folgenden Befehl aus.
