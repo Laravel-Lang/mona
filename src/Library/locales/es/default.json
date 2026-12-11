@@ -1204,7 +1204,7 @@
     "The resource was updated!": "¡El recurso fue actualizado!",
     "The response is not a streamed response.": "La respuesta no es una respuesta transmitida.",
     "The response is not a view.": "La respuesta no es una vista.",
-    "The selected :attribute is invalid.": "El campo :attribute no debe estar en la lista.",
+    "The selected :attribute is invalid.": "El valor seleccionado para :attribute no es válido.",
     "The selected country is invalid.": "El país seleccionado no es válido.",
     "The selected plan is invalid.": "El plan seleccionado no es válido.",
     "The selected resources have been :action!": "¡Los recursos seleccionados han sido :action!",

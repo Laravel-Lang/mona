@@ -215,7 +215,7 @@
     "The :attribute must only contain letters.": "Este campo solo puede contener letras.",
     "The :attribute must start with one of the following: :values.": "Debe comenzar con alguno de los siguientes valores: :values.",
     "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "El texto ingresado se ha visto comprometido en una filtración de datos (data leak). Elija uno distinto.",
-    "The selected :attribute is invalid.": "El valor seleccionado no debe estar en la lista.",
+    "The selected :attribute is invalid.": "El valor seleccionado no es válido.",
     "This :attribute is already attached.": "Este campo ya se adjuntó.",
     "This :attribute may not be associated with this resource.": "Este campo no se puede asociar con este recurso."
 }
