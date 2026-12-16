@@ -30,9 +30,13 @@ function withCleanModelApplication(Closure $scenario): void
         $files->put($path . '/vendor/autoload.php', <<<'PHP'
             <?php
 
-            $loader = require getenv('MONA_TEST_AUTOLOAD');
+            require getenv('MONA_TEST_AUTOLOAD');
+
+            // Load the fixture's package before the checkout's optimized class map.
+            $loader = new Composer\Autoload\ClassLoader(__DIR__);
             $loader->addPsr4('App\\', dirname(__DIR__) . '/app');
-            $loader->setPsr4('LaravelLang\\Models\\', __DIR__ . '/laravel-lang/models/src');
+            $loader->addPsr4('LaravelLang\\Models\\', __DIR__ . '/laravel-lang/models/src');
+            $loader->register(true);
             PHP);
 
         $database = $path . '/database/database.sqlite';

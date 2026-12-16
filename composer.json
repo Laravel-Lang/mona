@@ -81,6 +81,10 @@
         },
         "files": [
             "src/Routes/src/helpers.php"
+        ],
+        "exclude-from-classmap": [
+            "/tests/Feature/Models/Console/GenerationFailureTest.php",
+            "/tests/Feature/Models/Models/AtomicSaveTest.php"
         ]
     },
     "config": {
@@ -89,15 +93,22 @@
             "laravel/pint": true,
             "pestphp/pest-plugin": true
         },
+        "optimize-autoloader": true,
         "policy": {
+            "advisories": {
+                "block": false
+            },
             "abandoned": {
                 "block": false,
                 "audit": "report"
             },
             "cooldown": {
-                "period": "3 days",
+                "period": "1 day",
                 "ignore": {
-                    "laravel-lang/*": "We trust the code in our own packages"
+                    "illuminate/*": "'We trust Taylor",
+                    "laravel-lang/*": "We trust the code in our own packages",
+                    "laravel/*": "'We trust Taylor",
+                    "symfony/*": "'We trust Fabien"
                 }
             }
         },
