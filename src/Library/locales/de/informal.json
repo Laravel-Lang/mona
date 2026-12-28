@@ -195,7 +195,6 @@
     "Your email address is unverified.": "Deine E-Mail-Adresse ist nicht verifiziert.",
     "Your last payment of :amount failed. Please update your payment method to retry the failed payment.": "Deine letzte Zahlung von :amount ist fehlgeschlagen. Bitte aktualisiere deine Zahlungsmethode, um die fehlgeschlagene Zahlung erneut zu versuchen.",
     "Your last payment of :amount on :date failed. Please update your payment method to retry the failed payment.": "Deine letzte Zahlung von :amount vom :date ist fehlgeschlagen. Bitte aktualisiere deine Zahlungsmethode, um die fehlgeschlagene Zahlung erneut zu versuchen.",
-    "Your next payment of :amount will be processed on :date.": "Deine nächste Zahlung von :amount erfolgt am :date.",
     "Your payment method has been added successfully.": "Deine Zahlungsmethode wurde erfolgreich hinzugefügt.",
     "Your payment method will be charged automatically for each billing period.": "Deine Zahlungsmethode wird automatisch für jeden Abrechnungszeitraum belastet.",
     "Your registered VAT Number is :vatNumber.": "Deine registrierte USt-IdNr. lautet :vatNumber.",

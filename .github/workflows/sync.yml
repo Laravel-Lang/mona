@@ -1,0 +1,78 @@
+name: Syncronization
+
+on:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: write
+    pull-requests: write
+
+concurrency: download-sources-${{ github.ref }}
+
+jobs:
+    sync:
+        runs-on: ubuntu-latest
+
+        env:
+            TARGET: src/Library/locales
+
+        steps:
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+                with:
+                    persist-credentials: false
+            -   uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+                with:
+                    php-version: '8.5'
+                    tools: composer:2
+                    extensions: intl, zip
+            -   uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+                with:
+                    node-version: '26'
+
+            -   name: Install dependencies
+                run: |
+                    cp .github/code-style/composer.lock composer.lock
+                    cp .github/code-style/package-lock.json package-lock.json
+                    composer install --no-interaction --no-progress --no-scripts
+                    npm ci --ignore-scripts
+
+            -   name: Syncronize
+                run: php src/Toolkit/bin/toolkit sync:library
+
+            -   name: Format sources
+                run: |
+                    php vendor/bin/pint "$TARGET"
+                    ./node_modules/.bin/biome check --write --no-errors-on-unmatched "$TARGET"
+
+            -   name: Create a pull request
+                uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+                with:
+                    branch: projects/sync
+                    delete-branch: true
+                    add-paths: ${{ env.TARGET }}
+                    title: 'library(sync): Library data synchronization'
+                    commit-message: 'Synchronized'
+                    labels: skip-changelog
+
+            -   name: Create Code Style merge token
+                if: steps.checked-pr.outputs.number != ''
+                id: app-token
+                uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+                with:
+                    client-id: ${{ secrets.APP_CODE_STYLE_CLIENT_ID }}
+                    private-key: ${{ secrets.APP_CODE_STYLE_PRIVATE_KEY }}
+                    permission-contents: write
+
+            -   name: Squash merge Code Style PR
+                if: steps.checked-pr.outputs.author == format('{0}[bot]', steps.app-token.outputs.app-slug)
+                shell: bash
+                env:
+                    GH_TOKEN: ${{ steps.app-token.outputs.token }}
+                    PR_NUMBER: ${{ steps.checked-pr.outputs.number }}
+                run: |
+                    echo "[FIX] Squash-merging PR #$PR_NUMBER at $HEAD_SHA."
+                    gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/merge" \
+                        --raw-field merge_method=squash \
+                        --raw-field sha="$HEAD_SHA" | jq -e '.merged'
