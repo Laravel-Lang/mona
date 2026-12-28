@@ -215,7 +215,7 @@
     "The :attribute must only contain letters.": "يجب أن لا يحتوي سوى على حروف.",
     "The :attribute must start with one of the following: :values.": "يجب أن يبدأ بأحد القيم التالية: :values",
     "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "قيمة هذا الحقل ظهرت في بيانات مُسربة. الرجاء اختيار قيمة مختلفة.",
-    "The selected :attribute is invalid.": "يجب ألا تكون القيمة المحددة في القائمة.",
+    "The selected :attribute is invalid.": "القيمة المحددة غير صالحة.",
     "This :attribute is already attached.": "هذا الحقل تم إرفاقه بالفعل.",
     "This :attribute may not be associated with this resource.": "هذا الحقل قد لا يكون مرتبطا بالمصدر المحدد."
 }
