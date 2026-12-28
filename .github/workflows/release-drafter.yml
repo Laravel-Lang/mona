@@ -11,4 +11,4 @@ on:
 
 jobs:
     Update:
-        uses: Laravel-Lang/.github/.github/workflows/release-drafter.yml@edfed8b3aa4da644149be2571e06011b2bd06d52 # main
+        uses: Laravel-Lang/.github/.github/workflows/release-drafter.yml@30821a9455aa9551948309bd526846fbc1a7f84f # main
