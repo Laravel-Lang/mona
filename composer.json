@@ -40,7 +40,7 @@
     "require-dev": {
         "composer/class-map-generator": "^1.9",
         "composer/semver": "^3.6",
-        "dragon-code/benchmark": "^5.2",
+        "dragon-code/benchmark": "^5.2.0",
         "driftingly/rector-laravel": "^2.7.3",
         "ergebnis/composer-normalize": "^2.59",
         "larastan/larastan": "^3.15",
