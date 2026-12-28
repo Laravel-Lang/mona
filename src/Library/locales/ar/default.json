@@ -1204,7 +1204,7 @@
     "The resource was updated!": "تم تحديث المصدر!",
     "The response is not a streamed response.": "الاستجابة ليست استجابة متدفقة.",
     "The response is not a view.": "الاستجابة ليست صفحة عرض.",
-    "The selected :attribute is invalid.": "يجب ألا يكون حقل :attribute موجودًا في القائمة.",
+    "The selected :attribute is invalid.": "القيمة المحددة لحقل :attribute غير صالحة.",
     "The selected country is invalid.": "الدولة المختارة غير صالحة.",
     "The selected plan is invalid.": "الخطة المختارة غير صالحة.",
     "The selected resources have been :action!": "تم :action المصادر المحددة!",
