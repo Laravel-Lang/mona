@@ -10,5 +10,8 @@ on:
     workflow_dispatch:
 
 jobs:
-    Update:
-        uses: Laravel-Lang/.github/.github/workflows/release-drafter.yml@735727b3f717b937d39395c20178c177aafd69f7 # main
+    Draft:
+        permissions:
+            contents: write
+            pull-requests: read
+        uses: Laravel-Lang/.github/.github/workflows/release-drafter.yml@6223a2e08edade6b435e4463d5d20d25789ab8f6 # main
