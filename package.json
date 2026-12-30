@@ -4,6 +4,6 @@
         "fix": "npx biome lint --write && npx biome format --write"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.8"
+        "@biomejs/biome": "2.6.12"
     }
 }
