@@ -9,10 +9,9 @@ on:
             - unpublished
     workflow_dispatch:
 
-permissions:
-    contents: write
-    pull-requests: write
-
 jobs:
-    Update:
-        uses: Laravel-Lang/.github/.github/workflows/release-drafter.yml@8caaea74bdf208a51062b78fd1d0885702bbcd0b # main
+    Draft:
+        permissions:
+            contents: write
+            pull-requests: read
+        uses: Laravel-Lang/.github/.github/workflows/release-drafter.yml@6223a2e08edade6b435e4463d5d20d25789ab8f6 # main
