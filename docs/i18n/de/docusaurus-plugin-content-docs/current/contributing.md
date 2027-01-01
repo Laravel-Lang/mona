@@ -7,31 +7,7 @@ Erstelle einen Fork des [Mona-Repositorys](https://github.com/Laravel-Lang/mona)
 
 ## Eine Übersetzung korrigieren oder hinzufügen {#fix-or-add-a-translation}
 
-1. Suche die englische Formulierung im Verzeichnis `src/<Package>/source/` des Pakets. Die Quellen für Laravel Framework und die offiziellen Laravel-Pakete liegen beispielsweise unter `src/Lang/source/`. In der Datei `laravel_lang.json` des Pakets steht, welche Quelldateien zu den jeweiligen Versionen des vorgelagerten Pakets gehören.
-2. Öffne `src/Library/locales/<locale>/default.json`. Bearbeite den Wert für den englischen Text oder füge einen fehlenden Eintrag hinzu. Verwende den genauen Quellwert als JSON-Schlüssel, auch bei Texten aus PHP-Dateien.
-3. Behalte in der Übersetzung Platzhalter wie `:count`, `:other` und `:attribute` bei. Die Tests vergleichen Namen und Häufigkeit der Platzhalter unabhängig von ihrer Reihenfolge und von der Groß- und Kleinschreibung. Verwende für eine Inline-Validierungsmeldung denselben Quellschlüssel in `inline.json` und ersetze `:attribute` durch eine Formulierung ohne Feldnamen. Behalte alle anderen Platzhalter und Pluralformen bei.
-4. Wenn eine Übersetzung absichtlich dem englischen Text entspricht, ergänze ihn in `_settings.json` der Locale unter `excludes`. Toolkit verwendet diese Liste, um den Übersetzungsstatus zu ermitteln.
-5. Erstelle einen Pull Request.
-
-Wenn du einen Tippfehler im Quelltext eines vorgelagerten Projekts entdeckst, melde ihn dort, damit der Quelltext und der zugehörige Suchschlüssel gemeinsam aktualisiert werden können.
-
-Der französische Standardeintrag in `src/Library/locales/fr/default.json` sieht beispielsweise so aus.
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-So sieht der dazugehörige Inline-Eintrag in `src/Library/locales/fr/inline.json` aus.
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-Bearbeite für Übersetzungen, die Mona in Anwendungen veröffentlicht, `default.json` und `inline.json` in Library. Der Workflow **Translation Status** prüft die gemeinsamen Wörterbücher in `src/Library/locales/`.
+Bearbeite die gemeinsamen Wörterbücher unter `src/Library/locales/<locale>/`. Unter [Dateien in Mona übersetzen](./translating.md) erfährst du, wie du eine Meldung wie `validation.required` findest und zwischen `default.json` und `inline.json` wählst.
 
 Um Länder-, Währungs- oder Locale-Namen zu aktualisieren, bearbeite die JSON-Datei der Locale unter `src/CountryNames/data/`, `src/CurrencyNames/data/` oder `src/LocaleNames/data/`. Siehe [Locales und übersetzte Namen](./locales.md).
 

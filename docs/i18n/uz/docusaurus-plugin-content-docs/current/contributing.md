@@ -7,31 +7,7 @@ description: "Mona’ning mahalliy nusxasidan tarjimalar, PHP paketlari va hujja
 
 ## Tarjimani tuzatish yoki qo‘shish {#fix-or-add-a-translation}
 
-1. Inglizcha iborani paketning `src/<Package>/source/` katalogidan toping. Masalan, Laravel Framework va rasmiy Laravel paketlarining manbalari `src/Lang/source/` katalogida. Paketning `laravel_lang.json` faylida asl paketning har bir versiyasida ishlatiladigan manba fayllari ko‘rsatilgan.
-2. `src/Library/locales/<locale>/default.json` faylini oching. Inglizcha iborani JSON kaliti sifatida topib, qiymatini tahrirlang. Manba ibora paketda bor-u, lug‘atda bo‘lmasa, yozuv qo‘shing.
-3. Manba iborani o‘zgartirmang va `:count`, `:other` hamda `:attribute` kabi o‘rinbosarlarni saqlang. Testlar har bir o‘rinbosarning nomi va necha marta uchrashini harflarning katta-kichikligi va tartibidan qat’i nazar taqqoslaydi. Maydon yonida ko‘rsatiladigan tekshiruv xabari uchun `inline.json` faylida o‘sha manba kalitidan foydalaning va tarjimadagi `:attribute`ni maydon nomini tilga olmaydigan ibora bilan almashtiring. Boshqa o‘rinbosarlar va ko‘plik shakllarini ham saqlang.
-4. Agar tarjima ataylab inglizcha ibora bilan bir xil bo‘lsa, uni lokalning `_settings.json` faylidagi `excludes` ro‘yxatiga kiriting. Toolkit tarjima holatini shakllantirganda bu ro‘yxatdan foydalanadi.
-5. Pull request oching.
-
-Yuqori oqim loyihasining manba iborasida imlo xatosini topsangiz, manba ibora va unga mos qidiruv kaliti birga yangilanishi uchun o‘sha loyihaga xabar bering.
-
-Masalan, `src/Library/locales/fr/default.json` faylidagi fransuzcha standart yozuv quyidagicha:
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-`src/Library/locales/fr/inline.json` faylidagi unga mos yozuv:
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-Mona e’lon qiladigan tarjimalar uchun Library’dagi `default.json` va `inline.json` fayllarini tahrirlang. **Translation Status** jarayoni `src/Library/locales/` katalogidagi umumiy lug‘atlarni o‘qiydi.
+`src/Library/locales/<locale>/` katalogidagi umumiy lug‘atlarni tahrirlang. [Mona’da fayllarni tarjima qilish](./translating.md) qo‘llanmasida `validation.required` kabi xabarni qanday topish va `default.json` bilan `inline.json` fayllaridan qaysi birini tanlash tushuntirilgan.
 
 Mamlakat, valyuta yoki lokal nomlarini yangilash uchun tegishli paketning `data/` katalogidagi lug‘atni tahrirlang. [Lokallar va tarjima qilingan nomlar](./locales.md) bo‘limiga qarang.
 

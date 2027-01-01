@@ -7,31 +7,7 @@ description: "Mona를 체크아웃해 번역, PHP 패키지, 문서에 기여합
 
 ## 번역 수정 또는 추가 {#fix-or-add-a-translation}
 
-1. 팩의 `src/<Package>/source/` 디렉터리에서 영어 문구를 찾습니다. Laravel Framework와 Laravel 공식 패키지의 소스는 `src/Lang/source/`에 있습니다. 팩의 `laravel_lang.json`에는 상위 패키지 버전별로 사용하는 소스 파일이 나열됩니다.
-2. `src/Library/locales/<locale>/default.json`을 엽니다. 영어 문구와 일치하는 JSON 키를 찾고 값을 수정합니다. 원문이 팩에 있지만 사전에 없으면 항목을 추가하세요.
-3. 원문을 그대로 두고 `:count`, `:other`, `:attribute` 같은 자리표시자를 보존합니다. 테스트는 대소문자와 순서에 관계없이 각 자리표시자의 이름과 등장 횟수를 비교합니다. 인라인 유효성 검사 메시지는 `inline.json`의 동일한 원문 키를 사용하고, 번역문의 `:attribute`를 필드 이름을 쓰지 않는 표현으로 바꾸세요. 나머지 자리표시자와 복수형도 보존합니다.
-4. 번역문을 의도적으로 영어 원문과 같게 두었다면 해당 로캘의 `_settings.json`에 있는 `excludes`에 문구를 추가합니다. Toolkit은 번역 상태를 생성할 때 이 목록을 사용합니다.
-5. 풀 리퀘스트를 엽니다.
-
-상위 프로젝트의 원문에 오타가 있으면 원문과 조회 키를 함께 수정할 수 있도록 그 프로젝트에 신고하세요.
-
-다음은 `src/Library/locales/fr/default.json`에 있는 프랑스어 기본 항목의 예입니다.
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-`src/Library/locales/fr/inline.json`의 대응하는 인라인 항목은 아래와 같습니다.
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-Mona에서 배포하는 번역은 Library의 `default.json`과 `inline.json`에서 수정합니다. **Translation Status** 워크플로는 `src/Library/locales/`의 공유 사전을 읽습니다.
+`src/Library/locales/<locale>/`의 공용 사전을 수정합니다. `validation.required` 같은 메시지를 찾고 `default.json`과 `inline.json` 중 어느 파일을 편집할지 결정하는 방법은 [Mona에서 파일 번역하기](./translating.md) 문서를 참고하세요.
 
 국가, 통화 또는 로캘의 이름을 바꾸려면 해당 패키지의 `data/` 디렉터리에 있는 사전을 수정하세요. [로캘과 번역된 이름](./locales.md)을 참조하세요.
 

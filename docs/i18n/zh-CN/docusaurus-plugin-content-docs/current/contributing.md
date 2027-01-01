@@ -7,31 +7,7 @@ description: "在本地检出 Mona，为译文、PHP 包和文档作出贡献。
 
 ## 修正或添加译文 {#fix-or-add-a-translation}
 
-1. 在翻译包的 `src/<Package>/source/` 目录中找到英文短语。例如，Laravel 框架和官方包的源文件位于 `src/Lang/source/`。 翻译包的 `laravel_lang.json` 列出了各上游包版本所用的源文件。
-2. 打开 `src/Library/locales/<locale>/default.json`，找到以该英文短语为键的 JSON 条目并修改其值。如果翻译包中已有源短语，但词典中尚无对应键，请添加条目。
-3. 保持源短语不变，并保留 `:count`、`:other` 和 `:attribute` 等占位符。测试比较每个占位符的名称和出现次数，忽略字母大小写和出现顺序。编写行内验证消息时，在 `inline.json` 中使用相同的源键，并用不提及字段名称的措辞替换译文中的 `:attribute`。保留其他占位符和复数形式。
-4. 如果有意让译文与英文短语一致，请将该短语添加到此语言区域 `_settings.json` 的 `excludes` 列表中。Toolkit 会在生成翻译状态时读取此列表。
-5. 提交拉取请求。
-
-如果发现上游项目的源短语有拼写错误，请向上游报告，以便同时更正源文本和查找键。
-
-例如，`src/Library/locales/fr/default.json` 中的法语默认条目如下。
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-它在 `src/Library/locales/fr/inline.json` 中对应的行内条目如下。
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-要修改 Mona 发布的译文，请编辑 Library 中的 `default.json` 和 `inline.json`。**Translation Status** 工作流会读取 `src/Library/locales/` 中的共享词典。
+请编辑 `src/Library/locales/<locale>/` 中的共享词典。参阅「[在 Mona 中翻译文件](./translating.md)」，了解如何查找 `validation.required` 等消息，以及如何在 `default.json` 和 `inline.json` 之间选择。
 
 要更新国家或地区、货币或语言区域名称，请编辑相应包的 `data/` 目录下的词典。请参阅[语言区域和译名](./locales.md)。
 

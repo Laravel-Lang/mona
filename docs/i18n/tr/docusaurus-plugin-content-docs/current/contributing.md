@@ -7,31 +7,7 @@ description: "Mona’nın yerel kopyasından çevirilere, PHP paketlerine ve bel
 
 ## Çeviri düzeltme veya ekleme {#fix-or-add-a-translation}
 
-1. Paketin `src/<Package>/source/` dizininde İngilizce ifadeyi bulun. Örneğin Laravel Framework ve Laravel’in resmî paketlerinin kaynakları `src/Lang/source/` altında yer alır. Paketin `laravel_lang.json` dosyası, kaynak paketin her sürümü için kullanılan kaynak dosyalarını listeler.
-2. `src/Library/locales/<locale>/default.json` dosyasını açın. İngilizce ifadeyi JSON anahtarı olarak bulun ve değerini düzenleyin. Kaynak ifade pakette bulunuyor ancak sözlükte bulunmuyorsa bir girdi ekleyin.
-3. Kaynak ifadeyi değiştirmeyin ve `:count`, `:other`, `:attribute` gibi yer tutucuları koruyun. Testler, her yer tutucunun adını ve kaç kez geçtiğini büyük ve küçük harf farkını ve sıralamayı dikkate almadan karşılaştırır. Satır içi doğrulama mesajları için aynı kaynak anahtarı `inline.json` dosyasında kullanın ve çeviride `:attribute` yerine alan adını anmayan bir ifade yazın. Diğer yer tutucuları ve çoğul biçimleri koruyun.
-4. Çeviri özellikle İngilizce ifadeyle aynı bırakılmışsa ifadeyi yerel ayarın `_settings.json` dosyasındaki `excludes` listesine ekleyin. Toolkit çeviri durumunu hesaplamak için bu listeyi kullanır.
-5. Bir pull request açın.
-
-Başka bir projenin kaynak ifadesinde yazım hatası bulursanız, kaynak metin ve arama anahtarı birlikte güncellenebilsin diye hatayı o projeye bildirin.
-
-`src/Library/locales/fr/default.json` dosyasındaki varsayılan Fransızca girdiye bakın.
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-Aynı ifadenin satır içi karşılığı `src/Library/locales/fr/inline.json` dosyasında yer alır.
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-Mona ile yayımlanan çeviriler için Library’deki `default.json` ve `inline.json` dosyalarını düzenleyin. **Translation Status** iş akışı `src/Library/locales/` dizinindeki ortak sözlükleri okur.
+`src/Library/locales/<locale>/` altındaki ortak sözlükleri düzenleyin. [Mona’da dosyaları çevirme](./translating.md) kılavuzunda `validation.required` gibi bir iletiyi nasıl bulacağınızı ve `default.json` ile `inline.json` arasında nasıl seçim yapacağınızı öğrenebilirsiniz.
 
 Ülke, para birimi veya yerel ayar adlarını güncellemek için ilgili paketin `data/` dizinindeki sözlüğü düzenleyin. [Yerel ayarlar ve çevrilmiş adlar](./locales.md) sayfasına bakın.
 

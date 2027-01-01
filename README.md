@@ -17,7 +17,8 @@ Laravel Lang publishes translations for Laravel and its packages. It also provid
 - [Getting started](https://laravel-lang.com/start) explains how to install 20.x and publish your first locale.
 - [Upgrade to 20.x](https://laravel-lang.com/upgrade) covers Composer dependencies, configuration, and existing translations.
 - [Legacy documentation](https://laravel-lang.com/legacy) covers releases before 20.x.
-- [Contributing](https://laravel-lang.com/contributing) covers translation changes, local development, and documentation previews.
+- [Translate files in Mona](https://laravel-lang.com/translating) shows how to find and edit PHP and JSON translations, including validation messages.
+- [Contributing](https://laravel-lang.com/contributing) covers local development, checks, and documentation previews.
 
 ## License
 

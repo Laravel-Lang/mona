@@ -7,31 +7,7 @@ description: "Mona のチェックアウトから翻訳、PHP パッケージ、
 
 ## 翻訳を修正または追加する {#fix-or-add-a-translation}
 
-1. パックの `src/<Package>/source/` ディレクトリで英語の文言を探します。たとえば、Laravel Framework と Laravel 公式パッケージの原文は `src/Lang/source/` 以下にあります。 各上流パッケージのバージョンで使用する原文ファイルは、パックの `laravel_lang.json` に記載されています。
-2. `src/Library/locales/<locale>/default.json` を開き、英語の文言を JSON キーとして検索し、その値を編集します。原文がパックにあり辞書になければ、エントリを追加します。
-3. 原文は維持し、`:count`、`:other`、`:attribute` などのプレースホルダーも保持します。テストでは、大文字と小文字の違いや出現順を問わず、各プレースホルダーの名前と出現回数を比較します。インラインのバリデーションメッセージでは、`inline.json` の同じ原文キーを使い、翻訳の `:attribute` をフィールド名を含まない文言に置き換えます。ほかのプレースホルダーや複数形の形式も保持します。
-4. 翻訳を意図的に英語の原文と同じにする場合は、そのロケールの `_settings.json` にある `excludes` に文言を追加します。Toolkit は翻訳状況の生成時にこの一覧を使用します。
-5. プルリクエストを作成します。
-
-上流プロジェクトの原文に誤字を見つけた場合は、原文と検索キーを同時に更新できるよう、上流に報告してください。
-
-`src/Library/locales/fr/default.json` のフランス語の既定のエントリを例にします。
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-対応する `src/Library/locales/fr/inline.json` のインラインエントリを次に示します。
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-Mona で公開する翻訳は Library の `default.json` と `inline.json` を編集します。**Translation Status** ワークフローは `src/Library/locales/` の共有辞書を確認します。
+`src/Library/locales/<locale>/` にある共有辞書を編集します。`validation.required` などのメッセージの探し方と `default.json` と `inline.json` の使い分けについては、「[Mona でファイルを翻訳する](./translating.md)」を参照してください。
 
 国名、通貨名、ロケール名を更新するには、該当するパッケージの `data/` ディレクトリにある辞書を編集してください。[ロケールと翻訳済みの名称](./locales.md)も参照してください。
 

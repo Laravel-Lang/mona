@@ -7,31 +7,7 @@ Fork the [Mona repository](https://github.com/Laravel-Lang/mona) and open your p
 
 ## Fix or add a translation
 
-1. Find the English phrase in the pack's `src/<Package>/source/` directory. For example, Laravel Framework and first-party Laravel package sources are under `src/Lang/source/`. The pack's `laravel_lang.json` lists the source files used by each upstream package version.
-2. Open `src/Library/locales/<locale>/default.json`. Edit the value of the English phrase or add the entry if it is missing. Use the exact source value as the JSON key, including for phrases from a PHP file.
-3. Keep placeholders such as `:count`, `:other`, and `:attribute` in the translated value. Tests compare each placeholder's name and number of occurrences, ignoring case and order. For an inline validation message, use the same source key in `inline.json` and replace the `:attribute` placeholder with wording that avoids naming the field. Preserve any other placeholders and plural forms.
-4. If a translation intentionally matches the English phrase, add the phrase to the locale's `_settings.json` under `excludes`. Toolkit uses this list when generating translation status.
-5. Open a pull request.
-
-If you find a typo in a source phrase from an upstream project, report it there so the source and its lookup key can be updated together.
-
-The French default entry in `src/Library/locales/fr/default.json` uses the field name.
-
-```json
-{
-  "The :attribute field is invalid.": "Le champ :attribute est invalide."
-}
-```
-
-The corresponding inline entry in `src/Library/locales/fr/inline.json` refers to the field generically.
-
-```json
-{
-  "The :attribute field is invalid.": "Ce champ est invalide."
-}
-```
-
-For published Mona translations, work in Library's `default.json` and `inline.json`. The **Translation Status** workflow checks the shared dictionaries in `src/Library/locales/`.
+Edit the shared dictionaries in `src/Library/locales/<locale>/`. See [Translate files in Mona](./translating.md) to find a message such as `validation.required` and choose between `default.json` and `inline.json`.
 
 To update country, currency, or locale names, edit the locale JSON file under `src/CountryNames/data/`, `src/CurrencyNames/data/`, or `src/LocaleNames/data/`. See [locales and translated names](./locales.md).
 

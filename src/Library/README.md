@@ -12,7 +12,7 @@
 
 ## Documentation
 
-[Edit the shared translation dictionaries.](https://laravel-lang.com/contributing#fix-or-add-a-translation)
+[Edit the shared translation dictionaries.](https://laravel-lang.com/translating)
 
 ## Contributing
 
