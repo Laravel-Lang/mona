@@ -93,7 +93,9 @@ readonly class Filesystem
         $segment = array_shift($segments);
         $prefix  = rtrim($directory, '/');
 
-        $options = $segments === [] ? $flags : ($flags & (GLOB_BRACE | GLOB_ERR | GLOB_NOESCAPE | GLOB_NOSORT));
+        // GLOB_BRACE is not available on every platform, for example with musl on Alpine Linux.
+        $brace   = defined('GLOB_BRACE') ? GLOB_BRACE : 0;
+        $options = $segments === [] ? $flags : ($flags & ($brace | GLOB_ERR | GLOB_NOESCAPE | GLOB_NOSORT));
         $paths   = $this->matchChildren($prefix, $segment, $options);
         $result  = [];
 
